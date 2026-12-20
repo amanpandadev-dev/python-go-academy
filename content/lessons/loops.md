@@ -1,0 +1,213 @@
+Loops repeat work. Python has `for` (over a collection) and `while` (while a condition holds). Go has only one loop keyword, `for`, which covers every case.
+
+## Counting loops
+
+```python
+for i in range(5):            # 0, 1, 2, 3, 4
+    print(i, end=" ")
+print()
+for i in range(10, 0, -3):    # start, stop (excluded), step: 10 7 4 1
+    print(i, end=" ")
+print()
+```
+
+```go
+package main
+
+import "fmt"
+
+func main() {
+    for i := 0; i < 5; i++ {      // init; condition; post
+        fmt.Print(i, " ")
+    }
+    fmt.Println()
+    for i := 10; i > 0; i -= 3 {
+        fmt.Print(i, " ")
+    }
+    fmt.Println()
+    for i := range 3 {             // Go 1.22+: 0, 1, 2
+        fmt.Print(i, " ")
+    }
+    fmt.Println()
+}
+```
+
+## Looping over a collection
+
+```python
+fruits = ["apple", "mango", "kiwi"]
+for f in fruits:
+    print(f)
+for i, f in enumerate(fruits):        # index and value
+    print(i, f)
+prices = {"apple": 120, "kiwi": 60}
+for name, price in prices.items():
+    print(name, price)
+for ch in "hi!":
+    print(ch)
+```
+
+```go
+package main
+
+import "fmt"
+
+func main() {
+    fruits := []string{"apple", "mango", "kiwi"}
+    for _, f := range fruits {        // _ skips the index
+        fmt.Println(f)
+    }
+    for i, f := range fruits {
+        fmt.Println(i, f)
+    }
+    prices := map[string]int{"apple": 120, "kiwi": 60}
+    for name, price := range prices { // map order is random in Go
+        fmt.Println(name, price)
+    }
+    for i, r := range "hi!" {         // i is the byte position, r is a rune
+        fmt.Println(i, string(r))
+    }
+}
+```
+
+## while loops
+
+```python
+n = 5
+while n > 0:
+    print(n, end=" ")
+    n -= 1
+print("lift off")
+```
+
+```go
+package main
+
+import "fmt"
+
+func main() {
+    n := 5
+    for n > 0 {                  // a for with only a condition is a while loop
+        fmt.Print(n, " ")
+        n--
+    }
+    fmt.Println("lift off")
+}
+```
+
+An endless loop is `while True:` in Python and `for { }` in Go. Leave it with `break`.
+
+## break, continue and labels
+
+```python
+for n in range(1, 20):
+    if n % 2 == 0:
+        continue          # skip even numbers
+    if n > 9:
+        break             # stop the loop
+    print(n, end=" ")
+print()
+
+# for-else: the else runs only if the loop did not break
+for n in [3, 5, 7]:
+    if n % 2 == 0:
+        print("found an even number")
+        break
+else:
+    print("no even numbers")
+```
+
+```go
+package main
+
+import "fmt"
+
+func main() {
+    for n := 1; n < 20; n++ {
+        if n%2 == 0 {
+            continue
+        }
+        if n > 9 {
+            break
+        }
+        fmt.Print(n, " ")
+    }
+    fmt.Println()
+
+    grid := [][]int{{1, 2}, {3, -4}, {5, 6}}
+outer:                               // a label names the outer loop
+    for _, row := range grid {
+        for _, v := range row {
+            if v < 0 {
+                fmt.Println("found a negative:", v)
+                break outer          // leaves both loops at once
+            }
+        }
+    }
+}
+```
+
+## Nested loops
+
+```python
+for row in range(1, 4):
+    line = ""
+    for col in range(1, 4):
+        line += f"{row * col:4}"
+    print(line)
+```
+
+```go
+package main
+
+import "fmt"
+
+func main() {
+    for row := 1; row <= 3; row++ {
+        for col := 1; col <= 3; col++ {
+            fmt.Printf("%4d", row*col)
+        }
+        fmt.Println()
+    }
+}
+```
+
+## How fast is a loop?
+
+A loop that runs once per item is **O(n)**: twice the data, twice the time. A loop inside a loop over the same data is **O(n²)**: twice the data, four times the time. The Algorithms part covers this in depth.
+
+## Common mistakes
+
+- **Python:** `range(1, 10)` stops at 9. The end value is excluded.
+- **Python:** changing a list while looping over it skips items. Loop over a copy (`for x in items[:]`) or build a new list.
+- **Go:** before Go 1.22, every loop iteration shared one loop variable, so closures and goroutines saw the last value. Go 1.22+ gives each iteration its own copy.
+- **Go:** expecting map loops to run in insertion order. Sort the keys first if order matters.
+- **Both:** forgetting to change the condition variable in a while loop creates an endless loop.
+
+## Practice
+
+1. Print the sum of all numbers from 1 to 100 that are divisible by 3 or 5.
+2. Print a right-angled triangle of `*` with 5 rows.
+3. Find the first number above 1000 that is divisible by 7, 11 and 13, using `break`.
+4. Count the vowels in a sentence.
+5. Print FizzBuzz for 1 to 30.
+
+## Interview questions
+
+<details><summary>How do you write a while loop in Go?</summary>
+
+Use `for condition { }`. Go has no `while` keyword; `for` with only a condition does the same job, and `for { }` loops forever.
+</details>
+
+<details><summary>Why is iterating a Go map in a random order?</summary>
+
+Go deliberately randomises map iteration so programs cannot depend on an order that the implementation does not promise. Sort the keys to get a stable order.
+</details>
+
+```quiz
+[
+  {"q": "What does range(2, 8, 2) produce in Python?", "options": ["2, 4, 6, 8", "2, 4, 6", "2, 8"], "answer": 1, "why": "The stop value 8 is excluded."},
+  {"q": "How many loop keywords does Go have?", "options": ["One: for", "Two: for and while", "Three: for, while and do"], "answer": 0, "why": "Go's for covers counting, while-style and endless loops."},
+  {"q": "When does a Python for loop's else block run?", "options": ["Always", "Only if the loop ended without break", "Only if the loop body never ran"], "answer": 1, "why": "The else runs when the loop finishes normally, not after a break."}
+]
+```

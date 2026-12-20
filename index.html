@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python and Go Academy</title>
+<meta name="claude:search" content="A free learning site that teaches Python and Go side by side, from variables and data types to data structures, OOP and algorithms. Each lesson pairs Python and Go code with exercises and a quiz. A Code Lab runs and step-debugs code in the browser, and playgrounds animate stacks, queues, linked lists, trees, heaps, graphs and sorting. Styled like an engineering datasheet with a cobalt header.">
+<meta name="description" content="Learn Python and Go side by side, from beginner to advanced, with an in-browser Code Lab and data-structure visualizations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="topin">
+    <a class="brand" href="#home">Python <span>and</span> Go Academy</a>
+    <nav class="mainnav" aria-label="Main">
+      <a href="#home" data-nav="home">Lessons</a>
+      <a href="#lab" data-nav="lab">Code Lab</a>
+      <a href="#playgrounds" data-nav="playgrounds">Playgrounds</a>
+    </nav>
+    <div class="searchbox">
+      <input id="search" type="search" placeholder="Search lessons" aria-label="Search lessons" autocomplete="off">
+      <div id="search-results" class="results" hidden></div>
+    </div>
+  </div>
+</header>
+
+<main id="app">
+  <!-- HOME -->
+  <section class="view" data-view="home">
+    <div class="hero band">
+      <div class="heroin">
+        <div>
+          <h1>Learn Python and Go side by side</h1>
+          <p class="lead">From your first variable to data structures, OOP and algorithms. Every lesson shows the same idea in both languages, and every example runs in your browser.</p>
+          <div class="row">
+            <a class="btn go" id="continue-btn" href="#getting-started">Start the first lesson</a>
+            <a class="btn" href="#lab">Open the Code Lab</a>
+          </div>
+          <div class="progress" aria-label="Your progress"><div class="bar"><i id="prog-bar"></i></div><span id="prog-text"></span></div>
+        </div>
+        <div class="heropair" aria-label="The same program in Python and Go">
+          <div class="mini"><b>Python</b><pre><code class="language-python">nums = [4, 7, 1]
+total = 0
+for n in nums:
+    total += n
+print("Sum:", total)</code></pre></div>
+          <div class="mini"><b>Go</b><pre><code class="language-go">nums := []int{4, 7, 1}
+total := 0
+for _, n := range nums {
+    total += n
+}
+fmt.Println("Sum:", total)</code></pre></div>
+        </div>
+      </div>
+    </div>
+    <div class="band">
+      <h2 class="sech">Curriculum</h2>
+      <div id="curriculum" class="parts"></div>
+    </div>
+  </section>
+
+  <!-- LESSON -->
+  <section class="view" data-view="lesson">
+    <div class="lessonwrap">
+      <aside class="toc" id="toc" aria-label="All lessons"></aside>
+      <article class="lesson">
+        <button class="tocbtn" id="toc-toggle" aria-expanded="false">All lessons</button>
+        <p class="crumb" id="crumb"></p>
+        <h1 id="lesson-title"></h1>
+        <p class="meta" id="lesson-meta"></p>
+        <div id="lesson-body" class="md"></div>
+        <div class="done-row">
+          <label class="check"><input type="checkbox" id="done"> I have finished this lesson</label>
+        </div>
+        <nav class="pager" id="pager"></nav>
+      </article>
+    </div>
+  </section>
+
+  <!-- LAB -->
+  <section class="view" data-view="lab">
+    <div class="band labband">
+      <div class="labhead">
+        <h1>Code Lab</h1>
+        <p>Write code, run it, and step through it line by line. Click a line number to set a breakpoint.</p>
+      </div>
+      <div class="labbar row">
+        <div class="seg" role="group" aria-label="Language">
+          <button id="lang-python" class="on" aria-pressed="true">Python</button>
+          <button id="lang-go" aria-pressed="false">Go</button>
+        </div>
+        <label for="lab-example" class="sr">Example</label>
+        <select id="lab-example"></select>
+        <button class="btn go" id="lab-run">Run</button>
+        <button class="btn" id="lab-debug">Debug step by step</button>
+        <button class="btn" id="lab-fmt" hidden>Format</button>
+        <button class="btn" id="lab-share">Copy code</button>
+      </div>
+      <div class="labgrid">
+        <div class="edcol">
+          <div id="editor" class="editor"></div>
+          <div class="dbg" id="dbg" hidden>
+            <div class="row">
+              <button class="btn" id="d-first" aria-label="Restart">Restart</button>
+              <button class="btn" id="d-back" aria-label="Step back">Step back</button>
+              <button class="btn go" id="d-next" aria-label="Step">Step</button>
+              <button class="btn" id="d-cont" aria-label="Continue to next breakpoint">Continue</button>
+              <button class="btn" id="d-stop">Stop</button>
+            </div>
+            <div class="row slider"><input type="range" id="d-slider" min="0" value="0" aria-label="Step"><span id="d-count"></span></div>
+            <div class="note" id="d-note"></div>
+          </div>
+          <p class="status" id="lab-status"></p>
+        </div>
+        <div class="outcol">
+          <div class="tabs" role="tablist">
+            <button role="tab" data-tab="out" class="on">Output</button>
+            <button role="tab" data-tab="viz">Variables and objects</button>
+            <button role="tab" data-tab="stack">Call stack</button>
+          </div>
+          <div class="tabp" data-tabp="out"><pre class="console" id="console"></pre></div>
+          <div class="tabp" data-tabp="viz" hidden>
+            <div class="viz" id="viz">
+              <div class="cols">
+                <div><p class="ch">Frames</p><div id="frames"></div></div>
+                <div><p class="ch">Objects</p><div class="heap" id="heap"></div></div>
+              </div>
+              <svg class="arrows" id="arrows"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1240e0"/></marker></defs><g id="arrow-g"></g></svg>
+            </div>
+          </div>
+          <div class="tabp" data-tabp="stack" hidden><ol class="callstack" id="callstack"></ol></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLAYGROUNDS -->
+  <section class="view" data-view="playgrounds">
+    <div class="band">
+      <h1 class="pgh">Playgrounds</h1>
+      <p class="lead">Press the buttons and watch each data structure change. The code panel shows what the same operation looks like in Python and in Go.</p>
+      <div class="chips scroll" id="pg-chips"></div>
+      <div class="pggrid">
+        <div class="pgmain" id="pg-main"></div>
+        <div class="pgcode">
+          <div class="seg" role="group" aria-label="Code language">
+            <button id="pg-py" class="on" aria-pressed="true">Python</button>
+            <button id="pg-go" aria-pressed="false">Go</button>
+          </div>
+          <p class="lab" id="pg-code-title"></p>
+          <div class="codepanel" id="pg-code"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot band">
+  <p>Python and Go Academy. Free to learn from and share. Python runs in your browser with Pyodide; Go code is compiled by the official Go Playground at go.dev.</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/go/go.min.js"></script>
+<script src="assets/viz.js"></script>
+<script src="assets/lab.js"></script>
+<script src="assets/playgrounds.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,3182 @@
+{
+ "python": [
+  {
+   "id": "py-variables",
+   "title": "Variables and types",
+   "code": "age = 21\nname = \"Asha\"\nheight = 1.65\nis_student = True\nprint(name, age, height, is_student)\nprint(type(age), type(name))\nage = age + 1\nprint(\"Next year:\", age)"
+  },
+  {
+   "id": "py-references",
+   "title": "Names point to objects",
+   "code": "a = [1, 2, 3]\nb = a\nb.append(4)\nc = a.copy()\nc.append(99)\nprint(a, b, c)"
+  },
+  {
+   "id": "py-loop",
+   "title": "for loop: adding numbers",
+   "code": "nums = [4, 7, 1]\ntotal = 0\nfor i, n in enumerate(nums):\n    total += n\n    print(\"index\", i, \"total\", total)\nprint(\"Sum:\", total)"
+  },
+  {
+   "id": "py-functions",
+   "title": "Functions and the call stack",
+   "code": "def area(length, width):\n    result = length * width\n    return result\n\ndef divide(a, b):\n    return a // b, a % b\n\na = area(3, 4)\nq, r = divide(17, 5)\nprint(a, q, r)"
+  },
+  {
+   "id": "py-recursion",
+   "title": "Recursion: factorial",
+   "code": "def factorial(n):\n    if n <= 1:\n        return 1\n    return n * factorial(n - 1)\n\nprint(factorial(4))"
+  },
+  {
+   "id": "py-class",
+   "title": "Classes and objects",
+   "code": "class Account:\n    def __init__(self, owner, balance=0):\n        self.owner = owner\n        self.balance = balance\n\n    def deposit(self, amount):\n        self.balance += amount\n\nacc = Account(\"Riya\", 100)\nacc.deposit(50)\nother = Account(\"Om\")\nprint(acc.owner, acc.balance, other.balance)"
+  },
+  {
+   "id": "py-dict",
+   "title": "Dictionary: counting words",
+   "code": "text = \"to be or not to be\"\ncounts = {}\nfor w in text.split():\n    counts[w] = counts.get(w, 0) + 1\nprint(counts)"
+  },
+  {
+   "id": "py-errors",
+   "title": "Exceptions",
+   "code": "def divide(a, b):\n    if b == 0:\n        raise ValueError(\"cannot divide by zero\")\n    return a / b\n\ntry:\n    print(divide(10, 0))\nexcept ValueError as e:\n    print(\"Error:\", e)\n\ntry:\n    n = int(\"42x\")\nexcept ValueError as e:\n    print(e)"
+  },
+  {
+   "id": "py-stack",
+   "title": "Stack: matching brackets",
+   "code": "def is_valid(s):\n    pairs = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}\n    stack = []\n    for ch in s:\n        if ch in \"([{\":\n            stack.append(ch)\n        elif not stack or stack.pop() != pairs[ch]:\n            return False\n    return not stack\n\nprint(is_valid(\"{[()]}\"), is_valid(\"(]\"))"
+  },
+  {
+   "id": "py-linkedlist",
+   "title": "Linked list: build and reverse",
+   "code": "class Node:\n    def __init__(self, val, next=None):\n        self.val = val\n        self.next = next\n\ndef reverse(head):\n    prev = None\n    cur = head\n    while cur:\n        nxt = cur.next\n        cur.next = prev\n        prev = cur\n        cur = nxt\n    return prev\n\nhead = Node(1, Node(2, Node(3)))\nhead = reverse(head)\nprint(head.val, head.next.val, head.next.next.val)"
+  },
+  {
+   "id": "py-sort",
+   "title": "Sorting: bubble sort and sorted()",
+   "code": "def bubble_sort(arr):\n    n = len(arr)\n    for i in range(n):\n        for j in range(n - 1 - i):\n            if arr[j] > arr[j + 1]:\n                arr[j], arr[j + 1] = arr[j + 1], arr[j]\n\na = [5, 1, 4, 2]\nbubble_sort(a)\nprint(a)\nprint(sorted([9, 3, 7]))"
+  },
+  {
+   "id": "py-binsearch",
+   "title": "Binary search",
+   "code": "def binary_search(arr, target):\n    lo, hi = 0, len(arr) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if arr[mid] == target:\n            return mid\n        if arr[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return -1\n\nprint(binary_search([2, 5, 8, 12, 16, 23, 38], 23))"
+  }
+ ],
+ "go": [
+  {
+   "id": "go-variables",
+   "title": "Variables and zero values",
+   "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    var age int\n    var name string\n    age = 21\n    name = \"Asha\"\n    height := 1.65\n    isStudent := true\n    fmt.Println(name, age, height, isStudent)\n}",
+   "steps": [
+    {
+     "ln": 6,
+     "ev": "line",
+     "fr": [
+      {
+       "n": "main()",
+       "v": []
+      }
+     ],
+     "h": {},
+     "o": ""
+    },
+    {
+     "ln": 7,
+     "ev": "line",
+     "fr": [
+      {
+       "n": "main()",
+       "v": [
+        [
+         "age",
+         {
+          "p": "0",
+          "k": "int"
+         }
+        ]
+       ]
+      }
+     ],
+     "h": {},
+     "o": ""
+    },
+    {
+     "ln": 8,
+     "ev": "line",
+     "fr": [
+      {
+       "n": "main()",
+       "v": [
+        [
+         "age",
+         {
+          "p": "0",
+          "k": "int"
+         }
+        ],
+        [
+         "name",
+         {
+          "p": "\"\"",
+          "k": "str"
+         }
+        ]
+       ]
+      }
+     ],
+     "h": {},
+     "o": ""
+    },
+    {
+     "ln": 9,
+     "ev": "line",
+     "fr": [
+      {
+       "n": "main()",
+       "v": [
+        [
+         "age",
+         {
+          "p": "21",
+          "k": "int"
+         }
+        ],
+        [
+         "name",
+         {
+          "p": "\"\"",
+          "k": "str"
+         }
+        ]
+       ]
+      }
+     ],
+     "h": {},
+     "o": ""
+    },
+    {
+     "ln": 10,
+     "ev": "line",
+     "fr": [
+      {
+       "n": "main()",
+       "v": [
+        [
+         "age",
+         {
+          "p": "21",
+          "k": "int"
+         }
+        ],
+        [
+         "name",
+         {
+          "p": "\"Asha\"",
+          "k": "str"
+         }
+        ]
+       ]
+      }
+     ],
+     "h": {},
+     "o": ""
+    },
+    {
+     "ln": 11,
+     "ev": "line",
+     "fr": [
+      {
+       "n": "main()",
+       "v": [
+        [
+         "age",
+         {
+          "p": "21",
+          "k": "int"
+         }
+        ],
+        [
+         "name",
+         {
+          "p": "\"Asha\"",
+          "k": "str"
+         }
+        ],
+        [
+         "height",
+         {
+          "p": "1.65",
+          "k": "float"
+         }
+        ]
+       ]
+      }
+     ],
+     "h": {},
+     "o": ""
+    },
+    {
+     "ln": 12,
+     "ev": "line",
+     "fr": [
+      {
+       "n": "main()",
+       "v": [
+        [
+         "age",
+         {
+          "p": "21",
+          "k": "int"
+         }
+        ],
+        [
+         "name",
+         {
+          "p": "\"Asha\"",
+          "k": "str"
+         }
+        ],
+        [
+         "height",
+         {
+          "p": "1.65",
+          "k": "float"
+         }
+        ],
+        [
+         "isStudent",
+         {
+          "p": "true",
+          "k": "bool"
+         }
+        ]
+       ]
+      }
+     ],
+     "h": {},
+     "o": ""
+    },
+    {
+     "ln": 12,
+     "ev": "end",
+     "fr": [
+      {
+       "n": "main()",
+       "v": [
+        [
+         "age",
+         {
+          "p": "21",
+          "k": "int"
+         }
+        ],
+        [
+         "name",
+         {
+          "p": "\"Asha\"",
+          "k": "str"
+         }
+        ],
+        [
+         "height",
+         {
+          "p": "1.65",
+          "k": "float"
+         }
+        ],
+        [
+         "isStudent",
+         {
+          "p": "true",
+          "k": "bool"
+         }
+        ]
+       ]
+      }
+     ],
+     "h": {},
+     "o": "Asha 21 1.65 true\n"
+    }
+   ],
+   "notes": {
+    "6": "var declares a variable with a type. Go gives it the zero value for int: 0.",
+    "7": "The zero value for a string is the empty string \"\".",
+    "8": "Assign a new value with =.",
+    "9": "Strings use double quotes in Go.",
+    "10": ":= declares and assigns in one step. Go infers the type float64.",
+    "11": "isStudent is inferred as bool.",
+    "12": "fmt.Println prints its arguments separated by spaces."
+   }
+  },
+  {
+   "id": "go-slices",
+   "title": "Slices share memory",
+   "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    a := []int{1, 2, 3}\n    b := a\n    b[0] = 99\n    c := make([]int, len(a))\n    copy(c, a)\n    c[1] = 50\n    fmt.Println(a, b, c)\n}",
+   "steps": [
+    {
+     "ln": 6,
+     "ev": "line",
+     "fr": [
+      {
+       "n": "main()",
+       "v": []
+      }
+     ],
+     "h": {},
+     "o": ""
+    },
+    {
+     "ln": 7,
+     "ev": "line",
+     "fr": [
+      {
+       "n": "main()",
+       "v": [
+        [
+         "a",
+         {
+          "r": 1
+         }
+        ]
+       ]
+      }
+     ],
+     "h": {
+      "1": {
+       "t": "list",
+       "label": "[]int slice",
+       "v": [
+        {
+         "p": "1",
+         "k": "int"
+        },
+        {
+         "p": "2",
+         "k": "int"
+        },
+        {
+         "p": "3",
+         "k": "int"
+        }
+       ]
+      }
+     },
+     "o": ""
+    },
+    {
+     "ln": 8,
+     "ev": "line",
+     "fr": [
+      {
+       "n": "main()",
+       "v": [
+        [
+         "a",
+         {
+          "r": 1
+         }
+        ],
+        [
+         "b",
+         {
+          "r": 1
+         }
+        ]
+       ]
+      }
+     ],
+     "h": {
+      "1": {
+       "t": "list",
+       "label": "[]int slice",
+       "v": [
+        {
+         "p": "1",
+         "k": "int"
+        },
+        {
+         "p": "2",
+         "k": "int"
+        },
+        {
+         "p": "3",
+         "k": "int"
+        }
+       ]
+      }
+     },
+     "o": ""
+    },
+    {
+     "ln": 9,
+     "ev": "line",
+     "fr": [
+      {
+       "n": "main()",
+       "v": [
+        [
+         "a",
+         {
+          "r": 1
+         }
+        ],
+        [
+         "b",
+         {
+          "r": 1
+         }
+        ]
+       ]
+      }
+     ],
+     "h": {
+      "1": {
+       "t": "list",
+       "label": "[]int slice",
+       "v": [
+        {
+         "p": "99",
+         "k": "int"
+        },
+        {
+         "p": "2",
+         "k": "int"
+        },
+        {
+         "p": "3",
+         "k": "int"
+        }
+       ]
+      }
+     },
+     "o": ""
+    },
+    {
+     "ln": 10,
+     "ev": "line",
+     "fr": [
+      {
+       "n": "main()",
+       "v": [
+        [
+         "a",
+         {
+          "r": 1
+         }
+        ],
+        [
+         "b",
+         {
+          "r": 1
+         }
+        ],
+        [
+         "c",
+         {
+          "r": 2
+         }
+        ]
+       ]
+      }
+     ],
+     "h": {
+      "1": {
+       "t": "list",
+       "label": "[]int slice",
+       "v": [
+        {
+         "p": "99",
+         "k": "int"
+        },
+        {
+         "p": "2",
+         "k": "int"
+        },
+        {
+         "p": "3",
+         "k": "int"
+        }
+       ]
+      },
+      "2": {
+       "t": "list",
+       "label": "[]int slice",
+       "v": [
+        {
+         "p": "0",
+         "k": "int"
+        },
+        {
+         "p": "0",
+         "k": "int"
+        },
+        {
+         "p": "0",
+         "k": "int"
+        }
+       ]
+      }
+     },
+     "o": ""
+    },
+    {
+     "ln": 11,
+     "ev": "line",
+     "fr": [
+      {
+       "n": "main()",
+       "v": [
+        [
+         "a",
+         {
+          "r": 1
+         }
+        ],
+        [
+         "b",
+         {
+          "r": 1
+         }
+        ],
+        [
+         "c",
+         {
+          "r": 2
+         }
+        ]
+       ]
+      }
+     ],
+     "h": {
+      "1": {
+       "t": "list",
+       "label": "[]int slice",
+       "v": [
+        {
+         "p": "99",
+         "k": "int"
+        },
+        {
+         "p": "2",
+         "k": "int"
+        },
+        {
+         "p": "3",
+         "k": "int"
+        }
+       ]
+      },
+      "2": {
+       "t": "list",
+       "label": "[]int slice",
+       "v": [
+        {
+         "p": "99",
+         "k": "int"
+        },
+        {
+         "p": "2",
+         "k": "int"
+        },
+        {
+         "p": "3",
+         "k": "int"
+        }
+       ]
+      }
+     },
+     "o": ""
+    },
+    {
+     "ln": 12,
+     "ev": "line",
+     "fr": [
+      {
+       "n": "main()",
+       "v": [
+        [
+         "a",
+         {
+          "r": 1
+         }
+        ],
+        [
+         "b",
+         {
+          "r": 1
+         }
+        ],
+        [
+         "c",
+         {
+          "r": 2
+         }
+        ]
+       ]
+      }
+     ],
+     "h": {
+      "1": {
+       "t": "list",
+       "label": "[]int slice",
+       "v": [
+        {
+         "p": "99",
+         "k": "int"
+        },
+        {
+         "p": "2",
+         "k": "int"
+        },
+        {
+         "p": "3",
+         "k": "int"
+        }
+       ]
+      },
+      "2": {
+       "t": "list",
+       "label": "[]int slice",
+       "v": [
+        {
+         "p": "99",
+         "k": "int"
+        },
+        {
+         "p": "50",
+         "k": "int"
+        },
+        {
+         "p": "3",
+         "k": "int"
+        }
+       ]
+      }
+     },
+     "o": ""
+    },
+    {
+     "ln": 12,
+     "ev": "end",
+     "fr": [
+      {
+       "n": "main()",
+       "v": [
+        [
+         "a",
+         {
+          "r": 1
+         }
+        ],
+        [
+         "b",
+         {
+          "r": 1
+         }
+        ],
+        [
+         "c",
+         {
+          "r": 2
+         }
+        ]
+       ]
+      }
+     ],
+     "h": {
+      "1": {
+       "t": "list",
+       "label": "[]int slice",
+       "v": [
+        {
+         "p": "99",
+         "k": "int"
+        },
+        {
+         "p": "2",
+         "k": "int"
+        },
+        {
+         "p": "3",
+         "k": "int"
+        }
+       ]
+      },
+      "2": {
+       "t": "list",
+       "label": "[]int slice",
+       "v": [
+        {
+         "p": "99",
+         "k": "int"
+        },
+        {
+         "p": "50",
+         "k": "int"
+        },
+        {
+         "p": "3",
+         "k": "int"
+        }
+       ]
+      }
+     },
+     "o": "[99 2 3] [99 2 3] [99 50 3]\n"
+    }
+   ],
+   "notes": {
+    "6": "A slice is a view onto an array. a points to an array holding 1, 2, 3.",
+    "7": "b := a copies the slice header only. Both slices see the SAME array.",
+    "8": "Changing b[0] changes the shared array, so a sees 99 too.",
+    "9": "make creates a new zero-filled array of length 3 for c.",
+    "10": "copy fills c's own array with a's values.",
+    "11": "c has its own array, so a and b do not change.",
+    "12": "Slices print with square brackets and spaces."
+   }
+  },
+  {
+   "id": "go-loop",
+   "title": "for and range: adding numbers",
+   "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    nums := []int{4, 7, 1}\n    total := 0\n    for i, n := range nums {\n        total += n\n        fmt.Println(\"index\", i, \"total\", total)\n    }\n    fmt.Println(\"Sum:\", total)\n}",
+   "steps": [
+    {
+     "ln": 6,
+     "ev": "line",
+     "fr": [
+      {
+       "n": "main()",
+       "v": []
+      }
+     ],
+     "h": {},
+     "o": ""
+    },
+    {
+     "ln": 7,
+     "ev": "line",
+     "fr": [
+      {
+       "n": "main()",
+       "v": [
+        [
+         "nums",
+         {
+          "r": 1
+         }
+        ]
+       ]
+      }
+     ],
+     "h": {
+      "1": {
+       "t": "list",
+       "label": "[]int slice",
+       "v": [
+        {
+         "p": "4",
+         "k": "int"
+        },
+        {
+         "p": "7",
+         "k": "int"
+        },
+        {
+         "p": "1",
+         "k": "int"
+        }
+       ]
+      }
+     },
+     "o": ""
+    },
+    {
+     "ln": 8,
+     "ev": "line",
+     "fr": [
+      {
+       "n": "main()",
+       "v": [
+        [
+         "nums",
+         {
+          "r": 1
+         }
+        ],
+        [
+         "total",
+         {
+          "p": "0",
+          "k": "int"
+         }
+        ]
+       ]
+      }
+     ],
+     "h": {
+      "1": {
+       "t": "list",
+       "label": "[]int slice",
+       "v": [
+        {
+         "p": "4",
+         "k": "int"
+        },
+        {
+         "p": "7",
+         "k": "int"
+        },
+        {
+         "p": "1",
+         "k": "int"
+        }
+       ]
+      }
+     },
+     "o": ""
+    },
+    {
+     "ln": 9,
+     "ev": "line",
+     "fr": [
+      {
+       "n": "main()",
+       "v": [
+        [
+         "nums",
+         {
+          "r": 1
+         }
+        ],
+        [
+         "total",
+         {
+          "p": "0",
+          "k": "int"
+         }
+        ],
+        [
+         "i",
+         {
+          "p": "0",
+          "k": "int"
+         }
+        ],
+        [
+         "n",
+         {
+          "p": "4",
+          "k": "int"
+         }
+        ]
+       ]
+      }
+     ],
+     "h": {
+      "1": {
+       "t": "list",
+       "label": "[]int slice",
+       "v": [
+        {
+         "p": "4",
+         "k": "int"
+        },
+        {
+         "p": "7",
+         "k": "int"
+        },
+        {
+         "p": "1",
+         "k": "int"
+        }
+       ]
+      }
+     },
+     "o": ""
+    },
+    {
+     "ln": 10,
+     "ev": "line",
+     "fr": [
+      {
+       "n": "main()",
+       "v": [
+        [
+         "nums",
+         {
+          "r": 1
+         }
+        ],
+        [
+         "total",
+         {
+          "p": "4",
+          "k": "int"
+         }
+        ],
+        [
+         "i",
+         {
+          "p": "0",
+          "k": "int"
+         }
+        ],
+        [
+         "n",
+         {
+          "p": "4",
+          "k": "int"
+         }
+        ]
+       ]
+      }
+     ],
+     "h": {
+      "1": {
+       "t": "list",
+       "label": "[]int slice",
+       "v": [
+        {
+         "p": "4",
+         "k": "int"
+        },
+        {
+         "p": "7",
+         "k": "int"
+        },
+        {
+         "p": "1",
+         "k": "int"
+        }
+       ]
+      }
+     },
+     "o": ""
+    },
+    {
+     "ln": 8,
+     "ev": "line",
+     "fr": [
+      {
+       "n": "main()",
+       "v": [
+        [
+         "nums",
+         {
+          "r": 1
+         }
+        ],
+        [
+         "total",
+         {
+          "p": "4",
+          "k": "int"
+         }
+        ],
+        [
+         "i",
+         {
+          "p": "0",
+          "k": "int"
+         }
+        ],
+        [
+         "n",
+         {
+          "p": "4",
+          "k": "int"
+         }
+        ]
+       ]
+      }
+     ],
+     "h": {
+      "1": {
+       "t": "list",
+       "label": "[]int slice",
+       "v": [
+        {
+         "p": "4",
+         "k": "int"
+        },
+        {
+         "p": "7",
+         "k": "int"
+        },
+        {
+         "p": "1",
+         "k": "int"
+        }
+       ]
+      }
+     },
+     "o": "index 0 total 4\n"
+    },
+    {
+     "ln": 9,
+     "ev": "line",
+     "fr": [
+      {
+       "n": "main()",
+       "v": [
+        [
+         "nums",
+         {
+          "r": 1
+         }
+        ],
+        [
+         "total",
+         {
+          "p": "4",
+          "k": "int"
+         }
+        ],
+        [
+         "i",
+         {
+          "p": "1",
+          "k": "int"
+         }
+        ],
+        [
+         "n",
+         {
+          "p": "7",
+          "k": "int"
+         }
+        ]
+       ]
+      }
+     ],
+     "h": {
+      "1": {
+       "t": "list",
+       "label": "[]int slice",
+       "v": [
+        {
+         "p": "4",
+         "k": "int"
+        },
+        {
+         "p": "7",
+         "k": "int"
+        },
+        {
+         "p": "1",
+         "k": "int"
+        }
+       ]
+      }
+     },
+     "o": "index 0 total 4\n"
+    },
+    {
+     "ln": 10,
+     "ev": "line",
+     "fr": [
+      {
+       "n": "main()",
+       "v": [
+        [
+         "nums",
+         {
+          "r": 1
+         }
+        ],
+        [
+         "total",
+         {
+          "p": "11",
+          "k": "int"
+         }
+        ],
+        [
+         "i",
+         {
+          "p": "1",
+          "k": "int"
+         }
+        ],
+        [
+         "n",
+         {
+          "p": "7",
+          "k": "int"
+         }
+        ]
+       ]
+      }
+     ],
+     "h": {
+      "1": {
+       "t": "list",
+       "label": "[]int slice",
+       "v": [
+        {
+         "p": "4",
+         "k": "int"
+        },
+        {
+         "p": "7",
+         "k": "int"
+        },
+        {
+         "p": "1",
+         "k": "int"
+        }
+       ]
+      }
+     },
+     "o": "index 0 total 4\n"
+    },
+    {
+     "ln": 8,
+     "ev": "line",
+     "fr": [
+      {
+       "n": "main()",
+       "v": [
+        [
+         "nums",
+         {
+          "r": 1
+         }
+        ],
+        [
+         "total",
+         {
+          "p": "11",
+          "k": "int"
+         }
+        ],
+        [
+         "i",
+         {
+          "p": "1",
+          "k": "int"
+         }
+        ],
+        [
+         "n",
+         {
+          "p": "7",
+          "k": "int"
+         }
+        ]
+       ]
+      }
+     ],
+     "h": {
+      "1": {
+       "t": "list",
+       "label": "[]int slice",
+       "v": [
+        {
+         "p": "4",
+         "k": "int"
+        },
+        {
+         "p": "7",
+         "k": "int"
+        },
+        {
+         "p": "1",
+         "k": "int"
+        }
+       ]
+      }
+     },
+     "o": "index 0 total 4\nindex 1 total 11\n"
+    },
+    {
+     "ln": 9,
+     "ev": "line",
+     "fr": [
+      {
+       "n": "main()",
+       "v": [
+        [
+         "nums",
+         {
+          "r": 1
+         }
+        ],
+        [
+         "total",
+         {
+          "p": "11",
+          "k": "int"
+         }
+        ],
+        [
+         "i",
+         {
+          "p": "2",
+          "k": "int"
+         }
+        ],
+        [
+         "n",
+         {
+          "p": "1",
+          "k": "int"
+         }
+        ]
+       ]
+      }
+     ],
+     "h": {
+      "1": {
+       "t": "list",
+       "label": "[]int slice",
+       "v": [
+        {
+         "p": "4",
+         "k": "int"
+        },
+        {
+         "p": "7",
+         "k": "int"
+        },
+        {
+         "p": "1",
+         "k": "int"
+        }
+       ]
+      }
+     },
+     "o": "index 0 total 4\nindex 1 total 11\n"
+    },
+    {
+     "ln": 10,
+     "ev": "line",
+     "fr": [
+      {
+       "n": "main()",
+       "v": [
+        [
+         "nums",
+         {
+          "r": 1
+         }
+        ],
+        [
+         "total",
+         {
+          "p": "12",
+          "k": "int"
+         }
+        ],
+        [
+         "i",
+         {
+          "p": "2",
+          "k": "int"
+         }
+        ],
+        [
+         "n",
+         {
+          "p": "1",
+          "k": "int"
+         }
+        ]
+       ]
+      }
+     ],
+     "h": {
+      "1": {
+       "t": "list",
+       "label": "[]int slice",
+       "v": [
+        {
+         "p": "4",
+         "k": "int"
+        },
+        {
+         "p": "7",
+         "k": "int"
+        },
+        {
+         "p": "1",
+         "k": "int"
+        }
+       ]
+      }
+     },
+     "o": "index 0 total 4\nindex 1 total 11\n"
+    },
+    {
+     "ln": 8,
+     "ev": "line",
+     "fr": [
+      {
+       "n": "main()",
+       "v": [
+        [
+         "nums",
+         {
+          "r": 1
+         }
+        ],
+        [
+         "total",
+         {
+          "p": "12",
+          "k": "int"
+         }
+        ],
+        [
+         "i",
+         {
+          "p": "2",
+          "k": "int"
+         }
+        ],
+        [
+         "n",
+         {
+          "p": "1",
+          "k": "int"
+         }
+        ]
+       ]
+      }
+     ],
+     "h": {
+      "1": {
+       "t": "list",
+       "label": "[]int slice",
+       "v": [
+        {
+         "p": "4",
+         "k": "int"
+        },
+        {
+         "p": "7",
+         "k": "int"
+        },
+        {
+         "p": "1",
+         "k": "int"
+        }
+       ]
+      }
+     },
+     "o": "index 0 total 4\nindex 1 total 11\nindex 2 total 12\n"
+    },
+    {
+     "ln": 12,
+     "ev": "line",
+     "fr": [
+      {
+       "n": "main()",
+       "v": [
+        [
+         "nums",
+         {
+          "r": 1
+         }
+        ],
+        [
+         "total",
+         {
+          "p": "12",
+          "k": "int"
+         }
+        ]
+       ]
+      }
+     ],
+     "h": {
+      "1": {
+       "t": "list",
+       "label": "[]int slice",
+       "v": [
+        {
+         "p": "4",
+         "k": "int"
+        },
+        {
+         "p": "7",
+         "k": "int"
+        },
+        {
+         "p": "1",
+         "k": "int"
+        }
+       ]
+      }
+     },
+     "o": "index 0 total 4\nindex 1 total 11\nindex 2 total 12\n"
+    },
+    {
+     "ln": 12,
+     "ev": "end",
+     "fr": [
+      {
+       "n": "main()",
+       "v": [
+        [
+         "nums",
+         {
+          "r": 1
+         }
+        ],
+        [
+         "total",
+         {
+          "p": "12",
+          "k": "int"
+         }
+        ]
+       ]
+      }
+     ],
+     "h": {
+      "1": {
+       "t": "list",
+       "label": "[]int slice",
+       "v": [
+        {
+         "p": "4",
+         "k": "int"
+        },
+        {
+         "p": "7",
+         "k": "int"
+        },
+        {
+         "p": "1",
+         "k": "int"
+        }
+       ]
+      }
+     },
+     "o": "index 0 total 4\nindex 1 total 11\nindex 2 total 12\nSum: 12\n"
+    }
+   ],
+   "notes": {
+    "6": "A slice of three ints.",
+    "7": "total starts at 0.",
+    "8": "range gives the index i and the value n for each item. i and n exist only inside the loop.",
+    "9": "Add n to total.",
+    "10": "Print progress each time round.",
+    "12": "After the loop, i and n are gone: they were scoped to the loop."
+   }
+  },
+  {
+   "id": "go-functions",
+   "title": "Functions and multiple returns",
+   "code": "package main\n\nimport \"fmt\"\n\nfunc area(length, width int) int {\n    result := length * width\n    return result\n}\n\nfunc divide(a, b int) (int, int) {\n    return a / b, a % b\n}\n\nfunc main() {\n    a := area(3, 4)\n    q, r := divide(17, 5)\n    fmt.Println(a, q, r)\n}",
+   "steps": [
+    {
+     "ln": 15,
+     "ev": "line",
+     "fr": [
+      {
+       "n": "main()",
+       "v": []
+      }
+     ],
+     "h": {},
+     "o": ""
+    },
+    {
+     "ln": 6,
+     "ev": "line",
+     "fr": [
+      {
+       "n": "main()",
+       "v": []
+      },
+      {
+       "n": "area()",
+       "v": [
+        [
+         "length",
+         {
+          "p": "3",
+          "k": "int"
+         }
+        ],
+        [
+         "width",
+         {
+          "p": "4",
+          "k": "int"
+         }
+        ]
+       ]
+      }
+     ],
+     "h": {},
+     "o": ""
+    },
+    {
+     "ln": 7,
+     "ev": "line",
+     "fr": [
+      {
+       "n": "main()",
+       "v": []
+      },
+      {
+       "n": "area()",
+       "v": [
+        [
+         "length",
+         {
+          "p": "3",
+          "k": "int"
+         }
+        ],
+        [
+         "width",
+         {
+          "p": "4",
+          "k": "int"
+         }
+        ],
+        [
+         "result",
+         {
+          "p": "12",
+          "k": "int"
+         }
+        ]
+       ]
+      }
+     ],
+     "h": {},
+     "o": ""
+    },
+    {
+     "ln": 8,
+     "ev": "return",
+     "fr": [
+      {
+       "n": "main()",
+       "v": []
+      },
+      {
+       "n": "area()",
+       "v": [
+        [
+         "length",
+         {
+          "p": "3",
+          "k": "int"
+         }
+        ],
+        [
+         "width",
+         {
+          "p": "4",
+          "k": "int"
+         }
+        ],
+        [
+         "result",
+         {
+          "p": "12",
+          "k": "int"
+         }
+        ]
+       ],
+       "ret": {
+        "p": "12",
+        "k": "int"
+       }
+      }
+     ],
+     "h": {},
+     "o": ""
+    },
+    {
+     "ln": 16,
+     "ev": "line",
+     "fr": [
+      {
+       "n": "main()",
+       "v": [
+        [
+         "a",
+         {
+          "p": "12",
+          "k": "int"
+         }
+        ]
+       ]
+      }
+     ],
+     "h": {},
+     "o": ""
+    },
+    {
+     "ln": 11,
+     "ev": "line",
+     "fr": [
+      {
+       "n": "main()",
+       "v": [
+        [
+         "a",
+         {
+          "p": "12",
+          "k": "int"
+         }
+        ]
+       ]
+      },
+      {
+       "n": "divide()",
+       "v": [
+        [
+         "a",
+         {
+          "p": "17",
+          "k": "int"
+         }
+        ],
+        [
+         "b",
+         {
+          "p": "5",
+          "k": "int"
+         }
+        ]
+       ]
+      }
+     ],
+     "h": {},
+     "o": ""
+    },
+    {
+     "ln": 12,
+     "ev": "return",
+     "fr": [
+      {
+       "n": "main()",
+       "v": [
+        [
+         "a",
+         {
+          "p": "12",
+          "k": "int"
+         }
+        ]
+       ]
+      },
+      {
+       "n": "divide()",
+       "v": [
+        [
+         "a",
+         {
+          "p": "17",
+          "k": "int"
+         }
+        ],
+        [
+         "b",
+         {
+          "p": "5",
+          "k": "int"
+         }
+        ]
+       ],
+       "ret": {
+        "p": "3, 2",
+        "k": "int"
+       }
+      }
+     ],
+     "h": {},
+     "o": ""
+    },
+    {
+     "ln": 17,
+     "ev": "line",
+     "fr": [
+      {
+       "n": "main()",
+       "v": [
+        [
+         "a",
+         {
+          "p": "12",
+          "k": "int"
+         }
+        ],
+        [
+         "q",
+         {
+          "p": "3",
+          "k": "int"
+         }
+        ],
+        [
+         "r",
+         {
+          "p": "2",
+          "k": "int"
+         }
+        ]
+       ]
+      }
+     ],
+     "h": {},
+     "o": ""
+    },
+    {
+     "ln": 17,
+     "ev": "end",
+     "fr": [
+      {
+       "n": "main()",
+       "v": [
+        [
+         "a",
+         {
+          "p": "12",
+          "k": "int"
+         }
+        ],
+        [
+         "q",
+         {
+          "p": "3",
+          "k": "int"
+         }
+        ],
+        [
+         "r",
+         {
+          "p": "2",
+          "k": "int"
+         }
+        ]
+       ]
+      }
+     ],
+     "h": {},
+     "o": "12 3 2\n"
+    }
+   ],
+   "notes": {
+    "15": "Calling area pushes a new frame with its own length and width.",
+    "6": "result lives only inside area's frame.",
+    "7": "return sends 12 back to main and the frame is removed.",
+    "16": "divide returns two values; Go assigns them to q and r together.",
+    "11": "17 / 5 is 3 with integer division, and 17 % 5 is 2.",
+    "17": "Print all three results."
+   }
+  },
+  {
+   "id": "go-structs",
+   "title": "Structs and pointer methods",
+   "code": "package main\n\nimport \"fmt\"\n\ntype Account struct {\n    Owner   string\n    Balance int\n}\n\nfunc (a *Account) Deposit(amount int) {\n    a.Balance += amount\n}\n\nfunc main() {\n    acc := &Account{Owner: \"Riya\", Balance: 100}\n    acc.Deposit(50)\n    other := Account{Owner: \"Om\"}\n    fmt.Println(acc.Owner, acc.Balance, other.Balance)\n}",
+   "steps": [
+    {
+     "ln": 15,
+     "ev": "line",
+     "fr": [
+      {
+       "n": "main()",
+       "v": []
+      }
+     ],
+     "h": {},
+     "o": ""
+    },
+    {
+     "ln": 16,
+     "ev": "line",
+     "fr": [
+      {
+       "n": "main()",
+       "v": [
+        [
+         "acc",
+         {
+          "r": 1
+         }
+        ]
+       ]
+      }
+     ],
+     "h": {
+      "1": {
+       "t": "obj",
+       "c": "Account",
+       "label": "Account struct",
+       "v": [
+        [
+         "Owner",
+         {
+          "p": "\"Riya\"",
+          "k": "str"
+         }
+        ],
+        [
+         "Balance",
+         {
+          "p": "100",
+          "k": "int"
+         }
+        ]
+       ]
+      }
+     },
+     "o": ""
+    },
+    {
+     "ln": 11,
+     "ev": "line",
+     "fr": [
+      {
+       "n": "main()",
+       "v": [
+        [
+         "acc",
+         {
+          "r": 1
+         }
+        ]
+       ]
+      },
+      {
+       "n": "Deposit()",
+       "v": [
+        [
+         "a",
+         {
+          "r": 1
+         }
+        ],
+        [
+         "amount",
+         {
+          "p": "50",
+          "k": "int"
+         }
+        ]
+       ]
+      }
+     ],
+     "h": {
+      "1": {
+       "t": "obj",
+       "c": "Account",
+       "label": "Account struct",
+       "v": [
+        [
+         "Owner",
+         {
+          "p": "\"Riya\"",
+          "k": "str"
+         }
+        ],
+        [
+         "Balance",
+         {
+          "p": "100",
+          "k": "int"
+         }
+        ]
+       ]
+      }
+     },
+     "o": ""
+    },
+    {
+     "ln": 12,
+     "ev": "return",
+     "fr": [
+      {
+       "n": "main()",
+       "v": [
+        [
+         "acc",
+         {
+          "r": 1
+         }
+        ]
+       ]
+      },
+      {
+       "n": "Deposit()",
+       "v": [
+        [
+         "a",
+         {
+          "r": 1
+         }
+        ],
+        [
+         "amount",
+         {
+          "p": "50",
+          "k": "int"
+         }
+        ]
+       ]
+      }
+     ],
+     "h": {
+      "1": {
+       "t": "obj",
+       "c": "Account",
+       "label": "Account struct",
+       "v": [
+        [
+         "Owner",
+         {
+          "p": "\"Riya\"",
+          "k": "str"
+         }
+        ],
+        [
+         "Balance",
+         {
+          "p": "150",
+          "k": "int"
+         }
+        ]
+       ]
+      }
+     },
+     "o": ""
+    },
+    {
+     "ln": 17,
+     "ev": "line",
+     "fr": [
+      {
+       "n": "main()",
+       "v": [
+        [
+         "acc",
+         {
+          "r": 1
+         }
+        ]
+       ]
+      }
+     ],
+     "h": {
+      "1": {
+       "t": "obj",
+       "c": "Account",
+       "label": "Account struct",
+       "v": [
+        [
+         "Owner",
+         {
+          "p": "\"Riya\"",
+          "k": "str"
+         }
+        ],
+        [
+         "Balance",
+         {
+          "p": "150",
+          "k": "int"
+         }
+        ]
+       ]
+      }
+     },
+     "o": ""
+    },
+    {
+     "ln": 18,
+     "ev": "line",
+     "fr": [
+      {
+       "n": "main()",
+       "v": [
+        [
+         "acc",
+         {
+          "r": 1
+         }
+        ],
+        [
+         "other",
+         {
+          "r": 2
+         }
+        ]
+       ]
+      }
+     ],
+     "h": {
+      "1": {
+       "t": "obj",
+       "c": "Account",
+       "label": "Account struct",
+       "v": [
+        [
+         "Owner",
+         {
+          "p": "\"Riya\"",
+          "k": "str"
+         }
+        ],
+        [
+         "Balance",
+         {
+          "p": "150",
+          "k": "int"
+         }
+        ]
+       ]
+      },
+      "2": {
+       "t": "obj",
+       "c": "Account",
+       "label": "Account value",
+       "v": [
+        [
+         "Owner",
+         {
+          "p": "\"Om\"",
+          "k": "str"
+         }
+        ],
+        [
+         "Balance",
+         {
+          "p": "0",
+          "k": "int"
+         }
+        ]
+       ]
+      }
+     },
+     "o": ""
+    },
+    {
+     "ln": 18,
+     "ev": "end",
+     "fr": [
+      {
+       "n": "main()",
+       "v": [
+        [
+         "acc",
+         {
+          "r": 1
+         }
+        ],
+        [
+         "other",
+         {
+          "r": 2
+         }
+        ]
+       ]
+      }
+     ],
+     "h": {
+      "1": {
+       "t": "obj",
+       "c": "Account",
+       "label": "Account struct",
+       "v": [
+        [
+         "Owner",
+         {
+          "p": "\"Riya\"",
+          "k": "str"
+         }
+        ],
+        [
+         "Balance",
+         {
+          "p": "150",
+          "k": "int"
+         }
+        ]
+       ]
+      },
+      "2": {
+       "t": "obj",
+       "c": "Account",
+       "label": "Account value",
+       "v": [
+        [
+         "Owner",
+         {
+          "p": "\"Om\"",
+          "k": "str"
+         }
+        ],
+        [
+         "Balance",
+         {
+          "p": "0",
+          "k": "int"
+         }
+        ]
+       ]
+      }
+     },
+     "o": "Riya 150 0\n"
+    }
+   ],
+   "notes": {
+    "15": "&Account{...} creates a struct and gives back a pointer to it. acc is a *Account.",
+    "16": "The method has a pointer receiver, so a points to the SAME struct as acc.",
+    "11": "Changing a.Balance changes the struct acc points to.",
+    "12": "Deposit returns nothing; its frame is removed.",
+    "17": "other is a struct value. Balance was not given, so it gets the zero value 0.",
+    "18": "acc.Balance is 150 because the method changed the shared struct."
+   }
+  },
+  {
+   "id": "go-maps",
+   "title": "Maps: counting words",
+   "code": "package main\n\nimport (\n    \"fmt\"\n    \"strings\"\n)\n\nfunc main() {\n    text := \"to be or not to be\"\n    counts := map[string]int{}\n    for _, w := range strings.Fields(text) {\n        counts[w]++\n    }\n    fmt.Println(counts)\n}",
+   "steps": [
+    {
+     "ln": 9,
+     "ev": "line",
+     "fr": [
+      {
+       "n": "main()",
+       "v": []
+      }
+     ],
+     "h": {},
+     "o": ""
+    },
+    {
+     "ln": 10,
+     "ev": "line",
+     "fr": [
+      {
+       "n": "main()",
+       "v": [
+        [
+         "text",
+         {
+          "p": "\"to be or not to be\"",
+          "k": "str"
+         }
+        ]
+       ]
+      }
+     ],
+     "h": {},
+     "o": ""
+    },
+    {
+     "ln": 11,
+     "ev": "line",
+     "fr": [
+      {
+       "n": "main()",
+       "v": [
+        [
+         "text",
+         {
+          "p": "\"to be or not to be\"",
+          "k": "str"
+         }
+        ],
+        [
+         "counts",
+         {
+          "r": 1
+         }
+        ]
+       ]
+      }
+     ],
+     "h": {
+      "1": {
+       "t": "dict",
+       "label": "map[string]int",
+       "v": []
+      }
+     },
+     "o": ""
+    },
+    {
+     "ln": 12,
+     "ev": "line",
+     "fr": [
+      {
+       "n": "main()",
+       "v": [
+        [
+         "text",
+         {
+          "p": "\"to be or not to be\"",
+          "k": "str"
+         }
+        ],
+        [
+         "counts",
+         {
+          "r": 1
+         }
+        ],
+        [
+         "w",
+         {
+          "p": "\"to\"",
+          "k": "str"
+         }
+        ]
+       ]
+      }
+     ],
+     "h": {
+      "1": {
+       "t": "dict",
+       "label": "map[string]int",
+       "v": []
+      }
+     },
+     "o": ""
+    },
+    {
+     "ln": 11,
+     "ev": "line",
+     "fr": [
+      {
+       "n": "main()",
+       "v": [
+        [
+         "text",
+         {
+          "p": "\"to be or not to be\"",
+          "k": "str"
+         }
+        ],
+        [
+         "counts",
+         {
+          "r": 1
+         }
+        ],
+        [
+         "w",
+         {
+          "p": "\"to\"",
+          "k": "str"
+         }
+        ]
+       ]
+      }
+     ],
+     "h": {
+      "1": {
+       "t": "dict",
+       "label": "map[string]int",
+       "v": [
+        [
+         {
+          "p": "\"to\"",
+          "k": "str"
+         },
+         {
+          "p": "1",
+          "k": "int"
+         }
+        ]
+       ]
+      }
+     },
+     "o": ""
+    },
+    {
+     "ln": 12,
+     "ev": "line",
+     "fr": [
+      {
+       "n": "main()",
+       "v": [
+        [
+         "text",
+         {
+          "p": "\"to be or not to be\"",
+          "k": "str"
+         }
+        ],
+        [
+         "counts",
+         {
+          "r": 1
+         }
+        ],
+        [
+         "w",
+         {
+          "p": "\"be\"",
+          "k": "str"
+         }
+        ]
+       ]
+      }
+     ],
+     "h": {
+      "1": {
+       "t": "dict",
+       "label": "map[string]int",
+       "v": [
+        [
+         {
+          "p": "\"to\"",
+          "k": "str"
+         },
+         {
+          "p": "1",
+          "k": "int"
+         }
+        ]
+       ]
+      }
+     },
+     "o": ""
+    },
+    {
+     "ln": 11,
+     "ev": "line",
+     "fr": [
+      {
+       "n": "main()",
+       "v": [
+        [
+         "text",
+         {
+          "p": "\"to be or not to be\"",
+          "k": "str"
+         }
+        ],
+        [
+         "counts",
+         {
+          "r": 1
+         }
+        ],
+        [
+         "w",
+         {
+          "p": "\"be\"",
+          "k": "str"
+         }
+        ]
+       ]
+      }
+     ],
+     "h": {
+      "1": {
+       "t": "dict",
+       "label": "map[string]int",
+       "v": [
+        [
+         {
+          "p": "\"to\"",
+          "k": "str"
+         },
+         {
+          "p": "1",
+          "k": "int"
+         }
+        ],
+        [
+         {
+          "p": "\"be\"",
+          "k": "str"
+         },
+         {
+          "p": "1",
+          "k": "int"
+         }
+        ]
+       ]
+      }
+     },
+     "o": ""
+    },
+    {
+     "ln": 12,
+     "ev": "line",
+     "fr": [
+      {
+       "n": "main()",
+       "v": [
+        [
+         "text",
+         {
+          "p": "\"to be or not to be\"",
+          "k": "str"
+         }
+        ],
+        [
+         "counts",
+         {
+          "r": 1
+         }
+        ],
+        [
+         "w",
+         {
+          "p": "\"or\"",
+          "k": "str"
+         }
+        ]
+       ]
+      }
+     ],
+     "h": {
+      "1": {
+       "t": "dict",
+       "label": "map[string]int",
+       "v": [
+        [
+         {
+          "p": "\"to\"",
+          "k": "str"
+         },
+         {
+          "p": "1",
+          "k": "int"
+         }
+        ],
+        [
+         {
+          "p": "\"be\"",
+          "k": "str"
+         },
+         {
+          "p": "1",
+          "k": "int"
+         }
+        ]
+       ]
+      }
+     },
+     "o": ""
+    },
+    {
+     "ln": 11,
+     "ev": "line",
+     "fr": [
+      {
+       "n": "main()",
+       "v": [
+        [
+         "text",
+         {
+          "p": "\"to be or not to be\"",
+          "k": "str"
+         }
+        ],
+        [
+         "counts",
+         {
+          "r": 1
+         }
+        ],
+        [
+         "w",
+         {
+          "p": "\"or\"",
+          "k": "str"
+         }
+        ]
+       ]
+      }
+     ],
+     "h": {
+      "1": {
+       "t": "dict",
+       "label": "map[string]int",
+       "v": [
+        [
+         {
+          "p": "\"to\"",
+          "k": "str"
+         },
+         {
+          "p": "1",
+          "k": "int"
+         }
+        ],
+        [
+         {
+          "p": "\"be\"",
+          "k": "str"
+         },
+         {
+          "p": "1",
+          "k": "int"
+         }
+        ],
+        [
+         {
+          "p": "\"or\"",
+          "k": "str"
+         },
+         {
+          "p": "1",
+          "k": "int"
+         }
+        ]
+       ]
+      }
+     },
+     "o": ""
+    },
+    {
+     "ln": 12,
+     "ev": "line",
+     "fr": [
+      {
+       "n": "main()",
+       "v": [
+        [
+         "text",
+         {
+          "p": "\"to be or not to be\"",
+          "k": "str"
+         }
+        ],
+        [
+         "counts",
+         {
+          "r": 1
+         }
+        ],
+        [
+         "w",
+         {
+          "p": "\"not\"",
+          "k": "str"
+         }
+        ]
+       ]
+      }
+     ],
+     "h": {
+      "1": {
+       "t": "dict",
+       "label": "map[string]int",
+       "v": [
+        [
+         {
+          "p": "\"to\"",
+          "k": "str"
+         },
+         {
+          "p": "1",
+          "k": "int"
+         }
+        ],
+        [
+         {
+          "p": "\"be\"",
+          "k": "str"
+         },
+         {
+          "p": "1",
+          "k": "int"
+         }
+        ],
+        [
+         {
+          "p": "\"or\"",
+          "k": "str"
+         },
+         {
+          "p": "1",
+          "k": "int"
+         }
+        ]
+       ]
+      }
+     },
+     "o": ""
+    },
+    {
+     "ln": 11,
+     "ev": "line",
+     "fr": [
+      {
+       "n": "main()",
+       "v": [
+        [
+         "text",
+         {
+          "p": "\"to be or not to be\"",
+          "k": "str"
+         }
+        ],
+        [
+         "counts",
+         {
+          "r": 1
+         }
+        ],
+        [
+         "w",
+         {
+          "p": "\"not\"",
+          "k": "str"
+         }
+        ]
+       ]
+      }
+     ],
+     "h": {
+      "1": {
+       "t": "dict",
+       "label": "map[string]int",
+       "v": [
+        [
+         {
+          "p": "\"to\"",
+          "k": "str"
+         },
+         {
+          "p": "1",
+          "k": "int"
+         }
+        ],
+        [
+         {
+          "p": "\"be\"",
+          "k": "str"
+         },
+         {
+          "p": "1",
+          "k": "int"
+         }
+        ],
+        [
+         {
+          "p": "\"or\"",
+          "k": "str"
+         },
+         {
+          "p": "1",
+          "k": "int"
+         }
+        ],
+        [
+         {
+          "p": "\"not\"",
+          "k": "str"
+         },
+         {
+          "p": "1",
+          "k": "int"
+         }
+        ]
+       ]
+      }
+     },
+     "o": ""
+    },
+    {
+     "ln": 12,
+     "ev": "line",
+     "fr": [
+      {
+       "n": "main()",
+       "v": [
+        [
+         "text",
+         {
+          "p": "\"to be or not to be\"",
+          "k": "str"
+         }
+        ],
+        [
+         "counts",
+         {
+          "r": 1
+         }
+        ],
+        [
+         "w",
+         {
+          "p": "\"to\"",
+          "k": "str"
+         }
+        ]
+       ]
+      }
+     ],
+     "h": {
+      "1": {
+       "t": "dict",
+       "label": "map[string]int",
+       "v": [
+        [
+         {
+          "p": "\"to\"",
+          "k": "str"
+         },
+         {
+          "p": "1",
+          "k": "int"
+         }
+        ],
+        [
+         {
+          "p": "\"be\"",
+          "k": "str"
+         },
+         {
+          "p": "1",
+          "k": "int"
+         }
+        ],
+        [
+         {
+          "p": "\"or\"",
+          "k": "str"
+         },
+         {
+          "p": "1",
+          "k": "int"
+         }
+        ],
+        [
+         {
+          "p": "\"not\"",
+          "k": "str"
+         },
+         {
+          "p": "1",
+          "k": "int"
+         }
+        ]
+       ]
+      }
+     },
+     "o": ""
+    },
+    {
+     "ln": 11,
+     "ev": "line",
+     "fr": [
+      {
+       "n": "main()",
+       "v": [
+        [
+         "text",
+         {
+          "p": "\"to be or not to be\"",
+          "k": "str"
+         }
+        ],
+        [
+         "counts",
+         {
+          "r": 1
+         }
+        ],
+        [
+         "w",
+         {
+          "p": "\"to\"",
+          "k": "str"
+         }
+        ]
+       ]
+      }
+     ],
+     "h": {
+      "1": {
+       "t": "dict",
+       "label": "map[string]int",
+       "v": [
+        [
+         {
+          "p": "\"to\"",
+          "k": "str"
+         },
+         {
+          "p": "2",
+          "k": "int"
+         }
+        ],
+        [
+         {
+          "p": "\"be\"",
+          "k": "str"
+         },
+         {
+          "p": "1",
+          "k": "int"
+         }
+        ],
+        [
+         {
+          "p": "\"or\"",
+          "k": "str"
+         },
+         {
+          "p": "1",
+          "k": "int"
+         }
+        ],
+        [
+         {
+          "p": "\"not\"",
+          "k": "str"
+         },
+         {
+          "p": "1",
+          "k": "int"
+         }
+        ]
+       ]
+      }
+     },
+     "o": ""
+    },
+    {
+     "ln": 12,
+     "ev": "line",
+     "fr": [
+      {
+       "n": "main()",
+       "v": [
+        [
+         "text",
+         {
+          "p": "\"to be or not to be\"",
+          "k": "str"
+         }
+        ],
+        [
+         "counts",
+         {
+          "r": 1
+         }
+        ],
+        [
+         "w",
+         {
+          "p": "\"be\"",
+          "k": "str"
+         }
+        ]
+       ]
+      }
+     ],
+     "h": {
+      "1": {
+       "t": "dict",
+       "label": "map[string]int",
+       "v": [
+        [
+         {
+          "p": "\"to\"",
+          "k": "str"
+         },
+         {
+          "p": "2",
+          "k": "int"
+         }
+        ],
+        [
+         {
+          "p": "\"be\"",
+          "k": "str"
+         },
+         {
+          "p": "1",
+          "k": "int"
+         }
+        ],
+        [
+         {
+          "p": "\"or\"",
+          "k": "str"
+         },
+         {
+          "p": "1",
+          "k": "int"
+         }
+        ],
+        [
+         {
+          "p": "\"not\"",
+          "k": "str"
+         },
+         {
+          "p": "1",
+          "k": "int"
+         }
+        ]
+       ]
+      }
+     },
+     "o": ""
+    },
+    {
+     "ln": 11,
+     "ev": "line",
+     "fr": [
+      {
+       "n": "main()",
+       "v": [
+        [
+         "text",
+         {
+          "p": "\"to be or not to be\"",
+          "k": "str"
+         }
+        ],
+        [
+         "counts",
+         {
+          "r": 1
+         }
+        ],
+        [
+         "w",
+         {
+          "p": "\"be\"",
+          "k": "str"
+         }
+        ]
+       ]
+      }
+     ],
+     "h": {
+      "1": {
+       "t": "dict",
+       "label": "map[string]int",
+       "v": [
+        [
+         {
+          "p": "\"to\"",
+          "k": "str"
+         },
+         {
+          "p": "2",
+          "k": "int"
+         }
+        ],
+        [
+         {
+          "p": "\"be\"",
+          "k": "str"
+         },
+         {
+          "p": "2",
+          "k": "int"
+         }
+        ],
+        [
+         {
+          "p": "\"or\"",
+          "k": "str"
+         },
+         {
+          "p": "1",
+          "k": "int"
+         }
+        ],
+        [
+         {
+          "p": "\"not\"",
+          "k": "str"
+         },
+         {
+          "p": "1",
+          "k": "int"
+         }
+        ]
+       ]
+      }
+     },
+     "o": ""
+    },
+    {
+     "ln": 14,
+     "ev": "line",
+     "fr": [
+      {
+       "n": "main()",
+       "v": [
+        [
+         "text",
+         {
+          "p": "\"to be or not to be\"",
+          "k": "str"
+         }
+        ],
+        [
+         "counts",
+         {
+          "r": 1
+         }
+        ]
+       ]
+      }
+     ],
+     "h": {
+      "1": {
+       "t": "dict",
+       "label": "map[string]int",
+       "v": [
+        [
+         {
+          "p": "\"to\"",
+          "k": "str"
+         },
+         {
+          "p": "2",
+          "k": "int"
+         }
+        ],
+        [
+         {
+          "p": "\"be\"",
+          "k": "str"
+         },
+         {
+          "p": "2",
+          "k": "int"
+         }
+        ],
+        [
+         {
+          "p": "\"or\"",
+          "k": "str"
+         },
+         {
+          "p": "1",
+          "k": "int"
+         }
+        ],
+        [
+         {
+          "p": "\"not\"",
+          "k": "str"
+         },
+         {
+          "p": "1",
+          "k": "int"
+         }
+        ]
+       ]
+      }
+     },
+     "o": ""
+    },
+    {
+     "ln": 14,
+     "ev": "end",
+     "fr": [
+      {
+       "n": "main()",
+       "v": [
+        [
+         "text",
+         {
+          "p": "\"to be or not to be\"",
+          "k": "str"
+         }
+        ],
+        [
+         "counts",
+         {
+          "r": 1
+         }
+        ]
+       ]
+      }
+     ],
+     "h": {
+      "1": {
+       "t": "dict",
+       "label": "map[string]int",
+       "v": [
+        [
+         {
+          "p": "\"to\"",
+          "k": "str"
+         },
+         {
+          "p": "2",
+          "k": "int"
+         }
+        ],
+        [
+         {
+          "p": "\"be\"",
+          "k": "str"
+         },
+         {
+          "p": "2",
+          "k": "int"
+         }
+        ],
+        [
+         {
+          "p": "\"or\"",
+          "k": "str"
+         },
+         {
+          "p": "1",
+          "k": "int"
+         }
+        ],
+        [
+         {
+          "p": "\"not\"",
+          "k": "str"
+         },
+         {
+          "p": "1",
+          "k": "int"
+         }
+        ]
+       ]
+      }
+     },
+     "o": "map[be:2 not:1 or:1 to:2]\n"
+    }
+   ],
+   "notes": {
+    "9": "A string to analyse.",
+    "10": "An empty map from string keys to int values.",
+    "11": "strings.Fields splits on spaces. _ ignores the index we do not need.",
+    "12": "A missing key reads as 0, so counts[w]++ works even the first time.",
+    "14": "fmt prints maps with keys in sorted order."
+   }
+  },
+  {
+   "id": "go-errors",
+   "title": "Errors are values",
+   "code": "package main\n\nimport (\n    \"errors\"\n    \"fmt\"\n    \"strconv\"\n)\n\nfunc divide(a, b float64) (float64, error) {\n    if b == 0 {\n        return 0, errors.New(\"cannot divide by zero\")\n    }\n    return a / b, nil\n}\n\nfunc main() {\n    if result, err := divide(10, 0); err != nil {\n        fmt.Println(\"Error:\", err)\n    } else {\n        fmt.Println(\"Result:\", result)\n    }\n\n    n, err := strconv.Atoi(\"42x\")\n    fmt.Println(n, err)\n}"
+  },
+  {
+   "id": "go-goroutines",
+   "title": "Goroutines and channels",
+   "code": "package main\n\nimport (\n    \"fmt\"\n    \"sync\"\n)\n\nfunc square(n int, results chan<- int, wg *sync.WaitGroup) {\n    defer wg.Done()\n    results <- n * n\n}\n\nfunc main() {\n    results := make(chan int, 5)\n    var wg sync.WaitGroup\n    for i := 1; i <= 5; i++ {\n        wg.Add(1)\n        go square(i, results, &wg)\n    }\n    wg.Wait()\n    close(results)\n\n    total := 0\n    for r := range results {\n        total += r\n    }\n    fmt.Println(\"Sum of squares:\", total)\n}"
+  },
+  {
+   "id": "go-linkedlist",
+   "title": "Linked list: build and reverse",
+   "code": "package main\n\nimport \"fmt\"\n\ntype Node struct {\n    Val  int\n    Next *Node\n}\n\nfunc reverse(head *Node) *Node {\n    var prev *Node\n    cur := head\n    for cur != nil {\n        next := cur.Next\n        cur.Next = prev\n        prev = cur\n        cur = next\n    }\n    return prev\n}\n\nfunc main() {\n    head := &Node{1, &Node{2, &Node{3, nil}}}\n    head = reverse(head)\n    for n := head; n != nil; n = n.Next {\n        fmt.Print(n.Val, \" \")\n    }\n    fmt.Println()\n}"
+  },
+  {
+   "id": "go-sort",
+   "title": "Sorting: bubble sort and sort.Ints",
+   "code": "package main\n\nimport (\n    \"fmt\"\n    \"sort\"\n)\n\nfunc bubbleSort(arr []int) {\n    n := len(arr)\n    for i := 0; i < n; i++ {\n        for j := 0; j < n-1-i; j++ {\n            if arr[j] > arr[j+1] {\n                arr[j], arr[j+1] = arr[j+1], arr[j]\n            }\n        }\n    }\n}\n\nfunc main() {\n    a := []int{5, 1, 4, 2}\n    bubbleSort(a)\n    fmt.Println(a)\n\n    b := []int{9, 3, 7}\n    sort.Ints(b)\n    fmt.Println(b)\n}"
+  }
+ ]
+}
