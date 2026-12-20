@@ -1,8 +1,8 @@
 # Python and Go Academy
 
-A free, static learning site that teaches **Python and Go side by side**, from the first variable to data structures, with:
+A free, static learning site with **two separate courses, Python and Go**, from the first variable to data structures, OOP, algorithms, advanced features and interview prep:
 
-- **Lessons**: each idea shown in Python and Go, with common mistakes, costs (Big-O), practice tasks, interview questions and a quiz.
+- **Two courses, 58 lessons**: Foundations, Data structures, OOP and design, Algorithms, Advanced, and Interview prep (with 50 classic problems solved in both languages). Each lesson teaches one language at a time, with common mistakes, costs (Big-O), practice tasks, interview questions and a quiz, plus a folded "How the other language does it" box.
 - **Code Lab**: run Python and Go in the browser. Python can be debugged step by step (breakpoints, variables, objects, call stack).
 - **Playgrounds**: animated stack, queue, linked list, hash table, binary search tree, heap, graph BFS/DFS, sorting and binary search, each with matching Python and Go code.
 
@@ -41,13 +41,13 @@ python3 -m http.server 8000
 ```text
 index.html                 the single page; views are switched with #links
 assets/style.css           all styles (light and dark themes)
-assets/app.js              routing, lessons, search, progress, quizzes
+assets/app.js              routing, the two courses, lessons, search, progress, quizzes
 assets/lab.js              Code Lab: editor, Python debugger, Go runner
 assets/viz.js              draws frames, objects and arrows for the debugger
 assets/playgrounds.js      the data-structure playgrounds
 assets/tracer.py           Python tracer used by the debugger (runs in Pyodide)
 content/toc.json           the list of parts and lessons
-content/lessons/*.md       one Markdown file per lesson
+content/lessons/*.md       one Markdown file per topic, with Python and Go sections
 content/lab-examples.json  Code Lab examples (built by tools/build_lab_examples.py)
 tools/                     scripts that generate content
 ```
@@ -56,12 +56,17 @@ tools/                     scripts that generate content
 
 1. Add an entry to `content/toc.json` with an `id`, `title`, `level` and `mins`.
 2. Create `content/lessons/<id>.md`. Do not repeat the title; the page shows it.
-3. Write normal Markdown. Special rules:
-   - A ` ```python ` block followed **immediately** by a ` ```go ` block is shown side by side.
-   - Every Python and Go block gets **Copy** and **Open in Code Lab** buttons. Go fragments without `package main` are wrapped into a full program automatically, and imports such as `fmt` and `strings` are added when used. Go refuses unused variables, so print what you declare.
+3. Write normal Markdown. One file serves both courses:
+   - Text outside any section is shown in both courses (keep it language-neutral).
+   - Lines between `::: python` and `:::` appear only in the Python course; `::: go` ... `:::` only in the Go course.
+   - `::: compare` ... `:::` appears in both courses, folded into a "How the other language does it" box.
+   - Code blocks of the other language are removed automatically outside compare boxes.
+   - Course-specific quizzes use ` ```quiz-python ` and ` ```quiz-go `; a plain ` ```quiz ` shows in both.
+   - A lesson for one course only gets `"only": "python"` (or `"go"`) in `toc.json`; a different title per course goes in `"titles": {"go": "..."}`.
+   - Every Python and Go block gets **Copy** and **Open in Code Lab** buttons (except snippets that start with a `# file:` or `// file:` comment, which belong to a multi-file example). Go fragments without `package main` are wrapped into a full program automatically, and imports such as `fmt` and `strings` are added when used. Go refuses unused variables, so print what you declare.
    - A ` ```quiz ` block holds a JSON list of questions: `{"q": "...", "options": ["...", "..."], "answer": 0, "why": "..."}` (`answer` counts from 0).
    - `<details><summary>Question</summary> answer </details>` makes a fold-out answer.
-4. Lesson ids become links (`#variables`), so use lowercase letters, digits and hyphens.
+4. Lesson ids become links: `#py-variables` in the Python course and `#go-variables` in the Go course, so use lowercase letters, digits and hyphens.
 
 ## Changing Code Lab examples
 

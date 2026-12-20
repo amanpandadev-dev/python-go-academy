@@ -5,64 +5,442 @@
       "title": "Part 1: Foundations",
       "blurb": "Install both languages and learn the building blocks every program uses.",
       "lessons": [
-        {"id": "getting-started", "title": "Getting started", "level": "Beginner", "mins": 15},
-        {"id": "variables", "title": "Variables and constants", "level": "Beginner", "mins": 15},
-        {"id": "data-types", "title": "Data types", "level": "Beginner", "mins": 20},
-        {"id": "type-conversion", "title": "Type conversion", "level": "Beginner", "mins": 12},
-        {"id": "operators", "title": "Operators and expressions", "level": "Beginner", "mins": 15},
-        {"id": "input-output", "title": "Input, output and formatting", "level": "Beginner", "mins": 15},
-        {"id": "conditionals", "title": "Conditions: if, else and switch", "level": "Beginner", "mins": 15},
-        {"id": "loops", "title": "Loops", "level": "Beginner", "mins": 20},
-        {"id": "functions", "title": "Functions", "level": "Beginner", "mins": 25},
-        {"id": "scope-closures", "title": "Scope, closures and first-class functions", "level": "Intermediate", "mins": 20},
-        {"id": "errors", "title": "Errors and exceptions", "level": "Intermediate", "mins": 20}
-      ]
+        {
+          "id": "getting-started",
+          "title": "Getting started",
+          "level": "Beginner",
+          "mins": 15
+        },
+        {
+          "id": "variables",
+          "title": "Variables and constants",
+          "level": "Beginner",
+          "mins": 15
+        },
+        {
+          "id": "data-types",
+          "title": "Data types",
+          "level": "Beginner",
+          "mins": 20
+        },
+        {
+          "id": "type-conversion",
+          "title": "Type conversion",
+          "level": "Beginner",
+          "mins": 12
+        },
+        {
+          "id": "operators",
+          "title": "Operators and expressions",
+          "level": "Beginner",
+          "mins": 15
+        },
+        {
+          "id": "input-output",
+          "title": "Input, output and formatting",
+          "level": "Beginner",
+          "mins": 15
+        },
+        {
+          "id": "conditionals",
+          "title": "Conditions: if, else and switch",
+          "level": "Beginner",
+          "mins": 15
+        },
+        {
+          "id": "loops",
+          "title": "Loops",
+          "level": "Beginner",
+          "mins": 20
+        },
+        {
+          "id": "functions",
+          "title": "Functions",
+          "level": "Beginner",
+          "mins": 25
+        },
+        {
+          "id": "scope-closures",
+          "title": "Scope, closures and first-class functions",
+          "level": "Intermediate",
+          "mins": 20
+        },
+        {
+          "id": "errors",
+          "title": "Errors and exceptions",
+          "level": "Intermediate",
+          "mins": 20
+        }
+      ],
+      "blurbs": {
+        "python": "Install Python and learn the building blocks every program uses: variables, types, conditions, loops, functions and errors.",
+        "go": "Install Go and learn the building blocks every program uses: variables, types, conditions, loops, functions and errors."
+      }
     },
     {
       "id": "data-structures",
       "title": "Part 2: Data structures",
       "blurb": "Store and organise data, know what each operation costs, and build the classic structures yourself.",
       "lessons": [
-        {"id": "strings", "title": "Strings in depth", "level": "Beginner", "mins": 20},
-        {"id": "lists-slices", "title": "Lists, arrays and slices", "level": "Beginner", "mins": 25},
-        {"id": "tuples-structs", "title": "Tuples, structs and records", "level": "Beginner", "mins": 15},
-        {"id": "dicts-maps", "title": "Dictionaries and maps", "level": "Beginner", "mins": 20},
-        {"id": "sets", "title": "Sets", "level": "Beginner", "mins": 12},
-        {"id": "stacks-queues", "title": "Stacks and queues", "level": "Intermediate", "mins": 20},
-        {"id": "linked-lists", "title": "Linked lists", "level": "Intermediate", "mins": 25},
-        {"id": "hash-tables", "title": "How hash tables work", "level": "Intermediate", "mins": 20},
-        {"id": "trees", "title": "Trees and binary search trees", "level": "Intermediate", "mins": 30},
-        {"id": "heaps", "title": "Heaps and priority queues", "level": "Intermediate", "mins": 20},
-        {"id": "graphs", "title": "Graphs", "level": "Intermediate", "mins": 30}
-      ]
+        {
+          "id": "strings",
+          "title": "Strings in depth",
+          "level": "Beginner",
+          "mins": 20
+        },
+        {
+          "id": "lists-slices",
+          "title": "Lists, arrays and slices",
+          "level": "Beginner",
+          "mins": 25
+        },
+        {
+          "id": "tuples-structs",
+          "title": "Tuples, structs and records",
+          "level": "Beginner",
+          "mins": 15
+        },
+        {
+          "id": "dicts-maps",
+          "title": "Dictionaries and maps",
+          "level": "Beginner",
+          "mins": 20
+        },
+        {
+          "id": "sets",
+          "title": "Sets",
+          "level": "Beginner",
+          "mins": 12
+        },
+        {
+          "id": "stacks-queues",
+          "title": "Stacks and queues",
+          "level": "Intermediate",
+          "mins": 20
+        },
+        {
+          "id": "linked-lists",
+          "title": "Linked lists",
+          "level": "Intermediate",
+          "mins": 25
+        },
+        {
+          "id": "hash-tables",
+          "title": "How hash tables work",
+          "level": "Intermediate",
+          "mins": 20
+        },
+        {
+          "id": "trees",
+          "title": "Trees and binary search trees",
+          "level": "Intermediate",
+          "mins": 30
+        },
+        {
+          "id": "heaps",
+          "title": "Heaps and priority queues",
+          "level": "Intermediate",
+          "mins": 20
+        },
+        {
+          "id": "graphs",
+          "title": "Graphs",
+          "level": "Intermediate",
+          "mins": 30
+        }
+      ],
+      "blurbs": {
+        "python": "Lists, dicts, sets and the classic structures, built yourself, with the cost of every operation.",
+        "go": "Slices, maps, structs and the classic structures, built yourself, with the cost of every operation."
+      }
     },
     {
       "id": "oop",
       "title": "Part 3: OOP and design",
-      "soon": "Phase 2",
-      "blurb": "Model real problems with objects in Python and with structs, methods and interfaces in Go.",
-      "topics": ["Classes vs structs with methods", "Constructors and initialisation", "Encapsulation and Go's exported names", "Inheritance vs composition and embedding", "Polymorphism: duck typing and interfaces", "Generics", "Special methods vs Stringer and friends"]
+      "blurb": "Model real problems with objects: classes in Python, structs, methods and interfaces in Go.",
+      "lessons": [
+        {
+          "id": "classes",
+          "title": "Classes and objects",
+          "level": "Intermediate",
+          "mins": 25,
+          "titles": {
+            "go": "Structs and methods"
+          }
+        },
+        {
+          "id": "constructors",
+          "title": "Constructors and initialisation",
+          "level": "Intermediate",
+          "mins": 15
+        },
+        {
+          "id": "encapsulation",
+          "title": "Encapsulation",
+          "level": "Intermediate",
+          "mins": 15,
+          "titles": {
+            "go": "Encapsulation and exported names"
+          }
+        },
+        {
+          "id": "inheritance-composition",
+          "title": "Inheritance and composition",
+          "level": "Intermediate",
+          "mins": 25,
+          "titles": {
+            "go": "Composition and embedding"
+          }
+        },
+        {
+          "id": "polymorphism",
+          "title": "Polymorphism and duck typing",
+          "level": "Intermediate",
+          "mins": 25,
+          "titles": {
+            "go": "Interfaces and polymorphism"
+          }
+        },
+        {
+          "id": "generics",
+          "title": "Type hints and generics",
+          "level": "Advanced",
+          "mins": 20,
+          "titles": {
+            "go": "Generics"
+          }
+        },
+        {
+          "id": "special-methods",
+          "title": "Special (dunder) methods",
+          "level": "Intermediate",
+          "mins": 20,
+          "titles": {
+            "go": "Standard interfaces: Stringer, error and sort"
+          }
+        }
+      ],
+      "blurbs": {
+        "python": "Model real problems with classes: objects, inheritance, polymorphism, type hints and special methods.",
+        "go": "Model real problems with structs, methods, embedding, interfaces and generics."
+      }
     },
     {
       "id": "algorithms",
       "title": "Part 4: Algorithms",
-      "soon": "Phase 2",
       "blurb": "Measure code with Big-O and learn the patterns behind most coding interview questions.",
-      "topics": ["Big-O analysis", "Recursion", "Searching", "Six sorting algorithms", "Two pointers and sliding window", "Prefix sums", "BFS, DFS and shortest paths", "Greedy algorithms", "Backtracking", "Dynamic programming"]
+      "lessons": [
+        {
+          "id": "big-o",
+          "title": "Big-O: measuring algorithms",
+          "level": "Intermediate",
+          "mins": 20
+        },
+        {
+          "id": "recursion",
+          "title": "Recursion",
+          "level": "Intermediate",
+          "mins": 20
+        },
+        {
+          "id": "searching",
+          "title": "Searching and binary search",
+          "level": "Intermediate",
+          "mins": 20
+        },
+        {
+          "id": "sorting",
+          "title": "Sorting algorithms",
+          "level": "Intermediate",
+          "mins": 30
+        },
+        {
+          "id": "two-pointers",
+          "title": "Two pointers and sliding window",
+          "level": "Intermediate",
+          "mins": 25
+        },
+        {
+          "id": "prefix-sums",
+          "title": "Prefix sums",
+          "level": "Intermediate",
+          "mins": 15
+        },
+        {
+          "id": "graph-algorithms",
+          "title": "Shortest paths and union-find",
+          "level": "Advanced",
+          "mins": 30
+        },
+        {
+          "id": "greedy",
+          "title": "Greedy algorithms",
+          "level": "Advanced",
+          "mins": 20
+        },
+        {
+          "id": "backtracking",
+          "title": "Backtracking",
+          "level": "Advanced",
+          "mins": 25
+        },
+        {
+          "id": "dynamic-programming",
+          "title": "Dynamic programming",
+          "level": "Advanced",
+          "mins": 35
+        }
+      ],
+      "blurbs": {
+        "python": "Measure code with Big-O and learn the patterns behind most coding interview questions, all in Python.",
+        "go": "Measure code with Big-O and learn the patterns behind most coding interview questions, all in Go."
+      }
     },
     {
       "id": "advanced",
       "title": "Part 5: Advanced",
-      "soon": "Phase 3",
       "blurb": "The features that make each language powerful in real projects.",
-      "topics": ["Python: decorators, generators, context managers", "Python: async and await", "Go: goroutines, channels and select", "Go: sync and context", "Modules and packages", "Testing", "Files and I/O", "Memory, garbage collection and Go pointers"]
+      "lessons": [
+        {
+          "id": "decorators",
+          "title": "Decorators",
+          "level": "Advanced",
+          "mins": 20,
+          "only": "python"
+        },
+        {
+          "id": "iterators-generators",
+          "title": "Iterators and generators",
+          "level": "Advanced",
+          "mins": 20,
+          "only": "python"
+        },
+        {
+          "id": "context-managers",
+          "title": "Context managers",
+          "level": "Advanced",
+          "mins": 15,
+          "only": "python"
+        },
+        {
+          "id": "async-await",
+          "title": "Async and await",
+          "level": "Advanced",
+          "mins": 25,
+          "only": "python"
+        },
+        {
+          "id": "goroutines-channels",
+          "title": "Goroutines and channels",
+          "level": "Advanced",
+          "mins": 30,
+          "only": "go"
+        },
+        {
+          "id": "select-sync",
+          "title": "select, mutexes and WaitGroups",
+          "level": "Advanced",
+          "mins": 25,
+          "only": "go"
+        },
+        {
+          "id": "context",
+          "title": "context: timeouts and cancellation",
+          "level": "Advanced",
+          "mins": 20,
+          "only": "go"
+        },
+        {
+          "id": "modules-packages",
+          "title": "Modules and packages",
+          "level": "Intermediate",
+          "mins": 20
+        },
+        {
+          "id": "testing",
+          "title": "Testing",
+          "level": "Intermediate",
+          "mins": 25
+        },
+        {
+          "id": "files-io",
+          "title": "Files and I/O",
+          "level": "Intermediate",
+          "mins": 20
+        },
+        {
+          "id": "memory",
+          "title": "Memory and garbage collection",
+          "level": "Advanced",
+          "mins": 20,
+          "titles": {
+            "go": "Memory, pointers and garbage collection"
+          }
+        }
+      ],
+      "blurbs": {
+        "python": "Decorators, generators, context managers, async, packages, testing, files and memory.",
+        "go": "Goroutines, channels, select, context, modules, testing, files and memory."
+      }
     },
     {
       "id": "interview",
       "title": "Part 6: Interview prep",
-      "soon": "Phase 3",
-      "blurb": "Cheat sheets and 50 classic problems solved in both languages.",
-      "topics": ["Python and Go cheat sheets", "Complexity tables", "50 classic problems with solutions", "How to talk through a coding question"]
+      "blurb": "Cheat sheets, a complexity reference and 50 classic problems with full solutions.",
+      "lessons": [
+        {
+          "id": "cheat-sheet",
+          "title": "Cheat sheet",
+          "level": "All levels",
+          "mins": 15
+        },
+        {
+          "id": "complexity",
+          "title": "Complexity reference",
+          "level": "All levels",
+          "mins": 10
+        },
+        {
+          "id": "problems-arrays",
+          "title": "Problems 1–10: arrays and strings",
+          "level": "Interview",
+          "mins": 60
+        },
+        {
+          "id": "problems-hashing",
+          "title": "Problems 11–20: hashing and two pointers",
+          "level": "Interview",
+          "mins": 60
+        },
+        {
+          "id": "problems-lists-stacks",
+          "title": "Problems 21–30: linked lists, stacks and queues",
+          "level": "Interview",
+          "mins": 60
+        },
+        {
+          "id": "problems-trees-graphs",
+          "title": "Problems 31–40: trees and graphs",
+          "level": "Interview",
+          "mins": 60
+        },
+        {
+          "id": "problems-dp",
+          "title": "Problems 41–50: DP, greedy and backtracking",
+          "level": "Interview",
+          "mins": 60
+        },
+        {
+          "id": "interview-tips",
+          "title": "How to talk through a coding question",
+          "level": "All levels",
+          "mins": 15
+        }
+      ],
+      "blurbs": {
+        "python": "A Python cheat sheet, a complexity reference and 50 classic problems with Python solutions.",
+        "go": "A Go cheat sheet, a complexity reference and 50 classic problems with Go solutions."
+      }
     }
   ]
 }

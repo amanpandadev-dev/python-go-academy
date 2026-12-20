@@ -46,7 +46,9 @@ window.Lab = (() => {
       let st = {};
       try { st = JSON.parse(localStorage.getItem("pga-lab") || "{}"); } catch (e) {}
       drafts.python = st.python || ""; drafts.go = st.go || "";
-      setLang(st.lang === "go" ? "go" : "python", true);
+      let lang0 = st.lang;
+      try { lang0 = lang0 || localStorage.getItem("pga-track"); } catch (e) {} // default to the current course
+      setLang(lang0 === "go" ? "go" : "python", true);
     }).catch(() => status("The examples could not load. Check your connection and reload."));
     return ready;
   }

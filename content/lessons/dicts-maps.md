@@ -1,6 +1,9 @@
-A dictionary (Python) or map (Go) stores **key → value** pairs, such as a word and its meaning, or a product and its price. Looking up a key takes O(1) time on average, however big the collection is. That makes it the most useful data structure for interview problems.
+A dictionary or map stores **key → value** pairs, such as a word and its meaning, or a product and its price. Looking up a key takes O(1) time on average, however big the collection is, which makes it the most useful data structure in interview problems.
 
-## Creating and using
+::: python
+## Creating and using a dict
+
+`d[key]` raises `KeyError` for a missing key; `d.get(key, default)` does not.
 
 ```python
 prices = {"apple": 120, "kiwi": 60}
@@ -12,6 +15,115 @@ print("kiwi" in prices, len(prices))
 del prices["kiwi"]
 print(prices)
 ```
+
+## Looping
+
+Dictionaries remember insertion order (since Python 3.7).
+
+```python
+scores = {"Asha": 88, "Om": 92, "Riya": 75}
+for name in scores:                     # keys
+    print(name)
+for name, score in scores.items():      # keys and values
+    print(name, score)
+for name in sorted(scores):             # sorted by key
+    print(name, scores[name])
+```
+
+## Counting and grouping
+
+These two patterns solve a huge number of problems. `Counter` counts things; `defaultdict` creates a default value for any missing key.
+
+```python
+from collections import Counter, defaultdict
+
+words = "the cat and the hat".split()
+counts = {}
+for w in words:
+    counts[w] = counts.get(w, 0) + 1
+print(counts)
+print(Counter(words).most_common(1))     # [('the', 2)]
+
+by_letter = defaultdict(list)            # missing keys start as []
+for w in words:
+    by_letter[w[0]].append(w)
+print(dict(by_letter))
+```
+
+## Two Sum: the classic dict problem
+
+Find two numbers that add up to a target. Checking every pair is O(n²); remembering what you have seen in a dict makes it O(n).
+
+```python
+def two_sum(nums, target):
+    seen = {}                         # value -> index
+    for i, n in enumerate(nums):
+        if target - n in seen:
+            return seen[target - n], i
+        seen[n] = i
+    return None
+
+print(two_sum([2, 7, 11, 15], 9))     # (0, 1)
+```
+
+## Nested dictionaries
+
+```python
+students = {"Asha": {"age": 21, "city": "Pune"}}
+students["Om"] = {"age": 22, "city": "Delhi"}
+print(students["Om"]["city"])
+```
+
+## Comprehensions and merging
+
+```python
+squares = {n: n * n for n in range(5)}
+a, b = {"x": 1}, {"y": 2, "x": 9}
+print(squares, a | b)       # | merges; the right side wins (Python 3.9+)
+```
+
+## Cost of operations
+
+| Operation | Average | Worst case |
+| --- | --- | --- |
+| `d[k]`, `d[k] = v`, `del d[k]`, `k in d` | O(1) | O(n) when many keys collide |
+| Loop over all items | O(n) | O(n) |
+| Find a key by its value | O(n) | O(n) |
+
+## Common mistakes
+
+- `d[key]` on a missing key raises `KeyError`. Use `get`, `in` or `defaultdict`.
+- A list as a key raises `TypeError: unhashable type`. Use a tuple.
+- Adding or removing keys while looping over the same dict raises `RuntimeError`. Loop over `list(d)`.
+
+## Practice
+
+1. Count how often each character appears in a string and print the most common.
+2. Group a list of words by their length.
+3. Find the items that appear in both of two lists.
+4. Find the first non-repeating number in a list in O(n).
+5. Invert a dictionary so values become keys (decide what happens to duplicate values).
+
+## Interview questions
+
+<details><summary>Why is a dictionary lookup O(1) on average?</summary>
+
+The key's hash is turned into a position in an internal array, so Python jumps straight to the right place instead of searching. Only when many keys land in the same place does it degrade.
+</details>
+
+```quiz-python
+[
+  {"q": "What does prices.get(\"grape\", 0) return in Python when grape is missing?", "options": ["None", "0", "KeyError"], "answer": 1, "why": "get returns the default you pass when the key is missing."},
+  {"q": "What is the time cost of Two Sum using a map?", "options": ["O(n²)", "O(n log n)", "O(n)"], "answer": 2, "why": "One pass over the list, with O(1) map lookups."},
+  {"q": "What does Counter(\"aab\") give?", "options": ["{'a': 2, 'b': 1}", "['a', 'a', 'b']", "3"], "answer": 0, "why": "Counter maps each item to how many times it appears."}
+]
+```
+:::
+
+::: go
+## Creating and using a map
+
+A missing key returns the **zero value** of the value type, with no error. The "comma ok" form tells you whether the key really exists.
 
 ```go
 package main
@@ -30,19 +142,9 @@ func main() {
 }
 ```
 
-Python's `prices["grape"]` raises `KeyError` for a missing key; Go quietly returns the zero value, so use `v, ok := m[k]` when 0 could be a real value.
-
 ## Looping
 
-```python
-scores = {"Asha": 88, "Om": 92, "Riya": 75}
-for name in scores:                     # keys
-    print(name)
-for name, score in scores.items():      # keys and values
-    print(name, score)
-for name in sorted(scores):             # sorted by key
-    print(name, scores[name])
-```
+Go maps have **no order**; each loop may visit keys differently. Sort the keys when order matters.
 
 ```go
 package main
@@ -65,27 +167,9 @@ func main() {
 }
 ```
 
-Python dictionaries remember insertion order (since 3.7). Go maps have **no order**; sort the keys when order matters.
-
 ## Counting and grouping
 
-These two patterns solve a huge number of problems.
-
-```python
-from collections import Counter, defaultdict
-
-words = "the cat and the hat".split()
-counts = {}
-for w in words:
-    counts[w] = counts.get(w, 0) + 1
-print(counts)
-print(Counter(words).most_common(1))     # [('the', 2)]
-
-by_letter = defaultdict(list)            # missing keys start as []
-for w in words:
-    by_letter[w[0]].append(w)
-print(dict(by_letter))
-```
+Because a missing key reads as the zero value, `counts[w]++` and `append(groups[k], x)` work without any setup.
 
 ```go
 package main
@@ -115,19 +199,7 @@ func main() {
 
 ## Two Sum: the classic map problem
 
-Find two numbers in a list that add up to a target. Checking every pair is O(n²). Remembering what you have seen in a map makes it O(n).
-
-```python
-def two_sum(nums, target):
-    seen = {}                         # value -> index
-    for i, n in enumerate(nums):
-        if target - n in seen:
-            return seen[target - n], i
-        seen[n] = i
-    return None
-
-print(two_sum([2, 7, 11, 15], 9))     # (0, 1)
-```
+Checking every pair is O(n²); remembering what you have seen in a map makes it O(n).
 
 ```go
 package main
@@ -150,13 +222,9 @@ func main() {
 }
 ```
 
-## Nested maps and maps of structs
+## Maps of structs
 
-```python
-students = {"Asha": {"age": 21, "city": "Pune"}}
-students["Om"] = {"age": 22, "city": "Delhi"}
-print(students["Om"]["city"])
-```
+Map values are not addressable, so you cannot change one field in place. Read the struct, change it, write it back, or store pointers (`map[string]*Info`).
 
 ```go
 package main
@@ -181,56 +249,56 @@ func main() {
 }
 ```
 
-## Comprehensions and merging (Python)
-
-```python
-squares = {n: n * n for n in range(5)}
-a, b = {"x": 1}, {"y": 2, "x": 9}
-print(squares, a | b)       # | merges; the right side wins (Python 3.9+)
-```
-
 ## Cost of operations
 
 | Operation | Average | Worst case |
 | --- | --- | --- |
-| Get, set, delete, `in` | O(1) | O(n) when many keys collide |
+| `m[k]`, `m[k] = v`, `delete(m, k)` | O(1) | O(n) when many keys collide |
 | Loop over all items | O(n) | O(n) |
 | Find a key by its value | O(n) | O(n) |
 
-The "How hash tables work" lesson explains why these operations are so fast.
-
 ## Common mistakes
 
-- **Python:** `d[key]` on a missing key raises `KeyError`. Use `get`, `in` or `defaultdict`.
-- **Python:** using a list as a key raises `TypeError: unhashable type`. Use a tuple.
-- **Go:** writing to a nil map panics: `var m map[string]int; m["a"] = 1`. Create it with `map[string]int{}` or `make`.
-- **Go:** relying on map iteration order.
-- **Both:** adding or removing keys while looping over the same dict raises an error in Python and gives unpredictable results in Go.
+- Writing to a nil map panics: `var m map[string]int; m["a"] = 1`. Create it with `map[string]int{}` or `make`.
+- Relying on map iteration order.
+- Using a slice as a key does not compile. Use a string or an array.
+- Reading and writing one map from several goroutines without a lock crashes the program. Use `sync.Mutex` or `sync.Map`.
 
 ## Practice
 
 1. Count how often each character appears in a string and print the most common.
-2. Group a list of words by their length.
-3. Given two lists, find the items that appear in both, using a map.
-4. Find the first non-repeating number in a list in O(n).
-5. Invert a dictionary so values become keys (decide what happens to duplicate values).
+2. Group a slice of words by their length.
+3. Find the items that appear in both of two slices.
+4. Find the first non-repeating number in a slice in O(n).
+5. Print a map's keys in sorted order.
 
 ## Interview questions
-
-<details><summary>Why is a dictionary lookup O(1) on average?</summary>
-
-The key's hash is turned into a position in an internal array, so Python or Go jumps straight to the right place instead of searching. Only when many keys land in the same place does it degrade.
-</details>
 
 <details><summary>What happens if you read a missing key from a Go map?</summary>
 
 You get the zero value of the value type, with no error. Use `v, ok := m[k]` to tell a missing key apart from a stored zero.
 </details>
 
-```quiz
+<details><summary>Are Go maps safe for concurrent use?</summary>
+
+No. Concurrent writes, or a write during a read, crash with "concurrent map writes". Protect the map with a `sync.Mutex`/`sync.RWMutex`, or use `sync.Map` for read-heavy caches.
+</details>
+
+```quiz-go
 [
-  {"q": "What does prices.get(\"grape\", 0) return in Python when grape is missing?", "options": ["None", "0", "KeyError"], "answer": 1, "why": "get returns the default you pass when the key is missing."},
   {"q": "What happens when you write to a nil map in Go?", "options": ["It creates the map", "It panics", "Nothing"], "answer": 1, "why": "A nil map can be read but not written. Create it with make or a literal first."},
-  {"q": "What is the time cost of Two Sum using a map?", "options": ["O(n²)", "O(n log n)", "O(n)"], "answer": 2, "why": "One pass over the list, with O(1) map lookups."}
+  {"q": "What does v, ok := m[\"x\"] set ok to when x is missing?", "options": ["true", "false", "nil"], "answer": 1, "why": "ok reports whether the key was present."},
+  {"q": "Which statement deletes the key \"a\" from map m?", "options": ["m.delete(\"a\")", "delete(m, \"a\")", "m[\"a\"] = nil"], "answer": 1, "why": "delete is a built-in function."}
 ]
 ```
+:::
+
+::: compare
+| | Python dict | Go map |
+| --- | --- | --- |
+| Create | `{"a": 1}` | `map[string]int{"a": 1}` |
+| Missing key | `KeyError` (or `get` default) | Zero value; `v, ok := m[k]` |
+| Delete | `del d[k]` | `delete(m, k)` |
+| Order | Insertion order | Random |
+| Count things | `Counter` | `m[k]++` |
+:::

@@ -897,7 +897,7 @@ def bfs(graph, start):
     $("pg-chips").onclick = e => { const b = e.target.closest("button"); if (b) show(b.dataset.pg); };
     $("pg-py").onclick = () => setLang("python"); $("pg-go").onclick = () => setLang("go");
     let l = "python", id = "stack";
-    try { l = localStorage.getItem("pga-pglang") || "python"; id = localStorage.getItem("pga-pg") || "stack"; } catch (e) {}
+    try { l = localStorage.getItem("pga-pglang") || localStorage.getItem("pga-track") || "python"; id = localStorage.getItem("pga-pg") || "stack"; } catch (e) {} // default to the current course
     setLang(l);
     show(id);
     const ro = new ResizeObserver(() => current && current.draw && current.draw()); ro.observe($("pg-main"));

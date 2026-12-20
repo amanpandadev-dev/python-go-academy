@@ -1,8 +1,4 @@
-A tree stores data in a hierarchy: folders inside folders, an org chart, the structure of a web page. Each **node** has a value and **children**. The top node is the **root**, and nodes without children are **leaves**. A **binary tree** gives each node at most two children: left and right.
-
-Explore the **Playgrounds → Binary search tree** page as you read.
-
-## Vocabulary
+A tree stores data in a hierarchy: folders inside folders, an org chart, the structure of a web page. Each **node** has a value and **children**. The top node is the **root**, and nodes without children are **leaves**. A **binary tree** gives each node at most two children: left and right. Explore **Playgrounds → Binary search tree** as you read.
 
 | Term | Meaning |
 | --- | --- |
@@ -10,9 +6,11 @@ Explore the **Playgrounds → Binary search tree** page as you read.
 | Leaf | A node with no children |
 | Depth of a node | Steps from the root to it |
 | Height of a tree | The depth of its deepest leaf |
-| Subtree | A node together with everything below it |
 | Balanced | Left and right heights differ by at most one at every node |
 
+Almost every tree function has the same shape: handle the empty tree, solve the left and right subtrees, combine the answers.
+
+::: python
 ## A binary tree node
 
 ```python
@@ -35,43 +33,14 @@ def height(node):
 print(height(root))   # 3
 ```
 
-```go
-package main
-
-import "fmt"
-
-type TreeNode struct {
-    Val         int
-    Left, Right *TreeNode
-}
-
-func height(n *TreeNode) int {
-    if n == nil {
-        return 0
-    }
-    return 1 + max(height(n.Left), height(n.Right)) // max is built in since Go 1.21
-}
-
-func main() {
-    root := &TreeNode{8,
-        &TreeNode{3, &TreeNode{Val: 1}, &TreeNode{Val: 6}},
-        &TreeNode{10, nil, &TreeNode{Val: 14}}}
-    fmt.Println(height(root))
-}
-```
-
-Almost every tree function follows this shape: handle the empty tree, solve the left and right subtrees, combine the answers.
-
 ## Traversals
-
-There are four standard orders for visiting every node.
 
 | Order | Visits | Typical use |
 | --- | --- | --- |
-| Inorder | left, node, right | Gives a BST's values in sorted order |
+| Inorder | left, node, right | A BST's values in sorted order |
 | Preorder | node, left, right | Copying or saving a tree |
 | Postorder | left, right, node | Deleting a tree, computing sizes |
-| Level order | row by row, using a queue | Shortest path, printing by level |
+| Level order | row by row, with a queue | Shortest path, printing by level |
 
 ```python
 from collections import deque
@@ -106,6 +75,126 @@ def level_order(root):
 print(inorder(root), preorder(root), postorder(root))
 print(level_order(root))    # [[8], [3, 10], [1, 6, 14]]
 ```
+
+## Binary search trees
+
+A **binary search tree (BST)** keeps one rule at every node: everything in the left subtree is smaller and everything in the right subtree is larger. Search then discards half the tree at each step. Validating a BST means passing the allowed range down, not just checking each node's children.
+
+```python
+class TreeNode:
+    def __init__(self, val, left=None, right=None):
+        self.val, self.left, self.right = val, left, right
+
+def insert(root, val):
+    if root is None:
+        return TreeNode(val)
+    if val < root.val:
+        root.left = insert(root.left, val)
+    elif val > root.val:
+        root.right = insert(root.right, val)
+    return root
+
+def contains(root, val):
+    while root:
+        if val == root.val:
+            return True
+        root = root.left if val < root.val else root.right
+    return False
+
+def is_valid_bst(n, lo=float("-inf"), hi=float("inf")):
+    if n is None:
+        return True
+    return lo < n.val < hi and is_valid_bst(n.left, lo, n.val) and is_valid_bst(n.right, n.val, hi)
+
+root = None
+for v in [8, 3, 10, 1, 6, 14]:
+    root = insert(root, v)
+print(contains(root, 6), contains(root, 7), is_valid_bst(root))
+```
+
+## Balance matters
+
+Inserting sorted data (1, 2, 3, 4...) builds a chain, and every operation becomes O(n). Self-balancing trees (AVL, red-black) keep the height near log₂(n). Python has none built in; use a `dict` for lookups, `bisect` on a sorted list for ordered data, or the third-party `sortedcontainers` package.
+
+| Operation | Balanced BST | Unbalanced worst case |
+| --- | --- | --- |
+| Search, insert, delete | O(log n) | O(n) |
+| List all in order | O(n) | O(n) |
+
+## Common mistakes
+
+- Forgetting the `None` base case, causing `AttributeError: 'NoneType' object has no attribute 'left'`.
+- Deep recursion on a very unbalanced tree hits the recursion limit (about 1,000). Use an explicit stack.
+- `root = insert(root, v)`: forgetting the assignment loses the new root when the tree was empty.
+
+## Practice
+
+1. Count the nodes and the leaves of a tree.
+2. Mirror a binary tree (swap every left and right child).
+3. Find the lowest common ancestor of two values in a BST.
+4. Find the k-th smallest value in a BST with an inorder traversal.
+
+## Interview questions
+
+<details><summary>Why does an inorder traversal of a BST come out sorted?</summary>
+
+Inorder visits the left subtree (all smaller values), then the node, then the right subtree (all larger values). Applying that rule at every node produces ascending order.
+</details>
+
+<details><summary>BFS or DFS for trees: which uses more memory?</summary>
+
+DFS keeps one path: O(height). BFS keeps a whole level in its queue: up to about n/2 nodes for the bottom level of a full tree.
+</details>
+
+```quiz-python
+[
+  {"q": "Which traversal gives a BST's values in sorted order?", "options": ["Preorder", "Inorder", "Level order"], "answer": 1, "why": "Left subtree, node, right subtree gives ascending order."},
+  {"q": "What is the worst-case search time in an unbalanced BST?", "options": ["O(1)", "O(log n)", "O(n)"], "answer": 2, "why": "Inserting sorted data makes a chain, so search walks every node."},
+  {"q": "Which structure does level-order traversal use?", "options": ["A stack", "A queue", "A hash map"], "answer": 1, "why": "Nodes are visited in the order they are discovered, row by row."}
+]
+```
+:::
+
+::: go
+## A binary tree node
+
+Children are pointers, `*TreeNode`; `nil` means "no child". The built-in `max` exists since Go 1.21.
+
+```go
+package main
+
+import "fmt"
+
+type TreeNode struct {
+    Val         int
+    Left, Right *TreeNode
+}
+
+func height(n *TreeNode) int {
+    if n == nil {
+        return 0
+    }
+    return 1 + max(height(n.Left), height(n.Right)) // max is built in since Go 1.21
+}
+
+func main() {
+    root := &TreeNode{8,
+        &TreeNode{3, &TreeNode{Val: 1}, &TreeNode{Val: 6}},
+        &TreeNode{10, nil, &TreeNode{Val: 14}}}
+    fmt.Println(height(root))
+}
+```
+
+## Traversals
+
+| Order | Visits | Typical use |
+| --- | --- | --- |
+| Inorder | left, node, right | A BST's values in sorted order |
+| Preorder | node, left, right | Copying or saving a tree |
+| Postorder | left, right, node | Deleting a tree, computing sizes |
+| Level order | row by row, with a queue | Shortest path, printing by level |
+
+Passing a pointer to a slice (`out *[]int`) lets the recursive calls append to one shared result.
 
 ```go
 package main
@@ -159,39 +248,7 @@ func main() {
 
 ## Binary search trees
 
-A **binary search tree (BST)** keeps one rule at every node: everything in the left subtree is smaller, everything in the right subtree is larger. Searching then works like a number-guessing game, discarding half the tree at each step.
-
-```python
-class TreeNode:
-    def __init__(self, val, left=None, right=None):
-        self.val, self.left, self.right = val, left, right
-
-def insert(root, val):
-    if root is None:
-        return TreeNode(val)
-    if val < root.val:
-        root.left = insert(root.left, val)
-    elif val > root.val:
-        root.right = insert(root.right, val)
-    return root
-
-def contains(root, val):
-    while root:
-        if val == root.val:
-            return True
-        root = root.left if val < root.val else root.right
-    return False
-
-def is_valid_bst(n, lo=float("-inf"), hi=float("inf")):
-    if n is None:
-        return True
-    return lo < n.val < hi and is_valid_bst(n.left, lo, n.val) and is_valid_bst(n.right, n.val, hi)
-
-root = None
-for v in [8, 3, 10, 1, 6, 14]:
-    root = insert(root, v)
-print(contains(root, 6), contains(root, 7), is_valid_bst(root))
-```
+A **binary search tree (BST)** keeps one rule at every node: everything in the left subtree is smaller and everything in the right subtree is larger. Search then discards half the tree at each step.
 
 ```go
 package main
@@ -240,28 +297,25 @@ func main() {
 
 ## Balance matters
 
-Inserting 1, 2, 3, 4, 5 in order gives a "tree" that is really a linked list, and every operation becomes O(n). **Self-balancing** trees (AVL, red-black) rotate nodes to keep the height near log₂(n). Neither Python nor Go ships one in the standard library; in practice, use a dict/map for lookups and a sorted list with `bisect` (Python) or `slices.BinarySearch` (Go) for ordered data.
+Inserting sorted data builds a chain, and every operation becomes O(n). Self-balancing trees (AVL, red-black) keep the height near log₂(n). The standard library has none; use a `map` for lookups and a sorted slice with `slices.BinarySearch` for ordered data.
 
 | Operation | Balanced BST | Unbalanced worst case |
 | --- | --- | --- |
 | Search, insert, delete | O(log n) | O(n) |
-| Find min or max | O(log n) | O(n) |
 | List all in order | O(n) | O(n) |
 
 ## Common mistakes
 
-- Forgetting the `None`/`nil` base case, causing `AttributeError` or a nil-pointer panic.
-- Validating a BST by checking only each node's direct children. A node deep in the left subtree must also be smaller than the root; pass down the allowed range.
-- **Python:** deep recursion on a very unbalanced tree hits the recursion limit (about 1,000). Use an explicit stack.
-- **Go:** writing `insert(root, v)` without `root = insert(...)` when the tree is empty.
+- Forgetting the `nil` base case, causing a nil-pointer panic.
+- `insert(root, v)` without `root = ...` when the tree is empty loses the new root.
+- Validating a BST by checking only each node's direct children. Pass the allowed range down.
 
 ## Practice
 
 1. Count the nodes and the leaves of a tree.
-2. Mirror a binary tree (swap every left and right child).
-3. Find the lowest common ancestor of two values in a BST.
-4. Check whether a tree is balanced in O(n).
-5. Find the k-th smallest value in a BST with an inorder traversal.
+2. Mirror a binary tree.
+3. Write `isValidBST(n *TreeNode, lo, hi int) bool`.
+4. Find the k-th smallest value in a BST.
 
 ## Interview questions
 
@@ -272,13 +326,14 @@ Inorder visits the left subtree (all smaller values), then the node, then the ri
 
 <details><summary>BFS or DFS for trees: which uses more memory?</summary>
 
-DFS keeps one path: O(height) memory. BFS keeps a whole level in its queue: up to O(width), which is about n/2 for the bottom level of a full tree.
+DFS keeps one path: O(height). BFS keeps a whole level in its queue: up to about n/2 nodes for the bottom level of a full tree.
 </details>
 
-```quiz
+```quiz-go
 [
   {"q": "Which traversal gives a BST's values in sorted order?", "options": ["Preorder", "Inorder", "Level order"], "answer": 1, "why": "Left subtree, node, right subtree gives ascending order."},
   {"q": "What is the worst-case search time in an unbalanced BST?", "options": ["O(1)", "O(log n)", "O(n)"], "answer": 2, "why": "Inserting sorted data makes a chain, so search walks every node."},
   {"q": "Which structure does level-order traversal use?", "options": ["A stack", "A queue", "A hash map"], "answer": 1, "why": "Nodes are visited in the order they are discovered, row by row."}
 ]
 ```
+:::

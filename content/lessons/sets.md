@@ -1,6 +1,9 @@
-A set holds unique values with no order. Checking whether something is in a set takes O(1) time. Python has a built-in `set` type. Go does not, so Go programmers use a map whose values are ignored.
+A set holds unique values with no order. Checking whether something is in a set takes O(1) time.
 
+::: python
 ## Creating and using a set
+
+`set` is built in. Adding something already there changes nothing.
 
 ```python
 seen = {"apple", "kiwi"}
@@ -12,6 +15,90 @@ empty = set()                  # {} would make an empty DICT
 unique = set([3, 1, 3, 2, 1])  # quick way to drop duplicates
 print(sorted(unique), empty)
 ```
+
+## Set operations
+
+```python
+a = {1, 2, 3, 4}
+b = {3, 4, 5}
+print(a | b)     # union: in either        {1, 2, 3, 4, 5}
+print(a & b)     # intersection: in both   {3, 4}
+print(a - b)     # difference: in a only   {1, 2}
+print(a ^ b)     # symmetric: in one only  {1, 2, 5}
+print({1, 2} <= a)   # subset: True
+```
+
+| Operation | Symbol | Method |
+| --- | --- | --- |
+| Union: in either | `a \| b` | `a.union(b)` |
+| Intersection: in both | `a & b` | `a.intersection(b)` |
+| Difference: in a only | `a - b` | `a.difference(b)` |
+| Symmetric difference: in exactly one | `a ^ b` | `a.symmetric_difference(b)` |
+| Subset | `a <= b` | `a.issubset(b)` |
+
+## When to use a set
+
+- **Fast membership:** "have I seen this before?" in O(1) instead of O(n) with a list.
+- **Removing duplicates:** `list(set(items))` (order is lost; `list(dict.fromkeys(items))` keeps it).
+- **Comparing groups:** who is in both clubs, who is in only one.
+
+```python
+def has_duplicates(nums):
+    return len(set(nums)) != len(nums)
+
+def first_repeat(nums):
+    seen = set()
+    for n in nums:
+        if n in seen:
+            return n
+        seen.add(n)
+    return None
+
+print(has_duplicates([1, 2, 3, 1]), first_repeat([5, 3, 4, 3, 5]))
+```
+
+## Frozen sets
+
+A `frozenset` cannot change, so it can be a dictionary key or live inside another set:
+
+```python
+pairs = {frozenset({"a", "b"}), frozenset({"b", "a"})}
+print(len(pairs))   # 1: the order inside does not matter
+```
+
+## Common mistakes
+
+- `{}` is an empty dict. Use `set()`.
+- Sets have no order and no indexes: `s[0]` raises `TypeError`.
+- A list inside a set raises `TypeError: unhashable type`.
+- `remove(x)` raises `KeyError` if `x` is missing; `discard(x)` does not.
+
+## Practice
+
+1. Find the common items of three lists.
+2. Check whether a sentence uses every letter of the alphabet (a pangram).
+3. Find the length of the longest run of consecutive numbers in an unsorted list in O(n): `[100, 4, 200, 1, 3, 2]` → 4.
+
+## Interview questions
+
+<details><summary>How do you remove duplicates from a list but keep the order?</summary>
+
+`list(dict.fromkeys(items))`. Dictionaries keep insertion order and ignore repeated keys. `list(set(items))` also removes duplicates but loses the order.
+</details>
+
+```quiz-python
+[
+  {"q": "What does {1, 2, 3} & {2, 3, 4} give in Python?", "options": ["{1, 2, 3, 4}", "{2, 3}", "{1, 4}"], "answer": 1, "why": "& is intersection: the items in both sets."},
+  {"q": "What is type({}) in Python?", "options": ["set", "dict", "tuple"], "answer": 1, "why": "Empty braces make a dict. Use set() for an empty set."},
+  {"q": "What is the cost of x in s for a set s?", "options": ["O(1) on average", "O(n)", "O(log n)"], "answer": 0, "why": "Sets are hash tables."}
+]
+```
+:::
+
+::: go
+## Sets are maps
+
+Go has no set type. Use a map whose keys are the members: `map[T]bool` reads nicely (`if seen[x]`), and `map[T]struct{}` uses no memory for values.
 
 ```go
 package main
@@ -34,19 +121,9 @@ func main() {
 }
 ```
 
-`map[T]bool` reads nicely (`if seen[x]`), while `map[T]struct{}` uses less memory. Either is fine.
-
 ## Set operations
 
-```python
-a = {1, 2, 3, 4}
-b = {3, 4, 5}
-print(a | b)     # union: in either        {1, 2, 3, 4, 5}
-print(a & b)     # intersection: in both   {3, 4}
-print(a - b)     # difference: in a only   {1, 2}
-print(a ^ b)     # symmetric: in one only  {1, 2, 5}
-print({1, 2} <= a)   # subset: True
-```
+Write small helpers, or define a `Set` type with methods. These methods are your first look at Go methods, covered fully in Part 3.
 
 ```go
 package main
@@ -96,28 +173,11 @@ func main() {
 }
 ```
 
-Here you also meet your first Go **methods**: functions attached to a type with a receiver, `(s Set)`. Part 3 covers them in depth.
-
 ## When to use a set
 
-- **Fast membership:** "have I seen this before?" in O(1) instead of O(n) with a list.
-- **Removing duplicates:** `list(set(items))` (order is lost; use `dict.fromkeys(items)` to keep it).
+- **Fast membership:** "have I seen this before?" in O(1) instead of O(n) with a slice.
+- **Removing duplicates** while keeping order: loop once, keep items not yet seen.
 - **Comparing groups:** who is in both clubs, who is in only one.
-
-```python
-def has_duplicates(nums):
-    return len(set(nums)) != len(nums)
-
-def first_repeat(nums):
-    seen = set()
-    for n in nums:
-        if n in seen:
-            return n
-        seen.add(n)
-    return None
-
-print(has_duplicates([1, 2, 3, 1]), first_repeat([5, 3, 4, 3, 5]))
-```
 
 ```go
 package main
@@ -140,36 +200,18 @@ func main() {
 }
 ```
 
-## Frozen sets (Python)
-
-A `frozenset` cannot change, so it can be a dictionary key or live inside another set:
-
-```python
-pairs = {frozenset({"a", "b"}), frozenset({"b", "a"})}
-print(len(pairs))   # 1: the order inside does not matter
-```
-
-## Cost of operations
-
-| Operation | Python `set` | Go `map[T]bool` |
-| --- | --- | --- |
-| Add, remove, check membership | O(1) average | O(1) average |
-| Union of sizes m and n | O(m + n) | O(m + n) |
-| Intersection | O(min(m, n)) | O(m) as written above |
-
 ## Common mistakes
 
-- **Python:** `{}` is an empty dict. Use `set()`.
-- **Python:** expecting a set to keep order, or trying `s[0]`. Sets have no indexes.
-- **Python:** putting a list inside a set raises `TypeError: unhashable type`.
-- **Go:** reading `seen[x]` from a nil map is fine, but writing to it panics. Create the map first.
+- Writing to a nil map panics. Create the set with `map[int]bool{}` or `make` first.
+- Expecting a stable order when printing or ranging; sort the keys.
+- Using `map[T]bool` and accidentally storing `false`: `len` then counts it as a member.
 
 ## Practice
 
-1. Find the common items of three lists.
+1. Find the common items of three slices.
 2. Check whether a sentence uses every letter of the alphabet (a pangram).
-3. Find the length of the longest run of consecutive numbers in an unsorted list in O(n), such as `[100, 4, 200, 1, 3, 2]` → 4.
-4. In Go, write a generic-free `StringSet` type with `Add`, `Has` and `Remove` methods.
+3. Find the length of the longest run of consecutive numbers in an unsorted slice in O(n).
+4. Write a `StringSet` type with `Add`, `Has`, `Remove` and `Len` methods.
 
 ## Interview questions
 
@@ -178,15 +220,21 @@ print(len(pairs))   # 1: the order inside does not matter
 Use a map with the element type as the key: `map[string]bool` or `map[string]struct{}`. The empty struct uses no memory for values.
 </details>
 
-<details><summary>How do you remove duplicates from a Python list but keep the order?</summary>
-
-`list(dict.fromkeys(items))`. Dictionaries keep insertion order and ignore repeated keys. `list(set(items))` also removes duplicates but loses the order.
-</details>
-
-```quiz
+```quiz-go
 [
-  {"q": "What does {1, 2, 3} & {2, 3, 4} give in Python?", "options": ["{1, 2, 3, 4}", "{2, 3}", "{1, 4}"], "answer": 1, "why": "& is intersection: the items in both sets."},
   {"q": "What is the usual way to represent a set in Go?", "options": ["A slice", "A map with ignored values", "A channel"], "answer": 1, "why": "Go has no set type; map[T]bool or map[T]struct{} is the idiom."},
-  {"q": "What is type({}) in Python?", "options": ["set", "dict", "tuple"], "answer": 1, "why": "Empty braces make a dict. Use set() for an empty set."}
+  {"q": "How do you check membership in seen := map[string]bool{}?", "options": ["seen.has(x)", "seen[x]", "x in seen"], "answer": 1, "why": "A missing key reads as false."},
+  {"q": "Why use map[T]struct{} instead of map[T]bool?", "options": ["It is sorted", "struct{} uses no memory", "It is thread-safe"], "answer": 1, "why": "The empty struct has size zero."}
 ]
 ```
+:::
+
+::: compare
+| | Python | Go |
+| --- | --- | --- |
+| Type | `set` | `map[T]bool` or `map[T]struct{}` |
+| Add | `s.add(x)` | `s[x] = true` |
+| Check | `x in s` | `s[x]` |
+| Remove | `s.discard(x)` | `delete(s, x)` |
+| Union, intersection | `a \| b`, `a & b` | Write a loop |
+:::

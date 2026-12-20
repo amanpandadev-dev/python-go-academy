@@ -1,8 +1,9 @@
-A linked list is a chain of **nodes**. Each node holds a value and a link to the next node. Unlike a list or slice, the items are not side by side in memory, so inserting at the front is O(1), but reaching the 100th item means walking past 99 others.
+A linked list is a chain of **nodes**. Each node holds a value and a link to the next node. The items are not side by side in memory, so inserting at the front is O(1), but reaching the 100th item means walking past 99 others. Watch the pointers move in **Playgrounds → Linked list**.
 
-Watch the pointers move in the **Playgrounds → Linked list** page, or step through "Linked list: build and reverse" in the Code Lab.
-
+::: python
 ## The node
+
+Every Python object is reached through a reference, so `next` simply refers to another `Node`, and `None` marks the end.
 
 ```python
 class Node:
@@ -18,28 +19,9 @@ while cur:
 print("None")
 ```
 
-```go
-package main
-
-import "fmt"
-
-type Node struct {
-    Val  int
-    Next *Node // a pointer to the next node; nil marks the end
-}
-
-func main() {
-    head := &Node{1, &Node{2, &Node{3, nil}}}
-    for cur := head; cur != nil; cur = cur.Next {
-        fmt.Print(cur.Val, " -> ")
-    }
-    fmt.Println("nil")
-}
-```
-
-In Python every object is already reached through a reference, so `next` simply refers to another `Node`. In Go you write the pointer type `*Node` yourself. Go has no pointer arithmetic, so pointers are safe to use.
-
 ## A linked list class
+
+A **dummy** node in front of the head removes the special case of deleting the first node. `__iter__` with `yield` lets you loop over the list with `for`.
 
 ```python
 class Node:
@@ -90,6 +72,117 @@ ll.append(4)
 ll.delete(2)
 print(list(ll), ll.size)        # [1, 3, 4] 3
 ```
+
+## Reverse a list
+
+The most asked linked-list question. Walk the list once, turning each arrow around with three references: `prev`, `cur` and `nxt`. O(n) time, O(1) extra space. Step through it in the Code Lab example "Linked list: build and reverse".
+
+```python
+class Node:
+    def __init__(self, val, next=None):
+        self.val, self.next = val, next
+
+def reverse(head):
+    prev, cur = None, head
+    while cur:
+        nxt = cur.next      # 1. remember the rest
+        cur.next = prev     # 2. flip the arrow
+        prev = cur          # 3. move prev forward
+        cur = nxt           # 4. move cur forward
+    return prev             # prev is the new head
+
+head = reverse(Node(1, Node(2, Node(3))))
+print(head.val, head.next.val, head.next.next.val)   # 3 2 1
+```
+
+## Fast and slow pointers
+
+Move one reference one step and another two steps at a time. When the fast one reaches the end, the slow one is in the middle. If the list has a loop, the two eventually meet (Floyd's algorithm).
+
+```python
+class Node:
+    def __init__(self, val, next=None):
+        self.val, self.next = val, next
+
+def middle(head):
+    slow = fast = head
+    while fast and fast.next:
+        slow, fast = slow.next, fast.next.next
+    return slow.val
+
+def has_cycle(head):
+    slow = fast = head
+    while fast and fast.next:
+        slow, fast = slow.next, fast.next.next
+        if slow is fast:          # the same node object
+            return True
+    return False
+
+nodes = Node(1, Node(2, Node(3, Node(4, Node(5)))))
+print(middle(nodes), has_cycle(nodes))   # 3 False
+```
+
+## Common mistakes
+
+- Losing the rest of the list by changing `cur.next` before saving it.
+- Forgetting the empty-list and one-node cases. A dummy head node often removes them.
+- Comparing nodes with `==` when you mean "the same node". Use `is`.
+
+## Practice
+
+1. Merge two sorted linked lists into one sorted list.
+2. Remove the n-th node from the end in one pass.
+3. Check whether a linked list is a palindrome in O(1) extra space.
+4. Reverse a linked list recursively.
+
+## Interview questions
+
+<details><summary>When is a linked list better than a Python list?</summary>
+
+When you insert and remove often at the front or in the middle at positions you already hold. Python lists win for index access, searching and memory use. `collections.deque` is a ready-made linked structure for queues.
+</details>
+
+<details><summary>How does Floyd's cycle detection work?</summary>
+
+A slow pointer moves one step and a fast pointer two. If there is no cycle, fast reaches the end. If there is one, fast gains one step per move on slow inside the loop, so they must meet. Time O(n), space O(1).
+</details>
+
+```quiz-python
+[
+  {"q": "What is the cost of inserting at the front of a singly linked list?", "options": ["O(1)", "O(n)", "O(log n)"], "answer": 0, "why": "Make a new node that points to the old head; nothing else moves."},
+  {"q": "When reversing a linked list, what must you do before changing cur.next?", "options": ["Free the node", "Save cur.next in another variable", "Count the nodes"], "answer": 1, "why": "Otherwise you lose the only link to the rest of the list."},
+  {"q": "How do you check that two variables refer to the same node?", "options": ["a == b", "a is b", "a.val == b.val"], "answer": 1, "why": "is compares identity."}
+]
+```
+:::
+
+::: go
+## The node
+
+A node's `Next` field is a **pointer** to another node, `*Node`; `nil` marks the end. A struct cannot contain itself directly, but it can hold a pointer to its own type. Go has no pointer arithmetic, so pointers are safe to use.
+
+```go
+package main
+
+import "fmt"
+
+type Node struct {
+    Val  int
+    Next *Node // a pointer to the next node; nil marks the end
+}
+
+func main() {
+    head := &Node{1, &Node{2, &Node{3, nil}}}
+    for cur := head; cur != nil; cur = cur.Next {
+        fmt.Print(cur.Val, " -> ")
+    }
+    fmt.Println("nil")
+}
+```
+
+## A linked list type
+
+Methods that change the list take a **pointer receiver** (`l *LinkedList`). A dummy node in front of the head removes the special case of deleting the first node.
 
 ```go
 package main
@@ -156,29 +249,9 @@ func main() {
 }
 ```
 
-The methods have a **pointer receiver** (`l *LinkedList`) because they change the list.
-
 ## Reverse a list
 
-The most asked linked-list question. Walk the list once, turning each arrow around. Keep three pointers: `prev`, `cur` and `next`.
-
-```python
-class Node:
-    def __init__(self, val, next=None):
-        self.val, self.next = val, next
-
-def reverse(head):
-    prev, cur = None, head
-    while cur:
-        nxt = cur.next      # 1. remember the rest
-        cur.next = prev     # 2. flip the arrow
-        prev = cur          # 3. move prev forward
-        cur = nxt           # 4. move cur forward
-    return prev             # prev is the new head
-
-head = reverse(Node(1, Node(2, Node(3))))
-print(head.val, head.next.val, head.next.next.val)   # 3 2 1
-```
+Walk the list once, turning each arrow around with three pointers: `prev`, `cur` and `next`. O(n) time, O(1) extra space.
 
 ```go
 package main
@@ -208,34 +281,9 @@ func main() {
 }
 ```
 
-O(n) time and O(1) extra space.
-
 ## Fast and slow pointers
 
-Move one pointer one step and another two steps at a time. When the fast one reaches the end, the slow one is in the middle. If the list has a loop, the two will eventually meet.
-
-```python
-class Node:
-    def __init__(self, val, next=None):
-        self.val, self.next = val, next
-
-def middle(head):
-    slow = fast = head
-    while fast and fast.next:
-        slow, fast = slow.next, fast.next.next
-    return slow.val
-
-def has_cycle(head):
-    slow = fast = head
-    while fast and fast.next:
-        slow, fast = slow.next, fast.next.next
-        if slow is fast:          # the same node object
-            return True
-    return False
-
-nodes = Node(1, Node(2, Node(3, Node(4, Node(5)))))
-print(middle(nodes), has_cycle(nodes))   # 3 False
-```
+Move one pointer one step and another two steps at a time. When the fast one reaches the end, the slow one is in the middle. If the list has a loop, the two eventually meet. Comparing pointers with `==` checks for the same node.
 
 ```go
 package main
@@ -275,53 +323,46 @@ func main() {
 }
 ```
 
-## Doubly linked lists
-
-Each node also points to the previous node, so you can remove a node you already hold in O(1) and walk backwards. Python's `collections.deque` and Go's `container/list` are built this way, and an LRU cache combines one with a hash map.
-
-## Linked list vs list or slice
-
-| Operation | Python list / Go slice | Singly linked list |
-| --- | --- | --- |
-| Read item i | O(1) | O(n) |
-| Insert or delete at the front | O(n) | O(1) |
-| Insert after a node you hold | O(n) | O(1) |
-| Append at the end | O(1) amortised | O(1) with a tail pointer, else O(n) |
-| Memory | Compact, cache-friendly | One extra pointer per node |
-
-In everyday code, lists and slices win because computers read neighbouring memory very fast. Linked lists matter for interviews, for O(1) splicing, and inside other structures.
+`container/list` in the standard library is a ready-made doubly linked list.
 
 ## Common mistakes
 
-- Losing the rest of the list by changing `cur.next` before saving it.
-- Forgetting the empty-list and one-node cases. A dummy head node often removes them.
-- **Python:** comparing nodes with `==` when you mean "same node". Use `is`.
-- **Go:** calling a method on a nil `*Node` and reading its fields panics. Check for `nil` first.
+- Losing the rest of the list by changing `cur.Next` before saving it.
+- Reading a field of a nil `*Node` panics. Check for `nil` first.
+- Methods with a value receiver (`func (l LinkedList)`) change a copy, so the caller sees nothing.
 
 ## Practice
 
 1. Merge two sorted linked lists into one sorted list.
-2. Remove the n-th node from the end in one pass (keep two pointers n apart).
-3. Check whether a linked list is a palindrome in O(1) extra space.
-4. Find the node where two linked lists join.
-5. Reverse a linked list recursively.
+2. Remove the n-th node from the end in one pass.
+3. Find the node where two linked lists join.
+4. Reverse a linked list recursively.
 
 ## Interview questions
 
-<details><summary>When is a linked list better than an array?</summary>
+<details><summary>When is a linked list better than a slice?</summary>
 
-When you insert and remove often at the front or in the middle at positions you already hold, and rarely need index access. Arrays are better for random access, searching and memory locality.
+When you insert and remove often at the front or in the middle at positions you already hold. Slices win for index access, searching and memory locality, so they are the right default in Go.
 </details>
 
 <details><summary>How does Floyd's cycle detection work?</summary>
 
-A slow pointer moves one step and a fast pointer two. If there is no cycle, fast reaches the end. If there is one, fast enters the loop and gains one step per move on slow, so they must meet. Time O(n), space O(1).
+A slow pointer moves one step and a fast pointer two. If there is no cycle, fast reaches nil. If there is one, fast gains one step per move on slow inside the loop, so they must meet. Time O(n), space O(1).
 </details>
 
-```quiz
+```quiz-go
 [
   {"q": "What is the cost of inserting at the front of a singly linked list?", "options": ["O(1)", "O(n)", "O(log n)"], "answer": 0, "why": "Make a new node that points to the old head; nothing else moves."},
-  {"q": "When reversing a linked list, what must you do before changing cur.next?", "options": ["Free the node", "Save cur.next in another variable", "Count the nodes"], "answer": 1, "why": "Otherwise you lose the only link to the rest of the list."},
-  {"q": "In Go, what type does the Next field have in a linked-list node?", "options": ["Node", "*Node", "[]Node"], "answer": 1, "why": "A struct cannot contain itself directly; it holds a pointer to the next node."}
+  {"q": "In Go, what type does the Next field have in a linked-list node?", "options": ["Node", "*Node", "[]Node"], "answer": 1, "why": "A struct cannot contain itself directly; it holds a pointer to the next node."},
+  {"q": "Why do the LinkedList methods use a pointer receiver?", "options": ["Style only", "So changes affect the caller's list", "Pointers are faster to type"], "answer": 1, "why": "A value receiver works on a copy."}
 ]
 ```
+:::
+
+::: compare
+| | Python | Go |
+| --- | --- | --- |
+| Link field | `self.next = None` | `Next *Node` (nil) |
+| Same node? | `a is b` | `a == b` (pointers) |
+| Built-in linked structure | `collections.deque` | `container/list` |
+:::

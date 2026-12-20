@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Python and Go Academy</title>
-<meta name="claude:search" content="A free learning site that teaches Python and Go side by side, from variables and data types to data structures, OOP and algorithms. Each lesson pairs Python and Go code with exercises and a quiz. A Code Lab runs and step-debugs code in the browser, and playgrounds animate stacks, queues, linked lists, trees, heaps, graphs and sorting. Styled like an engineering datasheet with a cobalt header.">
-<meta name="description" content="Learn Python and Go side by side, from beginner to advanced, with an in-browser Code Lab and data-structure visualizations.">
+<meta name="claude:search" content="A free learning site with two separate courses, Python and Go, from variables and data types to data structures, OOP, algorithms, advanced features and interview prep. Each lesson has exercises, interview questions and a quiz. A Code Lab runs and step-debugs code in the browser, and playgrounds animate stacks, queues, linked lists, trees, heaps, graphs and sorting. Styled like an engineering datasheet with a cobalt header.">
+<meta name="description" content="Two free courses, Python and Go, from beginner to advanced, with an in-browser Code Lab and data-structure visualizations.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -17,7 +17,8 @@
   <div class="topin">
     <a class="brand" href="#home">Python <span>and</span> Go Academy</a>
     <nav class="mainnav" aria-label="Main">
-      <a href="#home" data-nav="home">Lessons</a>
+      <a href="#python" data-nav="python">Python course</a>
+      <a href="#go" data-nav="go">Go course</a>
       <a href="#lab" data-nav="lab">Code Lab</a>
       <a href="#playgrounds" data-nav="playgrounds">Playgrounds</a>
     </nav>
@@ -29,36 +30,55 @@
 </header>
 
 <main id="app">
-  <!-- HOME -->
+  <!-- HOME: pick a course -->
   <section class="view" data-view="home">
     <div class="hero band">
-      <div class="heroin">
-        <div>
-          <h1>Learn Python and Go side by side</h1>
-          <p class="lead">From your first variable to data structures, OOP and algorithms. Every lesson shows the same idea in both languages, and every example runs in your browser.</p>
-          <div class="row">
-            <a class="btn go" id="continue-btn" href="#getting-started">Start the first lesson</a>
-            <a class="btn" href="#lab">Open the Code Lab</a>
-          </div>
-          <div class="progress" aria-label="Your progress"><div class="bar"><i id="prog-bar"></i></div><span id="prog-text"></span></div>
-        </div>
-        <div class="heropair" aria-label="The same program in Python and Go">
-          <div class="mini"><b>Python</b><pre><code class="language-python">nums = [4, 7, 1]
-total = 0
-for n in nums:
-    total += n
-print("Sum:", total)</code></pre></div>
-          <div class="mini"><b>Go</b><pre><code class="language-go">nums := []int{4, 7, 1}
+      <div class="homein">
+        <h1>Learn Python. Learn Go.</h1>
+        <p class="lead">Two complete courses, from your first variable to data structures, OOP, algorithms and interview prep. Every example runs in your browser.</p>
+        <div class="courses">
+          <a class="course" href="#python">
+            <span class="ctag">Python course</span>
+            <strong>Fast to write, everywhere in AI and data</strong>
+            <pre><code class="language-python">nums = [4, 7, 1]
+total = sum(nums)
+print("Sum:", total)</code></pre>
+            <span class="cprog"><i><b id="prog-python"></b></i><em id="progt-python"></em></span>
+            <span class="btn go" id="cta-python">Start the Python course</span>
+          </a>
+          <a class="course" href="#go">
+            <span class="ctag">Go course</span>
+            <strong>Fast to run, built for servers and the cloud</strong>
+            <pre><code class="language-go">nums := []int{4, 7, 1}
 total := 0
 for _, n := range nums {
     total += n
 }
-fmt.Println("Sum:", total)</code></pre></div>
+fmt.Println("Sum:", total)</code></pre>
+            <span class="cprog"><i><b id="prog-go"></b></i><em id="progt-go"></em></span>
+            <span class="btn go" id="cta-go">Start the Go course</span>
+          </a>
         </div>
+        <p class="lead small">Already know one language? Take the other course: each lesson has a collapsed box comparing the two.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRACK: one course's curriculum -->
+  <section class="view" data-view="track">
+    <div class="hero band">
+      <div class="homein">
+        <p class="crumb" id="track-crumb"></p>
+        <h1 id="track-title"></h1>
+        <p class="lead" id="track-lead"></p>
+        <div class="row">
+          <a class="btn go" id="track-continue" href="#home"></a>
+          <a class="btn" href="#lab">Open the Code Lab</a>
+        </div>
+        <div class="progress"><div class="bar"><i id="track-bar"></i></div><span id="track-prog"></span></div>
       </div>
     </div>
     <div class="band">
-      <h2 class="sech">Curriculum</h2>
       <div id="curriculum" class="parts"></div>
     </div>
   </section>

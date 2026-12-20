@@ -1,13 +1,11 @@
-A **heap** always gives you its smallest item (a min-heap) or its largest (a max-heap) in O(1), and adds or removes items in O(log n). That makes it the standard way to build a **priority queue**: hospital triage, job scheduling, "the top 10 scores", and Dijkstra's shortest-path algorithm.
-
-Watch items bubble up and sink down in **Playgrounds → Heap**.
+A **heap** always gives you its smallest item (a min-heap) or its largest (a max-heap) in O(1), and adds or removes items in O(log n). It is the standard way to build a **priority queue**: hospital triage, job scheduling, "the top 10 scores", and Dijkstra's shortest-path algorithm. Watch items bubble up and sink down in **Playgrounds → Heap**.
 
 ## The heap rule
 
-A binary heap is a complete binary tree where every parent is smaller than (or equal to) its children. It is stored in a plain list, level by level, with no pointers:
+A binary heap is a complete binary tree where every parent is smaller than (or equal to) its children. It is stored in a plain array, level by level, with no pointers:
 
 - The children of index `i` are at `2*i + 1` and `2*i + 2`.
-- The parent of index `i` is at `(i - 1) // 2`.
+- The parent of index `i` is at `(i - 1) / 2`, rounded down.
 
 ```text
         1              list: [1, 3, 2, 7, 4, 5]
@@ -17,7 +15,13 @@ A binary heap is a complete binary tree where every parent is smaller than (or e
    7   4 5
 ```
 
-## Using the built-in tools
+**Push:** put the new item at the end, then **sift up**: swap it with its parent while it is smaller.
+**Pop:** take the root, move the last item to the root, then **sift down**: swap it with its smaller child while it is bigger. Each sift travels at most the height of the tree, log₂(n).
+
+::: python
+## heapq
+
+The `heapq` module turns a plain list into a min-heap. For a max-heap, push negated values. Tuples compare by their first item, which makes `(priority, task)` a simple priority queue.
 
 ```python
 import heapq
@@ -46,50 +50,7 @@ heapq.heappush(tasks, (1, "fix outage"))
 print(heapq.heappop(tasks))       # (1, 'fix outage')
 ```
 
-```go
-package main
-
-import (
-    "container/heap"
-    "fmt"
-)
-
-// IntHeap implements heap.Interface: Len, Less, Swap, Push and Pop.
-type IntHeap []int
-
-func (h IntHeap) Len() int           { return len(h) }
-func (h IntHeap) Less(i, j int) bool { return h[i] < h[j] } // > here makes a max-heap
-func (h IntHeap) Swap(i, j int)      { h[i], h[j] = h[j], h[i] }
-func (h *IntHeap) Push(x any)        { *h = append(*h, x.(int)) }
-func (h *IntHeap) Pop() any {
-    old := *h
-    n := len(old)
-    x := old[n-1]
-    *h = old[:n-1]
-    return x
-}
-
-func main() {
-    h := &IntHeap{5, 1, 8}
-    heap.Init(h)          // O(n)
-    heap.Push(h, 3)       // O(log n)
-    heap.Push(h, 2)
-    fmt.Println((*h)[0])  // peek: 1
-    for h.Len() > 0 {
-        fmt.Print(heap.Pop(h), " ") // 1 2 3 5 8
-    }
-    fmt.Println()
-}
-```
-
-Go's `container/heap` works with any type that has those five methods. You write `Len`, `Less` and `Swap` for your data, plus `Push` and `Pop` that add or remove at the end of your slice; the package does the sifting.
-
-## How push and pop work
-
-**Push:** put the new item at the end, then **sift up**: swap it with its parent while it is smaller.
-**Pop:** take the root, move the last item to the root, then **sift down**: swap it with its smaller child while it is bigger.
-
-Each sift travels at most the height of the tree, which is log₂(n) for a complete tree.
+## Build one yourself
 
 ```python
 class MinHeap:
@@ -127,6 +88,96 @@ for x in [5, 1, 8, 3, 2]:
     h.push(x)
 print([h.pop() for _ in range(5)])    # [1, 2, 3, 5, 8]
 ```
+
+## Classic problem: the k largest items
+
+Keep a min-heap of size k. Each new item that beats the smallest of your k replaces it: O(n log k).
+
+```python
+import heapq
+
+def k_largest(nums, k):
+    h = []
+    for x in nums:
+        heapq.heappush(h, x)
+        if len(h) > k:
+            heapq.heappop(h)          # drop the smallest
+    return sorted(h, reverse=True)
+
+print(k_largest([3, 1, 9, 7, 5, 8], 3))   # [9, 8, 7]
+```
+
+## Common mistakes
+
+- `heapq` only makes min-heaps. Push negated numbers for a max-heap.
+- Tuples whose first values tie and whose second values cannot be compared (such as dicts) raise `TypeError`. Add a counter as a tie-breaker: `(priority, count, item)`.
+- Expecting the heap list to be fully sorted. Only `h[0]` is guaranteed to be the smallest.
+
+## Practice
+
+1. Merge k sorted lists into one sorted list with a heap (`heapq.merge` exists; write it yourself).
+2. Find the k most frequent words in a text.
+3. Keep a running median of a stream of numbers with two heaps.
+4. Write heap sort: heapify, then pop every item.
+
+## Interview questions
+
+<details><summary>Why is heapify O(n) rather than O(n log n)?</summary>
+
+It sifts down from the last parent backwards. Most nodes are near the bottom and sift only a step or two; only a few near the top travel far. The total work adds up to a constant times n.
+</details>
+
+```quiz-python
+[
+  {"q": "In a min-heap stored in a list, where is the smallest item?", "options": ["At index 0", "At the last index", "Anywhere"], "answer": 0, "why": "The root, index 0, is always the minimum."},
+  {"q": "What are the children of index 3 in a list-based heap?", "options": ["4 and 5", "6 and 7", "7 and 8"], "answer": 2, "why": "2*3+1 = 7 and 2*3+2 = 8."},
+  {"q": "How do you make a max-heap with Python's heapq?", "options": ["heapq.maxheap()", "Push negated values", "Sort the list in reverse"], "answer": 1, "why": "heapq only provides min-heaps, so store -x and negate when you pop."}
+]
+```
+:::
+
+::: go
+## container/heap
+
+The `container/heap` package works with any type that implements five methods: `Len`, `Less` and `Swap` (the `sort.Interface`), plus `Push` and `Pop`, which add or remove at the end of your slice. The package does the sifting. Flip `Less` to `>` for a max-heap.
+
+```go
+package main
+
+import (
+    "container/heap"
+    "fmt"
+)
+
+// IntHeap implements heap.Interface: Len, Less, Swap, Push and Pop.
+type IntHeap []int
+
+func (h IntHeap) Len() int           { return len(h) }
+func (h IntHeap) Less(i, j int) bool { return h[i] < h[j] } // > here makes a max-heap
+func (h IntHeap) Swap(i, j int)      { h[i], h[j] = h[j], h[i] }
+func (h *IntHeap) Push(x any)        { *h = append(*h, x.(int)) }
+func (h *IntHeap) Pop() any {
+    old := *h
+    n := len(old)
+    x := old[n-1]
+    *h = old[:n-1]
+    return x
+}
+
+func main() {
+    h := &IntHeap{5, 1, 8}
+    heap.Init(h)          // O(n)
+    heap.Push(h, 3)       // O(log n)
+    heap.Push(h, 2)
+    fmt.Println((*h)[0])  // peek: 1
+    for h.Len() > 0 {
+        fmt.Print(heap.Pop(h), " ") // 1 2 3 5 8
+    }
+    fmt.Println()
+}
+```
+
+## Build one yourself
 
 ```go
 package main
@@ -182,62 +233,70 @@ func main() {
 
 ## Classic problem: the k largest items
 
-Keep a min-heap of size k. Each new item that beats the smallest of your k replaces it. Cost: O(n log k), much better than sorting everything when k is small.
+Keep a min-heap of size k. Each new item that beats the smallest of your k replaces it: O(n log k).
 
-```python
-import heapq
+```go
+package main
 
-def k_largest(nums, k):
-    h = []
-    for x in nums:
-        heapq.heappush(h, x)
-        if len(h) > k:
-            heapq.heappop(h)          # drop the smallest
-    return sorted(h, reverse=True)
+import (
+    "container/heap"
+    "fmt"
+)
 
-print(k_largest([3, 1, 9, 7, 5, 8], 3))   # [9, 8, 7]
+type IntHeap []int
+
+func (h IntHeap) Len() int           { return len(h) }
+func (h IntHeap) Less(i, j int) bool { return h[i] < h[j] }
+func (h IntHeap) Swap(i, j int)      { h[i], h[j] = h[j], h[i] }
+func (h *IntHeap) Push(x any)        { *h = append(*h, x.(int)) }
+func (h *IntHeap) Pop() any {
+    old := *h
+    x := old[len(old)-1]
+    *h = old[:len(old)-1]
+    return x
+}
+
+func kLargest(nums []int, k int) []int {
+    h := &IntHeap{}
+    for _, x := range nums {
+        heap.Push(h, x)
+        if h.Len() > k {
+            heap.Pop(h) // drop the smallest
+        }
+    }
+    return *h
+}
+
+func main() {
+    fmt.Println(kLargest([]int{3, 1, 9, 7, 5, 8}, 3)) // 7, 8 and 9 in heap order
+}
 ```
-
-## Cost of operations
-
-| Operation | Binary heap | Sorted list | Unsorted list |
-| --- | --- | --- | --- |
-| Peek min | O(1) | O(1) | O(n) |
-| Push | O(log n) | O(n) | O(1) |
-| Pop min | O(log n) | O(1) from the end | O(n) |
-| Build from n items | O(n) | O(n log n) | O(1) |
 
 ## Common mistakes
 
-- **Python:** `heapq` only makes min-heaps. Push negated numbers, or tuples with a negated key, for a max-heap.
-- **Python:** pushing tuples whose first values tie and whose second values cannot be compared (such as two dicts) raises `TypeError`. Add a counter as a tie-breaker: `(priority, count, item)`.
-- **Go:** calling `h.Push(x)` (your method) instead of `heap.Push(h, x)` (the package function) skips the sifting.
-- **Both:** expecting the heap list to be fully sorted. Only the first item is guaranteed to be the smallest.
+- Calling `h.Push(x)` (your method) instead of `heap.Push(h, x)` (the package function) skips the sifting.
+- Forgetting `heap.Init(h)` after filling the slice by hand.
+- Expecting the slice to be fully sorted. Only index 0 is guaranteed to be the smallest.
 
 ## Practice
 
-1. Merge k sorted lists into one sorted list using a heap.
-2. Find the k most frequent words in a text.
+1. Merge k sorted slices into one sorted slice with a heap.
+2. Build a priority queue of structs `{Name string; Priority int}`.
 3. Keep a running median of a stream of numbers with two heaps.
-4. Write heap sort: build a heap, then pop every item.
-5. In Go, build a priority queue of structs `{Name string; Priority int}` with `container/heap`.
+4. Write heap sort.
 
 ## Interview questions
 
-<details><summary>Why is building a heap O(n) rather than O(n log n)?</summary>
-
-`heapify` sifts down from the last parent backwards. Most nodes are near the bottom and sift only a step or two; only a few near the top travel far. The total work adds up to a constant times n.
-</details>
-
 <details><summary>Heap or balanced BST for a priority queue?</summary>
 
-A heap: it has O(1) access to the minimum, a simpler array layout, and better memory locality. A BST is better when you also need to search for arbitrary items or walk them in order.
+A heap: O(1) access to the minimum, a simpler array layout, and better memory locality. A BST is better when you also need to search for arbitrary items or walk them in order.
 </details>
 
-```quiz
+```quiz-go
 [
   {"q": "In a min-heap stored in a list, where is the smallest item?", "options": ["At index 0", "At the last index", "Anywhere"], "answer": 0, "why": "The root, index 0, is always the minimum."},
   {"q": "What are the children of index 3 in a list-based heap?", "options": ["4 and 5", "6 and 7", "7 and 8"], "answer": 2, "why": "2*3+1 = 7 and 2*3+2 = 8."},
-  {"q": "How do you make a max-heap with Python's heapq?", "options": ["heapq.maxheap()", "Push negated values", "Sort the list in reverse"], "answer": 1, "why": "heapq only provides min-heaps, so store -x and negate when you pop."}
+  {"q": "Which call adds x to a container/heap h correctly?", "options": ["h.Push(x)", "heap.Push(h, x)", "append(h, x)"], "answer": 1, "why": "heap.Push calls your Push and then sifts the item into place."}
 ]
 ```
+:::
