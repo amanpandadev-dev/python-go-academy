@@ -922,6 +922,160 @@
       ]
     },
     {
+      "id": "fine-tuning",
+      "title": "Fine-tuning",
+      "blurb": "Decide if you need it, prepare the data, build LoRA yourself, train and prove the gain, then serve the model.",
+      "lessons": [
+        {
+          "id": "ft-decide",
+          "title": "When to fine-tune, and the data for it",
+          "level": "Intermediate",
+          "mins": 30,
+          "only": "python"
+        },
+        {
+          "id": "ft-lora",
+          "title": "LoRA and QLoRA",
+          "level": "Advanced",
+          "mins": 35,
+          "only": "python"
+        },
+        {
+          "id": "ft-train",
+          "title": "Training, measuring and DPO",
+          "level": "Advanced",
+          "mins": 40,
+          "only": "python"
+        },
+        {
+          "id": "ft-serve",
+          "title": "Quantisation and serving",
+          "level": "Advanced",
+          "mins": 35,
+          "only": "python"
+        }
+      ]
+    },
+    {
+      "id": "mlops",
+      "title": "MLOps and cloud",
+      "blurb": "From notebook to a service that survives: pipelines, MLflow, Docker, Kubernetes, CI/CD, monitoring and Databricks.",
+      "lessons": [
+        {
+          "id": "mlops-pipeline",
+          "title": "From notebook to pipeline",
+          "level": "Intermediate",
+          "mins": 35,
+          "only": "python"
+        },
+        {
+          "id": "mlflow",
+          "title": "MLflow: experiments and model registry",
+          "level": "Intermediate",
+          "mins": 35,
+          "only": "python"
+        },
+        {
+          "id": "docker-ai",
+          "title": "Docker for AI services",
+          "level": "Intermediate",
+          "mins": 35,
+          "only": "python"
+        },
+        {
+          "id": "kubernetes-ai",
+          "title": "Kubernetes for AI services",
+          "level": "Advanced",
+          "mins": 40,
+          "only": "python"
+        },
+        {
+          "id": "cicd-ai",
+          "title": "CI/CD and quality gates",
+          "level": "Intermediate",
+          "mins": 35,
+          "only": "python"
+        },
+        {
+          "id": "monitoring-drift",
+          "title": "Monitoring and drift",
+          "level": "Advanced",
+          "mins": 35,
+          "only": "python"
+        },
+        {
+          "id": "databricks",
+          "title": "Spark and Databricks",
+          "level": "Intermediate",
+          "mins": 40,
+          "only": "python"
+        }
+      ]
+    },
+    {
+      "id": "ai-design",
+      "title": "AI system design",
+      "blurb": "A method for design interviews, and three complete answers: a document assistant, recommendations and fraud detection.",
+      "lessons": [
+        {
+          "id": "design-method",
+          "title": "A method for system design",
+          "level": "Advanced",
+          "mins": 40,
+          "only": "python"
+        },
+        {
+          "id": "design-rag",
+          "title": "Design: a company document assistant",
+          "level": "Advanced",
+          "mins": 40,
+          "only": "python"
+        },
+        {
+          "id": "design-ml",
+          "title": "Design: recommendations and fraud",
+          "level": "Advanced",
+          "mins": 40,
+          "only": "python"
+        }
+      ]
+    },
+    {
+      "id": "projects",
+      "title": "Portfolio projects",
+      "blurb": "Four projects with complete, tested code to make your own: a RAG service, a safe agent, a monitored model and a fine-tuning comparison.",
+      "lessons": [
+        {
+          "id": "project-rag",
+          "title": "Project 1: ask the handbook",
+          "level": "Intermediate",
+          "mins": 120,
+          "only": "python"
+        },
+        {
+          "id": "project-agent",
+          "title": "Project 2: an agent with limits",
+          "level": "Intermediate",
+          "mins": 120,
+          "only": "python"
+        },
+        {
+          "id": "project-ml-service",
+          "title": "Project 3: a model in production",
+          "level": "Intermediate",
+          "mins": 150,
+          "only": "python"
+        },
+        {
+          "id": "project-finetune",
+          "title": "Project 4: small model or large one?",
+          "level": "Advanced",
+          "mins": 150,
+          "only": "python"
+        }
+      ]
+    },
+    {
       "id": "interview",
       "title": "Interview prep",
       "blurb": "Cheat sheets, a complexity reference and interview advice.",
@@ -987,24 +1141,6 @@
     }
   ],
   "soon": [
-    {
-      "id": "fine-tuning",
-      "only": "python",
-      "title": "Fine-tuning",
-      "blurb": "When to fine-tune, preparing data, LoRA, QLoRA, DPO, quantisation and serving."
-    },
-    {
-      "id": "mlops",
-      "only": "python",
-      "title": "MLOps and cloud",
-      "blurb": "Docker, Kubernetes, CI/CD, MLflow, monitoring, drift and Databricks."
-    },
-    {
-      "id": "ai-design",
-      "only": "python",
-      "title": "AI system design and projects",
-      "blurb": "Design interviews and four portfolio projects."
-    },
     {
       "id": "go-apis",
       "only": "go",

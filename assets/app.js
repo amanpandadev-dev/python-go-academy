@@ -170,6 +170,7 @@
     docs: ["Run on your computer · not tested", "This example was written from the library's documentation and was not run."],
   };
 
+  hljs.registerAliases("hcl", { languageName: "ini" });      // close enough for Terraform files
   function enhance(root) {
     root.querySelectorAll("table").forEach(t => { const w = document.createElement("div"); w.className = "tablewrap"; t.replaceWith(w); w.appendChild(t); });
     root.querySelectorAll("pre > code").forEach(code => {
@@ -177,13 +178,15 @@
       if (lang === "quiz") return quiz(pre, code.textContent);
       if (lang === "problems") return Problems.embed(pre, code.textContent.trim(), problemUi);
       if (lang === "questions") return questions(pre, code.textContent);
-      const env = /^# env: (\w+)\n/.exec(code.textContent);           // where this example runs and how it was checked
+      const env = /^(?:#|\/\/) env: (\w+)\n/.exec(code.textContent);           // where this example runs and how it was checked
       if (env) code.textContent = code.textContent.slice(env[0].length);
       const box = document.createElement("div");
       box.className = "cb"; box.dataset.lang = lang;
-      const label = { python: "Python", go: "Go", text: "Output", bash: "Terminal", sh: "Terminal" }[lang] || "";
-      const runnable = !env && (lang === "python" || lang === "go") && !/^(\/\/|#) file:/.test(code.textContent); // multi-file snippets cannot run alone
-      box.innerHTML = `<div class="cbh"><b>${label}</b>${env && ENV[env[1]] ? `<span class="env ${env[1]}" title="${esc(ENV[env[1]][1])}">${ENV[env[1]][0]}</span>` : ""}<button data-act="copy">Copy</button>${runnable ? `<button data-act="lab">Open in Code Lab</button>` : ""}</div>`;
+      const file = /^(?:#|\/\/) file: (\S+)\n/.exec(code.textContent);     // the file name moves into the title bar
+      if (file) code.textContent = code.textContent.slice(file[0].length);
+      const label = file ? file[1] : { python: "Python", go: "Go", text: "Output", bash: "Terminal", sh: "Terminal", yaml: "YAML", hcl: "Terraform", dockerfile: "Dockerfile", sql: "SQL", json: "JSON" }[lang] || "";
+      const runnable = !env && (lang === "python" || lang === "go") && !file; // multi-file snippets cannot run alone
+      box.innerHTML = `<div class="cbh"><b>${esc(label)}</b>${env && ENV[env[1]] ? `<span class="env ${env[1]}" title="${esc(ENV[env[1]][1])}">${ENV[env[1]][0]}</span>` : ""}<button data-act="copy">Copy</button>${runnable ? `<button data-act="lab">Open in Code Lab</button>` : ""}</div>`;
       pre.replaceWith(box); box.appendChild(pre);
       if (lang && hljs.getLanguage(lang)) hljs.highlightElement(code);
     });
@@ -202,7 +205,7 @@
       const m = /^\[([BIA])\] ([^\n]+)\n([\s\S]*)$/.exec(x);
       return `<details><summary><span class="lv ${m[1]}">${Bank.LEVELS[m[1]]}</span><span>${esc(m[2])}</span></summary>${marked.parse(m[3])}</details>`;
     });
-    box.innerHTML = `<h2>Interview questions</h2><p>Answer aloud before you open each one. All of them are also in the <a href="#questions">question bank</a>.</p>` + items.join("");
+    box.innerHTML = `<h2>${track === "go" ? "Check yourself" : "Interview questions"}</h2><p>Answer aloud before you open each one. All of them are also in the <a href="#questions">question bank</a>.</p>` + items.join("");
     pre.replaceWith(box);
   }
 

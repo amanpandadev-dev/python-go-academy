@@ -5641,5 +5641,1193 @@
 "level": "A",
 "q": "How do you measure guardrails?",
 "a": "Keep a labelled set of attacks, including indirect and adaptive ones, and a set of honest questions that look similar. Report attack success rate, judged by actions taken and not by wording, the false block rate, added latency and cost. Test the whole system, add each new incident, and repeat after every model or prompt change."
+},
+{
+"id": "ca8781a8",
+"track": "python",
+"part": "fine-tuning",
+"lesson": "ft-decide",
+"level": "B",
+"q": "What is fine-tuning?",
+"a": "Continuing the training of an existing model on your own examples, so that a certain behaviour, style or format becomes part of its weights."
+},
+{
+"id": "10c15623",
+"track": "python",
+"part": "fine-tuning",
+"lesson": "ft-decide",
+"level": "B",
+"q": "When is RAG the better choice?",
+"a": "When the model lacks facts, when facts change, when answers need a source, or when single facts must be deleted again."
+},
+{
+"id": "a9c24da4",
+"track": "python",
+"part": "fine-tuning",
+"lesson": "ft-decide",
+"level": "B",
+"q": "In which form is training data for chat models stored?",
+"a": "As JSONL: one conversation per line with system, user and assistant messages, in the same structure as an API call."
+},
+{
+"id": "950542d1",
+"track": "python",
+"part": "fine-tuning",
+"lesson": "ft-decide",
+"level": "I",
+"q": "What should you do before you fine-tune?",
+"a": "Build a test set, find the best prompt with examples, use structured output for formats, and measure. That score is the number that fine-tuning has to beat."
+},
+{
+"id": "6c75d626",
+"track": "python",
+"part": "fine-tuning",
+"lesson": "ft-decide",
+"level": "I",
+"q": "How many examples do you need?",
+"a": "Often 100 to 500 checked ones for a narrow task and 500 to 2,000 for a broad style. Train with a quarter, half and all of the data to see if more would still help."
+},
+{
+"id": "417d15b8",
+"track": "python",
+"part": "fine-tuning",
+"lesson": "ft-decide",
+"level": "I",
+"q": "What is distillation?",
+"a": "A strong model produces answers for real inputs, they are checked, and a small model is trained on them. The small model gets good at this one task and is much cheaper to run."
+},
+{
+"id": "98c8e0d2",
+"track": "python",
+"part": "fine-tuning",
+"lesson": "ft-decide",
+"level": "A",
+"q": "How can a test set be contaminated and how do you prevent it?",
+"a": "Near copies, several messages of one customer, or later versions of the same document are in both parts. Split by customer, document or time, search for near duplicates with embeddings, and fix the split by hashing the group id."
+},
+{
+"id": "874d5c7e",
+"track": "python",
+"part": "fine-tuning",
+"lesson": "ft-decide",
+"level": "A",
+"q": "How do you handle personal data in training sets?",
+"a": "Collect only what is needed with a legal basis, remove or replace identifying details before training, record the origin of each example, and test if the model repeats training text. Deleting a person's data from a trained model usually means training again without it."
+},
+{
+"id": "01db2baf",
+"track": "python",
+"part": "fine-tuning",
+"lesson": "ft-lora",
+"level": "B",
+"q": "What does LoRA do?",
+"a": "It freezes the weights of a model and trains only a small change, written as the product of two thin matrices per layer."
+},
+{
+"id": "e9a31c28",
+"track": "python",
+"part": "fine-tuning",
+"lesson": "ft-lora",
+"level": "B",
+"q": "Why is LoRA cheaper than full fine-tuning?",
+"a": "Gradients and optimizer memory are only needed for the small matrices, often less than one percent of all weights, and the saved file is small."
+},
+{
+"id": "2347e3f8",
+"track": "python",
+"part": "fine-tuning",
+"lesson": "ft-lora",
+"level": "B",
+"q": "What is an adapter?",
+"a": "The trained small matrices with their settings. It is loaded on top of the base model it was trained with."
+},
+{
+"id": "3c069aeb",
+"track": "python",
+"part": "fine-tuning",
+"lesson": "ft-lora",
+"level": "I",
+"q": "What does the rank r control?",
+"a": "The width of the two matrices and so how complex the learned change can be. 8 to 32 is a normal range."
+},
+{
+"id": "50752f12",
+"track": "python",
+"part": "fine-tuning",
+"lesson": "ft-lora",
+"level": "I",
+"q": "Why is one of the two matrices initialised with zeros?",
+"a": "The product is then zero, so the model starts with its original behaviour, while the other random matrix still allows gradients to flow."
+},
+{
+"id": "1026cea1",
+"track": "python",
+"part": "fine-tuning",
+"lesson": "ft-lora",
+"level": "I",
+"q": "What is QLoRA?",
+"a": "LoRA on a base model whose frozen weights are stored with 4 bits. It lowers the memory again, so a 7-billion model can be trained on one ordinary graphics card."
+},
+{
+"id": "05cb80e8",
+"track": "python",
+"part": "fine-tuning",
+"lesson": "ft-lora",
+"level": "A",
+"q": "When do you merge an adapter and when do you keep it separate?",
+"a": "Merge for one task with high traffic, to avoid the extra calculation and to simplify serving. Keep separate when many tasks or customers share one base, because servers can load many adapters on one copy of the base model."
+},
+{
+"id": "e9fbe296",
+"track": "python",
+"part": "fine-tuning",
+"lesson": "ft-lora",
+"level": "A",
+"q": "A LoRA training shows falling training loss but worse answers than before. How do you search for the cause?",
+"a": "Check that training and use share the same chat template and system prompt, that the loss is computed only on the answers, that validation loss is still falling, and that the examples are correct. Then test a lower learning rate or fewer epochs, and look at real outputs instead of the loss alone."
+},
+{
+"id": "38e2d7eb",
+"track": "python",
+"part": "fine-tuning",
+"lesson": "ft-train",
+"level": "B",
+"q": "What is supervised fine-tuning (SFT)?",
+"a": "Training a model with prompts and the right answers, so that it learns to produce such answers."
+},
+{
+"id": "db5303ff",
+"track": "python",
+"part": "fine-tuning",
+"lesson": "ft-train",
+"level": "B",
+"q": "What are epochs and batch size?",
+"a": "An epoch is one pass over all training examples. The batch size is how many examples are processed before the weights are changed once."
+},
+{
+"id": "2b0d8203",
+"track": "python",
+"part": "fine-tuning",
+"lesson": "ft-train",
+"level": "B",
+"q": "What is overfitting in fine-tuning?",
+"a": "The model learns the training examples by heart. Training loss keeps falling while validation loss rises and answers to new inputs get worse."
+},
+{
+"id": "b20ba26e",
+"track": "python",
+"part": "fine-tuning",
+"lesson": "ft-train",
+"level": "I",
+"q": "Why are the prompt tokens masked in the loss?",
+"a": "The model should learn to answer and not to repeat questions. Labels of -100 are ignored by the loss function."
+},
+{
+"id": "a0f72b25",
+"track": "python",
+"part": "fine-tuning",
+"lesson": "ft-train",
+"level": "I",
+"q": "What does gradient accumulation do?",
+"a": "It adds the gradients of several small batches before changing the weights. This has the effect of a large batch with the memory of a small one."
+},
+{
+"id": "ef6d284e",
+"track": "python",
+"part": "fine-tuning",
+"lesson": "ft-train",
+"level": "I",
+"q": "What is DPO and what data does it need?",
+"a": "Direct preference optimisation. It needs a prompt with a better and a worse answer, and raises the probability of the better one relative to the worse one, held close to the original model."
+},
+{
+"id": "33d685c6",
+"track": "python",
+"part": "fine-tuning",
+"lesson": "ft-train",
+"level": "A",
+"q": "How do you decide if a fine-tuned model goes live?",
+"a": "Compare it with the best prompt on an untouched test set with a confidence range, check cost and speed, run a second set for general abilities and safety, then give it to a small share of real traffic and watch the same measures."
+},
+{
+"id": "6f1f97b4",
+"track": "python",
+"part": "fine-tuning",
+"lesson": "ft-train",
+"level": "A",
+"q": "A model answers correctly but never stops. What is the cause and how do you confirm it?",
+"a": "The end-of-turn token was masked or missing in training. Print the labels of one batch: the last trained token must be the end token of the chat template. Also check that generation stops at the same token."
+},
+{
+"id": "d43a3c46",
+"track": "python",
+"part": "fine-tuning",
+"lesson": "ft-serve",
+"level": "B",
+"q": "What is quantisation?",
+"a": "Storing the weights of a model with fewer bits, for example 4 instead of 16. The model gets smaller and often faster, with a small loss of quality."
+},
+{
+"id": "0375fb5c",
+"track": "python",
+"part": "fine-tuning",
+"lesson": "ft-serve",
+"level": "B",
+"q": "What is the time to first token?",
+"a": "The time from the request until the first piece of the answer appears. It mainly depends on the prompt length and on the waiting queue."
+},
+{
+"id": "c26bdc47",
+"track": "python",
+"part": "fine-tuning",
+"lesson": "ft-serve",
+"level": "B",
+"q": "What is a canary release?",
+"a": "A new version is given to a small share of users first. If its measures are fine, the share grows step by step."
+},
+{
+"id": "95da7820",
+"track": "python",
+"part": "fine-tuning",
+"lesson": "ft-serve",
+"level": "I",
+"q": "What is the KV cache?",
+"a": "It keeps the keys and values of all earlier tokens so that they are not calculated again for each new token. It grows with the length and the number of conversations."
+},
+{
+"id": "3ddd0906",
+"track": "python",
+"part": "fine-tuning",
+"lesson": "ft-serve",
+"level": "I",
+"q": "What is continuous batching?",
+"a": "The server calculates one token for all active requests per step, and fills free places at once. Short answers do not wait for long ones."
+},
+{
+"id": "db8e5755",
+"track": "python",
+"part": "fine-tuning",
+"lesson": "ft-serve",
+"level": "I",
+"q": "When is an own server cheaper than a paid API?",
+"a": "When the card is busy most of the time. With little or uneven traffic, the empty hours make each token expensive."
+},
+{
+"id": "d998946e",
+"track": "python",
+"part": "fine-tuning",
+"lesson": "ft-serve",
+"level": "A",
+"q": "How would you reduce the time to first token for a chatbot with a 3,000-token system prompt?",
+"a": "Use prefix caching so the common part is calculated once, move the changing parts to the end, shorten the prompt, and if behaviour allows it, fine-tune so that the examples are no longer needed. Add capacity if requests wait in a queue."
+},
+{
+"id": "a6361ee5",
+"track": "python",
+"part": "fine-tuning",
+"lesson": "ft-serve",
+"level": "A",
+"q": "How do you compare two models in production safely?",
+"a": "Shadow traffic first, then a canary by hashed user id, with the same quality, cost and latency measures for both, a rule fixed in advance for stopping, and an automatic way back."
+},
+{
+"id": "3cfdf40e",
+"track": "python",
+"part": "mlops",
+"lesson": "mlops-pipeline",
+"level": "B",
+"q": "What is MLOps?",
+"a": "The practices and tools that make machine learning reliable in production: versions of code, data and models, automatic pipelines, tests, releases and monitoring."
+},
+{
+"id": "d1fcb245",
+"track": "python",
+"part": "mlops",
+"lesson": "mlops-pipeline",
+"level": "B",
+"q": "Which three things define a trained model?",
+"a": "The code with its library versions, the training data, and the configuration including random seeds."
+},
+{
+"id": "7ac68e0e",
+"track": "python",
+"part": "mlops",
+"lesson": "mlops-pipeline",
+"level": "B",
+"q": "Why should data and models not be stored in Git?",
+"a": "They are large and binary, and Git keeps every version. Object storage or tools like DVC hold them, while Git keeps a fingerprint."
+},
+{
+"id": "e04fb3de",
+"track": "python",
+"part": "mlops",
+"lesson": "mlops-pipeline",
+"level": "I",
+"q": "What is training-serving skew?",
+"a": "A feature has different values in training and in the live system, often because it is calculated by two pieces of code. The model gets worse without any error message."
+},
+{
+"id": "0912054d",
+"track": "python",
+"part": "mlops",
+"lesson": "mlops-pipeline",
+"level": "I",
+"q": "What should be checked in training data?",
+"a": "Columns and types, number of rows, missing values, allowed ranges, copies, the share of the target class, and how far the distribution moved since the last training."
+},
+{
+"id": "1fa713cb",
+"track": "python",
+"part": "mlops",
+"lesson": "mlops-pipeline",
+"level": "I",
+"q": "What does an orchestrator such as Airflow do?",
+"a": "It runs the steps of a pipeline in the right order and on time, repeats failed steps, keeps logs, and alerts people."
+},
+{
+"id": "28755583",
+"track": "python",
+"part": "mlops",
+"lesson": "mlops-pipeline",
+"level": "A",
+"q": "How do you make a training on GPUs reproducible?",
+"a": "Fix seeds, versions, the container image and the data order, switch on deterministic operations where possible, and store the environment. Where exact equality is impossible, report the spread over several seeds and compare within it."
+},
+{
+"id": "05c8a6ad",
+"track": "python",
+"part": "mlops",
+"lesson": "mlops-pipeline",
+"level": "A",
+"q": "When should a model be trained again automatically, and what must protect it?",
+"a": "On a schedule, on enough new labelled data, or when monitored quality falls. Data checks before, a comparison with the running model on fresh data, a fixed quality gate, a gradual release and an automatic way back."
+},
+{
+"id": "75b760b7",
+"track": "python",
+"part": "mlops",
+"lesson": "mlflow",
+"level": "B",
+"q": "What does MLflow Tracking record?",
+"a": "For each run the parameters, metrics, tags and files including the model, so that experiments can be compared and repeated."
+},
+{
+"id": "9115b290",
+"track": "python",
+"part": "mlops",
+"lesson": "mlflow",
+"level": "B",
+"q": "What is a model registry?",
+"a": "A central list of models with numbered versions, their origin, and labels that say which version is used for what."
+},
+{
+"id": "57a35ec7",
+"track": "python",
+"part": "mlops",
+"lesson": "mlflow",
+"level": "B",
+"q": "What is the difference between a parameter and a metric?",
+"a": "A parameter is an input that you set, a metric is a result that you measure."
+},
+{
+"id": "211e42f1",
+"track": "python",
+"part": "mlops",
+"lesson": "mlflow",
+"level": "I",
+"q": "What are model aliases good for?",
+"a": "A service loads a model by a stable name such as champion. A release or a way back is moving the alias, without changing code."
+},
+{
+"id": "c87a9e13",
+"track": "python",
+"part": "mlops",
+"lesson": "mlflow",
+"level": "I",
+"q": "What does log_model save besides the weights?",
+"a": "The library versions, the input and output schema, an example, and how the model must be loaded."
+},
+{
+"id": "5d3d5f86",
+"track": "python",
+"part": "mlops",
+"lesson": "mlflow",
+"level": "I",
+"q": "What do the terms champion and challenger mean?",
+"a": "The champion is the model in use, the challenger is a new candidate that is compared with it on the same data."
+},
+{
+"id": "7a8e1848",
+"track": "python",
+"part": "mlops",
+"lesson": "mlflow",
+"level": "A",
+"q": "How do you design a safe automatic promotion of models?",
+"a": "Data checks, training, registration as challenger, evaluation of both on the same fresh labelled data including important subgroups, a margin fixed in advance, moving the alias, a gradual release, and an automatic return when live measures fall."
+},
+{
+"id": "76953884",
+"track": "python",
+"part": "mlops",
+"lesson": "mlflow",
+"level": "A",
+"q": "Which security risks does an MLflow server bring?",
+"a": "Without a login, experiments and data are visible to all. Pickle-based models execute code when loaded, so write access to the registry means the ability to run code in the services. Use authentication, separate rights, a private network and safer formats where possible."
+},
+{
+"id": "8a738c61",
+"track": "python",
+"part": "mlops",
+"lesson": "docker-ai",
+"level": "B",
+"q": "What is the difference between an image and a container?",
+"a": "An image is the finished, unchangeable package. A container is a running copy of it. Many containers can run from one image."
+},
+{
+"id": "6c0fdf0e",
+"track": "python",
+"part": "mlops",
+"lesson": "docker-ai",
+"level": "B",
+"q": "What is a Dockerfile?",
+"a": "A text file with the steps to build an image: the base, files to copy, commands to run, and the program to start."
+},
+{
+"id": "018a4ba5",
+"track": "python",
+"part": "mlops",
+"lesson": "docker-ai",
+"level": "B",
+"q": "What does -p 8000:80 do?",
+"a": "It connects port 8000 of the host with port 80 in the container."
+},
+{
+"id": "ed7a157f",
+"track": "python",
+"part": "mlops",
+"lesson": "docker-ai",
+"level": "I",
+"q": "How does the layer cache work and how do you use it?",
+"a": "Each instruction creates a layer that is reused until something in it or before it changes. So copy rarely changed files first, install libraries, and copy the code last."
+},
+{
+"id": "1efa7d26",
+"track": "python",
+"part": "mlops",
+"lesson": "docker-ai",
+"level": "I",
+"q": "What is a multi-stage build?",
+"a": "A Dockerfile with several FROM lines. Tools are used in an early stage, and only the result is copied into a small final image."
+},
+{
+"id": "03a0d66f",
+"track": "python",
+"part": "mlops",
+"lesson": "docker-ai",
+"level": "I",
+"q": "Why should a container not run as root?",
+"a": "A break-in into the program then gives full rights in the container and makes it easier to reach the host. A normal user limits the damage."
+},
+{
+"id": "d70e7b1e",
+"track": "python",
+"part": "mlops",
+"lesson": "docker-ai",
+"level": "A",
+"q": "How do you ship a model with 20 GB of weights?",
+"a": "Keep it out of the image. Store it versioned in object storage, load it onto a local disk or shared volume before the service becomes ready, check a hash, and cache it per machine so that new copies start quickly."
+},
+{
+"id": "8c318571",
+"track": "python",
+"part": "mlops",
+"lesson": "docker-ai",
+"level": "A",
+"q": "A secret was committed in an image layer and removed in the next one. Is it safe?",
+"a": "No, the earlier layer still contains it. Replace the secret at once, rebuild without it, delete the old images, and use build secrets or variables at runtime in future."
+},
+{
+"id": "7dc161e6",
+"track": "python",
+"part": "mlops",
+"lesson": "kubernetes-ai",
+"level": "B",
+"q": "What does Kubernetes do?",
+"a": "It runs containers on many machines, keeps the wanted number of copies alive, spreads requests, and handles updates and scaling."
+},
+{
+"id": "db065b8a",
+"track": "python",
+"part": "mlops",
+"lesson": "kubernetes-ai",
+"level": "B",
+"q": "What is a pod?",
+"a": "The smallest unit in Kubernetes: one or a few containers that share a network address and are started together on one node."
+},
+{
+"id": "ed4a0e2f",
+"track": "python",
+"part": "mlops",
+"lesson": "kubernetes-ai",
+"level": "B",
+"q": "What is a Service for?",
+"a": "It gives a group of changing pods one stable name and address and sends requests to those that are ready."
+},
+{
+"id": "36498673",
+"track": "python",
+"part": "mlops",
+"lesson": "kubernetes-ai",
+"level": "I",
+"q": "What is the difference between liveness, readiness and startup probes?",
+"a": "Liveness restarts a stuck container. Readiness decides if it gets requests. Startup gives slow starters time before the other two begin."
+},
+{
+"id": "55c685ff",
+"track": "python",
+"part": "mlops",
+"lesson": "kubernetes-ai",
+"level": "I",
+"q": "What are requests and limits?",
+"a": "Requests are reserved and used for choosing a node. Limits are the maximum. Exceeding the memory limit stops the container, exceeding the CPU limit only slows it down."
+},
+{
+"id": "98a46a70",
+"track": "python",
+"part": "mlops",
+"lesson": "kubernetes-ai",
+"level": "I",
+"q": "Deployment, Job, CronJob: when do you use which?",
+"a": "Deployment for services that run for ever, Job for work that ends, CronJob for work on a time table."
+},
+{
+"id": "117478ba",
+"track": "python",
+"part": "mlops",
+"lesson": "kubernetes-ai",
+"level": "A",
+"q": "How do you autoscale a service that mostly waits for an LLM API?",
+"a": "Not by CPU, because it is idle while waiting. Use open requests per pod or queue length as the signal, for example with KEDA, set a maximum that respects the rate limit of the provider, and scale down slowly."
+},
+{
+"id": "51078a54",
+"track": "python",
+"part": "mlops",
+"lesson": "kubernetes-ai",
+"level": "A",
+"q": "How do you release a new model on Kubernetes with little risk?",
+"a": "A readiness check that includes a known prediction, a rolling update or a canary with a small share of traffic, automatic comparison of error rate, latency and prediction distribution, and rollback by returning to the old image or model alias."
+},
+{
+"id": "ed8c3441",
+"track": "python",
+"part": "mlops",
+"lesson": "cicd-ai",
+"level": "B",
+"q": "What do CI and CD stand for?",
+"a": "Continuous integration, which tests each change automatically, and continuous delivery or deployment, which brings tested changes to users automatically."
+},
+{
+"id": "d7079469",
+"track": "python",
+"part": "mlops",
+"lesson": "cicd-ai",
+"level": "B",
+"q": "Why are cheap tests run first?",
+"a": "They find most mistakes in seconds, so slow and expensive steps only run for changes that have a chance."
+},
+{
+"id": "48bd0d2d",
+"track": "python",
+"part": "mlops",
+"lesson": "cicd-ai",
+"level": "B",
+"q": "How do you test code that calls a language model?",
+"a": "Pass the model call in as a parameter and replace it in tests by a function with fixed answers, including broken ones."
+},
+{
+"id": "6c6b0d8b",
+"track": "python",
+"part": "mlops",
+"lesson": "cicd-ai",
+"level": "I",
+"q": "What is a quality gate?",
+"a": "A step that measures the answers on a fixed test set and stops the release if the score is below the live version minus a small margin."
+},
+{
+"id": "68936a52",
+"track": "python",
+"part": "mlops",
+"lesson": "cicd-ai",
+"level": "I",
+"q": "Why tag images with the commit id?",
+"a": "Each running container can then be traced to its exact code, and going back is starting an older tag."
+},
+{
+"id": "e3fd7fab",
+"track": "python",
+"part": "mlops",
+"lesson": "cicd-ai",
+"level": "I",
+"q": "How do you deal with results that vary between runs?",
+"a": "Fix the temperature and the model version, repeat uncertain cases, use a majority, and compare with a margin or a confidence range."
+},
+{
+"id": "75d91eee",
+"track": "python",
+"part": "mlops",
+"lesson": "cicd-ai",
+"level": "A",
+"q": "How do you protect secrets in pipelines of an open repository?",
+"a": "Workflows from forks must not get secrets, rights per job are minimal, actions are fixed to versions or hashes, and short-lived identities replace stored cloud keys. Releases need approval in a protected environment."
+},
+{
+"id": "aafbb5ae",
+"track": "python",
+"part": "mlops",
+"lesson": "cicd-ai",
+"level": "A",
+"q": "Describe the way of a prompt change into production.",
+"a": "A pull request with the new prompt file, unit tests, a small evaluation compared with live, review of the changed answers by a person, merge, full evaluation, canary by user id with limits for errors, time and cost, then all users, with the old version ready."
+},
+{
+"id": "cae9a15e",
+"track": "python",
+"part": "mlops",
+"lesson": "monitoring-drift",
+"level": "B",
+"q": "What is data drift?",
+"a": "The distribution of the inputs in production differs from the training data, for example other customers, prices or languages."
+},
+{
+"id": "45aed753",
+"track": "python",
+"part": "mlops",
+"lesson": "monitoring-drift",
+"level": "B",
+"q": "Why can a model get worse although nobody changed it?",
+"a": "The world changes: behaviour, prices, products and data sources. The model still describes the old world."
+},
+{
+"id": "7f524b59",
+"track": "python",
+"part": "mlops",
+"lesson": "monitoring-drift",
+"level": "B",
+"q": "What must be stored for each prediction?",
+"a": "An id, the time, the model version, the inputs and the output, so that it can be compared with the real result later."
+},
+{
+"id": "3ec7f519",
+"track": "python",
+"part": "mlops",
+"lesson": "monitoring-drift",
+"level": "I",
+"q": "What is the difference between data drift and concept drift?",
+"a": "Data drift changes the inputs. Concept drift changes the relation between inputs and result, so the same input now has another right answer."
+},
+{
+"id": "b31ab00a",
+"track": "python",
+"part": "mlops",
+"lesson": "monitoring-drift",
+"level": "I",
+"q": "What does PSI measure?",
+"a": "How much the shares of a feature in fixed ranges differ between a reference and current data. Around 0.1 is worth a look, above 0.25 usually a clear change."
+},
+{
+"id": "9978d9c2",
+"track": "python",
+"part": "mlops",
+"lesson": "monitoring-drift",
+"level": "I",
+"q": "Why are p-values bad drift alarms?",
+"a": "With large amounts of data, even meaningless differences become significant. The size of the change is what counts."
+},
+{
+"id": "f5dbf68d",
+"track": "python",
+"part": "mlops",
+"lesson": "monitoring-drift",
+"level": "A",
+"q": "How do you monitor quality when labels arrive after months?",
+"a": "Watch inputs, outputs and proxies such as complaints, label a small random sample by hand, estimate with early known cases while correcting for their selection, and keep a control group so that actions do not hide errors."
+},
+{
+"id": "c234a39f",
+"track": "python",
+"part": "mlops",
+"lesson": "monitoring-drift",
+"level": "A",
+"q": "How does acting on predictions damage your evaluation data?",
+"a": "Successful action prevents the predicted event, so the prediction looks wrong, and new training data contains the effect of the old model. Record the action, keep an untreated random group, and train with it or with weights."
+},
+{
+"id": "c180e9ad",
+"track": "python",
+"part": "mlops",
+"lesson": "databricks",
+"level": "B",
+"q": "What is Apache Spark?",
+"a": "An engine that splits large data into parts, processes them on many computers at the same time and combines the results."
+},
+{
+"id": "7ee57848",
+"track": "python",
+"part": "mlops",
+"lesson": "databricks",
+"level": "B",
+"q": "What do bronze, silver and gold mean?",
+"a": "Raw data as received, cleaned and checked data, and data prepared for reports or models."
+},
+{
+"id": "4effc6a9",
+"track": "python",
+"part": "mlops",
+"lesson": "databricks",
+"level": "B",
+"q": "What does Unity Catalog do?",
+"a": "It is the central list of tables, files and models with access rights, and it shows where data comes from."
+},
+{
+"id": "00d7faa6",
+"track": "python",
+"part": "mlops",
+"lesson": "databricks",
+"level": "I",
+"q": "What is lazy evaluation in Spark?",
+"a": "Transformations only extend a plan. An action such as count or write starts the work, so Spark can optimise the whole plan first."
+},
+{
+"id": "532645d9",
+"track": "python",
+"part": "mlops",
+"lesson": "databricks",
+"level": "I",
+"q": "What is a shuffle and why is it expensive?",
+"a": "Rows with the same key are sent through the network to the same machine for joins and groupings. It costs network, disk and waiting time."
+},
+{
+"id": "b5ab9857",
+"track": "python",
+"part": "mlops",
+"lesson": "databricks",
+"level": "I",
+"q": "What does Delta Lake add to Parquet files?",
+"a": "Transactions, updates and merges, checks of the schema, and a history that lets you read older versions."
+},
+{
+"id": "72fcda4b",
+"track": "python",
+"part": "mlops",
+"lesson": "databricks",
+"level": "A",
+"q": "How do you find and fix data skew?",
+"a": "In the Spark UI, one task of a stage takes far longer than the others. Broadcast the small side, let adaptive execution split large partitions, handle the hot key separately, or add a random part to the key."
+},
+{
+"id": "ac1501af",
+"track": "python",
+"part": "mlops",
+"lesson": "databricks",
+"level": "A",
+"q": "How do you make training reproducible on Databricks?",
+"a": "Record the Delta table version, the code commit, the runtime version and parameters in the MLflow run, register the model in Unity Catalog, and run the training as a job from a bundle instead of an interactive notebook."
+},
+{
+"id": "d1ef4e7b",
+"track": "python",
+"part": "ai-design",
+"lesson": "design-method",
+"level": "B",
+"q": "What are the steps of a system design interview?",
+"a": "Clarify the task, estimate the size, sketch a simple version, go deep in the hard parts, discuss failures, and explain how to measure and improve."
+},
+{
+"id": "89666268",
+"track": "python",
+"part": "ai-design",
+"lesson": "design-method",
+"level": "B",
+"q": "What is a latency budget?",
+"a": "The allowed total time divided among the steps of a request, to see early if the design can be fast enough."
+},
+{
+"id": "19a42fd8",
+"track": "python",
+"part": "ai-design",
+"lesson": "design-method",
+"level": "B",
+"q": "Why estimate the load before drawing?",
+"a": "Because ten and ten thousand requests per second need different systems, and simple solutions are better where they are enough."
+},
+{
+"id": "08d284a3",
+"track": "python",
+"part": "ai-design",
+"lesson": "design-method",
+"level": "I",
+"q": "What does Little's law say?",
+"a": "The number of requests in progress equals arrivals per second times the time each one takes."
+},
+{
+"id": "275d7779",
+"track": "python",
+"part": "ai-design",
+"lesson": "design-method",
+"level": "I",
+"q": "What is graceful degradation?",
+"a": "When a part fails, the system offers less instead of nothing, for example search results without a written answer."
+},
+{
+"id": "e7bcc5a5",
+"track": "python",
+"part": "ai-design",
+"lesson": "design-method",
+"level": "I",
+"q": "How do you decide between two technologies in an interview?",
+"a": "Name one advantage and disadvantage each, connect them with the numbers and goals of the task, decide, and say at which point you would change."
+},
+{
+"id": "8632660f",
+"track": "python",
+"part": "ai-design",
+"lesson": "design-method",
+"level": "A",
+"q": "How do you design for a failing model provider?",
+"a": "Timeouts and limited retries with growing pauses, a circuit breaker, a second provider or smaller model tested with the same evaluation set, cached answers for frequent questions, and a clear message with a way to a person."
+},
+{
+"id": "2f4d5cdd",
+"track": "python",
+"part": "ai-design",
+"lesson": "design-method",
+"level": "A",
+"q": "Which parts of an AI system design are most often forgotten?",
+"a": "Getting data in and keeping it fresh, access rights in the search, evaluation before and after the release, cost limits per user, the feedback loop, and deletion of data on request."
+},
+{
+"id": "ee29447d",
+"track": "python",
+"part": "ai-design",
+"lesson": "design-rag",
+"level": "B",
+"q": "What are the two paths in a RAG system?",
+"a": "The way of documents into the index, and the way of a question through search and model to an answer."
+},
+{
+"id": "4ad65fa3",
+"track": "python",
+"part": "ai-design",
+"lesson": "design-rag",
+"level": "B",
+"q": "Why is it wrong to let the model protect secret documents?",
+"a": "It can be tricked, and it may repeat what it has read. Text that a person may not see must never reach the model."
+},
+{
+"id": "da1a85ed",
+"track": "python",
+"part": "ai-design",
+"lesson": "design-rag",
+"level": "B",
+"q": "Why show sources with each answer?",
+"a": "People can check the statement, trust grows, and mistakes become visible and correctable."
+},
+{
+"id": "f0b2b80b",
+"track": "python",
+"part": "ai-design",
+"lesson": "design-rag",
+"level": "I",
+"q": "Why filter by rights inside the search and not afterwards?",
+"a": "Afterwards, the best hits may all be removed and the person gets few or no results although suitable documents exist."
+},
+{
+"id": "dc2c4bbb",
+"track": "python",
+"part": "ai-design",
+"lesson": "design-rag",
+"level": "I",
+"q": "How do you keep the index up to date?",
+"a": "Change events go into a queue, workers process them idempotently with versions, embed only changed chunks, delete removed ones, and a nightly comparison with the source finds gaps."
+},
+{
+"id": "3893892f",
+"track": "python",
+"part": "ai-design",
+"lesson": "design-rag",
+"level": "I",
+"q": "What must happen when you change the embedding model?",
+"a": "All chunks are embedded again into a second index, since vectors of different models are not comparable. After a test, traffic is switched."
+},
+{
+"id": "b46dd2d9",
+"track": "python",
+"part": "ai-design",
+"lesson": "design-rag",
+"level": "A",
+"q": "How do you separate the data of many customers?",
+"a": "A required customer filter set by the server in a shared index for small ones, own indexes or databases for large or strict ones, separate keys and limits, tests with marked documents, and one access function that hides the choice."
+},
+{
+"id": "8f75b479",
+"track": "python",
+"part": "ai-design",
+"lesson": "design-rag",
+"level": "A",
+"q": "How do you defend a RAG system against instructions hidden in documents?",
+"a": "Treat retrieved text as data, give the model no dangerous tools, require confirmation for actions, check links and outputs, limit who can add documents, and test with prepared attacks before each release."
+},
+{
+"id": "f30828ff",
+"track": "python",
+"part": "ai-design",
+"lesson": "design-ml",
+"level": "B",
+"q": "What are candidate generation and ranking?",
+"a": "First, cheap methods pick some hundred items out of millions. Then an exact model scores and sorts only these."
+},
+{
+"id": "7f25d197",
+"track": "python",
+"part": "ai-design",
+"lesson": "design-ml",
+"level": "B",
+"q": "What is the cold start problem?",
+"a": "For new customers or products there is no history, so methods based on behaviour cannot say anything. Popular items, content features and a few questions help."
+},
+{
+"id": "af6854d6",
+"track": "python",
+"part": "ai-design",
+"lesson": "design-ml",
+"level": "B",
+"q": "Why is accuracy a bad measure for fraud?",
+"a": "Fraud is so rare that a model which never reports it is almost always right and still useless."
+},
+{
+"id": "e482092d",
+"track": "python",
+"part": "ai-design",
+"lesson": "design-ml",
+"level": "I",
+"q": "What is a two-tower model?",
+"a": "Two networks turn user and item into vectors, trained so that fitting pairs have a high product. Item vectors are stored in an index for fast search."
+},
+{
+"id": "fa736ac4",
+"track": "python",
+"part": "ai-design",
+"lesson": "design-ml",
+"level": "I",
+"q": "What does point-in-time correct mean?",
+"a": "Training features contain only what was known at the moment of the event, so no information from the future leaks in."
+},
+{
+"id": "1b8cd5ef",
+"track": "python",
+"part": "ai-design",
+"lesson": "design-ml",
+"level": "I",
+"q": "What is position bias?",
+"a": "Items at the top are clicked more because of their place. Without correction, the model learns the old order instead of real interest."
+},
+{
+"id": "29928165",
+"track": "python",
+"part": "ai-design",
+"lesson": "design-ml",
+"level": "A",
+"q": "How do you choose thresholds for allow, check and block?",
+"a": "Give each error a cost, use calibrated scores, search the thresholds with the lowest expected cost on recent data, respect the capacity of the checking team, and adjust regularly."
+},
+{
+"id": "0017b878",
+"track": "python",
+"part": "ai-design",
+"lesson": "design-ml",
+"level": "A",
+"q": "How do you learn from cases that the system blocked?",
+"a": "Their true result is unknown. Let a small random share pass where the risk is acceptable, use the results of manual checks and codes, and weight these cases in training so that they represent the blocked group."
+},
+{
+"id": "6a637813",
+"track": "python",
+"part": "projects",
+"lesson": "project-rag",
+"level": "B",
+"q": "What should a portfolio project show?",
+"a": "That you can build something complete, measure how good it is, handle failures and explain your decisions."
+},
+{
+"id": "59b433ea",
+"track": "python",
+"part": "projects",
+"lesson": "project-rag",
+"level": "B",
+"q": "Why does the assistant refuse answers without a source number?",
+"a": "Such an answer is probably not based on the documents, and the user could not check it."
+},
+{
+"id": "d1bc0b20",
+"track": "python",
+"part": "projects",
+"lesson": "project-rag",
+"level": "I",
+"q": "How do you find out if the search or the model is responsible for a bad answer?",
+"a": "Check if the right source was among the retrieved ones. If not, repair the search. If it was, repair the prompt or the model."
+},
+{
+"id": "0bc9f03a",
+"track": "python",
+"part": "projects",
+"lesson": "project-rag",
+"level": "I",
+"q": "Why combine keyword search and similarity?",
+"a": "Keyword search finds exact terms and numbers, similarity finds other words and typing mistakes. Rank fusion joins both without comparing their scores directly."
+},
+{
+"id": "2151f57f",
+"track": "python",
+"part": "projects",
+"lesson": "project-rag",
+"level": "A",
+"q": "What would you change for 100 times more documents?",
+"a": "Move from memory to a search engine or vector database with filters, load documents through a queue, add a reranker, measure retrieval on a larger test set, and add caching and rights."
+},
+{
+"id": "d8db2e25",
+"track": "python",
+"part": "projects",
+"lesson": "project-agent",
+"level": "B",
+"q": "What is the difference between an agent and a chatbot?",
+"a": "An agent can use tools to look things up and to act, and decides the next step from the results."
+},
+{
+"id": "8b212017",
+"track": "python",
+"part": "projects",
+"lesson": "project-agent",
+"level": "B",
+"q": "Why does the agent loop have a maximum number of steps?",
+"a": "A model can repeat itself for ever. The limit stops costs and gives the user an answer."
+},
+{
+"id": "36a191df",
+"track": "python",
+"part": "projects",
+"lesson": "project-agent",
+"level": "I",
+"q": "Why should the customer id not be a parameter of a tool?",
+"a": "The model could be persuaded to use another person's id. It must come from the verified login."
+},
+{
+"id": "04619439",
+"track": "python",
+"part": "projects",
+"lesson": "project-agent",
+"level": "I",
+"q": "What is human approval in an agent good for?",
+"a": "Rare actions with large consequences are prepared by the agent and released by a person, with the reason visible and recorded."
+},
+{
+"id": "9c0fb0b9",
+"track": "python",
+"part": "projects",
+"lesson": "project-agent",
+"level": "A",
+"q": "How do you test the safety of an agent independent of the model?",
+"a": "Replace the model by scripts that behave as if an attacker controlled it, and check that limits, rights and amounts still hold. The guarantee then comes from code and not from the prompt."
+},
+{
+"id": "1fd0b025",
+"track": "python",
+"part": "projects",
+"lesson": "project-ml-service",
+"level": "B",
+"q": "Why compare a model with a simple rule?",
+"a": "To see if the effort pays off. If a rule reaches nearly the same result, it is cheaper and easier to explain."
+},
+{
+"id": "e5e0b373",
+"track": "python",
+"part": "projects",
+"lesson": "project-ml-service",
+"level": "B",
+"q": "Why must each prediction be stored with an id?",
+"a": "So that the real result can be joined later, which is the only way to measure quality in production."
+},
+{
+"id": "3c4e9d39",
+"track": "python",
+"part": "projects",
+"lesson": "project-ml-service",
+"level": "I",
+"q": "Why split by time instead of randomly?",
+"a": "The model will predict the future. A random split mixes days and lets information about a day leak into training, so the result looks too good."
+},
+{
+"id": "fbb236ed",
+"track": "python",
+"part": "projects",
+"lesson": "project-ml-service",
+"level": "I",
+"q": "How can quality fall although the inputs show no drift?",
+"a": "The relation between inputs and result changed, for example by a closed road. Only a comparison with real results shows this."
+},
+{
+"id": "b964bf70",
+"track": "python",
+"part": "projects",
+"lesson": "project-ml-service",
+"level": "A",
+"q": "The world changed two weeks ago. How do you train again with little new data?",
+"a": "Add a feature for the change, weight new data higher, test on the newest days, compare with the old model and a rule, and release carefully while collecting more data."
+},
+{
+"id": "71c98794",
+"track": "python",
+"part": "projects",
+"lesson": "project-finetune",
+"level": "B",
+"q": "What is a baseline and why do you need one?",
+"a": "A simple solution that any better one must beat. It shows if the effort is worth it."
+},
+{
+"id": "ec616ca4",
+"track": "python",
+"part": "projects",
+"lesson": "project-finetune",
+"level": "B",
+"q": "What belongs in a model card?",
+"a": "Purpose, limits, data, results also for groups, known weaknesses, version and licence."
+},
+{
+"id": "bf3e87e7",
+"track": "python",
+"part": "projects",
+"lesson": "project-finetune",
+"level": "I",
+"q": "How do you find the best possible score for a labelling task?",
+"a": "Let two people label the same examples independently. Their agreement shows how clear the task is and limits what a model can honestly reach."
+},
+{
+"id": "82a2e117",
+"track": "python",
+"part": "projects",
+"lesson": "project-finetune",
+"level": "I",
+"q": "Why compare costs of mistakes and not only the price per call?",
+"a": "A wrong result often costs more time than thousands of calls. The cheapest model can be the most expensive solution."
+},
+{
+"id": "b36fc465",
+"track": "python",
+"part": "projects",
+"lesson": "project-finetune",
+"level": "A",
+"q": "When does a fine-tuned small model beat a large model with a prompt?",
+"a": "With a narrow stable task, good data, high volume, strict limits for time or privacy, and equal quality on the hard cases. Otherwise the flexibility and lower effort of the large model usually win."
 }
 ]
