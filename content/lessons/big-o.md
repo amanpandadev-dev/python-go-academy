@@ -57,7 +57,7 @@ def has_dup_set(nums):                # O(n) time, O(n) space
         seen.add(n)
     return False
 
-data = list(range(3000))
+data = list(range(1000))
 for f in (has_dup_quadratic, has_dup_sort, has_dup_set):
     t = time.perf_counter()
     f(data)

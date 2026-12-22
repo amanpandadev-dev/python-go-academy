@@ -3,13 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://play.golang.org; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Python and Go Academy</title>
 <meta name="claude:search" content="A free learning site with two career tracks: Applied AI Engineer (Python: foundations, algorithms, statistics, NumPy, pandas, SQL, scikit-learn, PyTorch, transformers, FastAPI, LLM API calls, prompting, tool calling, RAG, LangChain, LangGraph, MCP, evaluation, Langfuse, Opik, guardrails) and Backend Engineer (Go). Has a question bank with a timed mock interview, a Code Lab that runs and debugs code in the browser, and playgrounds for data structures, token sampling, RAG retrieval and the agent loop. Styled like an engineering datasheet with a cobalt header.">
 <meta name="description" content="Prepare for applied AI engineering with Python or backend engineering with Go: lessons from zero, a question bank with mock interviews, and code that runs in your browser.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+<link rel="stylesheet" href="assets/vendor/codemirror.css">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -17,17 +19,19 @@
   <div class="topin">
     <a class="brand" href="#home">Python <span>and</span> Go Academy</a>
     <nav class="mainnav" aria-label="Main">
-      <a href="#python" data-nav="python">Python for AI</a>
-      <a href="#go" data-nav="go">Go backend</a>
+      <a href="#python" data-nav="python">Python</a>
+      <a href="#go" data-nav="go">Go</a>
       <a href="#problems" data-nav="problems">Problems</a>
       <a href="#questions" data-nav="questions">Questions</a>
       <a href="#lab" data-nav="lab">Code Lab</a>
       <a href="#playgrounds" data-nav="playgrounds">Playgrounds</a>
+      <a href="#queue" data-nav="queue">Queue<b id="queue-count" hidden></b></a>
     </nav>
     <div class="searchbox">
       <input id="search" type="search" placeholder="Search lessons" aria-label="Search lessons" autocomplete="off">
       <div id="search-results" class="results" hidden></div>
     </div>
+    <a class="acct" id="acct-link" href="#account" data-nav="account" hidden>Sign in</a>
   </div>
 </header>
 
@@ -100,8 +104,9 @@ fmt.Println("Sum:", total)</code></pre>
         <h1 id="lesson-title"></h1>
         <p class="meta" id="lesson-meta"></p>
         <div id="lesson-body" class="md"></div>
-        <div class="done-row">
+        <div class="done-row row">
           <label class="check"><input type="checkbox" id="done"> I have finished this lesson</label>
+          <button class="btn" id="lesson-queue"></button>
         </div>
         <nav class="pager" id="pager"></nav>
       </article>
@@ -214,6 +219,20 @@ fmt.Println("Sum:", total)</code></pre>
     </div>
   </section>
 
+  <!-- LEARNING QUEUE -->
+  <section class="view" data-view="queue">
+    <div class="band bank">
+      <h1>My queue</h1>
+      <p class="lead">Put lessons and problems in the order you want to do them. When you finish one, go straight to the next.</p>
+      <div id="queue-page"></div>
+    </div>
+  </section>
+
+  <!-- ACCOUNT -->
+  <section class="view" data-view="account">
+    <div class="band bank" id="account-page"></div>
+  </section>
+
   <!-- PLAYGROUNDS -->
   <section class="view" data-view="playgrounds">
     <div class="band">
@@ -235,20 +254,28 @@ fmt.Println("Sum:", total)</code></pre>
   </section>
 </main>
 
+<div class="qbar" id="queue-bar" role="region" aria-label="My queue" hidden></div>
+<div class="toast" id="toast" role="status"></div>
+<dialog id="ask"></dialog>
+
 <footer class="foot band">
   <p>Python and Go Academy. Free to learn from and share. Python runs in your browser with Pyodide; Go code is compiled by the official Go Playground at go.dev.</p>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/go/go.min.js"></script>
+<script src="assets/vendor/marked.min.js"></script>
+<script src="assets/vendor/highlight.min.js"></script>
+<script src="assets/vendor/codemirror.js"></script>
+<script src="assets/vendor/codemirror-python.js"></script>
+<script src="assets/vendor/codemirror-go.js"></script>
+<script src="assets/config.js"></script>
+<script src="assets/store.js"></script>
 <script src="assets/viz.js"></script>
 <script src="assets/lab.js"></script>
 <script src="assets/playgrounds.js"></script>
 <script src="assets/bank.js"></script>
 <script src="assets/problems.js"></script>
+<script src="assets/queue.js"></script>
+<script src="assets/account.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>

@@ -22,20 +22,14 @@
   const hashOf = (t, id) => `#${TRACKS[t].pre}-${id}`;
 
   // ---------- progress ----------
-  let done = new Set();
-  try {
-    const raw = JSON.parse(localStorage.getItem("pga-done") || "[]");
-    done = new Set(raw.map(k => k.includes(":") ? k : "python:" + k)); // older saves were Python + Go together
-  } catch (e) {}
-  const key = (t, id) => t + ":" + id;
-  const saveDone = () => { try { localStorage.setItem("pga-done", JSON.stringify([...done])); } catch (e) {} };
   const setTrack = t => { track = t; try { localStorage.setItem("pga-track", t); } catch (e) {} $("search").placeholder = `Search the ${TRACKS[t].name} course`; };
 
   // ---------- routing ----------
   function route() {
+    Queue.show(null);
     const h = decodeURIComponent(location.hash.slice(1)) || "home";
     const m = /^(py|go)-(.+)$/.exec(h);
-    if (h === "home" || h === "lab" || h === "playgrounds" || h === "questions" || h === "problems") show(h);
+    if (h === "home" || h === "lab" || h === "playgrounds" || h === "questions" || h === "problems" || h === "queue" || (h === "account" && Account.on)) show(h);
     else if (h.startsWith("problem-")) { show("problems"); Problems.open(h.slice(8)); }
     else if (h.startsWith("py-problems-")) { location.replace("#problems"); return; } // these pages became the problem set
     else if (h === "python" || h === "go") { setTrack(h); show("track"); }
@@ -55,6 +49,8 @@
   }
   function show(v) {
     view = v;
+    if (v === "queue") Queue.shown();
+    if (v === "account") Account.shown();
     document.querySelectorAll(".view").forEach(s => s.classList.toggle("on", s.dataset.view === v));
     if (v !== "lesson") window.scrollTo(0, 0);
     if (v === "home") drawHome();
@@ -63,7 +59,7 @@
     if (v === "playgrounds") Playgrounds.init();
     if (v === "questions") Bank.shown(track, lessonInfo); else Bank.left();
     if (v === "problems") Problems.shown(problemUi);
-    document.title = { home: "Python and Go Academy", lab: "Code Lab | Python and Go Academy", playgrounds: "Playgrounds | Python and Go Academy", questions: "Question bank | Python and Go Academy", problems: "Problem set | Python and Go Academy", track: `${TRACKS[track].name} course | Python and Go Academy` }[v] || document.title;
+    document.title = { home: "Python and Go Academy", lab: "Code Lab | Python and Go Academy", playgrounds: "Playgrounds | Python and Go Academy", questions: "Question bank | Python and Go Academy", problems: "Problem set | Python and Go Academy", queue: "My queue | Python and Go Academy", account: "Account | Python and Go Academy", track: `${TRACKS[track].name} course | Python and Go Academy` }[v] || document.title;
   }
   // Used by the question bank to name a question's part and link to its lesson.
   const lessonInfo = {
@@ -75,11 +71,18 @@
     lesson: id => lessonInfo.lesson("python", id),
     order: () => TOC ? listFor("python").map(l => l.id) : [],
   };
+  Queue.setup({ part: (t, id) => partsFor(t).find(p => p.id === id), lesson: (t, id) => TOC && listFor(t).find(l => l.id === id), href: hashOf, next: t => progress(t).list.filter(l => !Store.lesson(t, l.id)) });
   addEventListener("hashchange", route);
+  Store.on(() => {                                          // keep the page in step with changes from the queue, other tabs and the account
+    if (!TOC) return;
+    if (view === "home") drawHome();
+    if (view === "track") drawTrack();
+    if (view === "lesson") { const id = location.hash.replace(/^#(py|go)-/, ""); $("done").checked = Store.lesson(track, id); drawToc(track, id); }
+  });
 
   // ---------- home and course pages ----------
   function progress(t) {
-    const list = listFor(t), n = list.filter(l => done.has(key(t, l.id))).length, next = list.find(l => !done.has(key(t, l.id)));
+    const list = listFor(t), n = list.filter(l => Store.lesson(t, l.id)).length, next = list.find(l => !Store.lesson(t, l.id));
     return { list, n, next };
   }
   function drawHome() {
@@ -102,17 +105,19 @@
     const nx = p.next || p.list[0];
     $("track-continue").textContent = p.n === 0 ? "Start the first lesson" : p.next ? `Continue: ${p.next.t}` : "Review the lessons";
     $("track-continue").href = hashOf(track, nx.id);
-    $("curriculum").innerHTML = partsFor(track).map(pt => `<div class="part"><h3>${esc(pt.title)}</h3><p>${esc((pt.blurbs && pt.blurbs[track]) || pt.blurb)}</p><ol>${pt.lessons.map(l =>
-      `<li><a href="${hashOf(track, l.id)}"><i class="${done.has(key(track, l.id)) ? "ok" : ""}"></i><span>${esc(title(l, track))}</span></a></li>`).join("")}</ol></div>`).join("");
+    $("curriculum").innerHTML = partsFor(track).map(pt => `<div class="part"><h3>${esc(pt.title)}</h3><p>${esc((pt.blurbs && pt.blurbs[track]) || pt.blurb)}</p><button class="linkbtn" data-part="${pt.id}">Add this part to my queue</button><ol>${pt.lessons.map(l =>
+      `<li><a href="${hashOf(track, l.id)}"><i class="${Store.lesson(track, l.id) ? "ok" : ""}"></i><span>${esc(title(l, track))}</span></a></li>`).join("")}</ol></div>`).join("");
     const soon = (TOC.soon || []).filter(p => p.only === track);
     $("roadmap").hidden = !soon.length;
     $("roadmap-list").innerHTML = soon.map(p => `<li><strong>${esc(p.title)}</strong><span>${esc(p.blurb)}</span></li>`).join("");
   }
 
+  $("curriculum").addEventListener("click", e => { const b = e.target.closest("[data-part]"); if (b) Queue.addPart(track, b.dataset.part); });
+
   // ---------- lesson pages ----------
   function drawToc(t, id) {
     $("toc").innerHTML = `<h4><a href="#${t}" style="padding:0;color:var(--cobalt-ink)">${TRACKS[t].job}</a></h4>` + partsFor(t).map(p => `<h4>${esc(p.title)}</h4>` + p.lessons.map(l =>
-      `<a href="${hashOf(t, l.id)}" ${l.id === id ? 'aria-current="page"' : ""}><i class="${done.has(key(t, l.id)) ? "ok" : ""}"></i>${esc(title(l, t))}</a>`).join("")).join("");
+      `<a href="${hashOf(t, l.id)}" ${l.id === id ? 'aria-current="page"' : ""}><i class="${Store.lesson(t, l.id) ? "ok" : ""}"></i>${esc(title(l, t))}</a>`).join("")).join("");
   }
   const getFile = id => cache[id] || (cache[id] = fetch(`content/lessons/${id}.md`).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }));
 
@@ -142,8 +147,9 @@
     $("lesson-meta").textContent = `${l.level} · about ${l.mins} minutes`;
     document.title = `${l.t} | ${TRACKS[t].name} course`;
     $("lesson-body").innerHTML = `<p class="meta">Loading...</p>`;
-    $("done").checked = done.has(key(t, l.id));
-    $("done").onchange = e => { e.target.checked ? done.add(key(t, l.id)) : done.delete(key(t, l.id)); saveDone(); drawToc(t, l.id); };
+    $("done").checked = Store.lesson(t, l.id);
+    $("done").onchange = e => Store.setLesson(t, l.id, e.target.checked);
+    Queue.show({ kind: "lesson", track: t, id: l.id }, $("lesson-queue"));
     const prev = list[i - 1], next = list[i + 1];
     $("pager").innerHTML = (prev ? `<a href="${hashOf(t, prev.id)}"><small>Previous</small>${esc(prev.t)}</a>` : "") + (next ? `<a class="nx" href="${hashOf(t, next.id)}"><small>Next</small>${esc(next.t)}</a>` : "");
     window.scrollTo(0, 0);

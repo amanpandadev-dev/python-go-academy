@@ -5,6 +5,8 @@ A free, static learning site with **two career tracks**, both starting from zero
 - **Applied AI Engineer (Python), 96 lessons**: foundations, data structures, OOP, algorithms, 16 interview patterns (DSA by pattern), advanced Python, statistics, linear algebra, NumPy, pandas, SQL, machine learning with scikit-learn, deep learning with PyTorch, FastAPI and async, LLM engineering, search and RAG, LangChain and LangGraph, evaluation and safety, interview prep.
 - **Backend Engineer (Go), 54 lessons**: foundations, data structures, structs and interfaces, algorithms, concurrency and testing, interview prep. The backend parts (APIs, databases, distributed systems) are planned and listed on the track page.
 - **Problem set**: 100 coding problems in Python, grouped by pattern, with hints, tests and full solutions. Students solve them in the Code Lab, and a problem is marked as solved when all its tests pass.
+- **My queue**: students line up lessons and problems in their own order, and a bar at the bottom of the page leads to the next one. Works with or without an account.
+- **Accounts (optional)**: sign in with Google to keep progress on every device. Off until you connect a database (see below).
 - **Question bank**: every interview question from the lessons, with full answers. Filter by topic and level, mark questions, rate yourself, and run a timed mock interview.
 - **Code Lab**: run Python and Go in the browser. Python can be debugged step by step (breakpoints, variables, objects, call stack).
 - **Playgrounds**: animated stack, queue, linked list, hash table, binary search tree, heap, graph BFS/DFS, sorting and binary search with matching Python and Go code, plus token sampling, RAG retrieval and the agent loop. The AI playgrounds use a scripted model, so the site never needs an API key.
@@ -30,11 +32,66 @@ python3 -m http.server 8000
 # then open http://localhost:8000
 ```
 
+## Accounts and saved progress (optional)
+
+Without any setup, progress and the queue are kept in each student's browser. To let students sign in with Google and keep progress on every device, connect a free [Supabase](https://supabase.com) project (a hosted PostgreSQL database with a login service). It takes about 20 minutes, once.
+
+**1. Create the database**
+
+1. Create a project at supabase.com and choose a region near your students.
+2. Open **SQL Editor**, paste all of `supabase/migrations/20261222000000_accounts.sql`, and press **Run**. It creates three tables with their security rules.
+
+**2. Create the Google sign-in**
+
+1. In Supabase, open **Authentication → Sign In / Providers → Google** and copy the **Callback URL**.
+2. In [Google Cloud Console](https://console.cloud.google.com), create a project and fill in the consent screen (name, your email; the default email and profile access is enough). Publish the app, otherwise only the test users you list can sign in.
+3. Create an **OAuth client ID** of type **Web application**. Under **Authorized redirect URIs**, paste the callback URL.
+4. Put the client ID and the client secret in the Google page in Supabase and switch Google on. **The secret goes only there, never in this repository.**
+
+**3. Close the other doors in Supabase**
+
+1. **Authentication → URL Configuration**: set **Site URL** to your site, for example `https://amanpandadev-dev.github.io/python-go-academy/`, and add exactly the same address (with the final `/`) under **Redirect URLs**. Do not use wildcards.
+2. **Authentication → Sign In / Providers**: switch **Email** off, so that Google is the only way in.
+
+**4. Switch accounts on in the site**
+
+Copy the project URL and the **publishable** key from the project's API settings, then run:
+
+```bash
+python3 tools/configure.py https://abcdefgh.supabase.co sb_publishable_your_key
+git add assets/config.js index.html && git commit -m "Switch accounts on" && git push
+```
+
+Both values are public by design; the database rules protect the data. The script refuses secret keys. `python3 tools/configure.py --off` switches accounts off again.
+
+Free Supabase projects are paused after about a week with little activity. The site keeps working from the browser's copy meanwhile, and you resume the project in the Supabase dashboard.
+
+### How accounts are protected
+
+| Risk | Protection |
+| --- | --- |
+| Reading or changing someone else's data | Row-level security in PostgreSQL: each request sees only the rows of the signed-in student, even when the API is called directly |
+| Bad or oversized data | Checks on every column, 2,000 progress rows, 5,000 question rows and 200 queue items per student |
+| Cross-site request forgery (CSRF) | The login is sent in an `Authorization` header by the page's own code. There is no cookie that another website could make the browser send |
+| Sign-in links made by an attacker (login CSRF) | PKCE: a sign-in code works only in the browser that started that sign-in |
+| Being sent to another website after sign-in | The login server returns only to the address in **Redirect URLs** |
+| Script injection (XSS) | Content Security Policy: only scripts from this site run, inline scripts and `eval` are blocked, and the page can connect only to itself, the Go Playground and your Supabase project. Names are written as text |
+| Python code that someone tells a student to paste | Python runs in a Web Worker, which cannot reach the page or its storage |
+| Clickjacking | No account buttons when the site is shown inside another page |
+| Shared computers | Signing out removes the account's progress from the browser, with an option to delete written code. Google always asks which account to use |
+
+Limits to know about:
+
+- After "Sign out on all devices" or a stolen login, an access token that was already issued keeps working for up to one hour. That is how Supabase tokens work; the time can be shortened in the Auth settings.
+- All sites under one `github.io` address share the browser's storage. Another page that **you** publish under the same `<user>.github.io` could read the login, so do not host code you do not trust there, or give this site its own domain.
+
+`supabase/tests/attack_test.py` tries to break the database rules through the API. Run it only against a local Supabase.
+
 ## How code runs
 
 | Language | Where it runs | Notes |
 | --- | --- | --- |
-| Python | In the browser, with [Pyodide](https://pyodide.org) (CPython compiled to WebAssembly) | The first run downloads about 10 MB, then it is cached. NumPy, pandas, scikit-learn and Pydantic are downloaded when a program imports them. Programs that call `asyncio.run(...)` run too, without step-by-step debugging. `input()` returns an empty string. Programs stop after 3 million lines (an endless-loop guard). |
+| Python | In the browser, with [Pyodide](https://pyodide.org) (CPython compiled to WebAssembly), in a Web Worker | The first run downloads about 10 MB, then it is cached. NumPy, pandas, scikit-learn and Pydantic are downloaded when a program imports them. Programs that call `asyncio.run(...)` run too, without step-by-step debugging. `input()` returns an empty string. Programs stop after 3 million lines (an endless-loop guard). |
 | Go | The official [Go Playground](https://go.dev/play/) compiles and runs the code | Needs an internet connection. The Playground allows requests from other websites, so this works from GitHub Pages. Programs get the Playground's limits (no network, short run time). |
 
 **Step-by-step debugging.** Python code is traced line by line with `sys.settrace` (see `assets/tracer.py`). Browsers cannot pause compiled Go, so Go step-through uses hand-written traces for the examples marked *(step-through)* in the Code Lab.
@@ -57,7 +114,15 @@ Versions used in December 2026: anthropic 2.24, openai 3.73, langchain 1.7, lang
 ```text
 index.html                 the single page; views are switched with #links
 assets/style.css           all styles (light and dark themes)
-assets/app.js              routing, the two courses, lessons, search, progress, quizzes
+assets/app.js              routing, the two courses, lessons, search, quizzes
+assets/store.js            what the site remembers: progress, ratings, queue
+assets/queue.js            the learning queue
+assets/account.js          sign-in, sign-out, saving to the database, account page
+assets/config.js           Supabase address and public key (empty = accounts off)
+assets/pyrun.js            runs Python in a Web Worker
+assets/vendor/             marked, highlight.js, CodeMirror, supabase-js, served from this site
+supabase/                  database tables, security rules, and their attack test
+tools/configure.py         switches accounts on or off
 assets/lab.js              Code Lab: editor, Python debugger, Go runner
 assets/viz.js              draws frames, objects and arrows for the debugger
 assets/playgrounds.js      the data-structure playgrounds
@@ -109,4 +174,4 @@ Python examples only need their code. Go examples can include a hand-written tra
 
 ## Credits
 
-Python in the browser by Pyodide. Go compilation by the official Go Playground. Editor by CodeMirror 5, Markdown by marked, highlighting by highlight.js, all loaded from cdnjs and jsDelivr.
+Python in the browser by Pyodide (loaded from jsDelivr). Go compilation by the official Go Playground. Editor by CodeMirror 5, Markdown by marked, highlighting by highlight.js, accounts by supabase-js; copies of these four are in `assets/vendor`.

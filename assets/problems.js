@@ -7,7 +7,7 @@ window.Problems = (() => {
   let all = null, loading = null, ui = null, wired = false;
   const store = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
   const put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
-  const solved = new Set(store("pga-solved", [])), drafts = store("pga-probcode", {});
+  const drafts = store("pga-probcode", {});
 
   function load() {
     return loading || (loading = fetch("content/problems.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
@@ -16,19 +16,19 @@ window.Problems = (() => {
   const start = p => p.setup + p.starter + p.tests;
   const chip = p => `<span class="lv ${LEVELS[p.level][1]}">${LEVELS[p.level][0]}</span>`;
   const patternName = id => { if (id === "basics") return "Warm-up"; const l = ui.lesson(id); return l ? l.title : id; };
-  const row = p => `<a class="prow" href="#problem-${p.id}"><i class="${solved.has(p.id) ? "ok" : ""}"></i><span>${esc(p.title)}${solved.has(p.id) ? `<em class="sr"> (solved)</em>` : ""}</span>${chip(p)}</a>`;
+  const row = p => `<a class="prow" href="#problem-${p.id}"><i class="${Store.problem(p.id) ? "ok" : ""}"></i><span>${esc(p.title)}${Store.problem(p.id) ? `<em class="sr"> (solved)</em>` : ""}</span>${chip(p)}</a>`;
   const inOrder = () => { const o = ["basics", ...ui.order()]; return [...new Set(all.map(p => p.lesson))].sort((a, b) => o.indexOf(a) - o.indexOf(b)); };
 
   // ---------- list ----------
   function filtered() {
     const pat = $("prob-pattern").value, lev = $("prob-level").value, show = $("prob-show").value;
     const words = $("prob-find").value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    return all.filter(p => (!pat || p.lesson === pat) && (!lev || p.level === lev) && (!show || solved.has(p.id) === (show === "done"))
+    return all.filter(p => (!pat || p.lesson === pat) && (!lev || p.level === lev) && (!show || Store.problem(p.id) === (show === "done"))
       && words.every(w => (p.title + " " + p.text).toLowerCase().includes(w)));
   }
   function draw() {
     const list = filtered();
-    $("prob-count").textContent = `${list.length} problem${list.length === 1 ? "" : "s"} · ${solved.size} of ${all.length} solved`;
+    $("prob-count").textContent = `${list.length} problem${list.length === 1 ? "" : "s"} · ${Store.solvedCount()} of ${all.length} solved`;
     $("prob-items").innerHTML = inOrder().map(id => {
       const ps = list.filter(p => p.lesson === id); if (!ps.length) return "";
       const l = ui.lesson(id === "basics" ? "pattern-map" : id);
@@ -44,7 +44,7 @@ window.Problems = (() => {
       wired = true;
       for (const id of ["prob-pattern", "prob-level", "prob-show"]) $(id).onchange = () => all && draw();
       $("prob-find").oninput = () => all && draw();
-      $("prob-random").onclick = () => { const l = filtered(), t = l.filter(p => !solved.has(p.id)), s = t.length ? t : l; if (s.length) location.hash = "problem-" + s[Math.floor(Math.random() * s.length)].id; };
+      $("prob-random").onclick = () => { const l = filtered(), t = l.filter(p => !Store.problem(p.id)), s = t.length ? t : l; if (s.length) location.hash = "problem-" + s[Math.floor(Math.random() * s.length)].id; };
     }
     try { await load(); } catch (e) { return fail($("prob-items")); }
     if ($("prob-pattern").options.length < 2) $("prob-pattern").innerHTML = `<option value="">All patterns</option>` + inOrder().map(id => `<option value="${id}">${esc(patternName(id))}</option>`).join("");
@@ -64,7 +64,7 @@ window.Problems = (() => {
     box.innerHTML = `<p class="crumb"><a href="#problems">Problem set</a> · ${esc(patternName(p.lesson))}</p><h1>${esc(p.title)}</h1><p class="meta">${chip(p)}</p>
       <div class="md">${marked.parse(p.text)}<h3>Examples</h3>${marked.parse("```python\n" + p.examples.join("\n\n") + "\n```")}</div>
       <div class="row"><button class="btn go" id="prob-go"></button><button class="btn" id="prob-reset">Start over</button></div>
-      <label class="check"><input type="checkbox" id="prob-done"> Solved</label>
+      <div class="row done-row"><label class="check"><input type="checkbox" id="prob-done"> Solved</label><button class="btn" id="prob-queue"></button></div>
       <details class="bq"><summary>Hint</summary><div class="md">${marked.parse(p.hint)}</div></details>
       <details class="bq"><summary>Solution</summary><div class="md">${marked.parse(p.idea)}<p><b>Time</b> ${esc(p.time)}. <b>Memory</b> ${esc(p.space)}.</p>${marked.parse("```python\n" + p.solution + "\n```")}</div>
         <p><button class="btn" id="prob-run">Run this solution in the Code Lab</button></p></details>
@@ -78,11 +78,12 @@ window.Problems = (() => {
     $("prob-go").onclick = () => { Lab.open("python", drafts[id] || start(p), id); location.hash = "lab"; };
     $("prob-reset").onclick = () => { delete drafts[id]; put("pga-probcode", drafts); labels(); };
     $("prob-run").onclick = () => { Lab.open("python", p.setup + p.solution + "\n" + p.tests); location.hash = "lab"; };
-    $("prob-done").checked = solved.has(id);
+    $("prob-done").checked = Store.problem(id);
     $("prob-done").onchange = e => mark(id, e.target.checked);
+    Queue.show({ kind: "problem", track: "python", id }, $("prob-queue"));
     scrollTo(0, 0);
   }
-  function mark(id, on) { on ? solved.add(id) : solved.delete(id); put("pga-solved", [...solved]); }
+  const mark = (id, on) => Store.setProblem(id, on);
 
   // ---------- called by the Code Lab ----------
   function keep(id, code) { drafts[id] = code; put("pga-probcode", drafts); }
@@ -100,5 +101,9 @@ window.Problems = (() => {
     try { await load(); } catch (e) { return fail(box); }
     box.innerHTML = all.filter(p => p.lesson === lesson).map(row).join("");
   }
-  return { shown, open, embed, keep, result };
+  Store.on(from => {                         // changed in another tab, by the queue or by the account
+    if (from !== "here" && all && ui && wired) draw();
+    const m = /^#problem-(.+)$/.exec(location.hash), box = $("prob-done"); if (m && box) box.checked = Store.problem(m[1]);
+  });
+  return { shown, open, embed, keep, result, load };
 })();

@@ -2,7 +2,6 @@
 window.Lab = (() => {
   const $ = id => document.getElementById(id);
   const esc = Viz.esc;
-  const PYODIDE = "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/";
   const GO_COMPILE = "https://play.golang.org/compile";
   const GO_FMT = "https://play.golang.org/fmt";
 
@@ -103,39 +102,35 @@ window.Lab = (() => {
 
   // ---------- Python ----------
   let problem = null;                       // id of the problem being solved, if any
-  let py = null, traceFn = null, pyodide = null;
-  function loadPy() {
-    if (py) return py;
-    py = new Promise((res, rej) => {
-      const s = document.createElement("script");
-      s.src = PYODIDE + "pyodide.js";
-      s.onload = async () => {
-        try {
-          const p = await loadPyodide({ indexURL: PYODIDE });
-          const src = await (await fetch("assets/tracer.py")).text();
-          p.runPython(src);
-          traceFn = p.globals.get("trace_code"); pyodide = p;
-          res();
-        } catch (e) { rej(e); }
-      };
-      s.onerror = () => rej(new Error("could not download Python"));
-      document.head.appendChild(s);
-    });
-    py.catch(() => { py = null; });
-    return py;
+  let worker = null, tracer = null, calls = 0;
+  const waiting = new Map();
+  function startWorker() {
+    worker = new Worker("assets/pyrun.js");
+    worker.onmessage = ({ data: d }) => {
+      const w = waiting.get(d.id); if (!w) return;
+      if (d.status) return status(d.status);
+      waiting.delete(d.id); d.error ? w.rej(new Error(d.error)) : w.res(d.result);
+    };
+    worker.onerror = e => { e.preventDefault(); worker = null; waiting.forEach(w => w.rej(new Error("WORKER"))); waiting.clear(); };
+  }
+  // Some previews block workers. Only when this site has no accounts (so no sign-in to protect) Python may run in the page.
+  async function inPage(job) {
+    if (window.PGA_CONFIG && PGA_CONFIG.url) throw new Error("could not download Python");
+    const add = src => new Promise((res, rej) => { const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = () => rej(new Error("could not download Python")); document.head.append(s); });
+    if (!window.PyRun) await add("assets/pyrun.js");
+    if (!window.loadPyodide) await add(PyRun.BASE + "pyodide.js");
+    return PyRun.run(job, status);
   }
   async function pyTrace(code, record) {
-    if (!traceFn) { status("Downloading Python into your browser (about 10 MB, first time only)..."); await loadPy(); }
-    if (/^\s*(import|from)\s/m.test(code)) {
-      status("Loading the libraries this code imports (the first time takes a moment)...");
-      try { await pyodide.loadPackagesFromImports(code); } catch (e) {} // a missing library then shows as a normal ImportError
+    if (!tracer) tracer = await (await fetch("assets/tracer.py")).text();
+    const job = { id: ++calls, code, record, tracer };
+    try {
+      if (!worker) startWorker();
+      return JSON.parse(await new Promise((res, rej) => { waiting.set(job.id, { res, rej }); worker.postMessage(job); }));
+    } catch (e) {
+      if (e.message !== "WORKER" && e.name !== "SecurityError") throw e;
+      return JSON.parse(await inPage(job));
     }
-    status("Running...");
-    if (/^\S.*\basyncio\.run\(|^asyncio\.run\(/m.test(code)) {
-      if (record) throw new Error("ASYNC");
-      return JSON.parse(await pyodide.globals.get("run_async")(code));
-    }
-    return JSON.parse(traceFn(code, record, record ? 1500 : 3000000));
   }
   const errLine = msg => { const m = /line (\d+)/.exec(msg || ""); return m ? +m[1] : 0; };
 

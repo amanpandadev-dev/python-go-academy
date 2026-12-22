@@ -63,10 +63,10 @@ Like a list comprehension with round brackets, but lazy: values are produced on 
 ```python
 import sys
 
-squares_list = [n * n for n in range(1_000_000)]
-squares_gen = (n * n for n in range(1_000_000))
+squares_list = [n * n for n in range(300_000)]
+squares_gen = (n * n for n in range(300_000))
 print(sys.getsizeof(squares_list), sys.getsizeof(squares_gen))   # megabytes vs about 200 bytes
-print(sum(n * n for n in range(1_000_000)))                       # no list built
+print(sum(n * n for n in range(300_000)))                       # no list built
 ```
 
 ## Pipelines

@@ -7,20 +7,17 @@ window.Bank = (() => {
   const RATE = { good: "Got it", part: "Partly", miss: "Missed" };
   const PAGE = 20;
   let all = null, info = null, track = "python", limit = PAGE, mock = null, tick = null, wired = false;
-  let saved = { marks: [], rate: {} };
-  try { saved = { ...saved, ...JSON.parse(localStorage.getItem("pga-bank") || "{}") }; } catch (e) {}
-  const save = () => { try { localStorage.setItem("pga-bank", JSON.stringify(saved)); } catch (e) {} };
 
   function filtered() {
     const part = $("bank-part").value, level = $("bank-level").value, show = $("bank-show").value;
     const words = $("bank-find").value.trim().toLowerCase().split(/\s+/).filter(Boolean);
     return all.filter(q => q.track === track && (!part || q.part === part) && (!level || q.level === level)
-      && (show !== "mark" || saved.marks.includes(q.id)) && (show !== "weak" || ["miss", "part"].includes(saved.rate[q.id]))
+      && (show !== "mark" || Store.marked(q.id)) && (show !== "weak" || ["miss", "part"].includes(Store.rating(q.id)))
       && words.every(w => (q.q + " " + q.a).toLowerCase().includes(w)));
   }
   const source = q => { const l = info.lesson(q.track, q.lesson); return l ? `<a href="${l.href}">Lesson: ${esc(l.title)}</a>` : ""; };
-  const rater = q => `<span class="rate" role="group" aria-label="How did you do?">${Object.entries(RATE).map(([k, t]) => `<button data-rate="${k}" data-id="${q.id}" aria-pressed="${saved.rate[q.id] === k}">${t}</button>`).join("")}</span>`;
-  const marker = q => { const on = saved.marks.includes(q.id); return `<button data-mark="${q.id}" aria-pressed="${on}">${on ? "Marked" : "Mark"}</button>`; };
+  const rater = q => `<span class="rate" role="group" aria-label="How did you do?">${Object.entries(RATE).map(([k, t]) => `<button data-rate="${k}" data-id="${q.id}" aria-pressed="${Store.rating(q.id) === k}">${t}</button>`).join("")}</span>`;
+  const marker = q => { const on = Store.marked(q.id); return `<button data-mark="${q.id}" aria-pressed="${on}">${on ? "Marked" : "Mark"}</button>`; };
 
   function draw() {
     const list = filtered();
@@ -42,14 +39,13 @@ window.Bank = (() => {
     const b = e.target.closest("button"); if (!b) return;
     if (b.dataset.rate) {
       const id = b.dataset.id;
-      if (saved.rate[id] === b.dataset.rate) delete saved.rate[id]; else saved.rate[id] = b.dataset.rate;
-      b.parentElement.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", saved.rate[id] === x.dataset.rate));
-      save();
+      Store.setRating(id, Store.rating(id) === b.dataset.rate ? null : b.dataset.rate);
+      b.parentElement.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", Store.rating(id) === x.dataset.rate));
     }
     if (b.dataset.mark) {
-      const id = b.dataset.mark, on = !saved.marks.includes(id);
-      saved.marks = on ? [...saved.marks, id] : saved.marks.filter(x => x !== id);
-      b.textContent = on ? "Marked" : "Mark"; b.setAttribute("aria-pressed", on); save();
+      const id = b.dataset.mark, on = !Store.marked(id);
+      Store.setMark(id, on);
+      b.textContent = on ? "Marked" : "Mark"; b.setAttribute("aria-pressed", on);
     }
   }
 
@@ -84,7 +80,7 @@ window.Bank = (() => {
       $("mock-ans").innerHTML = `<div class="ba md">${marked.parse(q.a)}</div><p class="ratehint">How did you do?</p><div class="row">${Object.entries(RATE).map(([k, t]) => `<button class="btn" data-res="${k}">${t}</button>`).join("")}</div>`;
       $("mock-ans").onclick = e => {
         const r = e.target.closest("[data-res]"); if (!r) return;
-        mock.res[mock.i] = saved.rate[q.id] = r.dataset.res; save();
+        mock.res[mock.i] = r.dataset.res; Store.setRating(q.id, r.dataset.res);
         mock.i++; mock.i < mock.qs.length ? ask() : finish();
       };
     };
@@ -126,5 +122,6 @@ window.Bank = (() => {
       all = await r.json(); setTrack(t);
     } catch (e) { $("bank-items").innerHTML = `<p class="empty">The questions could not load. Check your connection and reload the page.</p>`; wired = true; }
   }
+  Store.on(from => { if (from !== "here" && all && !mock) draw(); }); // changed in another tab or by the account
   return { shown, left, LEVELS };
 })();
