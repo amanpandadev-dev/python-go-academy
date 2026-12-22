@@ -301,6 +301,37 @@ Try it with a real question and watch the token counts grow with every turn. The
 2. Write `trim(history, limit)` that drops the oldest messages until the estimated size (characters ÷ 4) fits, and always starts with a user message.
 3. If each call takes 2 seconds, how long do 1,000 calls take with a semaphore of 5? Of 50? What stops you from choosing 1,000?
 
+<details><summary>Solution to exercise 1</summary>
+
+```python
+class Busy(Exception):
+    """Stands for a 429 or 500."""
+
+class BadRequest(Exception):
+    """Stands for a 400."""
+
+def with_retries(call, attempts=5):
+    for n in range(attempts):
+        try:
+            return call()
+        except Busy:                          # only this one is worth another try
+            if n == attempts - 1:
+                raise
+            print("busy, trying again")
+
+def wrong():
+    print("called")
+    raise BadRequest("max_tokens is missing")
+
+try:
+    with_retries(wrong)
+except BadRequest as e:
+    print("gave up at once:", e)
+```
+
+Nothing special is needed for `BadRequest`. We catch only what we want to retry, and everything else passes through. Catching `Exception` here would be the mistake.
+</details>
+
 <details><summary>Solution to exercise 2</summary>
 
 ```python

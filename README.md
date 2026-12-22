@@ -2,8 +2,9 @@
 
 A free, static learning site with **two career tracks**, both starting from zero:
 
-- **Applied AI Engineer (Python), 72 lessons**: foundations, data structures, OOP, algorithms, advanced Python, LLM engineering, search and RAG, LangChain and LangGraph, evaluation and safety, interview prep.
+- **Applied AI Engineer (Python), 78 lessons**: foundations, data structures, OOP, algorithms, 16 interview patterns (DSA by pattern), advanced Python, LLM engineering, search and RAG, LangChain and LangGraph, evaluation and safety, interview prep.
 - **Backend Engineer (Go), 54 lessons**: foundations, data structures, structs and interfaces, algorithms, concurrency and testing, interview prep. The backend parts (APIs, databases, distributed systems) are planned and listed on the track page.
+- **Problem set**: 100 coding problems in Python, grouped by pattern, with hints, tests and full solutions. Students solve them in the Code Lab, and a problem is marked as solved when all its tests pass.
 - **Question bank**: every interview question from the lessons, with full answers. Filter by topic and level, mark questions, rate yourself, and run a timed mock interview.
 - **Code Lab**: run Python and Go in the browser. Python can be debugged step by step (breakpoints, variables, objects, call stack).
 - **Playgrounds**: animated stack, queue, linked list, hash table, binary search tree, heap, graph BFS/DFS, sorting and binary search with matching Python and Go code, plus token sampling, RAG retrieval and the agent loop. The AI playgrounds use a scripted model, so the site never needs an API key.
@@ -61,9 +62,11 @@ assets/lab.js              Code Lab: editor, Python debugger, Go runner
 assets/viz.js              draws frames, objects and arrows for the debugger
 assets/playgrounds.js      the data-structure playgrounds
 assets/bank.js             question bank and mock interview
+assets/problems.js         the problem set: list, question page, saved code, solved marks
 assets/tracer.py           Python tracer used by the debugger (runs in Pyodide)
 content/toc.json           the list of parts and lessons
 content/lessons/*.md       one Markdown file per topic, with Python and Go sections
+content/problems.json      the 100 problems (built by tools/build_problems.py)
 content/questions.json     all interview questions (built by tools/build_questions.py)
 content/lab-examples.json  Code Lab examples (built by tools/build_lab_examples.py)
 tools/                     scripts that generate content
@@ -85,8 +88,14 @@ tools/                     scripts that generate content
    - `<details><summary>Question</summary> answer </details>` makes a fold-out answer.
    - A ` ```questions ` block holds interview questions: a line `[B] Question?`, `[I] ...` or `[A] ...` (basic, intermediate, advanced), then the answer.
 4. Run `python3 tools/build_questions.py` to update the question bank.
+   - A ` ```problems ` block with a lesson id lists that lesson's problems.
+   - If the Python and Go courses need completely different texts for one lesson, list it twice in `toc.json` with `"only"`, and give one of them a `"file"` name.
 5. Planned parts are listed under `"soon"` in `toc.json`. Remove an entry when its lessons are ready.
 6. Lesson ids become links: `#py-variables` in the Python course and `#go-variables` in the Go course, so use lowercase letters, digits and hyphens.
+
+## Changing or adding a problem
+
+Problems are written in `tools/problems/*.txt`; the format is described at the top of `tools/build_problems.py`. Run `python3 tools/build_problems.py`: it tests every solution, checks that the empty starter fails, and only then writes `content/problems.json`.
 
 ## Changing Code Lab examples
 

@@ -35,7 +35,9 @@
   function route() {
     const h = decodeURIComponent(location.hash.slice(1)) || "home";
     const m = /^(py|go)-(.+)$/.exec(h);
-    if (h === "home" || h === "lab" || h === "playgrounds" || h === "questions") show(h);
+    if (h === "home" || h === "lab" || h === "playgrounds" || h === "questions" || h === "problems") show(h);
+    else if (h.startsWith("problem-")) { show("problems"); Problems.open(h.slice(8)); }
+    else if (h.startsWith("py-problems-")) { location.replace("#problems"); return; } // these pages became the problem set
     else if (h === "python" || h === "go") { setTrack(h); show("track"); }
     else if (m && TOC) {
       const t = m[1] === "py" ? "python" : "go", l = listFor(t).find(x => x.id === m[2]);
@@ -60,12 +62,18 @@
     if (v === "lab") Lab.shown();
     if (v === "playgrounds") Playgrounds.init();
     if (v === "questions") Bank.shown(track, lessonInfo); else Bank.left();
-    document.title = { home: "Python and Go Academy", lab: "Code Lab | Python and Go Academy", playgrounds: "Playgrounds | Python and Go Academy", questions: "Question bank | Python and Go Academy", track: `${TRACKS[track].name} course | Python and Go Academy` }[v] || document.title;
+    if (v === "problems") Problems.shown(problemUi);
+    document.title = { home: "Python and Go Academy", lab: "Code Lab | Python and Go Academy", playgrounds: "Playgrounds | Python and Go Academy", questions: "Question bank | Python and Go Academy", problems: "Problem set | Python and Go Academy", track: `${TRACKS[track].name} course | Python and Go Academy` }[v] || document.title;
   }
   // Used by the question bank to name a question's part and link to its lesson.
   const lessonInfo = {
     parts: t => TOC ? partsFor(t).map(p => ({ id: p.id, title: p.title })) : [],
     lesson: (t, id) => { const l = TOC && listFor(t).find(x => x.id === id); return l ? { title: l.t, href: hashOf(t, id) } : null; },
+  };
+  const problemUi = {
+    enhance: root => enhance(root),
+    lesson: id => lessonInfo.lesson("python", id),
+    order: () => TOC ? listFor("python").map(l => l.id) : [],
   };
   addEventListener("hashchange", route);
 
@@ -140,7 +148,7 @@
     $("pager").innerHTML = (prev ? `<a href="${hashOf(t, prev.id)}"><small>Previous</small>${esc(prev.t)}</a>` : "") + (next ? `<a class="nx" href="${hashOf(t, next.id)}"><small>Next</small>${esc(next.t)}</a>` : "");
     window.scrollTo(0, 0);
     try {
-      const md = forTrack(await getFile(l.id), t);
+      const md = forTrack(await getFile(l.file || l.id), t);
       if (location.hash !== hashOf(t, l.id)) return;
       $("lesson-body").innerHTML = marked.parse(md);
       enhance($("lesson-body"));
@@ -161,6 +169,7 @@
     root.querySelectorAll("pre > code").forEach(code => {
       const pre = code.parentElement, m = /language-([\w-]+)/.exec(code.className || ""), lang = m ? m[1] : "";
       if (lang === "quiz") return quiz(pre, code.textContent);
+      if (lang === "problems") return Problems.embed(pre, code.textContent.trim(), problemUi);
       if (lang === "questions") return questions(pre, code.textContent);
       const env = /^# env: (\w+)\n/.exec(code.textContent);           // where this example runs and how it was checked
       if (env) code.textContent = code.textContent.slice(env[0].length);
@@ -231,7 +240,7 @@
     if (indexes[t]) return indexes[t];
     return indexes[t] = Promise.all(listFor(t).map(async l => {
       let text = "";
-      try { text = forTrack(await getFile(l.id), t); } catch (e) {}
+      try { text = forTrack(await getFile(l.file || l.id), t); } catch (e) {}
       text = text.replace(/```[\s\S]*?```/g, " ").replace(/<[^>]+>/g, " ").replace(/[#*`>|_-]/g, " ");
       return { ...l, text, low: (l.t + " " + text).toLowerCase() };
     }));

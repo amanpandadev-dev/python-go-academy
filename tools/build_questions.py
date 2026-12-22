@@ -34,7 +34,7 @@ def from_details(md, level):
 out = []
 for part in json.loads((ROOT / "toc.json").read_text())["parts"]:
     for lesson in part["lessons"]:
-        md = (ROOT / "lessons" / f"{lesson['id']}.md").read_text()
+        md = (ROOT / "lessons" / f"{lesson.get('file', lesson['id'])}.md").read_text()
         found = {t: [*from_block(for_track(md, t)), *from_details(for_track(md, t), LEVEL.get(lesson["level"], "I"))]
                  for t in ("python", "go") if lesson.get("only", t) == t}
         for track, items in found.items():

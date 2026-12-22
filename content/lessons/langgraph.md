@@ -312,6 +312,43 @@ Notice also what the graph does for the team. When the business asks "what happe
 2. Explain what goes wrong if `labels` has no reducer in the map-reduce example.
 3. Extend the browser version of `run` so that lists are added instead of replaced.
 
+<details><summary>Solution to exercise 1</summary>
+
+```python
+# env: local
+from typing import Literal, TypedDict
+from langgraph.graph import StateGraph, START, END
+
+class State(TypedDict):
+    question: str
+    kind: str
+    answer: str
+
+def classify(s: State):
+    q = s["question"].lower()
+    kind = "urgent" if "now" in q.split() else "billing" if "refund" in q else "general"
+    return {"kind": kind}
+
+def route(s: State) -> Literal["billing", "general", "urgent"]:
+    return s["kind"]
+
+g = StateGraph(State)
+g.add_node("classify", classify)
+g.add_node("billing", lambda s: {"answer": "Refunds take five days."})
+g.add_node("general", lambda s: {"answer": "Please see the help page."})
+g.add_node("urgent", lambda s: {"answer": "Connecting you to a person."})
+g.add_edge(START, "classify")
+g.add_conditional_edges("classify", route)
+for node in ("billing", "general", "urgent"):
+    g.add_edge(node, END)
+app = g.compile()
+for q in ("I need a refund now", "Do you know the way?"):
+    print(q, "->", app.invoke({"question": q})["kind"])
+```
+
+`"now" in q.split()` compares whole words. A plain `"now" in q` would also match "know". Urgent is checked first, because a question can be both urgent and about billing.
+</details>
+
 <details><summary>Solution to exercise 2</summary>
 
 Three parallel tasks write to `labels` in the same round. Without a reducer, LangGraph cannot know which value should win, so it raises `InvalidUpdateError`. That is better than silently keeping one of the three.

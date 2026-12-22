@@ -258,43 +258,181 @@
           "id": "two-pointers",
           "title": "Two pointers and sliding window",
           "level": "Intermediate",
-          "mins": 25
+          "mins": 25,
+          "only": "go"
         },
         {
           "id": "prefix-sums",
           "title": "Prefix sums",
           "level": "Intermediate",
-          "mins": 15
+          "mins": 15,
+          "only": "go"
         },
         {
           "id": "graph-algorithms",
           "title": "Shortest paths and union-find",
           "level": "Advanced",
-          "mins": 30
+          "mins": 30,
+          "only": "go"
         },
         {
           "id": "greedy",
           "title": "Greedy algorithms",
           "level": "Advanced",
-          "mins": 20
+          "mins": 20,
+          "only": "go"
         },
         {
           "id": "backtracking",
           "title": "Backtracking",
           "level": "Advanced",
-          "mins": 25
+          "mins": 25,
+          "only": "go"
         },
         {
           "id": "dynamic-programming",
           "title": "Dynamic programming",
           "level": "Advanced",
-          "mins": 35
+          "mins": 35,
+          "only": "go"
         }
       ],
       "blurbs": {
-        "python": "Measure code with Big-O and learn the patterns behind most coding interview questions, all in Python.",
+        "python": "Measure code with Big-O and learn recursion, searching and sorting. The next part builds on them.",
         "go": "Measure code with Big-O and learn the patterns behind most coding interview questions, all in Go."
       }
+    },
+    {
+      "id": "patterns",
+      "title": "DSA by pattern",
+      "blurb": "Sixteen patterns behind most coding interviews: how to spot each one, a template that works, a sample interview, and graded problems.",
+      "lessons": [
+        {
+          "id": "pattern-map",
+          "title": "How to recognise a pattern",
+          "level": "Beginner",
+          "mins": 25,
+          "only": "python"
+        },
+        {
+          "id": "two-pointers",
+          "title": "Two pointers",
+          "level": "Intermediate",
+          "mins": 30,
+          "only": "python",
+          "file": "two-pointers-py"
+        },
+        {
+          "id": "sliding-window",
+          "title": "Sliding window",
+          "level": "Intermediate",
+          "mins": 30,
+          "only": "python"
+        },
+        {
+          "id": "prefix-sums",
+          "title": "Prefix sums",
+          "level": "Intermediate",
+          "mins": 30,
+          "only": "python",
+          "file": "prefix-sums-py"
+        },
+        {
+          "id": "hashing",
+          "title": "Hashing patterns",
+          "level": "Intermediate",
+          "mins": 30,
+          "only": "python"
+        },
+        {
+          "id": "linked-list-patterns",
+          "title": "Linked list patterns",
+          "level": "Intermediate",
+          "mins": 30,
+          "only": "python"
+        },
+        {
+          "id": "monotonic-stack",
+          "title": "Stacks and monotonic stacks",
+          "level": "Intermediate",
+          "mins": 30,
+          "only": "python"
+        },
+        {
+          "id": "binary-search-patterns",
+          "title": "Binary search patterns",
+          "level": "Intermediate",
+          "mins": 35,
+          "only": "python"
+        },
+        {
+          "id": "intervals",
+          "title": "Intervals",
+          "level": "Intermediate",
+          "mins": 30,
+          "only": "python"
+        },
+        {
+          "id": "greedy",
+          "title": "Greedy algorithms",
+          "level": "Advanced",
+          "mins": 45,
+          "only": "python",
+          "file": "greedy-py"
+        },
+        {
+          "id": "heap-patterns",
+          "title": "Heaps and top k",
+          "level": "Intermediate",
+          "mins": 30,
+          "only": "python"
+        },
+        {
+          "id": "tree-patterns",
+          "title": "Tree patterns",
+          "level": "Intermediate",
+          "mins": 35,
+          "only": "python"
+        },
+        {
+          "id": "graph-traversal",
+          "title": "Graph search: BFS and DFS",
+          "level": "Intermediate",
+          "mins": 35,
+          "only": "python"
+        },
+        {
+          "id": "graph-algorithms",
+          "title": "Topological sort, union-find and Dijkstra",
+          "level": "Advanced",
+          "mins": 35,
+          "only": "python",
+          "file": "graph-algorithms-py"
+        },
+        {
+          "id": "backtracking",
+          "title": "Backtracking",
+          "level": "Advanced",
+          "mins": 35,
+          "only": "python",
+          "file": "backtracking-py"
+        },
+        {
+          "id": "dynamic-programming",
+          "title": "Dynamic programming",
+          "level": "Advanced",
+          "mins": 40,
+          "only": "python",
+          "file": "dynamic-programming-py"
+        },
+        {
+          "id": "dp-two-dimensional",
+          "title": "Dynamic programming in two dimensions",
+          "level": "Advanced",
+          "mins": 40,
+          "only": "python"
+        }
+      ]
     },
     {
       "id": "advanced",
@@ -533,7 +671,7 @@
     {
       "id": "interview",
       "title": "Interview prep",
-      "blurb": "Cheat sheets, a complexity reference and 50 classic problems with full solutions.",
+      "blurb": "Cheat sheets, a complexity reference and interview advice.",
       "lessons": [
         {
           "id": "cheat-sheet",
@@ -551,31 +689,36 @@
           "id": "problems-arrays",
           "title": "Problems 1–10: arrays and strings",
           "level": "Interview",
-          "mins": 60
+          "mins": 60,
+          "only": "go"
         },
         {
           "id": "problems-hashing",
           "title": "Problems 11–20: hashing and two pointers",
           "level": "Interview",
-          "mins": 60
+          "mins": 60,
+          "only": "go"
         },
         {
           "id": "problems-lists-stacks",
           "title": "Problems 21–30: linked lists, stacks and queues",
           "level": "Interview",
-          "mins": 60
+          "mins": 60,
+          "only": "go"
         },
         {
           "id": "problems-trees-graphs",
           "title": "Problems 31–40: trees and graphs",
           "level": "Interview",
-          "mins": 60
+          "mins": 60,
+          "only": "go"
         },
         {
           "id": "problems-dp",
           "title": "Problems 41–50: DP, greedy and backtracking",
           "level": "Interview",
-          "mins": 60
+          "mins": 60,
+          "only": "go"
         },
         {
           "id": "interview-tips",
@@ -585,18 +728,12 @@
         }
       ],
       "blurbs": {
-        "python": "A Python cheat sheet, a complexity reference and 50 classic problems with Python solutions.",
+        "python": "A Python cheat sheet, a complexity reference and how to talk through a coding question. The 100 problems are in the problem set.",
         "go": "A Go cheat sheet, a complexity reference and 50 classic problems with Go solutions."
       }
     }
   ],
   "soon": [
-    {
-      "id": "dsa-patterns",
-      "only": "python",
-      "title": "DSA by pattern",
-      "blurb": "16 patterns with how to spot them, a full greedy chapter, and 100 problems with solutions."
-    },
     {
       "id": "data-ml",
       "only": "python",

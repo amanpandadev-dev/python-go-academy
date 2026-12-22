@@ -1,0 +1,830 @@
+@@ kth-largest | K-th largest value | M | heap-patterns
+Return the k-th largest value of an unsorted list. Repeats count separately.
+?? You only need to remember k values. Which one do you throw away first?
+!! Keep a min-heap of the k largest values so far. Its smallest element is the answer. Sorting takes O(n log n), and quickselect takes O(n) on average.
+$$ O(n log k) | O(k)
+==
+import heapq
+
+def kth_largest(nums, k):
+    heap = []
+    for x in nums:
+        heapq.heappush(heap, x)
+        if len(heap) > k:
+            heapq.heappop(heap)
+    return heap[0]
+==
+kth_largest([3, 2, 1, 5, 6, 4], 2) => 5
+kth_largest([3, 2, 3, 1, 2, 4, 5, 5, 6], 4) => 4
+kth_largest([1], 1) => 1
+@@ k-closest-points | K closest points | M | heap-patterns
+Return the `k` points closest to (0, 0), nearest first.
+?? You compare distances. Do you need the square root?
+!! No, because the squared distance gives the same order. `heapq.nsmallest` keeps a heap of size k for you. To write it by hand, use a max-heap of size k by storing negative distances.
+$$ O(n log k) | O(k)
+==
+import heapq
+
+def closest(points, k):
+    return heapq.nsmallest(k, points, key=lambda p: p[0] ** 2 + p[1] ** 2)
+==
+closest([[1, 3], [-2, 2]], 1) => [[-2, 2]]
+closest([[3, 3], [5, -1], [-2, 4]], 2) => [[3, 3], [-2, 4]]
+closest([[0, 1]], 1) => [[0, 1]]
+@@ top-k-frequent | Top k frequent elements | M | heap-patterns
+Return the `k` most frequent values, most frequent first. The tests have no ties.
+?? Count first. Then it is a "top k" problem on the counts.
+!! Use a heap of size k on the counts. An O(n) answer uses buckets: a value that appears c times goes into bucket c, and you read the buckets from the top.
+$$ O(n log k) | O(n)
+==
+import heapq
+from collections import Counter
+
+def top_k(nums, k):
+    counts = Counter(nums)
+    return heapq.nlargest(k, counts, key=counts.get)
+==
+top_k([1, 1, 1, 2, 2, 3], 2) => [1, 2]
+top_k([4], 1) => [4]
+top_k(["a", "b", "b"], 1) => ["b"]
+@@ merge-k-lists | Merge k sorted lists | H | heap-patterns
+Join `k` sorted Python lists into one sorted list.
+?? The next value of the result is at the front of one of the lists. How do you find the smallest of k fronts quickly?
+!! Keep one entry per list in a heap: the value, the list's number and the position. The list's number also breaks ties. After popping an entry, push the next value of the same list.
+$$ O(n log k) for n values in total | O(k)
+==
+import heapq
+
+def merge_k(lists):
+    heap = [(lst[0], i, 0) for i, lst in enumerate(lists) if lst]
+    heapq.heapify(heap)
+    out = []
+    while heap:
+        value, i, pos = heapq.heappop(heap)
+        out.append(value)
+        if pos + 1 < len(lists[i]):
+            heapq.heappush(heap, (lists[i][pos + 1], i, pos + 1))
+    return out
+==
+merge_k([[1, 4, 5], [1, 3, 4], [2, 6]]) => [1, 1, 2, 3, 4, 4, 5, 6]
+merge_k([[], [1]]) => [1]
+merge_k([]) => []
+@@ median-stream | Median of a stream | H | heap-patterns
+Write a class with `add(number)` and `median()`. Numbers keep arriving, and the median can be asked for at any time.
+?? The median needs only the largest of the lower half and the smallest of the upper half.
+!! Two heaps: `low` is a max-heap (stored as negatives) with the lower half, `high` is a min-heap with the upper half. Pass every new number through `low` to `high`, then move one back if `high` became larger.
+$$ O(log n) to add, O(1) for the median | O(n)
+==
+import heapq
+
+class MedianStream:
+    def __init__(self):
+        self.low, self.high = [], []              # low holds negative numbers
+
+    def add(self, x):
+        heapq.heappush(self.high, -heapq.heappushpop(self.low, -x))
+        if len(self.high) > len(self.low):
+            heapq.heappush(self.low, -heapq.heappop(self.high))
+
+    def median(self):
+        if len(self.low) > len(self.high):
+            return -self.low[0]
+        return (self.high[0] - self.low[0]) / 2
+==
+~ MedianStream(); add(1); add(2); median(); add(3); median() => [None, None, 1.5, None, 2]
+~ MedianStream(); add(5); median() => [None, 5]
+~ MedianStream(); add(9); add(1); add(8); add(2); median() => [None, None, None, None, 5.0]
+@@ max-depth | Maximum depth of a binary tree | E | tree-patterns | tree
+Return the number of nodes on the longest way from the root down to a leaf.
+?? If you know the depth of both children, what is yours?
+!! One more than the deeper child. An empty tree has depth 0.
+$$ O(n) | O(height)
+==
+def max_depth(root):
+    if not root:
+        return 0
+    return 1 + max(max_depth(root.left), max_depth(root.right))
+==
+max_depth(tree([3, 9, 20, None, None, 15, 7])) => 3
+max_depth(tree([1, None, 2])) => 2
+max_depth(None) => 0
+@@ invert-tree | Invert a binary tree | E | tree-patterns | tree
+Mirror a tree, so that every left child becomes a right child and the other way round. Return the root.
+?? Swap at one node and let recursion do the rest.
+!! Swap the two inverted subtrees. In Python, the assignment on one line evaluates both sides first, so no temporary variable is needed.
+$$ O(n) | O(height)
+==
+def invert(root):
+    if root:
+        root.left, root.right = invert(root.right), invert(root.left)
+    return root
+==
+values(invert(tree([4, 2, 7, 1, 3, 6, 9]))) => [4, 7, 2, 9, 6, 3, 1]
+values(invert(tree([1, 2]))) => [1, None, 2]
+values(invert(None)) => []
+@@ tree-diameter | Diameter of a binary tree | E | tree-patterns | tree
+Return the number of links on the longest path between any two nodes. It does not have to go through the root.
+?? For each node, how long is the longest path that turns there?
+!! It is the depth on the left plus the depth on the right. Compute depths from the bottom up and update the best value on the way. The function **returns** one thing (depth) and **records** another (diameter).
+$$ O(n) | O(height)
+==
+def diameter(root):
+    best = 0
+
+    def depth(node):
+        nonlocal best
+        if not node:
+            return 0
+        left, right = depth(node.left), depth(node.right)
+        best = max(best, left + right)
+        return 1 + max(left, right)
+
+    depth(root)
+    return best
+==
+diameter(tree([1, 2, 3, 4, 5])) => 3
+diameter(tree([1, 2])) => 1
+diameter(tree([1, 2, None, 3, 4, 5, None, None, 6])) => 4
+@@ level-order | Level-order traversal | M | tree-patterns | tree
+Return the values level by level, as a list of lists.
+?? Use a queue. How do you know where one level ends?
+!! At the start of each round the queue holds exactly one level. Process that many nodes and collect their children.
+$$ O(n) | O(widest level)
+==
+from collections import deque
+
+def level_order(root):
+    out, queue = [], deque([root] if root else [])
+    while queue:
+        level = []
+        for _ in range(len(queue)):
+            node = queue.popleft()
+            level.append(node.val)
+            queue.extend(child for child in (node.left, node.right) if child)
+        out.append(level)
+    return out
+==
+level_order(tree([3, 9, 20, None, None, 15, 7])) => [[3], [9, 20], [15, 7]]
+level_order(tree([1])) => [[1]]
+level_order(None) => []
+@@ validate-bst | Validate a binary search tree | M | tree-patterns | tree
+Return `True` if every node is larger than **everything** in its left subtree and smaller than everything in its right subtree.
+?? Comparing a node with its two children is not enough. Which limits does a node inherit?
+!! Pass an allowed range down. Going left lowers the upper limit and going right raises the lower limit.
+$$ O(n) | O(height)
+==
+def is_bst(node, low=float("-inf"), high=float("inf")):
+    if not node:
+        return True
+    return (low < node.val < high
+            and is_bst(node.left, low, node.val)
+            and is_bst(node.right, node.val, high))
+==
+is_bst(tree([2, 1, 3])) => True
+is_bst(tree([5, 4, 6, None, None, 3, 7])) => False
+is_bst(tree([2, 2])) => False
+@@ lca-bst | Lowest common ancestor in a BST | M | tree-patterns | tree
+Return the value of the deepest node of a binary search tree that has both `p` and `q` below it. A node counts as below itself. Both values are in the tree.
+?? Where do the paths to p and q separate?
+!! If both are smaller, go left. If both are larger, go right. Otherwise they separate here, and this is the answer.
+$$ O(height) | O(1)
+==
+def lca(root, p, q):
+    node = root
+    while node:
+        if max(p, q) < node.val:
+            node = node.left
+        elif min(p, q) > node.val:
+            node = node.right
+        else:
+            return node.val
+==
+lca(tree([6, 2, 8, 0, 4, 7, 9]), 2, 8) => 6
+lca(tree([6, 2, 8, 0, 4, 7, 9]), 2, 4) => 2
+lca(tree([2, 1]), 1, 2) => 2
+@@ kth-smallest-bst | K-th smallest in a BST | M | tree-patterns | tree
+Return the k-th smallest value of a binary search tree, counting from 1.
+?? In which order does an in-order walk visit the values?
+!! In sorted order. Walk with your own stack and stop at the k-th node, so you do not visit the rest.
+$$ O(height + k) | O(height)
+==
+def kth_smallest(root, k):
+    stack, node = [], root
+    while stack or node:
+        while node:
+            stack.append(node)
+            node = node.left
+        node = stack.pop()
+        k -= 1
+        if k == 0:
+            return node.val
+        node = node.right
+==
+kth_smallest(tree([3, 1, 4, None, 2]), 1) => 1
+kth_smallest(tree([5, 3, 6, 2, 4, None, None, 1]), 3) => 3
+kth_smallest(tree([1]), 1) => 1
+@@ max-path-sum | Maximum path sum | H | tree-patterns | tree
+A path joins nodes along links and may turn once. It needs at least one node. Return the largest sum of values on a path. Values can be negative.
+?? This is the diameter problem with sums. What do you do with a branch whose sum is negative?
+!! Leave it out, which is what `max(0, ...)` does. At each node, record the path that turns there. Return only the better side, because the parent can use just one.
+$$ O(n) | O(height)
+==
+def max_path_sum(root):
+    best = float("-inf")
+
+    def gain(node):
+        nonlocal best
+        if not node:
+            return 0
+        left, right = max(0, gain(node.left)), max(0, gain(node.right))
+        best = max(best, node.val + left + right)
+        return node.val + max(left, right)
+
+    gain(root)
+    return best
+==
+max_path_sum(tree([1, 2, 3])) => 6
+max_path_sum(tree([-10, 9, 20, None, None, 15, 7])) => 42
+max_path_sum(tree([-3])) => -3
+@@ flood-fill | Flood fill | E | graph-traversal
+Starting at one cell of a picture, give the new colour to it and to all connected cells with the same old colour. Neighbours are up, down, left and right. Return the picture.
+?? What happens if the new colour equals the old one?
+!! Then nothing marks a cell as done, and the search never ends. Check that case first. Otherwise the new colour itself is the "visited" mark.
+$$ O(cells) | O(cells)
+==
+def flood_fill(image, row, col, color):
+    old = image[row][col]
+    if old == color:
+        return image
+    stack = [(row, col)]
+    while stack:
+        r, c = stack.pop()
+        if 0 <= r < len(image) and 0 <= c < len(image[0]) and image[r][c] == old:
+            image[r][c] = color
+            stack += [(r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)]
+    return image
+==
+flood_fill([[1, 1, 1], [1, 1, 0], [1, 0, 1]], 1, 1, 2) => [[2, 2, 2], [2, 2, 0], [2, 0, 1]]
+flood_fill([[0, 0]], 0, 0, 0) => [[0, 0]]
+flood_fill([[3]], 0, 0, 9) => [[9]]
+@@ number-of-islands | Number of islands | M | graph-traversal
+A grid has land `"1"` and water `"0"`. Return the number of groups of land cells connected up, down, left or right. Do not change the grid.
+?? Each time you find land that you have not visited, what have you discovered?
+!! A new island. Count it and visit all of it, so that it is not counted again.
+$$ O(cells) | O(cells)
+==
+def count_islands(grid):
+    seen, count = set(), 0
+    for r in range(len(grid)):
+        for c in range(len(grid[0])):
+            if grid[r][c] == "0" or (r, c) in seen:
+                continue
+            count += 1
+            stack = [(r, c)]
+            seen.add((r, c))
+            while stack:
+                y, x = stack.pop()
+                for ny, nx in ((y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)):
+                    if (0 <= ny < len(grid) and 0 <= nx < len(grid[0])
+                            and grid[ny][nx] == "1" and (ny, nx) not in seen):
+                        seen.add((ny, nx))
+                        stack.append((ny, nx))
+    return count
+==
+count_islands(["11000", "11000", "00100", "00011"]) => 3
+count_islands(["000"]) => 0
+count_islands(["101", "010", "101"]) => 5
+@@ rotting-oranges | Rotting oranges | M | graph-traversal
+In a grid, 0 is empty, 1 is a fresh orange and 2 a rotten one. Every minute, fresh oranges next to a rotten one go bad. Return the minutes until no fresh one is left, or -1 if some never rot.
+?? All rotten oranges spread at the same time. What goes into the queue first?
+!! All of them. This is breadth-first search from several starts. Each round is one minute. Count the fresh ones, so you know at the end whether any survived.
+$$ O(cells) | O(cells)
+==
+def minutes_to_rot(grid):
+    rows, cols = len(grid), len(grid[0])
+    grid = [row[:] for row in grid]
+    rotten = [(r, c) for r in range(rows) for c in range(cols) if grid[r][c] == 2]
+    fresh = sum(row.count(1) for row in grid)
+    minutes = 0
+    while rotten and fresh:
+        minutes += 1
+        nxt = []
+        for r, c in rotten:
+            for y, x in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):
+                if 0 <= y < rows and 0 <= x < cols and grid[y][x] == 1:
+                    grid[y][x] = 2
+                    fresh -= 1
+                    nxt.append((y, x))
+        rotten = nxt
+    return -1 if fresh else minutes
+==
+minutes_to_rot([[2, 1, 1], [1, 1, 0], [0, 1, 1]]) => 4
+minutes_to_rot([[2, 1, 1], [0, 1, 1], [1, 0, 1]]) => -1
+minutes_to_rot([[0, 2]]) => 0
+@@ pacific-atlantic | Water to two oceans | M | graph-traversal
+Each cell has a height. Water flows to neighbours of equal or lower height. One ocean touches the top and left edges, the other the bottom and right edges. Return all cells `[row, column]` from which water reaches both, sorted.
+?? Starting from every cell is slow. What if you start at the oceans and walk uphill?
+!! Search backwards from each ocean, moving only to equal or higher cells. The answer is the set of cells reached by both searches. Reversing the direction turns many searches into two.
+$$ O(cells) | O(cells)
+==
+def both_oceans(heights):
+    rows, cols = len(heights), len(heights[0])
+
+    def reach(starts):
+        seen, stack = set(starts), list(starts)
+        while stack:
+            r, c = stack.pop()
+            for y, x in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):
+                if (0 <= y < rows and 0 <= x < cols and (y, x) not in seen
+                        and heights[y][x] >= heights[r][c]):
+                    seen.add((y, x))
+                    stack.append((y, x))
+        return seen
+
+    first = reach([(0, c) for c in range(cols)] + [(r, 0) for r in range(rows)])
+    second = reach([(rows - 1, c) for c in range(cols)] + [(r, cols - 1) for r in range(rows)])
+    return [list(cell) for cell in sorted(first & second)]
+==
+both_oceans([[1, 2, 2, 3, 5], [3, 2, 3, 4, 4], [2, 4, 5, 3, 1], [6, 7, 1, 4, 5], [5, 1, 1, 2, 4]]) => [[0, 4], [1, 3], [1, 4], [2, 2], [3, 0], [3, 1], [4, 0]]
+both_oceans([[1]]) => [[0, 0]]
+both_oceans([[1, 1], [1, 1]]) => [[0, 0], [0, 1], [1, 0], [1, 1]]
+@@ word-ladder | Word ladder | H | graph-traversal
+Change `start` into `end` one letter at a time. Every word on the way, including `end`, must be in the list. Return the number of words in the shortest chain, counting both ends, or 0.
+?? Words are the nodes. Which ones are neighbours? Which search finds shortest paths?
+!! Breadth-first search. To find neighbours quickly, try all 26 letters in each position and look the result up in a set. Removing a word from the set marks it as visited.
+$$ O(n × m² × 26) for n words of length m | O(n × m)
+==
+def ladder_length(start, end, words):
+    left = set(words)
+    if end not in left:
+        return 0
+    layer, steps = [start], 1
+    while layer:
+        nxt = []
+        for word in layer:
+            if word == end:
+                return steps
+            for i in range(len(word)):
+                for ch in "abcdefghijklmnopqrstuvwxyz":
+                    w = word[:i] + ch + word[i + 1:]
+                    if w in left:
+                        left.remove(w)
+                        nxt.append(w)
+        layer, steps = nxt, steps + 1
+    return 0
+==
+ladder_length("hit", "cog", ["hot", "dot", "dog", "lot", "log", "cog"]) => 5
+ladder_length("hit", "cog", ["hot", "dot", "dog", "lot", "log"]) => 0
+ladder_length("a", "c", ["a", "b", "c"]) => 2
+@@ course-schedule | Course schedule | M | graph-algorithms
+There are `n` courses, numbered from 0. A pair `[a, b]` means that b must be done before a. Return `True` if all courses can be finished.
+?? Which courses can you take first? What becomes possible after that?
+!! Start with courses that need nothing. Taking one lowers the count of open requirements for the courses that depend on it. If some are never freed, they form a circle. This is Kahn's topological sort.
+$$ O(courses + pairs) | O(courses + pairs)
+==
+from collections import deque
+
+def can_finish(n, pairs):
+    after, needs = [[] for _ in range(n)], [0] * n
+    for a, b in pairs:
+        after[b].append(a)
+        needs[a] += 1
+    ready, done = deque(i for i in range(n) if needs[i] == 0), 0
+    while ready:
+        course = ready.popleft()
+        done += 1
+        for nxt in after[course]:
+            needs[nxt] -= 1
+            if needs[nxt] == 0:
+                ready.append(nxt)
+    return done == n
+==
+can_finish(2, [[1, 0]]) => True
+can_finish(2, [[1, 0], [0, 1]]) => False
+can_finish(4, [[1, 0], [2, 0], [3, 1], [3, 2]]) => True
+@@ network-delay | Network delay time | M | graph-algorithms
+`times` holds `[from, to, time]` for one-way connections between computers 1 to n. A signal starts at `k`. Return the time until all have received it, or -1.
+?? You need the shortest time to every computer. Connections have different lengths, so plain breadth-first search is wrong.
+!! Dijkstra's algorithm. A heap always gives the closest computer that is not finished. The first time one is popped, its time is final.
+$$ O(e log e) for e connections | O(n + e)
+==
+import heapq
+
+def delay(times, n, k):
+    links = {i: [] for i in range(1, n + 1)}
+    for a, b, t in times:
+        links[a].append((b, t))
+    done, heap = {}, [(0, k)]
+    while heap:
+        time, node = heapq.heappop(heap)
+        if node in done:
+            continue
+        done[node] = time
+        for nxt, t in links[node]:
+            if nxt not in done:
+                heapq.heappush(heap, (time + t, nxt))
+    return max(done.values()) if len(done) == n else -1
+==
+delay([[2, 1, 1], [2, 3, 1], [3, 4, 1]], 4, 2) => 2
+delay([[1, 2, 1]], 2, 2) => -1
+delay([[1, 2, 5], [1, 3, 1], [3, 2, 1]], 3, 1) => 2
+@@ redundant-connection | Redundant connection | M | graph-algorithms
+A network without circles got one extra connection, which made a circle. Return the connection to remove. If several would work, return the one that comes last in the list.
+?? Add the connections one at a time. When does a new one create a circle?
+!! When its two ends are already connected. Union-find answers that in nearly constant time.
+$$ O(n) in practice | O(n)
+==
+def redundant(edges):
+    parent = {}
+
+    def find(x):
+        parent.setdefault(x, x)
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]         # shorten the path
+            x = parent[x]
+        return x
+
+    for a, b in edges:
+        ra, rb = find(a), find(b)
+        if ra == rb:
+            return [a, b]
+        parent[ra] = rb
+==
+redundant([[1, 2], [1, 3], [2, 3]]) => [2, 3]
+redundant([[1, 2], [2, 3], [3, 4], [1, 4], [1, 5]]) => [1, 4]
+@@ subsets | All subsets | M | backtracking
+Return every subset of a list of different numbers. The tests sort the result, so any order is fine.
+?? For each number there are two choices.
+!! Take it or leave it. Copy the current choice when it is complete, because the same list keeps changing.
+$$ O(n × 2ⁿ) | O(n) besides the answer
+==
+def subsets(nums):
+    out, path = [], []
+
+    def go(i):
+        if i == len(nums):
+            out.append(path[:])
+            return
+        go(i + 1)                                 # leave nums[i]
+        path.append(nums[i])                      # take nums[i]
+        go(i + 1)
+        path.pop()
+
+    go(0)
+    return out
+==
+sorted(subsets([1, 2, 3])) => [[], [1], [1, 2], [1, 2, 3], [1, 3], [2], [2, 3], [3]]
+sorted(subsets([])) => [[]]
+@@ permutations | All permutations | M | backtracking
+Return every order of a list of different numbers. The tests sort the result.
+?? For each place, which numbers are still available?
+!! Choose any number that is not used yet, continue, and undo the choice. There are n! results, so no solution can be fast for large n.
+$$ O(n × n!) | O(n) besides the answer
+==
+def permutations(nums):
+    out, path = [], []
+
+    def go():
+        if len(path) == len(nums):
+            out.append(path[:])
+            return
+        for x in nums:
+            if x not in path:
+                path.append(x)
+                go()
+                path.pop()
+
+    go()
+    return out
+==
+sorted(permutations([1, 2, 3])) => [[1, 2, 3], [1, 3, 2], [2, 1, 3], [2, 3, 1], [3, 1, 2], [3, 2, 1]]
+permutations([7]) => [[7]]
+@@ combination-sum | Combination sum | M | backtracking
+Return all combinations of the given different positive numbers that add up to `target`. A number may be used more than once. `[2, 3]` and `[3, 2]` are the same. The tests sort the result.
+?? How do you avoid finding the same combination in two orders?
+!! Only choose numbers from the current position onwards, never earlier ones. Sorting first lets you stop as soon as a number is too large.
+$$ exponential in target / smallest number | O(target / smallest number)
+==
+def combination_sum(numbers, target):
+    numbers, out, path = sorted(numbers), [], []
+
+    def go(start, left):
+        if left == 0:
+            out.append(path[:])
+            return
+        for i in range(start, len(numbers)):
+            if numbers[i] > left:
+                break
+            path.append(numbers[i])
+            go(i, left - numbers[i])              # i, not i + 1: it may be used again
+            path.pop()
+
+    go(0, target)
+    return out
+==
+sorted(combination_sum([2, 3, 6, 7], 7)) => [[2, 2, 3], [7]]
+sorted(combination_sum([2, 3, 5], 8)) => [[2, 2, 2, 2], [2, 3, 3], [3, 5]]
+combination_sum([2], 1) => []
+@@ generate-parentheses | Generate parentheses | M | backtracking
+Return all correct texts made of `n` pairs of round brackets. The tests sort the result.
+?? When may you add an opening bracket, and when a closing one?
+!! Open while fewer than n are open. Close only if there is something to close. With these two rules every finished text is correct, so nothing has to be checked at the end.
+$$ about O(4ⁿ / √n) | O(n) besides the answer
+==
+def parentheses(n):
+    out = []
+
+    def go(text, opened, closed):
+        if len(text) == 2 * n:
+            out.append(text)
+            return
+        if opened < n:
+            go(text + "(", opened + 1, closed)
+        if closed < opened:
+            go(text + ")", opened, closed + 1)
+
+    go("", 0, 0)
+    return out
+==
+sorted(parentheses(3)) => ["((()))", "(()())", "(())()", "()(())", "()()()"]
+parentheses(1) => ["()"]
+@@ word-search | Word search | M | backtracking
+Return `True` if the word can be found in a grid of letters by moving up, down, left or right. A cell may be used only once.
+?? How do you remember which cells are on the current path, and forget them when you go back?
+!! Mark the cell, search the neighbours, then restore it. Restoring is essential, since another path may need that cell.
+$$ O(cells × 3ᵐ) for a word of length m | O(m)
+==
+def exists(board, word):
+    rows, cols = len(board), len(board[0])
+    board = [list(row) for row in board]
+
+    def go(r, c, i):
+        if i == len(word):
+            return True
+        if not (0 <= r < rows and 0 <= c < cols) or board[r][c] != word[i]:
+            return False
+        board[r][c] = "#"                         # in use
+        found = any(go(r + dr, c + dc, i + 1) for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+        board[r][c] = word[i]                     # free again
+        return found
+
+    return any(go(r, c, 0) for r in range(rows) for c in range(cols))
+==
+exists(["ABCE", "SFCS", "ADEE"], "ABCCED") => True
+exists(["ABCE", "SFCS", "ADEE"], "SEE") => True
+exists(["ABCE", "SFCS", "ADEE"], "ABCB") => False
+@@ n-queens | N queens | H | backtracking
+Return in how many ways `n` queens can stand on an n × n board so that none attacks another.
+?? Place one queen per row. What do all cells on one diagonal have in common?
+!! `row - col` is constant on one kind of diagonal and `row + col` on the other. Three sets tell you in O(1) whether a cell is free.
+$$ about O(n!) | O(n)
+==
+def count_queens(n):
+    cols, down, up = set(), set(), set()
+
+    def place(row):
+        if row == n:
+            return 1
+        total = 0
+        for col in range(n):
+            if col in cols or row - col in down or row + col in up:
+                continue
+            cols.add(col), down.add(row - col), up.add(row + col)
+            total += place(row + 1)
+            cols.remove(col), down.remove(row - col), up.remove(row + col)
+        return total
+
+    return place(0)
+==
+count_queens(4) => 2
+count_queens(6) => 4
+count_queens(1) => 1
+count_queens(3) => 0
+@@ climbing-stairs | Climbing stairs | E | dynamic-programming
+You climb one or two steps at a time. In how many ways can you climb `n` steps?
+?? From which steps can you arrive at step n?
+!! From n − 1 and n − 2, so the counts add up. These are the Fibonacci numbers, and two variables are enough.
+$$ O(n) | O(1)
+==
+def climb(n):
+    before, now = 0, 1
+    for _ in range(n):
+        before, now = now, before + now
+    return now
+==
+climb(2) => 2
+climb(5) => 8
+climb(1) => 1
+@@ house-robber | House robber | M | dynamic-programming
+Choose numbers with the largest sum, but never two neighbours.
+?? For the current house there are two options. What does each leave you with?
+!! Skip it and keep the best so far, or take it and add the best from two houses back.
+$$ O(n) | O(1)
+==
+def rob(money):
+    two_back = one_back = 0
+    for m in money:
+        two_back, one_back = one_back, max(one_back, two_back + m)
+    return one_back
+==
+rob([2, 7, 9, 3, 1]) => 12
+rob([2, 1, 1, 2]) => 4
+rob([]) => 0
+@@ maximum-subarray | Maximum subarray sum | M | dynamic-programming
+Return the largest sum of a run of neighbouring numbers. The run needs at least one number.
+?? What is the best run that **ends** at the current number?
+!! Either the number alone or the number added to the best run that ends just before it. This is Kadane's algorithm. Starting `best` at 0 would be wrong when all numbers are negative.
+$$ O(n) | O(1)
+==
+def max_subarray(nums):
+    best = current = nums[0]
+    for x in nums[1:]:
+        current = max(x, current + x)
+        best = max(best, current)
+    return best
+==
+max_subarray([-2, 1, -3, 4, -1, 2, 1, -5, 4]) => 6
+max_subarray([-3, -1, -2]) => -1
+max_subarray([5]) => 5
+@@ coin-change | Coin change | M | dynamic-programming
+Return the smallest number of coins that make `amount`, or -1. Each coin can be used any number of times.
+?? If the last coin is c, what remains?
+!! `best[a]` is one more than the smallest `best[a - c]`. Taking the largest coin first is wrong in general: for 6 with coins 1, 3, 4 it gives three coins, not two.
+$$ O(amount × coins) | O(amount)
+==
+def coin_change(coins, amount):
+    best = [0] + [float("inf")] * amount
+    for a in range(1, amount + 1):
+        for c in coins:
+            if c <= a:
+                best[a] = min(best[a], best[a - c] + 1)
+    return best[amount] if best[amount] != float("inf") else -1
+==
+coin_change([1, 2, 5], 11) => 3
+coin_change([1, 3, 4], 6) => 2
+coin_change([2], 3) => -1
+coin_change([1], 0) => 0
+@@ longest-increasing | Longest increasing subsequence | M | dynamic-programming
+Return the length of the longest selection of numbers, in their original order, in which each is larger than the one before.
+?? With O(n²) you look back at all earlier numbers. Can you remember only the best last value for each length?
+!! `tails[i]` is the smallest possible last value of a selection of length i + 1. It is always sorted, so binary search finds where a new number belongs. Its length is the answer, although its contents may not be a real selection.
+$$ O(n log n) | O(n)
+==
+from bisect import bisect_left
+
+def longest_increasing(nums):
+    tails = []
+    for x in nums:
+        i = bisect_left(tails, x)
+        if i == len(tails):
+            tails.append(x)
+        else:
+            tails[i] = x
+    return len(tails)
+==
+longest_increasing([10, 9, 2, 5, 3, 7, 101, 18]) => 4
+longest_increasing([7, 7, 7]) => 1
+longest_increasing([]) => 0
+@@ word-break | Word break | M | dynamic-programming
+Return `True` if the text can be cut completely into words from the list. Words may be used more than once.
+?? The first `i` characters can be cut if some earlier cut works and the rest is a word.
+!! `ok[i]` says whether the first i characters work. `ok[0]` is true, since nothing is left to cut. Always taking the longest word fails for "aaab" with "aaa", "aa" and "ab".
+$$ O(n² × longest word) | O(n)
+==
+def word_break(s, words):
+    words = set(words)
+    ok = [True] + [False] * len(s)
+    for i in range(1, len(s) + 1):
+        ok[i] = any(ok[j] and s[j:i] in words for j in range(i))
+    return ok[-1]
+==
+word_break("leetcode", ["leet", "code"]) => True
+word_break("catsandog", ["cats", "dog", "sand", "and", "cat"]) => False
+word_break("aaab", ["aaa", "aa", "ab"]) => True
+@@ decode-ways | Decode ways | M | dynamic-programming
+Letters are written as numbers: A = 1 up to Z = 26. Return the number of ways to read a text of digits. "12" can be AB or L. A code never starts with 0.
+?? The last letter used one digit or two. When is each allowed?
+!! One digit is allowed if it is not 0. Two are allowed if they form 10 to 26. Add the ways of the text before. Zeroes are the source of most errors here.
+$$ O(n) | O(1)
+==
+def decode_ways(s):
+    before, now = 0, 1
+    for i, ch in enumerate(s):
+        ways = now if ch != "0" else 0
+        if i and 10 <= int(s[i - 1:i + 1]) <= 26:
+            ways += before
+        before, now = now, ways
+    return now
+==
+decode_ways("12") => 2
+decode_ways("226") => 3
+decode_ways("06") => 0
+decode_ways("10") => 1
+@@ unique-paths | Unique paths in a grid | M | dp-two-dimensional
+You move only right or down from the top left to the bottom right of a grid. Return the number of ways.
+?? From which two cells can you arrive at a cell?
+!! From above and from the left, so add the two counts. One row is enough: `row[c]` still holds the value from above when you add the one from the left.
+$$ O(rows × columns) | O(columns)
+==
+def unique_paths(rows, cols):
+    row = [1] * cols
+    for _ in range(rows - 1):
+        for c in range(1, cols):
+            row[c] += row[c - 1]
+    return row[-1]
+==
+unique_paths(3, 7) => 28
+unique_paths(3, 2) => 3
+unique_paths(1, 5) => 1
+@@ min-path-sum | Minimum path sum | M | dp-two-dimensional
+Every cell has a cost of 0 or more. Moving only right or down, return the lowest total cost from the top left to the bottom right.
+?? Always stepping to the cheaper neighbour can lead into an expensive area.
+!! The best cost of a cell is its own cost plus the cheaper of the cells above and to the left. The infinite value outside the grid removes the special cases.
+$$ O(rows × columns) | O(columns)
+==
+def min_path(grid):
+    best = [0] + [float("inf")] * (len(grid[0]) - 1)
+    for line in grid:
+        left = float("inf")
+        for c, cost in enumerate(line):
+            left = best[c] = cost + min(best[c], left)
+    return best[-1]
+==
+min_path([[1, 3, 1], [1, 5, 1], [4, 2, 1]]) => 7
+min_path([[1, 2, 3], [4, 5, 6]]) => 12
+min_path([[5]]) => 5
+@@ longest-common-subsequence | Longest common subsequence | M | dp-two-dimensional
+Return the length of the longest text that you can get from both inputs by deleting characters. "abcde" and "ace" share "ace".
+?? Compare the last characters. What are the options if they are equal, and if they are not?
+!! Equal: one more than the answer without both. Different: the better answer after dropping one of the two.
+$$ O(n × m) | O(m)
+==
+def lcs(a, b):
+    prev = [0] * (len(b) + 1)
+    for x in a:
+        row = [0]
+        for j, y in enumerate(b):
+            row.append(prev[j] + 1 if x == y else max(prev[j + 1], row[j]))
+        prev = row
+    return prev[-1]
+==
+lcs("abcde", "ace") => 3
+lcs("abc", "def") => 0
+lcs("", "a") => 0
+@@ edit-distance | Edit distance | H | dp-two-dimensional
+Return the smallest number of steps that turn one word into another. A step inserts, deletes or replaces one character.
+?? If the last characters are equal, nothing happens. If not, there are three possible last steps.
+!! Each cell takes one plus the smallest of three neighbours: delete (above), insert (left), replace (diagonal). The first row and column count pure insertions and deletions. Spelling correction uses this measure.
+$$ O(n × m) | O(m)
+==
+def edit_distance(a, b):
+    prev = list(range(len(b) + 1))
+    for i, x in enumerate(a, 1):
+        row = [i]
+        for j, y in enumerate(b, 1):
+            row.append(prev[j - 1] if x == y else 1 + min(prev[j], row[j - 1], prev[j - 1]))
+        prev = row
+    return prev[-1]
+==
+edit_distance("horse", "ros") => 3
+edit_distance("intention", "execution") => 5
+edit_distance("", "abc") => 3
+@@ partition-equal | Split into two equal sums | M | dp-two-dimensional
+Return `True` if a list of positive numbers can be divided into two groups with the same sum.
+?? Each group has half of the total. So the question is whether some numbers add up to that half.
+!! This is the 0/1 knapsack. Keep the set of sums that can be reached. For every number, add it to each existing sum. Building a new set makes sure that each number is used once.
+$$ O(n × total) | O(total)
+==
+def can_split(nums):
+    total = sum(nums)
+    if total % 2:
+        return False
+    reachable = {0}
+    for x in nums:
+        reachable |= {s + x for s in reachable if s + x <= total // 2}
+    return total // 2 in reachable
+==
+can_split([1, 5, 11, 5]) => True
+can_split([1, 2, 3, 5]) => False
+can_split([2, 2, 2]) => False
+@@ palindromic-subsequence | Longest palindromic subsequence | M | dp-two-dimensional
+Return the length of the longest palindrome that you can get by deleting characters from a text.
+?? Look at the first and the last character of a part of the text.
+!! If they are equal, they surround the best answer of the inside, which gives two more. If not, drop one of them. Fill the table from short parts to long ones, here by moving the start from right to left.
+$$ O(n²) | O(n)
+==
+def longest_palindrome(s):
+    n = len(s)
+    prev = [0] * n
+    for i in range(n - 1, -1, -1):                # prev belongs to the start i + 1
+        row = [0] * n
+        row[i] = 1
+        for j in range(i + 1, n):
+            row[j] = prev[j - 1] + 2 if s[i] == s[j] else max(prev[j], row[j - 1])
+        prev = row
+    return prev[-1] if s else 0
+==
+longest_palindrome("bbbab") => 4
+longest_palindrome("cbbd") => 2
+longest_palindrome("a") => 1
+longest_palindrome("") => 0

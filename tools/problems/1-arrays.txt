@@ -1,0 +1,570 @@
+@@ longest-common-prefix | Longest common prefix | E | basics
+Return the longest text that every word in the list starts with. Return `""` if there is none.
+?? The answer can never be longer than the shortest word. What do you know about a position where two words differ?
+!! Start with the first word as the candidate. For every other word, cut the candidate until the word starts with it. Each cut removes a character for good, so the total work is limited by the number of characters.
+$$ O(total characters) | O(1) besides the answer
+==
+def longest_common_prefix(words):
+    prefix = words[0] if words else ""
+    for w in words[1:]:
+        while not w.startswith(prefix):
+            prefix = prefix[:-1]
+    return prefix
+==
+longest_common_prefix(["flower", "flow", "flight"]) => "fl"
+longest_common_prefix(["dog", "car"]) => ""
+longest_common_prefix(["same"]) => "same"
+longest_common_prefix([]) => ""
+@@ spiral-matrix | Spiral matrix | M | basics
+Return the values of a grid in spiral order: right along the top, down the right side, left along the bottom, up the left side, then inwards.
+?? Keep four borders: top, bottom, left and right. What happens to a border after you have read its side?
+!! Read one side, then move its border inwards. After the first two sides, check again that rows and columns remain, because a grid with a single row or column would otherwise be read twice.
+$$ O(rows × columns) | O(1) besides the answer
+==
+def spiral(grid):
+    out = []
+    top, bottom, left, right = 0, len(grid) - 1, 0, len(grid[0]) - 1
+    while top <= bottom and left <= right:
+        out += grid[top][left:right + 1]
+        top += 1
+        out += [grid[r][right] for r in range(top, bottom + 1)]
+        right -= 1
+        if top <= bottom:
+            out += [grid[bottom][c] for c in range(right, left - 1, -1)]
+            bottom -= 1
+        if left <= right:
+            out += [grid[r][left] for r in range(bottom, top - 1, -1)]
+            left += 1
+    return out
+==
+spiral([[1, 2, 3], [4, 5, 6], [7, 8, 9]]) => [1, 2, 3, 6, 9, 8, 7, 4, 5]
+spiral([[1, 2, 3, 4], [5, 6, 7, 8]]) => [1, 2, 3, 4, 8, 7, 6, 5]
+spiral([[1], [2], [3]]) => [1, 2, 3]
+@@ valid-palindrome | Valid palindrome | E | two-pointers
+A text is a palindrome if it reads the same in both directions, ignoring case and everything that is not a letter or a digit. Return `True` or `False`.
+?? Compare the first and the last character that count, then move inwards.
+!! Two pointers start at the ends. Each one skips characters that do not count. The first difference means the answer is no. Building a cleaned copy and reversing it also works, but needs O(n) extra space.
+$$ O(n) | O(1)
+==
+def is_palindrome(s):
+    i, j = 0, len(s) - 1
+    while i < j:
+        if not s[i].isalnum():
+            i += 1
+        elif not s[j].isalnum():
+            j -= 1
+        elif s[i].lower() != s[j].lower():
+            return False
+        else:
+            i, j = i + 1, j - 1
+    return True
+==
+is_palindrome("A man, a plan, a canal: Panama") => True
+is_palindrome("race a car") => False
+is_palindrome(" ,. ") => True
+@@ move-zeroes | Move zeroes | E | two-pointers
+Move all zeroes to the end of the list and keep the order of the other numbers. Change the list itself and return it.
+?? One pointer reads every value. A second one remembers where the next non-zero value belongs.
+!! Everything before `write` is finished. When the reader finds a non-zero value, swap it into `write` and move `write` forward. The zeroes drift to the end.
+$$ O(n) | O(1)
+==
+def move_zeroes(nums):
+    write = 0
+    for read in range(len(nums)):
+        if nums[read] != 0:
+            nums[write], nums[read] = nums[read], nums[write]
+            write += 1
+    return nums
+==
+move_zeroes([0, 1, 0, 3, 12]) => [1, 3, 12, 0, 0]
+move_zeroes([0, 0]) => [0, 0]
+move_zeroes([4, 5]) => [4, 5]
+@@ rotate-array | Rotate an array | M | two-pointers
+Move every element `k` places to the right. Elements that fall off the end come back at the start. Change the list itself and return it.
+?? Reverse the whole list and look at what you have. Which two parts still need work?
+!! Reverse everything, then reverse the first `k` values and the rest. Take `k % n` first, since rotating by `n` changes nothing.
+$$ O(n) | O(1)
+==
+def rotate(nums, k):
+    def flip(i, j):
+        while i < j:
+            nums[i], nums[j] = nums[j], nums[i]
+            i, j = i + 1, j - 1
+
+    n = len(nums)
+    if n:
+        k %= n
+        flip(0, n - 1)
+        flip(0, k - 1)
+        flip(k, n - 1)
+    return nums
+==
+rotate([1, 2, 3, 4, 5, 6, 7], 3) => [5, 6, 7, 1, 2, 3, 4]
+rotate([1, 2], 5) => [2, 1]
+rotate([], 3) => []
+@@ reverse-words | Reverse the words in a sentence | M | two-pointers
+Return the words of a sentence in reverse order with one space between them. The input can have extra spaces at the ends and between words. Try it without `split`.
+?? Walk from the right end. Where does the current word end, and where does it begin?
+!! Scan from the right: skip spaces, note where the word ends, move to its start and copy it. In an interview, say that `" ".join(reversed(s.split()))` does the same in one line, then show that you can do it by hand.
+$$ O(n) | O(n)
+==
+def reverse_words(s):
+    out, i = [], len(s) - 1
+    while i >= 0:
+        if s[i] == " ":
+            i -= 1
+            continue
+        end = i
+        while i >= 0 and s[i] != " ":
+            i -= 1
+        out.append(s[i + 1:end + 1])
+    return " ".join(out)
+==
+reverse_words("the sky is blue") => "blue is sky the"
+reverse_words("  hello   world  ") => "world hello"
+reverse_words("   ") => ""
+@@ container-water | Container with most water | M | two-pointers
+Each number is the height of a vertical line. Choose two lines that hold the most water between them. The amount is the distance times the shorter line.
+?? Start with the widest container. Moving which side could possibly help?
+!! Start at both ends. The shorter line limits the amount, so keeping it while the width shrinks can only make things worse. That means you can drop it safely and move that pointer inwards.
+$$ O(n) | O(1)
+==
+def max_water(heights):
+    i, j, best = 0, len(heights) - 1, 0
+    while i < j:
+        best = max(best, (j - i) * min(heights[i], heights[j]))
+        if heights[i] < heights[j]:
+            i += 1
+        else:
+            j -= 1
+    return best
+==
+max_water([1, 8, 6, 2, 5, 4, 8, 3, 7]) => 49
+max_water([1, 1]) => 1
+max_water([4, 3, 2, 1, 4]) => 16
+@@ three-sum | Three Sum | M | two-pointers
+Find all different triples of numbers that add up to 0. Return each triple in increasing order, with no triple twice.
+?? Sort first. If you fix one number, what is left is a pair problem on a sorted list.
+!! Sort, fix `nums[i]` and look for a pair with the sum `-nums[i]` using two pointers. Skip equal neighbours in both places, or the same triple appears more than once. If the fixed number is positive, stop, since all later ones are positive too.
+$$ O(n²) | O(1) besides sorting and the answer
+==
+def three_sum(nums):
+    nums = sorted(nums)
+    out = []
+    for i, a in enumerate(nums):
+        if a > 0:
+            break
+        if i and a == nums[i - 1]:
+            continue                          # this value was already the first number
+        lo, hi = i + 1, len(nums) - 1
+        while lo < hi:
+            total = a + nums[lo] + nums[hi]
+            if total < 0:
+                lo += 1
+            elif total > 0:
+                hi -= 1
+            else:
+                out.append([a, nums[lo], nums[hi]])
+                lo += 1
+                while lo < hi and nums[lo] == nums[lo - 1]:
+                    lo += 1
+    return out
+==
+three_sum([-1, 0, 1, 2, -1, -4]) => [[-1, -1, 2], [-1, 0, 1]]
+three_sum([0, 0, 0, 0]) => [[0, 0, 0]]
+three_sum([1, 2, -2]) => []
+@@ sort-colors | Sort three colours | M | two-pointers
+A list holds only 0, 1 and 2. Sort it in one pass without using a sort function. Change the list itself and return it.
+?? Keep three regions: finished zeroes on the left, finished twos on the right, unknown values in the middle.
+!! `low` is where the next 0 goes and `high` where the next 2 goes. When you swap a 2 to the end, do not move `mid`, because the value that came back has not been checked yet. This is the Dutch national flag algorithm.
+$$ O(n) | O(1)
+==
+def sort_colors(nums):
+    low, mid, high = 0, 0, len(nums) - 1
+    while mid <= high:
+        if nums[mid] == 0:
+            nums[low], nums[mid] = nums[mid], nums[low]
+            low, mid = low + 1, mid + 1
+        elif nums[mid] == 2:
+            nums[mid], nums[high] = nums[high], nums[mid]
+            high -= 1
+        else:
+            mid += 1
+    return nums
+==
+sort_colors([2, 0, 2, 1, 1, 0]) => [0, 0, 1, 1, 2, 2]
+sort_colors([2, 0, 1]) => [0, 1, 2]
+sort_colors([1]) => [1]
+@@ trapping-rain | Trapping rain water | H | two-pointers
+Each number is the height of a wall of width 1. How much water stays between the walls after rain?
+?? The water above one wall depends on the highest wall to its left and to its right. Which of the two decides?
+!! The lower of the two sides decides. If the highest wall on the left is lower than the one on the right, the left position is settled, whatever lies in between. So always process the side with the lower maximum.
+$$ O(n) | O(1)
+==
+def trap(heights):
+    i, j = 0, len(heights) - 1
+    left = right = water = 0
+    while i < j:
+        left, right = max(left, heights[i]), max(right, heights[j])
+        if left < right:
+            water += left - heights[i]
+            i += 1
+        else:
+            water += right - heights[j]
+            j -= 1
+    return water
+==
+trap([0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1]) => 6
+trap([4, 2, 0, 3, 2, 5]) => 9
+trap([1, 2, 3]) => 0
+trap([]) => 0
+@@ max-average | Best average of k days | E | sliding-window
+Return the largest average of any `k` neighbouring values.
+?? When the window moves one step, only two values change.
+!! Add up the first window. Then add the value that enters and subtract the one that leaves. Compare sums and divide once at the end.
+$$ O(n) | O(1)
+==
+def max_average(nums, k):
+    window = best = sum(nums[:k])
+    for i in range(k, len(nums)):
+        window += nums[i] - nums[i - k]
+        best = max(best, window)
+    return best / k
+==
+max_average([1, 12, -5, -6, 50, 3], 4) => 12.75
+max_average([5], 1) => 5.0
+max_average([-1, -2, -3], 2) => -1.5
+@@ longest-unique-substring | Longest substring without repeating characters | M | sliding-window
+Return the length of the longest part of the text in which no character appears twice.
+?? When the new character is already in the window, how far must the left side move?
+!! Remember the last position of each character. If the new character was seen inside the window, jump `left` just past that position. The check `>= left` matters, because an old position outside the window must be ignored.
+$$ O(n) | O(size of the alphabet)
+==
+def longest_unique(s):
+    last, left, best = {}, 0, 0
+    for right, ch in enumerate(s):
+        if last.get(ch, -1) >= left:
+            left = last[ch] + 1
+        last[ch] = right
+        best = max(best, right - left + 1)
+    return best
+==
+longest_unique("abcabcbb") => 3
+longest_unique("bbbbb") => 1
+longest_unique("abba") => 2
+longest_unique("") => 0
+@@ min-size-subarray | Shortest subarray with a sum of at least target | M | sliding-window
+All numbers are positive. Return the length of the shortest run of neighbours whose sum is at least `target`, or 0 if there is none.
+?? Grow the window until it is big enough. Then what can you do while it stays big enough?
+!! Add values on the right. While the sum is large enough, record the length and remove values from the left. This works because all numbers are positive: a longer window always has a larger sum.
+$$ O(n) | O(1)
+==
+def min_length(target, nums):
+    left = total = 0
+    best = float("inf")
+    for right, x in enumerate(nums):
+        total += x
+        while total >= target:
+            best = min(best, right - left + 1)
+            total -= nums[left]
+            left += 1
+    return 0 if best == float("inf") else best
+==
+min_length(7, [2, 3, 1, 2, 4, 3]) => 2
+min_length(11, [1, 1, 1]) => 0
+min_length(4, [1, 4, 4]) => 1
+@@ character-replacement | Longest run after k replacements | M | sliding-window
+You may replace at most `k` characters of a text of capital letters. Return the length of the longest run of one repeated letter that you can make.
+?? In a window, which characters would you replace, and how many are they?
+!! A window is possible if its length minus the count of its most common letter is at most `k`. When it is not, move the left side by one. `top` may be out of date, and that is fine, because the answer only grows when a larger `top` appears.
+$$ O(n) | O(1), at most 26 letters
+==
+def longest_run(s, k):
+    count = {}
+    left = top = best = 0
+    for right, ch in enumerate(s):
+        count[ch] = count.get(ch, 0) + 1
+        top = max(top, count[ch])
+        if right - left + 1 - top > k:
+            count[s[left]] -= 1
+            left += 1
+        best = max(best, right - left + 1)
+    return best
+==
+longest_run("AABABBA", 1) => 4
+longest_run("ABAB", 2) => 4
+longest_run("ABCD", 0) => 1
+@@ permutation-in-string | Permutation in a string | M | sliding-window
+Return `True` if some rearrangement of `p` appears in `s` as neighbouring characters.
+?? A rearrangement has the same letters and the same length. What size is the window?
+!! Slide a window of length `len(p)` and compare letter counts. Deleting counts that reach zero lets you compare two dictionaries directly.
+$$ O(n × 26) at most | O(26)
+==
+from collections import Counter
+
+def has_permutation(p, s):
+    need, window = Counter(p), Counter()
+    for i, ch in enumerate(s):
+        window[ch] += 1
+        if i >= len(p):
+            old = s[i - len(p)]
+            window[old] -= 1
+            if window[old] == 0:
+                del window[old]
+        if window == need:
+            return True
+    return False
+==
+has_permutation("ab", "eidbaooo") => True
+has_permutation("ab", "eidboaoo") => False
+has_permutation("abc", "ab") => False
+@@ minimum-window | Minimum window substring | H | sliding-window
+Return the shortest part of `s` that contains every character of `t`, including repeats. Return `""` if there is none.
+?? Count how many characters are still missing instead of comparing whole tables.
+!! `need` holds how many of each character are missing, and negative means spare. `missing` is their total. When it reaches 0 the window is valid. Drop spare characters on the left, record the window, then give up one needed character and continue.
+$$ O(len(s) + len(t)) | O(size of the alphabet)
+==
+from collections import Counter
+
+def min_window(s, t):
+    if not t:
+        return ""
+    need, missing = Counter(t), len(t)
+    left, best = 0, (float("inf"), 0, 0)
+    for right, ch in enumerate(s):
+        if need[ch] > 0:
+            missing -= 1
+        need[ch] -= 1
+        if missing == 0:
+            while need[s[left]] < 0:              # spare character
+                need[s[left]] += 1
+                left += 1
+            best = min(best, (right - left + 1, left, right + 1))
+            need[s[left]] += 1                    # give up one needed character
+            missing += 1
+            left += 1
+    return s[best[1]:best[2]]
+==
+min_window("ADOBECODEBANC", "ABC") => "BANC"
+min_window("a", "aa") => ""
+min_window("aa", "aa") => "aa"
+@@ pivot-index | Pivot index | E | prefix-sums
+Return the first position where the sum on its left equals the sum on its right, not counting the position itself. Return -1 if there is none.
+?? If you know the total and the left sum, what is the right sum?
+!! The right sum is `total - left - x`. So one running sum is enough.
+$$ O(n) | O(1)
+==
+def pivot_index(nums):
+    total, left = sum(nums), 0
+    for i, x in enumerate(nums):
+        if left == total - left - x:
+            return i
+        left += x
+    return -1
+==
+pivot_index([1, 7, 3, 6, 5, 6]) => 3
+pivot_index([1, 2, 3]) => -1
+pivot_index([2, 1, -1]) => 0
+@@ product-except-self | Product of array except self | M | prefix-sums
+For each position, return the product of all other numbers. Do not use division.
+?? Everything except position i is what lies to its left and what lies to its right.
+!! Walk from the left and store the product of everything before each position. Then walk from the right and multiply by the product of everything after it. Division would fail when there is a zero.
+$$ O(n) | O(1) besides the answer
+==
+def product_except_self(nums):
+    out, left = [], 1
+    for x in nums:
+        out.append(left)
+        left *= x
+    right = 1
+    for i in range(len(nums) - 1, -1, -1):
+        out[i] *= right
+        right *= nums[i]
+    return out
+==
+product_except_self([1, 2, 3, 4]) => [24, 12, 8, 6]
+product_except_self([0, 2, 3]) => [6, 0, 0]
+product_except_self([0, 0, 5]) => [0, 0, 0]
+@@ subarray-sum-k | Count subarrays with sum k | M | prefix-sums
+Count the runs of neighbouring numbers whose sum is exactly `k`. Numbers can be negative.
+?? The sum of a run is the difference of two prefix sums. For the current prefix, which earlier one do you need?
+!! A run that ends here has the sum `prefix - earlier`. So count how often `prefix - k` has appeared before. The table starts with `{0: 1}` for runs that begin at the first element. A sliding window fails here because of negative numbers.
+$$ O(n) | O(n)
+==
+def count_subarrays(nums, k):
+    seen, prefix, count = {0: 1}, 0, 0
+    for x in nums:
+        prefix += x
+        count += seen.get(prefix - k, 0)
+        seen[prefix] = seen.get(prefix, 0) + 1
+    return count
+==
+count_subarrays([1, 1, 1], 2) => 2
+count_subarrays([1, 2, 3], 3) => 2
+count_subarrays([1, -1, 0], 0) => 3
+@@ subarrays-divisible | Subarrays divisible by k | M | prefix-sums
+Count the runs of neighbouring numbers whose sum can be divided by `k` without a remainder.
+?? When is the difference of two numbers divisible by k?
+!! When both have the same remainder. So count prefix sums by remainder. Each new prefix pairs with every earlier one in its group. In Python, `%` with a positive `k` is never negative, but in Java, C++ and Go you must correct the sign.
+$$ O(n) | O(k)
+==
+def divisible_subarrays(nums, k):
+    seen, prefix, count = {0: 1}, 0, 0
+    for x in nums:
+        prefix = (prefix + x) % k
+        count += seen.get(prefix, 0)
+        seen[prefix] = seen.get(prefix, 0) + 1
+    return count
+==
+divisible_subarrays([4, 5, 0, -2, -3, 1], 5) => 7
+divisible_subarrays([5], 9) => 0
+divisible_subarrays([-2, 2], 4) => 1
+@@ range-sum-2d | Range sum on a grid | M | prefix-sums
+Write a class that is created with a grid and answers `total(r1, c1, r2, c2)`: the sum of the rectangle with these corners, both included. There will be very many questions.
+?? Store for every corner the sum of the whole rectangle from the top left.
+!! With `P[r][c]` as the sum of the first `r` rows and `c` columns, a rectangle is big minus top minus left plus the corner that was removed twice. An extra row and column of zeroes removes all special cases.
+$$ O(rows × columns) to build, O(1) per question | O(rows × columns)
+==
+class GridSum:
+    def __init__(self, grid):
+        rows, cols = len(grid), len(grid[0])
+        self.P = P = [[0] * (cols + 1) for _ in range(rows + 1)]
+        for r in range(rows):
+            for c in range(cols):
+                P[r + 1][c + 1] = grid[r][c] + P[r][c + 1] + P[r + 1][c] - P[r][c]
+
+    def total(self, r1, c1, r2, c2):
+        P = self.P
+        return P[r2 + 1][c2 + 1] - P[r1][c2 + 1] - P[r2 + 1][c1] + P[r1][c1]
+==
+GridSum([[1, 2, 3], [4, 5, 6], [7, 8, 9]]).total(1, 1, 2, 2) => 28
+GridSum([[1, 2, 3], [4, 5, 6], [7, 8, 9]]).total(0, 0, 0, 2) => 6
+GridSum([[5]]).total(0, 0, 0, 0) => 5
+@@ two-sum | Two Sum | E | hashing
+Return the positions of two different numbers that add up to `target`. There is exactly one answer.
+?? For the current number, which partner do you need? Have you seen it already?
+!! Keep a table from value to position. Look for the partner **before** you store the current number, so that a number is never paired with itself.
+$$ O(n) | O(n)
+==
+def two_sum(nums, target):
+    seen = {}
+    for i, x in enumerate(nums):
+        if target - x in seen:
+            return [seen[target - x], i]
+        seen[x] = i
+==
+two_sum([2, 7, 11, 15], 9) => [0, 1]
+two_sum([3, 3], 6) => [0, 1]
+two_sum([3, 2, 4], 6) => [1, 2]
+@@ valid-anagram | Valid anagram | E | hashing
+Return `True` if one word can be made from the letters of the other, using each letter once.
+?? Two anagrams have something in common that you can count.
+!! Compare letter counts. Sorting both words also works and takes O(n log n).
+$$ O(n) | O(size of the alphabet)
+==
+def is_anagram(a, b):
+    if len(a) != len(b):
+        return False
+    count = {}
+    for ch in a:
+        count[ch] = count.get(ch, 0) + 1
+    for ch in b:
+        if count.get(ch, 0) == 0:
+            return False
+        count[ch] -= 1
+    return True
+==
+is_anagram("anagram", "nagaram") => True
+is_anagram("rat", "car") => False
+is_anagram("aab", "abb") => False
+@@ missing-number | Missing number | E | hashing
+A list holds `n` different numbers from the range 0 to n, so one is missing. Return it. Can you do it without extra memory?
+?? What would the sum be if nothing were missing?
+!! The sum of 0 to n is n(n+1)/2. The difference from the real sum is the missing number. A set works too but needs O(n) memory. In languages with fixed-size integers, XOR avoids overflow.
+$$ O(n) | O(1)
+==
+def missing_number(nums):
+    n = len(nums)
+    return n * (n + 1) // 2 - sum(nums)
+==
+missing_number([3, 0, 1]) => 2
+missing_number([0, 1]) => 2
+missing_number([1]) => 0
+@@ duplicate-within-k | Duplicate within distance k | E | hashing
+Return `True` if some value appears twice at positions that are at most `k` apart.
+?? For each value, which earlier position is the only one worth remembering?
+!! Only the most recent one, because it is the closest. Compare the distance and then overwrite the position.
+$$ O(n) | O(n)
+==
+def near_duplicate(nums, k):
+    last = {}
+    for i, x in enumerate(nums):
+        if x in last and i - last[x] <= k:
+            return True
+        last[x] = i
+    return False
+==
+near_duplicate([1, 2, 3, 1], 3) => True
+near_duplicate([1, 2, 3, 1, 2, 3], 2) => False
+near_duplicate([1, 0, 1, 1], 1) => True
+@@ group-anagrams | Group anagrams | M | hashing
+Put words with the same letters into one group. Keep the groups and the words in the order in which they first appear.
+?? Find a key that is equal for all anagrams of a word.
+!! The sorted letters are such a key. Use a table from key to list. For very long words, a tuple of 26 counts is a faster key.
+$$ O(n × m log m) for n words of length m | O(n × m)
+==
+def group_anagrams(words):
+    groups = {}
+    for w in words:
+        groups.setdefault("".join(sorted(w)), []).append(w)
+    return list(groups.values())
+==
+group_anagrams(["eat", "tea", "tan", "ate", "nat", "bat"]) => [["eat", "tea", "ate"], ["tan", "nat"], ["bat"]]
+group_anagrams([""]) => [[""]]
+group_anagrams([]) => []
+@@ longest-consecutive | Longest consecutive sequence | M | hashing
+Return the length of the longest sequence of consecutive values, such as 1, 2, 3, 4, in any order in the list. Aim for O(n).
+?? Sorting costs O(n log n). With a set, how do you know that a number is the start of a sequence?
+!! A number starts a sequence only if `x - 1` is not in the set. Count upwards only from starts. Every number is then visited at most twice, so the inner loop does not make it O(n²).
+$$ O(n) on average | O(n)
+==
+def longest_consecutive(nums):
+    values, best = set(nums), 0
+    for x in values:
+        if x - 1 not in values:
+            end = x
+            while end + 1 in values:
+                end += 1
+            best = max(best, end - x + 1)
+    return best
+==
+longest_consecutive([100, 4, 200, 1, 3, 2]) => 4
+longest_consecutive([1, 2, 2, 3]) => 3
+longest_consecutive([]) => 0
+@@ lru-cache | LRU cache | M | hashing
+Build a cache with a fixed capacity. `get(key)` returns the value or -1. `put(key, value)` stores a value and, when the cache is full, removes the key that was **used** least recently. Both must take O(1).
+?? A table finds a key quickly. What keeps the keys in order of use and allows removal from the middle in O(1)?
+!! The classic answer is a hash table plus a doubly linked list. Python's `OrderedDict` is exactly that combination. In an interview, first explain the two structures, then ask whether you may use it.
+$$ O(1) for each operation | O(capacity)
+==
+from collections import OrderedDict
+
+class LRUCache:
+    def __init__(self, capacity):
+        self.capacity, self.data = capacity, OrderedDict()
+
+    def get(self, key):
+        if key not in self.data:
+            return -1
+        self.data.move_to_end(key)                # now the most recently used
+        return self.data[key]
+
+    def put(self, key, value):
+        self.data[key] = value
+        self.data.move_to_end(key)
+        if len(self.data) > self.capacity:
+            self.data.popitem(last=False)         # the oldest one
+==
+~ LRUCache(2); put(1, 1); put(2, 2); get(1); put(3, 3); get(2); get(3) => [None, None, 1, None, -1, 3]
+~ LRUCache(2); put(1, 1); put(1, 5); put(2, 2); get(1) => [None, None, None, 5]
+~ LRUCache(1); put(1, 1); put(2, 2); get(1); get(2) => [None, None, -1, 2]

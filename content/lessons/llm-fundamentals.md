@@ -199,6 +199,36 @@ The prices are examples. Check your provider's price page, since they change oft
 2. Write `top_k_filter(probs, k)` that keeps the k most likely tokens and rescales them.
 3. Extend `chat_cost` so that only the last 2 turns of history are sent. How much cheaper is a 6-turn chat?
 
+<details><summary>Solution to exercise 1</summary>
+
+```python
+from collections import Counter
+
+def learn_merges(text, steps):
+    words = [list(w) for w in text.split()]
+    for _ in range(steps):
+        pairs = Counter()
+        for w in words:
+            pairs.update(zip(w, w[1:]))
+        if not pairs:
+            break
+        a, b = pairs.most_common(1)[0][0]
+        for w in words:
+            i = 0
+            while i < len(w) - 1:
+                if w[i] == a and w[i + 1] == b:
+                    w[i:i + 2] = [a + b]
+                i += 1
+    return words
+
+words = learn_merges("low lower lowest slow slower slowest", 8)
+print(words)
+print("single tokens:", ["".join(w) for w in words if len(w) == 1])
+```
+
+With more merges, longer and longer pieces become single tokens. In a real vocabulary, common words get their own token in this way, and rare ones stay split.
+</details>
+
 <details><summary>Solution to exercise 2</summary>
 
 ```python

@@ -1,0 +1,1902 @@
+[
+{
+"id": "longest-common-prefix",
+"title": "Longest common prefix",
+"level": "E",
+"lesson": "basics",
+"text": "Return the longest text that every word in the list starts with. Return `\"\"` if there is none.",
+"hint": "The answer can never be longer than the shortest word. What do you know about a position where two words differ?",
+"idea": "Start with the first word as the candidate. For every other word, cut the candidate until the word starts with it. Each cut removes a character for good, so the total work is limited by the number of characters.",
+"time": "O(total characters)",
+"space": "O(1) besides the answer",
+"examples": [
+"longest_common_prefix([\"flower\", \"flow\", \"flight\"])\n# \"fl\"",
+"longest_common_prefix([\"dog\", \"car\"])\n# \"\""
+],
+"setup": "",
+"starter": "def longest_common_prefix(words):\n    pass  # write your solution here\n",
+"solution": "def longest_common_prefix(words):\n    prefix = words[0] if words else \"\"\n    for w in words[1:]:\n        while not w.startswith(prefix):\n            prefix = prefix[:-1]\n    return prefix",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: longest_common_prefix([\"flower\", \"flow\", \"flight\"]), \"fl\")\ncheck(lambda: longest_common_prefix([\"dog\", \"car\"]), \"\")\ncheck(lambda: longest_common_prefix([\"same\"]), \"same\")\ncheck(lambda: longest_common_prefix([]), \"\")\n"
+},
+{
+"id": "spiral-matrix",
+"title": "Spiral matrix",
+"level": "M",
+"lesson": "basics",
+"text": "Return the values of a grid in spiral order: right along the top, down the right side, left along the bottom, up the left side, then inwards.",
+"hint": "Keep four borders: top, bottom, left and right. What happens to a border after you have read its side?",
+"idea": "Read one side, then move its border inwards. After the first two sides, check again that rows and columns remain, because a grid with a single row or column would otherwise be read twice.",
+"time": "O(rows × columns)",
+"space": "O(1) besides the answer",
+"examples": [
+"spiral([[1, 2, 3], [4, 5, 6], [7, 8, 9]])\n# [1, 2, 3, 6, 9, 8, 7, 4, 5]",
+"spiral([[1, 2, 3, 4], [5, 6, 7, 8]])\n# [1, 2, 3, 4, 8, 7, 6, 5]"
+],
+"setup": "",
+"starter": "def spiral(grid):\n    pass  # write your solution here\n",
+"solution": "def spiral(grid):\n    out = []\n    top, bottom, left, right = 0, len(grid) - 1, 0, len(grid[0]) - 1\n    while top <= bottom and left <= right:\n        out += grid[top][left:right + 1]\n        top += 1\n        out += [grid[r][right] for r in range(top, bottom + 1)]\n        right -= 1\n        if top <= bottom:\n            out += [grid[bottom][c] for c in range(right, left - 1, -1)]\n            bottom -= 1\n        if left <= right:\n            out += [grid[r][left] for r in range(bottom, top - 1, -1)]\n            left += 1\n    return out",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: spiral([[1, 2, 3], [4, 5, 6], [7, 8, 9]]), [1, 2, 3, 6, 9, 8, 7, 4, 5])\ncheck(lambda: spiral([[1, 2, 3, 4], [5, 6, 7, 8]]), [1, 2, 3, 4, 8, 7, 6, 5])\ncheck(lambda: spiral([[1], [2], [3]]), [1, 2, 3])\n"
+},
+{
+"id": "valid-palindrome",
+"title": "Valid palindrome",
+"level": "E",
+"lesson": "two-pointers",
+"text": "A text is a palindrome if it reads the same in both directions, ignoring case and everything that is not a letter or a digit. Return `True` or `False`.",
+"hint": "Compare the first and the last character that count, then move inwards.",
+"idea": "Two pointers start at the ends. Each one skips characters that do not count. The first difference means the answer is no. Building a cleaned copy and reversing it also works, but needs O(n) extra space.",
+"time": "O(n)",
+"space": "O(1)",
+"examples": [
+"is_palindrome(\"A man, a plan, a canal: Panama\")\n# True",
+"is_palindrome(\"race a car\")\n# False"
+],
+"setup": "",
+"starter": "def is_palindrome(s):\n    pass  # write your solution here\n",
+"solution": "def is_palindrome(s):\n    i, j = 0, len(s) - 1\n    while i < j:\n        if not s[i].isalnum():\n            i += 1\n        elif not s[j].isalnum():\n            j -= 1\n        elif s[i].lower() != s[j].lower():\n            return False\n        else:\n            i, j = i + 1, j - 1\n    return True",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: is_palindrome(\"A man, a plan, a canal: Panama\"), True)\ncheck(lambda: is_palindrome(\"race a car\"), False)\ncheck(lambda: is_palindrome(\" ,. \"), True)\n"
+},
+{
+"id": "move-zeroes",
+"title": "Move zeroes",
+"level": "E",
+"lesson": "two-pointers",
+"text": "Move all zeroes to the end of the list and keep the order of the other numbers. Change the list itself and return it.",
+"hint": "One pointer reads every value. A second one remembers where the next non-zero value belongs.",
+"idea": "Everything before `write` is finished. When the reader finds a non-zero value, swap it into `write` and move `write` forward. The zeroes drift to the end.",
+"time": "O(n)",
+"space": "O(1)",
+"examples": [
+"move_zeroes([0, 1, 0, 3, 12])\n# [1, 3, 12, 0, 0]",
+"move_zeroes([0, 0])\n# [0, 0]"
+],
+"setup": "",
+"starter": "def move_zeroes(nums):\n    pass  # write your solution here\n",
+"solution": "def move_zeroes(nums):\n    write = 0\n    for read in range(len(nums)):\n        if nums[read] != 0:\n            nums[write], nums[read] = nums[read], nums[write]\n            write += 1\n    return nums",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: move_zeroes([0, 1, 0, 3, 12]), [1, 3, 12, 0, 0])\ncheck(lambda: move_zeroes([0, 0]), [0, 0])\ncheck(lambda: move_zeroes([4, 5]), [4, 5])\n"
+},
+{
+"id": "rotate-array",
+"title": "Rotate an array",
+"level": "M",
+"lesson": "two-pointers",
+"text": "Move every element `k` places to the right. Elements that fall off the end come back at the start. Change the list itself and return it.",
+"hint": "Reverse the whole list and look at what you have. Which two parts still need work?",
+"idea": "Reverse everything, then reverse the first `k` values and the rest. Take `k % n` first, since rotating by `n` changes nothing.",
+"time": "O(n)",
+"space": "O(1)",
+"examples": [
+"rotate([1, 2, 3, 4, 5, 6, 7], 3)\n# [5, 6, 7, 1, 2, 3, 4]",
+"rotate([1, 2], 5)\n# [2, 1]"
+],
+"setup": "",
+"starter": "def rotate(nums, k):\n    pass  # write your solution here\n",
+"solution": "def rotate(nums, k):\n    def flip(i, j):\n        while i < j:\n            nums[i], nums[j] = nums[j], nums[i]\n            i, j = i + 1, j - 1\n\n    n = len(nums)\n    if n:\n        k %= n\n        flip(0, n - 1)\n        flip(0, k - 1)\n        flip(k, n - 1)\n    return nums",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: rotate([1, 2, 3, 4, 5, 6, 7], 3), [5, 6, 7, 1, 2, 3, 4])\ncheck(lambda: rotate([1, 2], 5), [2, 1])\ncheck(lambda: rotate([], 3), [])\n"
+},
+{
+"id": "reverse-words",
+"title": "Reverse the words in a sentence",
+"level": "M",
+"lesson": "two-pointers",
+"text": "Return the words of a sentence in reverse order with one space between them. The input can have extra spaces at the ends and between words. Try it without `split`.",
+"hint": "Walk from the right end. Where does the current word end, and where does it begin?",
+"idea": "Scan from the right: skip spaces, note where the word ends, move to its start and copy it. In an interview, say that `\" \".join(reversed(s.split()))` does the same in one line, then show that you can do it by hand.",
+"time": "O(n)",
+"space": "O(n)",
+"examples": [
+"reverse_words(\"the sky is blue\")\n# \"blue is sky the\"",
+"reverse_words(\"  hello   world  \")\n# \"world hello\""
+],
+"setup": "",
+"starter": "def reverse_words(s):\n    pass  # write your solution here\n",
+"solution": "def reverse_words(s):\n    out, i = [], len(s) - 1\n    while i >= 0:\n        if s[i] == \" \":\n            i -= 1\n            continue\n        end = i\n        while i >= 0 and s[i] != \" \":\n            i -= 1\n        out.append(s[i + 1:end + 1])\n    return \" \".join(out)",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: reverse_words(\"the sky is blue\"), \"blue is sky the\")\ncheck(lambda: reverse_words(\"  hello   world  \"), \"world hello\")\ncheck(lambda: reverse_words(\"   \"), \"\")\n"
+},
+{
+"id": "container-water",
+"title": "Container with most water",
+"level": "M",
+"lesson": "two-pointers",
+"text": "Each number is the height of a vertical line. Choose two lines that hold the most water between them. The amount is the distance times the shorter line.",
+"hint": "Start with the widest container. Moving which side could possibly help?",
+"idea": "Start at both ends. The shorter line limits the amount, so keeping it while the width shrinks can only make things worse. That means you can drop it safely and move that pointer inwards.",
+"time": "O(n)",
+"space": "O(1)",
+"examples": [
+"max_water([1, 8, 6, 2, 5, 4, 8, 3, 7])\n# 49",
+"max_water([1, 1])\n# 1"
+],
+"setup": "",
+"starter": "def max_water(heights):\n    pass  # write your solution here\n",
+"solution": "def max_water(heights):\n    i, j, best = 0, len(heights) - 1, 0\n    while i < j:\n        best = max(best, (j - i) * min(heights[i], heights[j]))\n        if heights[i] < heights[j]:\n            i += 1\n        else:\n            j -= 1\n    return best",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: max_water([1, 8, 6, 2, 5, 4, 8, 3, 7]), 49)\ncheck(lambda: max_water([1, 1]), 1)\ncheck(lambda: max_water([4, 3, 2, 1, 4]), 16)\n"
+},
+{
+"id": "three-sum",
+"title": "Three Sum",
+"level": "M",
+"lesson": "two-pointers",
+"text": "Find all different triples of numbers that add up to 0. Return each triple in increasing order, with no triple twice.",
+"hint": "Sort first. If you fix one number, what is left is a pair problem on a sorted list.",
+"idea": "Sort, fix `nums[i]` and look for a pair with the sum `-nums[i]` using two pointers. Skip equal neighbours in both places, or the same triple appears more than once. If the fixed number is positive, stop, since all later ones are positive too.",
+"time": "O(n²)",
+"space": "O(1) besides sorting and the answer",
+"examples": [
+"three_sum([-1, 0, 1, 2, -1, -4])\n# [[-1, -1, 2], [-1, 0, 1]]",
+"three_sum([0, 0, 0, 0])\n# [[0, 0, 0]]"
+],
+"setup": "",
+"starter": "def three_sum(nums):\n    pass  # write your solution here\n",
+"solution": "def three_sum(nums):\n    nums = sorted(nums)\n    out = []\n    for i, a in enumerate(nums):\n        if a > 0:\n            break\n        if i and a == nums[i - 1]:\n            continue                          # this value was already the first number\n        lo, hi = i + 1, len(nums) - 1\n        while lo < hi:\n            total = a + nums[lo] + nums[hi]\n            if total < 0:\n                lo += 1\n            elif total > 0:\n                hi -= 1\n            else:\n                out.append([a, nums[lo], nums[hi]])\n                lo += 1\n                while lo < hi and nums[lo] == nums[lo - 1]:\n                    lo += 1\n    return out",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: three_sum([-1, 0, 1, 2, -1, -4]), [[-1, -1, 2], [-1, 0, 1]])\ncheck(lambda: three_sum([0, 0, 0, 0]), [[0, 0, 0]])\ncheck(lambda: three_sum([1, 2, -2]), [])\n"
+},
+{
+"id": "sort-colors",
+"title": "Sort three colours",
+"level": "M",
+"lesson": "two-pointers",
+"text": "A list holds only 0, 1 and 2. Sort it in one pass without using a sort function. Change the list itself and return it.",
+"hint": "Keep three regions: finished zeroes on the left, finished twos on the right, unknown values in the middle.",
+"idea": "`low` is where the next 0 goes and `high` where the next 2 goes. When you swap a 2 to the end, do not move `mid`, because the value that came back has not been checked yet. This is the Dutch national flag algorithm.",
+"time": "O(n)",
+"space": "O(1)",
+"examples": [
+"sort_colors([2, 0, 2, 1, 1, 0])\n# [0, 0, 1, 1, 2, 2]",
+"sort_colors([2, 0, 1])\n# [0, 1, 2]"
+],
+"setup": "",
+"starter": "def sort_colors(nums):\n    pass  # write your solution here\n",
+"solution": "def sort_colors(nums):\n    low, mid, high = 0, 0, len(nums) - 1\n    while mid <= high:\n        if nums[mid] == 0:\n            nums[low], nums[mid] = nums[mid], nums[low]\n            low, mid = low + 1, mid + 1\n        elif nums[mid] == 2:\n            nums[mid], nums[high] = nums[high], nums[mid]\n            high -= 1\n        else:\n            mid += 1\n    return nums",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: sort_colors([2, 0, 2, 1, 1, 0]), [0, 0, 1, 1, 2, 2])\ncheck(lambda: sort_colors([2, 0, 1]), [0, 1, 2])\ncheck(lambda: sort_colors([1]), [1])\n"
+},
+{
+"id": "trapping-rain",
+"title": "Trapping rain water",
+"level": "H",
+"lesson": "two-pointers",
+"text": "Each number is the height of a wall of width 1. How much water stays between the walls after rain?",
+"hint": "The water above one wall depends on the highest wall to its left and to its right. Which of the two decides?",
+"idea": "The lower of the two sides decides. If the highest wall on the left is lower than the one on the right, the left position is settled, whatever lies in between. So always process the side with the lower maximum.",
+"time": "O(n)",
+"space": "O(1)",
+"examples": [
+"trap([0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1])\n# 6",
+"trap([4, 2, 0, 3, 2, 5])\n# 9"
+],
+"setup": "",
+"starter": "def trap(heights):\n    pass  # write your solution here\n",
+"solution": "def trap(heights):\n    i, j = 0, len(heights) - 1\n    left = right = water = 0\n    while i < j:\n        left, right = max(left, heights[i]), max(right, heights[j])\n        if left < right:\n            water += left - heights[i]\n            i += 1\n        else:\n            water += right - heights[j]\n            j -= 1\n    return water",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: trap([0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1]), 6)\ncheck(lambda: trap([4, 2, 0, 3, 2, 5]), 9)\ncheck(lambda: trap([1, 2, 3]), 0)\ncheck(lambda: trap([]), 0)\n"
+},
+{
+"id": "max-average",
+"title": "Best average of k days",
+"level": "E",
+"lesson": "sliding-window",
+"text": "Return the largest average of any `k` neighbouring values.",
+"hint": "When the window moves one step, only two values change.",
+"idea": "Add up the first window. Then add the value that enters and subtract the one that leaves. Compare sums and divide once at the end.",
+"time": "O(n)",
+"space": "O(1)",
+"examples": [
+"max_average([1, 12, -5, -6, 50, 3], 4)\n# 12.75",
+"max_average([5], 1)\n# 5.0"
+],
+"setup": "",
+"starter": "def max_average(nums, k):\n    pass  # write your solution here\n",
+"solution": "def max_average(nums, k):\n    window = best = sum(nums[:k])\n    for i in range(k, len(nums)):\n        window += nums[i] - nums[i - k]\n        best = max(best, window)\n    return best / k",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: max_average([1, 12, -5, -6, 50, 3], 4), 12.75)\ncheck(lambda: max_average([5], 1), 5.0)\ncheck(lambda: max_average([-1, -2, -3], 2), -1.5)\n"
+},
+{
+"id": "longest-unique-substring",
+"title": "Longest substring without repeating characters",
+"level": "M",
+"lesson": "sliding-window",
+"text": "Return the length of the longest part of the text in which no character appears twice.",
+"hint": "When the new character is already in the window, how far must the left side move?",
+"idea": "Remember the last position of each character. If the new character was seen inside the window, jump `left` just past that position. The check `>= left` matters, because an old position outside the window must be ignored.",
+"time": "O(n)",
+"space": "O(size of the alphabet)",
+"examples": [
+"longest_unique(\"abcabcbb\")\n# 3",
+"longest_unique(\"bbbbb\")\n# 1"
+],
+"setup": "",
+"starter": "def longest_unique(s):\n    pass  # write your solution here\n",
+"solution": "def longest_unique(s):\n    last, left, best = {}, 0, 0\n    for right, ch in enumerate(s):\n        if last.get(ch, -1) >= left:\n            left = last[ch] + 1\n        last[ch] = right\n        best = max(best, right - left + 1)\n    return best",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: longest_unique(\"abcabcbb\"), 3)\ncheck(lambda: longest_unique(\"bbbbb\"), 1)\ncheck(lambda: longest_unique(\"abba\"), 2)\ncheck(lambda: longest_unique(\"\"), 0)\n"
+},
+{
+"id": "min-size-subarray",
+"title": "Shortest subarray with a sum of at least target",
+"level": "M",
+"lesson": "sliding-window",
+"text": "All numbers are positive. Return the length of the shortest run of neighbours whose sum is at least `target`, or 0 if there is none.",
+"hint": "Grow the window until it is big enough. Then what can you do while it stays big enough?",
+"idea": "Add values on the right. While the sum is large enough, record the length and remove values from the left. This works because all numbers are positive: a longer window always has a larger sum.",
+"time": "O(n)",
+"space": "O(1)",
+"examples": [
+"min_length(7, [2, 3, 1, 2, 4, 3])\n# 2",
+"min_length(11, [1, 1, 1])\n# 0"
+],
+"setup": "",
+"starter": "def min_length(target, nums):\n    pass  # write your solution here\n",
+"solution": "def min_length(target, nums):\n    left = total = 0\n    best = float(\"inf\")\n    for right, x in enumerate(nums):\n        total += x\n        while total >= target:\n            best = min(best, right - left + 1)\n            total -= nums[left]\n            left += 1\n    return 0 if best == float(\"inf\") else best",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: min_length(7, [2, 3, 1, 2, 4, 3]), 2)\ncheck(lambda: min_length(11, [1, 1, 1]), 0)\ncheck(lambda: min_length(4, [1, 4, 4]), 1)\n"
+},
+{
+"id": "character-replacement",
+"title": "Longest run after k replacements",
+"level": "M",
+"lesson": "sliding-window",
+"text": "You may replace at most `k` characters of a text of capital letters. Return the length of the longest run of one repeated letter that you can make.",
+"hint": "In a window, which characters would you replace, and how many are they?",
+"idea": "A window is possible if its length minus the count of its most common letter is at most `k`. When it is not, move the left side by one. `top` may be out of date, and that is fine, because the answer only grows when a larger `top` appears.",
+"time": "O(n)",
+"space": "O(1), at most 26 letters",
+"examples": [
+"longest_run(\"AABABBA\", 1)\n# 4",
+"longest_run(\"ABAB\", 2)\n# 4"
+],
+"setup": "",
+"starter": "def longest_run(s, k):\n    pass  # write your solution here\n",
+"solution": "def longest_run(s, k):\n    count = {}\n    left = top = best = 0\n    for right, ch in enumerate(s):\n        count[ch] = count.get(ch, 0) + 1\n        top = max(top, count[ch])\n        if right - left + 1 - top > k:\n            count[s[left]] -= 1\n            left += 1\n        best = max(best, right - left + 1)\n    return best",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: longest_run(\"AABABBA\", 1), 4)\ncheck(lambda: longest_run(\"ABAB\", 2), 4)\ncheck(lambda: longest_run(\"ABCD\", 0), 1)\n"
+},
+{
+"id": "permutation-in-string",
+"title": "Permutation in a string",
+"level": "M",
+"lesson": "sliding-window",
+"text": "Return `True` if some rearrangement of `p` appears in `s` as neighbouring characters.",
+"hint": "A rearrangement has the same letters and the same length. What size is the window?",
+"idea": "Slide a window of length `len(p)` and compare letter counts. Deleting counts that reach zero lets you compare two dictionaries directly.",
+"time": "O(n × 26) at most",
+"space": "O(26)",
+"examples": [
+"has_permutation(\"ab\", \"eidbaooo\")\n# True",
+"has_permutation(\"ab\", \"eidboaoo\")\n# False"
+],
+"setup": "",
+"starter": "from collections import Counter\n\ndef has_permutation(p, s):\n    pass  # write your solution here\n",
+"solution": "from collections import Counter\n\ndef has_permutation(p, s):\n    need, window = Counter(p), Counter()\n    for i, ch in enumerate(s):\n        window[ch] += 1\n        if i >= len(p):\n            old = s[i - len(p)]\n            window[old] -= 1\n            if window[old] == 0:\n                del window[old]\n        if window == need:\n            return True\n    return False",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: has_permutation(\"ab\", \"eidbaooo\"), True)\ncheck(lambda: has_permutation(\"ab\", \"eidboaoo\"), False)\ncheck(lambda: has_permutation(\"abc\", \"ab\"), False)\n"
+},
+{
+"id": "minimum-window",
+"title": "Minimum window substring",
+"level": "H",
+"lesson": "sliding-window",
+"text": "Return the shortest part of `s` that contains every character of `t`, including repeats. Return `\"\"` if there is none.",
+"hint": "Count how many characters are still missing instead of comparing whole tables.",
+"idea": "`need` holds how many of each character are missing, and negative means spare. `missing` is their total. When it reaches 0 the window is valid. Drop spare characters on the left, record the window, then give up one needed character and continue.",
+"time": "O(len(s) + len(t))",
+"space": "O(size of the alphabet)",
+"examples": [
+"min_window(\"ADOBECODEBANC\", \"ABC\")\n# \"BANC\"",
+"min_window(\"a\", \"aa\")\n# \"\""
+],
+"setup": "",
+"starter": "from collections import Counter\n\ndef min_window(s, t):\n    pass  # write your solution here\n",
+"solution": "from collections import Counter\n\ndef min_window(s, t):\n    if not t:\n        return \"\"\n    need, missing = Counter(t), len(t)\n    left, best = 0, (float(\"inf\"), 0, 0)\n    for right, ch in enumerate(s):\n        if need[ch] > 0:\n            missing -= 1\n        need[ch] -= 1\n        if missing == 0:\n            while need[s[left]] < 0:              # spare character\n                need[s[left]] += 1\n                left += 1\n            best = min(best, (right - left + 1, left, right + 1))\n            need[s[left]] += 1                    # give up one needed character\n            missing += 1\n            left += 1\n    return s[best[1]:best[2]]",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: min_window(\"ADOBECODEBANC\", \"ABC\"), \"BANC\")\ncheck(lambda: min_window(\"a\", \"aa\"), \"\")\ncheck(lambda: min_window(\"aa\", \"aa\"), \"aa\")\n"
+},
+{
+"id": "pivot-index",
+"title": "Pivot index",
+"level": "E",
+"lesson": "prefix-sums",
+"text": "Return the first position where the sum on its left equals the sum on its right, not counting the position itself. Return -1 if there is none.",
+"hint": "If you know the total and the left sum, what is the right sum?",
+"idea": "The right sum is `total - left - x`. So one running sum is enough.",
+"time": "O(n)",
+"space": "O(1)",
+"examples": [
+"pivot_index([1, 7, 3, 6, 5, 6])\n# 3",
+"pivot_index([1, 2, 3])\n# -1"
+],
+"setup": "",
+"starter": "def pivot_index(nums):\n    pass  # write your solution here\n",
+"solution": "def pivot_index(nums):\n    total, left = sum(nums), 0\n    for i, x in enumerate(nums):\n        if left == total - left - x:\n            return i\n        left += x\n    return -1",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: pivot_index([1, 7, 3, 6, 5, 6]), 3)\ncheck(lambda: pivot_index([1, 2, 3]), -1)\ncheck(lambda: pivot_index([2, 1, -1]), 0)\n"
+},
+{
+"id": "product-except-self",
+"title": "Product of array except self",
+"level": "M",
+"lesson": "prefix-sums",
+"text": "For each position, return the product of all other numbers. Do not use division.",
+"hint": "Everything except position i is what lies to its left and what lies to its right.",
+"idea": "Walk from the left and store the product of everything before each position. Then walk from the right and multiply by the product of everything after it. Division would fail when there is a zero.",
+"time": "O(n)",
+"space": "O(1) besides the answer",
+"examples": [
+"product_except_self([1, 2, 3, 4])\n# [24, 12, 8, 6]",
+"product_except_self([0, 2, 3])\n# [6, 0, 0]"
+],
+"setup": "",
+"starter": "def product_except_self(nums):\n    pass  # write your solution here\n",
+"solution": "def product_except_self(nums):\n    out, left = [], 1\n    for x in nums:\n        out.append(left)\n        left *= x\n    right = 1\n    for i in range(len(nums) - 1, -1, -1):\n        out[i] *= right\n        right *= nums[i]\n    return out",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: product_except_self([1, 2, 3, 4]), [24, 12, 8, 6])\ncheck(lambda: product_except_self([0, 2, 3]), [6, 0, 0])\ncheck(lambda: product_except_self([0, 0, 5]), [0, 0, 0])\n"
+},
+{
+"id": "subarray-sum-k",
+"title": "Count subarrays with sum k",
+"level": "M",
+"lesson": "prefix-sums",
+"text": "Count the runs of neighbouring numbers whose sum is exactly `k`. Numbers can be negative.",
+"hint": "The sum of a run is the difference of two prefix sums. For the current prefix, which earlier one do you need?",
+"idea": "A run that ends here has the sum `prefix - earlier`. So count how often `prefix - k` has appeared before. The table starts with `{0: 1}` for runs that begin at the first element. A sliding window fails here because of negative numbers.",
+"time": "O(n)",
+"space": "O(n)",
+"examples": [
+"count_subarrays([1, 1, 1], 2)\n# 2",
+"count_subarrays([1, 2, 3], 3)\n# 2"
+],
+"setup": "",
+"starter": "def count_subarrays(nums, k):\n    pass  # write your solution here\n",
+"solution": "def count_subarrays(nums, k):\n    seen, prefix, count = {0: 1}, 0, 0\n    for x in nums:\n        prefix += x\n        count += seen.get(prefix - k, 0)\n        seen[prefix] = seen.get(prefix, 0) + 1\n    return count",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: count_subarrays([1, 1, 1], 2), 2)\ncheck(lambda: count_subarrays([1, 2, 3], 3), 2)\ncheck(lambda: count_subarrays([1, -1, 0], 0), 3)\n"
+},
+{
+"id": "subarrays-divisible",
+"title": "Subarrays divisible by k",
+"level": "M",
+"lesson": "prefix-sums",
+"text": "Count the runs of neighbouring numbers whose sum can be divided by `k` without a remainder.",
+"hint": "When is the difference of two numbers divisible by k?",
+"idea": "When both have the same remainder. So count prefix sums by remainder. Each new prefix pairs with every earlier one in its group. In Python, `%` with a positive `k` is never negative, but in Java, C++ and Go you must correct the sign.",
+"time": "O(n)",
+"space": "O(k)",
+"examples": [
+"divisible_subarrays([4, 5, 0, -2, -3, 1], 5)\n# 7",
+"divisible_subarrays([5], 9)\n# 0"
+],
+"setup": "",
+"starter": "def divisible_subarrays(nums, k):\n    pass  # write your solution here\n",
+"solution": "def divisible_subarrays(nums, k):\n    seen, prefix, count = {0: 1}, 0, 0\n    for x in nums:\n        prefix = (prefix + x) % k\n        count += seen.get(prefix, 0)\n        seen[prefix] = seen.get(prefix, 0) + 1\n    return count",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: divisible_subarrays([4, 5, 0, -2, -3, 1], 5), 7)\ncheck(lambda: divisible_subarrays([5], 9), 0)\ncheck(lambda: divisible_subarrays([-2, 2], 4), 1)\n"
+},
+{
+"id": "range-sum-2d",
+"title": "Range sum on a grid",
+"level": "M",
+"lesson": "prefix-sums",
+"text": "Write a class that is created with a grid and answers `total(r1, c1, r2, c2)`: the sum of the rectangle with these corners, both included. There will be very many questions.",
+"hint": "Store for every corner the sum of the whole rectangle from the top left.",
+"idea": "With `P[r][c]` as the sum of the first `r` rows and `c` columns, a rectangle is big minus top minus left plus the corner that was removed twice. An extra row and column of zeroes removes all special cases.",
+"time": "O(rows × columns) to build, O(1) per question",
+"space": "O(rows × columns)",
+"examples": [
+"GridSum([[1, 2, 3], [4, 5, 6], [7, 8, 9]]).total(1, 1, 2, 2)\n# 28",
+"GridSum([[1, 2, 3], [4, 5, 6], [7, 8, 9]]).total(0, 0, 0, 2)\n# 6"
+],
+"setup": "",
+"starter": "class GridSum:\n    def __init__(self, grid):\n        pass\n\n    def total(self, r1, c1, r2, c2):\n        pass\n",
+"solution": "class GridSum:\n    def __init__(self, grid):\n        rows, cols = len(grid), len(grid[0])\n        self.P = P = [[0] * (cols + 1) for _ in range(rows + 1)]\n        for r in range(rows):\n            for c in range(cols):\n                P[r + 1][c + 1] = grid[r][c] + P[r][c + 1] + P[r + 1][c] - P[r][c]\n\n    def total(self, r1, c1, r2, c2):\n        P = self.P\n        return P[r2 + 1][c2 + 1] - P[r1][c2 + 1] - P[r2 + 1][c1] + P[r1][c1]",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: GridSum([[1, 2, 3], [4, 5, 6], [7, 8, 9]]).total(1, 1, 2, 2), 28)\ncheck(lambda: GridSum([[1, 2, 3], [4, 5, 6], [7, 8, 9]]).total(0, 0, 0, 2), 6)\ncheck(lambda: GridSum([[5]]).total(0, 0, 0, 0), 5)\n"
+},
+{
+"id": "two-sum",
+"title": "Two Sum",
+"level": "E",
+"lesson": "hashing",
+"text": "Return the positions of two different numbers that add up to `target`. There is exactly one answer.",
+"hint": "For the current number, which partner do you need? Have you seen it already?",
+"idea": "Keep a table from value to position. Look for the partner **before** you store the current number, so that a number is never paired with itself.",
+"time": "O(n)",
+"space": "O(n)",
+"examples": [
+"two_sum([2, 7, 11, 15], 9)\n# [0, 1]",
+"two_sum([3, 3], 6)\n# [0, 1]"
+],
+"setup": "",
+"starter": "def two_sum(nums, target):\n    pass  # write your solution here\n",
+"solution": "def two_sum(nums, target):\n    seen = {}\n    for i, x in enumerate(nums):\n        if target - x in seen:\n            return [seen[target - x], i]\n        seen[x] = i",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: two_sum([2, 7, 11, 15], 9), [0, 1])\ncheck(lambda: two_sum([3, 3], 6), [0, 1])\ncheck(lambda: two_sum([3, 2, 4], 6), [1, 2])\n"
+},
+{
+"id": "valid-anagram",
+"title": "Valid anagram",
+"level": "E",
+"lesson": "hashing",
+"text": "Return `True` if one word can be made from the letters of the other, using each letter once.",
+"hint": "Two anagrams have something in common that you can count.",
+"idea": "Compare letter counts. Sorting both words also works and takes O(n log n).",
+"time": "O(n)",
+"space": "O(size of the alphabet)",
+"examples": [
+"is_anagram(\"anagram\", \"nagaram\")\n# True",
+"is_anagram(\"rat\", \"car\")\n# False"
+],
+"setup": "",
+"starter": "def is_anagram(a, b):\n    pass  # write your solution here\n",
+"solution": "def is_anagram(a, b):\n    if len(a) != len(b):\n        return False\n    count = {}\n    for ch in a:\n        count[ch] = count.get(ch, 0) + 1\n    for ch in b:\n        if count.get(ch, 0) == 0:\n            return False\n        count[ch] -= 1\n    return True",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: is_anagram(\"anagram\", \"nagaram\"), True)\ncheck(lambda: is_anagram(\"rat\", \"car\"), False)\ncheck(lambda: is_anagram(\"aab\", \"abb\"), False)\n"
+},
+{
+"id": "missing-number",
+"title": "Missing number",
+"level": "E",
+"lesson": "hashing",
+"text": "A list holds `n` different numbers from the range 0 to n, so one is missing. Return it. Can you do it without extra memory?",
+"hint": "What would the sum be if nothing were missing?",
+"idea": "The sum of 0 to n is n(n+1)/2. The difference from the real sum is the missing number. A set works too but needs O(n) memory. In languages with fixed-size integers, XOR avoids overflow.",
+"time": "O(n)",
+"space": "O(1)",
+"examples": [
+"missing_number([3, 0, 1])\n# 2",
+"missing_number([0, 1])\n# 2"
+],
+"setup": "",
+"starter": "def missing_number(nums):\n    pass  # write your solution here\n",
+"solution": "def missing_number(nums):\n    n = len(nums)\n    return n * (n + 1) // 2 - sum(nums)",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: missing_number([3, 0, 1]), 2)\ncheck(lambda: missing_number([0, 1]), 2)\ncheck(lambda: missing_number([1]), 0)\n"
+},
+{
+"id": "duplicate-within-k",
+"title": "Duplicate within distance k",
+"level": "E",
+"lesson": "hashing",
+"text": "Return `True` if some value appears twice at positions that are at most `k` apart.",
+"hint": "For each value, which earlier position is the only one worth remembering?",
+"idea": "Only the most recent one, because it is the closest. Compare the distance and then overwrite the position.",
+"time": "O(n)",
+"space": "O(n)",
+"examples": [
+"near_duplicate([1, 2, 3, 1], 3)\n# True",
+"near_duplicate([1, 2, 3, 1, 2, 3], 2)\n# False"
+],
+"setup": "",
+"starter": "def near_duplicate(nums, k):\n    pass  # write your solution here\n",
+"solution": "def near_duplicate(nums, k):\n    last = {}\n    for i, x in enumerate(nums):\n        if x in last and i - last[x] <= k:\n            return True\n        last[x] = i\n    return False",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: near_duplicate([1, 2, 3, 1], 3), True)\ncheck(lambda: near_duplicate([1, 2, 3, 1, 2, 3], 2), False)\ncheck(lambda: near_duplicate([1, 0, 1, 1], 1), True)\n"
+},
+{
+"id": "group-anagrams",
+"title": "Group anagrams",
+"level": "M",
+"lesson": "hashing",
+"text": "Put words with the same letters into one group. Keep the groups and the words in the order in which they first appear.",
+"hint": "Find a key that is equal for all anagrams of a word.",
+"idea": "The sorted letters are such a key. Use a table from key to list. For very long words, a tuple of 26 counts is a faster key.",
+"time": "O(n × m log m) for n words of length m",
+"space": "O(n × m)",
+"examples": [
+"group_anagrams([\"eat\", \"tea\", \"tan\", \"ate\", \"nat\", \"bat\"])\n# [[\"eat\", \"tea\", \"ate\"], [\"tan\", \"nat\"], [\"bat\"]]",
+"group_anagrams([\"\"])\n# [[\"\"]]"
+],
+"setup": "",
+"starter": "def group_anagrams(words):\n    pass  # write your solution here\n",
+"solution": "def group_anagrams(words):\n    groups = {}\n    for w in words:\n        groups.setdefault(\"\".join(sorted(w)), []).append(w)\n    return list(groups.values())",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: group_anagrams([\"eat\", \"tea\", \"tan\", \"ate\", \"nat\", \"bat\"]), [[\"eat\", \"tea\", \"ate\"], [\"tan\", \"nat\"], [\"bat\"]])\ncheck(lambda: group_anagrams([\"\"]), [[\"\"]])\ncheck(lambda: group_anagrams([]), [])\n"
+},
+{
+"id": "longest-consecutive",
+"title": "Longest consecutive sequence",
+"level": "M",
+"lesson": "hashing",
+"text": "Return the length of the longest sequence of consecutive values, such as 1, 2, 3, 4, in any order in the list. Aim for O(n).",
+"hint": "Sorting costs O(n log n). With a set, how do you know that a number is the start of a sequence?",
+"idea": "A number starts a sequence only if `x - 1` is not in the set. Count upwards only from starts. Every number is then visited at most twice, so the inner loop does not make it O(n²).",
+"time": "O(n) on average",
+"space": "O(n)",
+"examples": [
+"longest_consecutive([100, 4, 200, 1, 3, 2])\n# 4",
+"longest_consecutive([1, 2, 2, 3])\n# 3"
+],
+"setup": "",
+"starter": "def longest_consecutive(nums):\n    pass  # write your solution here\n",
+"solution": "def longest_consecutive(nums):\n    values, best = set(nums), 0\n    for x in values:\n        if x - 1 not in values:\n            end = x\n            while end + 1 in values:\n                end += 1\n            best = max(best, end - x + 1)\n    return best",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: longest_consecutive([100, 4, 200, 1, 3, 2]), 4)\ncheck(lambda: longest_consecutive([1, 2, 2, 3]), 3)\ncheck(lambda: longest_consecutive([]), 0)\n"
+},
+{
+"id": "lru-cache",
+"title": "LRU cache",
+"level": "M",
+"lesson": "hashing",
+"text": "Build a cache with a fixed capacity. `get(key)` returns the value or -1. `put(key, value)` stores a value and, when the cache is full, removes the key that was **used** least recently. Both must take O(1).",
+"hint": "A table finds a key quickly. What keeps the keys in order of use and allows removal from the middle in O(1)?",
+"idea": "The classic answer is a hash table plus a doubly linked list. Python's `OrderedDict` is exactly that combination. In an interview, first explain the two structures, then ask whether you may use it.",
+"time": "O(1) for each operation",
+"space": "O(capacity)",
+"examples": [
+"x = LRUCache(2)\nx.put(1, 1)\nx.put(2, 2)\nx.get(1)  # 1\nx.put(3, 3)\nx.get(2)  # -1\nx.get(3)  # 3",
+"x = LRUCache(2)\nx.put(1, 1)\nx.put(1, 5)\nx.put(2, 2)\nx.get(1)  # 5"
+],
+"setup": "",
+"starter": "from collections import OrderedDict\n\nclass LRUCache:\n    def __init__(self, capacity):\n        pass\n\n    def get(self, key):\n        pass\n\n    def put(self, key, value):\n        pass\n",
+"solution": "from collections import OrderedDict\n\nclass LRUCache:\n    def __init__(self, capacity):\n        self.capacity, self.data = capacity, OrderedDict()\n\n    def get(self, key):\n        if key not in self.data:\n            return -1\n        self.data.move_to_end(key)                # now the most recently used\n        return self.data[key]\n\n    def put(self, key, value):\n        self.data[key] = value\n        self.data.move_to_end(key)\n        if len(self.data) > self.capacity:\n            self.data.popitem(last=False)         # the oldest one",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ndef play(thing, *steps):                    # calls the methods one after another, returns all results\n    return [getattr(thing, name)(*args) for name, *args in steps]\n\ncheck(lambda: play(LRUCache(2), (\"put\", 1, 1), (\"put\", 2, 2), (\"get\", 1), (\"put\", 3, 3), (\"get\", 2), (\"get\", 3)), [None, None, 1, None, -1, 3])\ncheck(lambda: play(LRUCache(2), (\"put\", 1, 1), (\"put\", 1, 5), (\"put\", 2, 2), (\"get\", 1)), [None, None, None, 5])\ncheck(lambda: play(LRUCache(1), (\"put\", 1, 1), (\"put\", 2, 2), (\"get\", 1), (\"get\", 2)), [None, None, -1, 2])\n"
+},
+{
+"id": "reverse-list",
+"title": "Reverse a linked list",
+"level": "E",
+"lesson": "linked-list-patterns",
+"text": "Reverse a singly linked list and return the new head.",
+"hint": "Before you change a node's link, what must you save?",
+"idea": "Carry `prev` behind `node`. Save the next node, turn the link around, then move both forward. At the end `prev` is the new head.",
+"time": "O(n)",
+"space": "O(1)",
+"examples": [
+"to_list(reverse(build([1, 2, 3])))\n# [3, 2, 1]",
+"to_list(reverse(build([1])))\n# [1]"
+],
+"setup": "class ListNode:\n    def __init__(self, val=0, next=None):\n        self.val, self.next = val, next\n\ndef build(values, loop=None):                 # Python list -> linked list (loop: position the end points to)\n    nodes = [ListNode(v) for v in values]\n    for a, b in zip(nodes, nodes[1:]):\n        a.next = b\n    if loop is not None:\n        nodes[-1].next = nodes[loop]\n    return nodes[0] if nodes else None\n\ndef to_list(node):                            # linked list -> Python list\n    out = []\n    while node and len(out) < 100:\n        out.append(node.val)\n        node = node.next\n    return out\n\n",
+"starter": "def reverse(head):\n    pass  # write your solution here\n",
+"solution": "def reverse(head):\n    prev, node = None, head\n    while node:\n        node.next, prev, node = prev, node, node.next\n    return prev",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: to_list(reverse(build([1, 2, 3]))), [3, 2, 1])\ncheck(lambda: to_list(reverse(build([1]))), [1])\ncheck(lambda: to_list(reverse(None)), [])\n"
+},
+{
+"id": "middle-node",
+"title": "Middle of a linked list",
+"level": "E",
+"lesson": "linked-list-patterns",
+"text": "Return the middle node. If there are two, return the second.",
+"hint": "If one runner is twice as fast, where is the slow one when the fast one finishes?",
+"idea": "Fast moves two steps for each step of slow. When fast reaches the end, slow is in the middle. No counting is needed.",
+"time": "O(n)",
+"space": "O(1)",
+"examples": [
+"to_list(middle(build([1, 2, 3, 4, 5])))\n# [3, 4, 5]",
+"to_list(middle(build([1, 2, 3, 4])))\n# [3, 4]"
+],
+"setup": "class ListNode:\n    def __init__(self, val=0, next=None):\n        self.val, self.next = val, next\n\ndef build(values, loop=None):                 # Python list -> linked list (loop: position the end points to)\n    nodes = [ListNode(v) for v in values]\n    for a, b in zip(nodes, nodes[1:]):\n        a.next = b\n    if loop is not None:\n        nodes[-1].next = nodes[loop]\n    return nodes[0] if nodes else None\n\ndef to_list(node):                            # linked list -> Python list\n    out = []\n    while node and len(out) < 100:\n        out.append(node.val)\n        node = node.next\n    return out\n\n",
+"starter": "def middle(head):\n    pass  # write your solution here\n",
+"solution": "def middle(head):\n    slow = fast = head\n    while fast and fast.next:\n        slow, fast = slow.next, fast.next.next\n    return slow",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: to_list(middle(build([1, 2, 3, 4, 5]))), [3, 4, 5])\ncheck(lambda: to_list(middle(build([1, 2, 3, 4]))), [3, 4])\ncheck(lambda: to_list(middle(build([1]))), [1])\n"
+},
+{
+"id": "merge-two-lists",
+"title": "Merge two sorted lists",
+"level": "E",
+"lesson": "linked-list-patterns",
+"text": "Join two sorted linked lists into one sorted list by reusing the nodes.",
+"hint": "A placeholder node before the real head removes the special case for the first node.",
+"idea": "Attach the smaller of the two front nodes each time. When one list is empty, attach the rest of the other, which is already sorted.",
+"time": "O(n + m)",
+"space": "O(1)",
+"examples": [
+"to_list(merge(build([1, 2, 4]), build([1, 3, 4])))\n# [1, 1, 2, 3, 4, 4]",
+"to_list(merge(None, build([0])))\n# [0]"
+],
+"setup": "class ListNode:\n    def __init__(self, val=0, next=None):\n        self.val, self.next = val, next\n\ndef build(values, loop=None):                 # Python list -> linked list (loop: position the end points to)\n    nodes = [ListNode(v) for v in values]\n    for a, b in zip(nodes, nodes[1:]):\n        a.next = b\n    if loop is not None:\n        nodes[-1].next = nodes[loop]\n    return nodes[0] if nodes else None\n\ndef to_list(node):                            # linked list -> Python list\n    out = []\n    while node and len(out) < 100:\n        out.append(node.val)\n        node = node.next\n    return out\n\n",
+"starter": "def merge(a, b):\n    pass  # write your solution here\n",
+"solution": "def merge(a, b):\n    dummy = tail = ListNode()\n    while a and b:\n        if a.val <= b.val:\n            tail.next, a = a, a.next\n        else:\n            tail.next, b = b, b.next\n        tail = tail.next\n    tail.next = a or b\n    return dummy.next",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: to_list(merge(build([1, 2, 4]), build([1, 3, 4]))), [1, 1, 2, 3, 4, 4])\ncheck(lambda: to_list(merge(None, build([0]))), [0])\ncheck(lambda: to_list(merge(None, None)), [])\n"
+},
+{
+"id": "cycle-start",
+"title": "Where a cycle begins",
+"level": "M",
+"lesson": "linked-list-patterns",
+"text": "A linked list may loop back to an earlier node. Return the value of the node where the loop begins, or `None` if there is no loop. Use O(1) memory.",
+"hint": "First find out whether fast and slow meet. Then think about the distance from the head to the loop.",
+"idea": "If fast and slow meet, there is a loop. Start one pointer at the head and keep the other at the meeting point. Moving one step at a time, they meet at the start of the loop, because fast has walked a whole number of loops more than slow.",
+"time": "O(n)",
+"space": "O(1)",
+"examples": [
+"cycle_start(build([3, 2, 0, -4], loop=1))\n# 2",
+"cycle_start(build([1, 2], loop=0))\n# 1"
+],
+"setup": "class ListNode:\n    def __init__(self, val=0, next=None):\n        self.val, self.next = val, next\n\ndef build(values, loop=None):                 # Python list -> linked list (loop: position the end points to)\n    nodes = [ListNode(v) for v in values]\n    for a, b in zip(nodes, nodes[1:]):\n        a.next = b\n    if loop is not None:\n        nodes[-1].next = nodes[loop]\n    return nodes[0] if nodes else None\n\ndef to_list(node):                            # linked list -> Python list\n    out = []\n    while node and len(out) < 100:\n        out.append(node.val)\n        node = node.next\n    return out\n\n",
+"starter": "def cycle_start(head):\n    pass  # write your solution here\n",
+"solution": "def cycle_start(head):\n    slow = fast = head\n    while fast and fast.next:\n        slow, fast = slow.next, fast.next.next\n        if slow is fast:\n            slow = head\n            while slow is not fast:\n                slow, fast = slow.next, fast.next\n            return slow.val\n    return None",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: cycle_start(build([3, 2, 0, -4], loop=1)), 2)\ncheck(lambda: cycle_start(build([1, 2], loop=0)), 1)\ncheck(lambda: cycle_start(build([1, 2, 3])), None)\n"
+},
+{
+"id": "remove-nth",
+"title": "Remove the n-th node from the end",
+"level": "M",
+"lesson": "linked-list-patterns",
+"text": "Remove the n-th node counted from the end and return the head. Do it in one pass.",
+"hint": "Two pointers with a fixed gap between them.",
+"idea": "Move `fast` n steps ahead, then move both. When `fast` is at the last node, `slow` is just before the one to remove. The placeholder handles removing the head itself.",
+"time": "O(n)",
+"space": "O(1)",
+"examples": [
+"to_list(remove_nth(build([1, 2, 3, 4, 5]), 2))\n# [1, 2, 3, 5]",
+"to_list(remove_nth(build([1]), 1))\n# []"
+],
+"setup": "class ListNode:\n    def __init__(self, val=0, next=None):\n        self.val, self.next = val, next\n\ndef build(values, loop=None):                 # Python list -> linked list (loop: position the end points to)\n    nodes = [ListNode(v) for v in values]\n    for a, b in zip(nodes, nodes[1:]):\n        a.next = b\n    if loop is not None:\n        nodes[-1].next = nodes[loop]\n    return nodes[0] if nodes else None\n\ndef to_list(node):                            # linked list -> Python list\n    out = []\n    while node and len(out) < 100:\n        out.append(node.val)\n        node = node.next\n    return out\n\n",
+"starter": "def remove_nth(head, n):\n    pass  # write your solution here\n",
+"solution": "def remove_nth(head, n):\n    dummy = ListNode(0, head)\n    slow = fast = dummy\n    for _ in range(n):\n        fast = fast.next\n    while fast.next:\n        slow, fast = slow.next, fast.next\n    slow.next = slow.next.next\n    return dummy.next",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: to_list(remove_nth(build([1, 2, 3, 4, 5]), 2)), [1, 2, 3, 5])\ncheck(lambda: to_list(remove_nth(build([1]), 1)), [])\ncheck(lambda: to_list(remove_nth(build([1, 2]), 2)), [2])\n"
+},
+{
+"id": "add-two-numbers",
+"title": "Add two numbers stored as lists",
+"level": "M",
+"lesson": "linked-list-patterns",
+"text": "Two numbers are stored with one digit per node, lowest digit first. Return their sum in the same form. `[2, 4, 3]` stands for 342.",
+"hint": "Add as you did at school. When does the loop have to run once more?",
+"idea": "Continue while either list has digits **or a carry remains**. Forgetting the last carry is the usual bug, as in 5 + 5.",
+"time": "O(n + m)",
+"space": "O(1) besides the answer",
+"examples": [
+"to_list(add_lists(build([2, 4, 3]), build([5, 6, 4])))\n# [7, 0, 8]",
+"to_list(add_lists(build([5]), build([5])))\n# [0, 1]"
+],
+"setup": "class ListNode:\n    def __init__(self, val=0, next=None):\n        self.val, self.next = val, next\n\ndef build(values, loop=None):                 # Python list -> linked list (loop: position the end points to)\n    nodes = [ListNode(v) for v in values]\n    for a, b in zip(nodes, nodes[1:]):\n        a.next = b\n    if loop is not None:\n        nodes[-1].next = nodes[loop]\n    return nodes[0] if nodes else None\n\ndef to_list(node):                            # linked list -> Python list\n    out = []\n    while node and len(out) < 100:\n        out.append(node.val)\n        node = node.next\n    return out\n\n",
+"starter": "def add_lists(a, b):\n    pass  # write your solution here\n",
+"solution": "def add_lists(a, b):\n    dummy = tail = ListNode()\n    carry = 0\n    while a or b or carry:\n        total = carry + (a.val if a else 0) + (b.val if b else 0)\n        carry, digit = divmod(total, 10)\n        tail.next = tail = ListNode(digit)\n        a, b = a and a.next, b and b.next\n    return dummy.next",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: to_list(add_lists(build([2, 4, 3]), build([5, 6, 4]))), [7, 0, 8])\ncheck(lambda: to_list(add_lists(build([5]), build([5]))), [0, 1])\ncheck(lambda: to_list(add_lists(build([9, 9]), build([1]))), [0, 0, 1])\n"
+},
+{
+"id": "reorder-list",
+"title": "Reorder a list",
+"level": "M",
+"lesson": "linked-list-patterns",
+"text": "Change 1 → 2 → 3 → 4 → 5 into 1 → 5 → 2 → 4 → 3: first, last, second, second last and so on. Return the head.",
+"hint": "You have already solved the three parts: find the middle, reverse, merge.",
+"idea": "Find the middle, cut the list there, reverse the second half and weave the two halves together. Cutting matters. Without it the list ends in a loop.",
+"time": "O(n)",
+"space": "O(1)",
+"examples": [
+"to_list(reorder(build([1, 2, 3, 4, 5])))\n# [1, 5, 2, 4, 3]",
+"to_list(reorder(build([1, 2, 3, 4])))\n# [1, 4, 2, 3]"
+],
+"setup": "class ListNode:\n    def __init__(self, val=0, next=None):\n        self.val, self.next = val, next\n\ndef build(values, loop=None):                 # Python list -> linked list (loop: position the end points to)\n    nodes = [ListNode(v) for v in values]\n    for a, b in zip(nodes, nodes[1:]):\n        a.next = b\n    if loop is not None:\n        nodes[-1].next = nodes[loop]\n    return nodes[0] if nodes else None\n\ndef to_list(node):                            # linked list -> Python list\n    out = []\n    while node and len(out) < 100:\n        out.append(node.val)\n        node = node.next\n    return out\n\n",
+"starter": "def reorder(head):\n    pass  # write your solution here\n",
+"solution": "def reorder(head):\n    if not head:\n        return head\n    slow, fast = head, head.next\n    while fast and fast.next:\n        slow, fast = slow.next, fast.next.next\n    node, slow.next = slow.next, None             # cut into two halves\n    prev = None\n    while node:                                   # reverse the second half\n        node.next, prev, node = prev, node, node.next\n    a, b = head, prev\n    while b:                                      # weave\n        a.next, b.next, a, b = b, a.next, a.next, b.next\n    return head",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: to_list(reorder(build([1, 2, 3, 4, 5]))), [1, 5, 2, 4, 3])\ncheck(lambda: to_list(reorder(build([1, 2, 3, 4]))), [1, 4, 2, 3])\ncheck(lambda: to_list(reorder(build([1]))), [1])\n"
+},
+{
+"id": "valid-parentheses",
+"title": "Valid parentheses",
+"level": "E",
+"lesson": "monotonic-stack",
+"text": "Return `True` if every bracket in the text is closed by the right kind of bracket in the right order. The text has only `()[]{}`.",
+"hint": "Which open bracket must be closed first?",
+"idea": "The most recent one, so use a stack. At the end the stack must be empty, or some bracket was never closed.",
+"time": "O(n)",
+"space": "O(n)",
+"examples": [
+"is_valid(\"()[]{}\")\n# True",
+"is_valid(\"([)]\")\n# False"
+],
+"setup": "",
+"starter": "def is_valid(s):\n    pass  # write your solution here\n",
+"solution": "def is_valid(s):\n    pairs, stack = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}, []\n    for ch in s:\n        if ch not in pairs:\n            stack.append(ch)\n        elif not stack or stack.pop() != pairs[ch]:\n            return False\n    return not stack",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: is_valid(\"()[]{}\"), True)\ncheck(lambda: is_valid(\"([)]\"), False)\ncheck(lambda: is_valid(\"(\"), False)\ncheck(lambda: is_valid(\"]\"), False)\n"
+},
+{
+"id": "min-stack",
+"title": "Min stack",
+"level": "M",
+"lesson": "monotonic-stack",
+"text": "Build a stack with `push`, `pop`, `top` and `minimum`, each in O(1).",
+"hint": "When a value is popped, the minimum goes back to what it was before. How can you remember that?",
+"idea": "Store with each value the minimum of the stack at that moment. Popping then restores the earlier minimum by itself.",
+"time": "O(1) for each operation",
+"space": "O(n)",
+"examples": [
+"x = MinStack()\nx.push(-2)\nx.push(0)\nx.push(-3)\nx.minimum()  # -3\nx.pop()  # -3\nx.top()  # 0\nx.minimum()  # -2",
+"x = MinStack()\nx.push(1)\nx.push(1)\nx.pop()  # 1\nx.minimum()  # 1"
+],
+"setup": "",
+"starter": "class MinStack:\n    def __init__(self):\n        pass\n\n    def push(self, x):\n        pass\n\n    def pop(self):\n        pass\n\n    def top(self):\n        pass\n\n    def minimum(self):\n        pass\n",
+"solution": "class MinStack:\n    def __init__(self):\n        self.items = []                           # pairs (value, minimum so far)\n\n    def push(self, x):\n        low = min(x, self.items[-1][1]) if self.items else x\n        self.items.append((x, low))\n\n    def pop(self):\n        return self.items.pop()[0]\n\n    def top(self):\n        return self.items[-1][0]\n\n    def minimum(self):\n        return self.items[-1][1]",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ndef play(thing, *steps):                    # calls the methods one after another, returns all results\n    return [getattr(thing, name)(*args) for name, *args in steps]\n\ncheck(lambda: play(MinStack(), (\"push\", -2), (\"push\", 0), (\"push\", -3), (\"minimum\",), (\"pop\",), (\"top\",), (\"minimum\",)), [None, None, None, -3, -3, 0, -2])\ncheck(lambda: play(MinStack(), (\"push\", 1), (\"push\", 1), (\"pop\",), (\"minimum\",)), [None, None, 1, 1])\n"
+},
+{
+"id": "evaluate-rpn",
+"title": "Evaluate Reverse Polish notation",
+"level": "M",
+"lesson": "monotonic-stack",
+"text": "In this notation the operator follows its two numbers: `[\"2\", \"1\", \"+\", \"3\", \"*\"]` means (2 + 1) × 3. Evaluate it. Division drops the fraction, towards zero.",
+"hint": "Numbers wait until their operator arrives. Which two does it use?",
+"idea": "Push numbers. For an operator, pop two values, and remember that the **first** popped is the right-hand one. In Python, `//` rounds down, so use `int(a / b)` for division towards zero with small numbers.",
+"time": "O(n)",
+"space": "O(n)",
+"examples": [
+"eval_rpn([\"2\", \"1\", \"+\", \"3\", \"*\"])\n# 9",
+"eval_rpn([\"4\", \"13\", \"5\", \"/\", \"+\"])\n# 6"
+],
+"setup": "",
+"starter": "def eval_rpn(tokens):\n    pass  # write your solution here\n",
+"solution": "def eval_rpn(tokens):\n    stack = []\n    for t in tokens:\n        if t in (\"+\", \"-\", \"*\", \"/\"):\n            b, a = stack.pop(), stack.pop()\n            stack.append(a + b if t == \"+\" else a - b if t == \"-\" else a * b if t == \"*\" else int(a / b))\n        else:\n            stack.append(int(t))\n    return stack[0]",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: eval_rpn([\"2\", \"1\", \"+\", \"3\", \"*\"]), 9)\ncheck(lambda: eval_rpn([\"4\", \"13\", \"5\", \"/\", \"+\"]), 6)\ncheck(lambda: eval_rpn([\"-7\", \"2\", \"/\"]), -3)\n"
+},
+{
+"id": "daily-temperatures",
+"title": "Daily temperatures",
+"level": "M",
+"lesson": "monotonic-stack",
+"text": "For each day, return how many days you must wait for a warmer one, or 0 if none comes.",
+"hint": "Keep the days that are still waiting. What do you know about their temperatures?",
+"idea": "The waiting days have falling temperatures. A warm day answers all cooler ones on top of the stack. Each day is pushed once and popped at most once, so the total is O(n).",
+"time": "O(n)",
+"space": "O(n)",
+"examples": [
+"days_to_wait([73, 74, 75, 71, 69, 72, 76, 73])\n# [1, 1, 4, 2, 1, 1, 0, 0]",
+"days_to_wait([30, 20, 10])\n# [0, 0, 0]"
+],
+"setup": "",
+"starter": "def days_to_wait(temps):\n    pass  # write your solution here\n",
+"solution": "def days_to_wait(temps):\n    out, waiting = [0] * len(temps), []\n    for i, t in enumerate(temps):\n        while waiting and temps[waiting[-1]] < t:\n            j = waiting.pop()\n            out[j] = i - j\n        waiting.append(i)\n    return out",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: days_to_wait([73, 74, 75, 71, 69, 72, 76, 73]), [1, 1, 4, 2, 1, 1, 0, 0])\ncheck(lambda: days_to_wait([30, 20, 10]), [0, 0, 0])\ncheck(lambda: days_to_wait([50, 50, 60]), [2, 1, 0])\n"
+},
+{
+"id": "sliding-window-maximum",
+"title": "Sliding window maximum",
+"level": "H",
+"lesson": "monotonic-stack",
+"text": "Return the largest value of every window of `k` neighbours.",
+"hint": "If a newer value is larger than an older one, can the older one ever be a maximum again?",
+"idea": "No, so throw it away. Keep positions in a double-ended queue with falling values. The front is the maximum. Remove it when it leaves the window.",
+"time": "O(n)",
+"space": "O(k)",
+"examples": [
+"window_max([1, 3, -1, -3, 5, 3, 6, 7], 3)\n# [3, 3, 5, 5, 6, 7]",
+"window_max([1], 1)\n# [1]"
+],
+"setup": "",
+"starter": "from collections import deque\n\ndef window_max(nums, k):\n    pass  # write your solution here\n",
+"solution": "from collections import deque\n\ndef window_max(nums, k):\n    queue, out = deque(), []\n    for i, x in enumerate(nums):\n        while queue and nums[queue[-1]] <= x:\n            queue.pop()\n        queue.append(i)\n        if queue[0] <= i - k:\n            queue.popleft()\n        if i >= k - 1:\n            out.append(nums[queue[0]])\n    return out",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: window_max([1, 3, -1, -3, 5, 3, 6, 7], 3), [3, 3, 5, 5, 6, 7])\ncheck(lambda: window_max([1], 1), [1])\ncheck(lambda: window_max([9, 8, 7], 2), [9, 8])\n"
+},
+{
+"id": "largest-rectangle",
+"title": "Largest rectangle in a histogram",
+"level": "H",
+"lesson": "monotonic-stack",
+"text": "Each number is the height of a bar of width 1. Return the area of the largest rectangle that fits inside the bars.",
+"hint": "For one bar as the full height, how far can the rectangle stretch to each side?",
+"idea": "It stretches until a lower bar on each side. Keep bars with rising heights on a stack. When a lower bar arrives, the popped bar's right limit is the new bar and its left limit is the bar now on top. A final height of 0 empties the stack.",
+"time": "O(n)",
+"space": "O(n)",
+"examples": [
+"largest_rectangle([2, 1, 5, 6, 2, 3])\n# 10",
+"largest_rectangle([2, 4])\n# 4"
+],
+"setup": "",
+"starter": "def largest_rectangle(heights):\n    pass  # write your solution here\n",
+"solution": "def largest_rectangle(heights):\n    stack, best = [], 0\n    for i, h in enumerate(heights + [0]):\n        while stack and heights[stack[-1]] >= h:\n            height = heights[stack.pop()]\n            left = stack[-1] if stack else -1\n            best = max(best, height * (i - left - 1))\n        stack.append(i)\n    return best",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: largest_rectangle([2, 1, 5, 6, 2, 3]), 10)\ncheck(lambda: largest_rectangle([2, 4]), 4)\ncheck(lambda: largest_rectangle([3, 3, 3]), 9)\ncheck(lambda: largest_rectangle([]), 0)\n"
+},
+{
+"id": "search-insert",
+"title": "Search insert position",
+"level": "E",
+"lesson": "binary-search-patterns",
+"text": "Return the position of `target` in a sorted list, or the position where it would have to be inserted.",
+"hint": "You are looking for the first value that is not smaller than the target.",
+"idea": "This is the \"first position where a condition is true\" template. The search range includes `len(nums)`, because the target can belong at the very end.",
+"time": "O(log n)",
+"space": "O(1)",
+"examples": [
+"search_insert([1, 3, 5, 6], 5)\n# 2",
+"search_insert([1, 3, 5, 6], 2)\n# 1"
+],
+"setup": "",
+"starter": "def search_insert(nums, target):\n    pass  # write your solution here\n",
+"solution": "def search_insert(nums, target):\n    lo, hi = 0, len(nums)\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if nums[mid] >= target:\n            hi = mid\n        else:\n            lo = mid + 1\n    return lo",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: search_insert([1, 3, 5, 6], 5), 2)\ncheck(lambda: search_insert([1, 3, 5, 6], 2), 1)\ncheck(lambda: search_insert([1, 3, 5, 6], 7), 4)\ncheck(lambda: search_insert([], 1), 0)\n"
+},
+{
+"id": "first-last-position",
+"title": "First and last position",
+"level": "M",
+"lesson": "binary-search-patterns",
+"text": "Return the first and the last position of `target` in a sorted list with repeats, or `[-1, -1]`. Aim for O(log n).",
+"hint": "The last position of 8 comes just before the first position of a value of at least 9.",
+"idea": "Run the same search twice: for the first value ≥ target, and for the first value ≥ target + 1. Walking outwards from one match would take O(n) when all values are equal.",
+"time": "O(log n)",
+"space": "O(1)",
+"examples": [
+"search_range([5, 7, 7, 8, 8, 10], 8)\n# [3, 4]",
+"search_range([5, 7, 7, 8, 8, 10], 6)\n# [-1, -1]"
+],
+"setup": "",
+"starter": "def search_range(nums, target):\n    pass  # write your solution here\n",
+"solution": "def search_range(nums, target):\n    def first_at_least(x):\n        lo, hi = 0, len(nums)\n        while lo < hi:\n            mid = (lo + hi) // 2\n            if nums[mid] >= x:\n                hi = mid\n            else:\n                lo = mid + 1\n        return lo\n\n    start = first_at_least(target)\n    if start == len(nums) or nums[start] != target:\n        return [-1, -1]\n    return [start, first_at_least(target + 1) - 1]",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: search_range([5, 7, 7, 8, 8, 10], 8), [3, 4])\ncheck(lambda: search_range([5, 7, 7, 8, 8, 10], 6), [-1, -1])\ncheck(lambda: search_range([2, 2], 2), [0, 1])\n"
+},
+{
+"id": "search-rotated",
+"title": "Search in a rotated sorted list",
+"level": "M",
+"lesson": "binary-search-patterns",
+"text": "A sorted list of different numbers was rotated, for example `[4, 5, 6, 7, 0, 1, 2]`. Return the position of `target`, or -1, in O(log n).",
+"hint": "Cut the list in the middle. At least one half is properly sorted.",
+"idea": "Find the sorted half by comparing its ends. If the target lies between them, search there, otherwise in the other half.",
+"time": "O(log n)",
+"space": "O(1)",
+"examples": [
+"search_rotated([4, 5, 6, 7, 0, 1, 2], 0)\n# 4",
+"search_rotated([4, 5, 6, 7, 0, 1, 2], 3)\n# -1"
+],
+"setup": "",
+"starter": "def search_rotated(nums, target):\n    pass  # write your solution here\n",
+"solution": "def search_rotated(nums, target):\n    lo, hi = 0, len(nums) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if nums[mid] == target:\n            return mid\n        if nums[lo] <= nums[mid]:                 # the left half is sorted\n            if nums[lo] <= target < nums[mid]:\n                hi = mid - 1\n            else:\n                lo = mid + 1\n        elif nums[mid] < target <= nums[hi]:      # the right half is sorted\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return -1",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: search_rotated([4, 5, 6, 7, 0, 1, 2], 0), 4)\ncheck(lambda: search_rotated([4, 5, 6, 7, 0, 1, 2], 3), -1)\ncheck(lambda: search_rotated([3, 1], 1), 1)\n"
+},
+{
+"id": "eating-bananas",
+"title": "Slowest eating speed",
+"level": "M",
+"lesson": "binary-search-patterns",
+"text": "There are piles of bananas and `hours` hours. Each hour you eat up to `speed` bananas from one pile. Return the lowest whole speed that finishes everything in time.",
+"hint": "If speed 6 is fast enough, what about 7? That one-way behaviour is what binary search needs.",
+"idea": "Search over the **answer**, from 1 to the largest pile. A helper checks one speed. `(p + speed - 1) // speed` is division rounded up.",
+"time": "O(n log(largest pile))",
+"space": "O(1)",
+"examples": [
+"slowest_speed([3, 6, 7, 11], 8)\n# 4",
+"slowest_speed([30, 11, 23, 4, 20], 5)\n# 30"
+],
+"setup": "",
+"starter": "def slowest_speed(piles, hours):\n    pass  # write your solution here\n",
+"solution": "def slowest_speed(piles, hours):\n    def fast_enough(speed):\n        return sum((p + speed - 1) // speed for p in piles) <= hours\n\n    lo, hi = 1, max(piles)\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if fast_enough(mid):\n            hi = mid\n        else:\n            lo = mid + 1\n    return lo",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: slowest_speed([3, 6, 7, 11], 8), 4)\ncheck(lambda: slowest_speed([30, 11, 23, 4, 20], 5), 30)\ncheck(lambda: slowest_speed([1], 10), 1)\n"
+},
+{
+"id": "ship-capacity",
+"title": "Smallest ship",
+"level": "M",
+"lesson": "binary-search-patterns",
+"text": "Packages must be loaded in the given order. Return the smallest daily capacity that ships them all within `days` days.",
+"hint": "What are the smallest and the largest capacities that make sense?",
+"idea": "The lowest possible value is the heaviest package and the highest is the total weight. The check loads each day as full as it can and counts the days.",
+"time": "O(n log(total weight))",
+"space": "O(1)",
+"examples": [
+"smallest_capacity([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 5)\n# 15",
+"smallest_capacity([3, 2, 2, 4, 1, 4], 3)\n# 6"
+],
+"setup": "",
+"starter": "def smallest_capacity(weights, days):\n    pass  # write your solution here\n",
+"solution": "def smallest_capacity(weights, days):\n    def days_needed(capacity):\n        used, load = 1, 0\n        for w in weights:\n            if load + w > capacity:\n                used, load = used + 1, 0\n            load += w\n        return used\n\n    lo, hi = max(weights), sum(weights)\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if days_needed(mid) <= days:\n            hi = mid\n        else:\n            lo = mid + 1\n    return lo",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: smallest_capacity([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 5), 15)\ncheck(lambda: smallest_capacity([3, 2, 2, 4, 1, 4], 3), 6)\ncheck(lambda: smallest_capacity([5], 3), 5)\n"
+},
+{
+"id": "median-two-arrays",
+"title": "Median of two sorted lists",
+"level": "H",
+"lesson": "binary-search-patterns",
+"text": "Return the median of all values in two sorted lists together, in O(log n) and without merging them. At least one list is not empty.",
+"hint": "The median cuts all values into two halves. If you choose how many come from the shorter list, the rest is fixed.",
+"idea": "Search for the number `i` taken from the shorter list. The other list then gives `half - i`. The cut is right when the largest value on the left is not above the smallest on the right, on both lists. Infinities stand in for empty sides.",
+"time": "O(log(min(n, m)))",
+"space": "O(1)",
+"examples": [
+"median([1, 3], [2])\n# 2",
+"median([1, 2], [3, 4])\n# 2.5"
+],
+"setup": "",
+"starter": "def median(a, b):\n    pass  # write your solution here\n",
+"solution": "def median(a, b):\n    if len(a) > len(b):\n        a, b = b, a\n    inf, half = float(\"inf\"), (len(a) + len(b) + 1) // 2\n    lo, hi = 0, len(a)\n    while True:\n        i = (lo + hi) // 2\n        j = half - i\n        a_left, a_right = a[i - 1] if i else -inf, a[i] if i < len(a) else inf\n        b_left, b_right = b[j - 1] if j else -inf, b[j] if j < len(b) else inf\n        if a_left > b_right:\n            hi = i - 1\n        elif b_left > a_right:\n            lo = i + 1\n        elif (len(a) + len(b)) % 2:\n            return max(a_left, b_left)\n        else:\n            return (max(a_left, b_left) + min(a_right, b_right)) / 2",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: median([1, 3], [2]), 2)\ncheck(lambda: median([1, 2], [3, 4]), 2.5)\ncheck(lambda: median([], [7]), 7)\ncheck(lambda: median([5, 6], [1, 2, 3, 4]), 3.5)\n"
+},
+{
+"id": "merge-intervals",
+"title": "Merge intervals",
+"level": "M",
+"lesson": "intervals",
+"text": "Join all overlapping intervals and return the result sorted. Intervals that only touch, such as `[1, 4]` and `[4, 5]`, count as overlapping.",
+"hint": "After sorting by start, an interval can only overlap with the last one you kept.",
+"idea": "Extend the last interval or add a new one. Use `max` for the end, because an interval can lie completely inside the previous one.",
+"time": "O(n log n)",
+"space": "O(n)",
+"examples": [
+"merge_intervals([[1, 3], [2, 6], [8, 10], [15, 18]])\n# [[1, 6], [8, 10], [15, 18]]",
+"merge_intervals([[1, 4], [4, 5]])\n# [[1, 5]]"
+],
+"setup": "",
+"starter": "def merge_intervals(intervals):\n    pass  # write your solution here\n",
+"solution": "def merge_intervals(intervals):\n    out = []\n    for start, end in sorted(intervals):\n        if out and start <= out[-1][1]:\n            out[-1][1] = max(out[-1][1], end)\n        else:\n            out.append([start, end])\n    return out",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: merge_intervals([[1, 3], [2, 6], [8, 10], [15, 18]]), [[1, 6], [8, 10], [15, 18]])\ncheck(lambda: merge_intervals([[1, 4], [4, 5]]), [[1, 5]])\ncheck(lambda: merge_intervals([[1, 10], [2, 3]]), [[1, 10]])\n"
+},
+{
+"id": "insert-interval",
+"title": "Insert an interval",
+"level": "M",
+"lesson": "intervals",
+"text": "A sorted list of intervals has no overlaps. Add a new one, merge where needed and return the list. Do it in O(n).",
+"hint": "There are three groups: before, overlapping and after.",
+"idea": "Copy what ends before the new interval begins. Let the new interval absorb everything that overlaps it. Copy the rest.",
+"time": "O(n)",
+"space": "O(n)",
+"examples": [
+"insert_interval([[1, 3], [6, 9]], [2, 5])\n# [[1, 5], [6, 9]]",
+"insert_interval([[1, 2], [3, 5], [6, 7], [8, 10], [12, 16]], [4, 8])\n# [[1, 2], [3, 10], [12, 16]]"
+],
+"setup": "",
+"starter": "def insert_interval(intervals, new):\n    pass  # write your solution here\n",
+"solution": "def insert_interval(intervals, new):\n    start, end = new\n    before = [x for x in intervals if x[1] < start]\n    after = [x for x in intervals if x[0] > end]\n    for x in intervals[len(before):len(intervals) - len(after)]:\n        start, end = min(start, x[0]), max(end, x[1])\n    return before + [[start, end]] + after",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: insert_interval([[1, 3], [6, 9]], [2, 5]), [[1, 5], [6, 9]])\ncheck(lambda: insert_interval([[1, 2], [3, 5], [6, 7], [8, 10], [12, 16]], [4, 8]), [[1, 2], [3, 10], [12, 16]])\ncheck(lambda: insert_interval([], [5, 7]), [[5, 7]])\ncheck(lambda: insert_interval([[1, 2]], [5, 6]), [[1, 2], [5, 6]])\n"
+},
+{
+"id": "interval-intersections",
+"title": "Intersections of two calendars",
+"level": "M",
+"lesson": "intervals",
+"text": "Two sorted lists hold the free times of two people. Each list has no overlaps. Return all times when both are free. A single shared point counts.",
+"hint": "Two intervals overlap from the later start to the earlier end. Which list moves on afterwards?",
+"idea": "Compare the front intervals. The overlap is `max(starts)` to `min(ends)` if that is not empty. Move on in the list whose interval ends first, since it cannot overlap anything else.",
+"time": "O(n + m)",
+"space": "O(1) besides the answer",
+"examples": [
+"intersections([[0, 2], [5, 10], [13, 23]], [[1, 5], [8, 12], [15, 24]])\n# [[1, 2], [5, 5], [8, 10], [15, 23]]",
+"intersections([[1, 3]], [])\n# []"
+],
+"setup": "",
+"starter": "def intersections(a, b):\n    pass  # write your solution here\n",
+"solution": "def intersections(a, b):\n    i = j = 0\n    out = []\n    while i < len(a) and j < len(b):\n        start, end = max(a[i][0], b[j][0]), min(a[i][1], b[j][1])\n        if start <= end:\n            out.append([start, end])\n        if a[i][1] < b[j][1]:\n            i += 1\n        else:\n            j += 1\n    return out",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: intersections([[0, 2], [5, 10], [13, 23]], [[1, 5], [8, 12], [15, 24]]), [[1, 2], [5, 5], [8, 10], [15, 23]])\ncheck(lambda: intersections([[1, 3]], []), [])\ncheck(lambda: intersections([[1, 7]], [[3, 10]]), [[3, 7]])\n"
+},
+{
+"id": "meeting-rooms",
+"title": "Fewest meeting rooms",
+"level": "M",
+"lesson": "intervals",
+"text": "Return the smallest number of rooms needed for all meetings. A meeting may start at the moment another one ends in the same room.",
+"hint": "How many meetings run at the busiest moment?",
+"idea": "Turn each meeting into two events: +1 at the start and -1 at the end. Sort them and keep a running count. At equal times the -1 sorts first, which frees the room in time.",
+"time": "O(n log n)",
+"space": "O(n)",
+"examples": [
+"rooms_needed([[0, 30], [5, 10], [15, 20]])\n# 2",
+"rooms_needed([[7, 10], [2, 4]])\n# 1"
+],
+"setup": "",
+"starter": "def rooms_needed(meetings):\n    pass  # write your solution here\n",
+"solution": "def rooms_needed(meetings):\n    events = [(s, 1) for s, e in meetings] + [(e, -1) for s, e in meetings]\n    busy = most = 0\n    for _, change in sorted(events):\n        busy += change\n        most = max(most, busy)\n    return most",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: rooms_needed([[0, 30], [5, 10], [15, 20]]), 2)\ncheck(lambda: rooms_needed([[7, 10], [2, 4]]), 1)\ncheck(lambda: rooms_needed([[1, 5], [5, 9]]), 1)\ncheck(lambda: rooms_needed([]), 0)\n"
+},
+{
+"id": "non-overlapping",
+"title": "Remove the fewest intervals",
+"level": "M",
+"lesson": "intervals",
+"text": "Return the smallest number of intervals to remove so that no two of the rest overlap. Touching is allowed.",
+"hint": "Turn it around: how many can you keep?",
+"idea": "Keep as many as possible by always taking the one that ends first. The answer is the total minus the kept ones. The greedy lesson proves why \"ends first\" is right.",
+"time": "O(n log n)",
+"space": "O(1) besides sorting",
+"examples": [
+"removals([[1, 2], [2, 3], [3, 4], [1, 3]])\n# 1",
+"removals([[1, 2], [1, 2], [1, 2]])\n# 2"
+],
+"setup": "",
+"starter": "def removals(intervals):\n    pass  # write your solution here\n",
+"solution": "def removals(intervals):\n    kept, last_end = 0, float(\"-inf\")\n    for start, end in sorted(intervals, key=lambda x: x[1]):\n        if start >= last_end:\n            kept, last_end = kept + 1, end\n    return len(intervals) - kept",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: removals([[1, 2], [2, 3], [3, 4], [1, 3]]), 1)\ncheck(lambda: removals([[1, 2], [1, 2], [1, 2]]), 2)\ncheck(lambda: removals([[1, 100], [11, 22], [1, 11], [2, 12]]), 2)\n"
+},
+{
+"id": "best-time-stock",
+"title": "Best time to buy and sell a stock",
+"level": "E",
+"lesson": "greedy",
+"text": "Given daily prices, return the largest profit from buying once and selling once later. Return 0 if no profit is possible.",
+"hint": "If you sold today, on which earlier day should you have bought?",
+"idea": "On the cheapest day so far. Walk once, keep that minimum and compare each day's profit.",
+"time": "O(n)",
+"space": "O(1)",
+"examples": [
+"max_profit([7, 1, 5, 3, 6, 4])\n# 5",
+"max_profit([7, 6, 4, 3, 1])\n# 0"
+],
+"setup": "",
+"starter": "def max_profit(prices):\n    pass  # write your solution here\n",
+"solution": "def max_profit(prices):\n    lowest, best = float(\"inf\"), 0\n    for p in prices:\n        lowest = min(lowest, p)\n        best = max(best, p - lowest)\n    return best",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: max_profit([7, 1, 5, 3, 6, 4]), 5)\ncheck(lambda: max_profit([7, 6, 4, 3, 1]), 0)\ncheck(lambda: max_profit([]), 0)\n"
+},
+{
+"id": "assign-cookies",
+"title": "Assign cookies",
+"level": "E",
+"lesson": "greedy",
+"text": "Each child has a smallest cookie size that makes them happy. Each cookie can go to one child. Return the largest number of happy children.",
+"hint": "Which child is easiest to please, and which cookie should you spend on them?",
+"idea": "Sort both. Give each child, from least to most demanding, the smallest cookie that is enough. A larger cookie would only be wasted on them.",
+"time": "O(n log n + m log m)",
+"space": "O(1) besides sorting",
+"examples": [
+"happy_children([1, 2, 3], [1, 1])\n# 1",
+"happy_children([1, 2], [1, 2, 3])\n# 2"
+],
+"setup": "",
+"starter": "def happy_children(needs, cookies):\n    pass  # write your solution here\n",
+"solution": "def happy_children(needs, cookies):\n    needs, happy = sorted(needs), 0\n    for size in sorted(cookies):\n        if happy < len(needs) and size >= needs[happy]:\n            happy += 1\n    return happy",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: happy_children([1, 2, 3], [1, 1]), 1)\ncheck(lambda: happy_children([1, 2], [1, 2, 3]), 2)\ncheck(lambda: happy_children([5], []), 0)\n"
+},
+{
+"id": "jump-game",
+"title": "Jump game",
+"level": "M",
+"lesson": "greedy",
+"text": "Each number is the longest jump forward from that position. You start at the first. Return `True` if you can reach the last.",
+"hint": "You do not need the path. What single number describes everything you can reach?",
+"idea": "Keep the farthest reachable position. If the current position is beyond it, you are stuck.",
+"time": "O(n)",
+"space": "O(1)",
+"examples": [
+"can_reach([2, 3, 1, 1, 4])\n# True",
+"can_reach([3, 2, 1, 0, 4])\n# False"
+],
+"setup": "",
+"starter": "def can_reach(jumps):\n    pass  # write your solution here\n",
+"solution": "def can_reach(jumps):\n    farthest = 0\n    for i, j in enumerate(jumps):\n        if i > farthest:\n            return False\n        farthest = max(farthest, i + j)\n    return True",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: can_reach([2, 3, 1, 1, 4]), True)\ncheck(lambda: can_reach([3, 2, 1, 0, 4]), False)\ncheck(lambda: can_reach([0]), True)\n"
+},
+{
+"id": "jump-game-2",
+"title": "Jump game II",
+"level": "M",
+"lesson": "greedy",
+"text": "As before, but the end can always be reached. Return the smallest number of jumps.",
+"hint": "Think in rounds: which positions can you reach with one jump, with two, and so on?",
+"idea": "`end` is the limit of the current number of jumps. When you get there you must jump again, and the new limit is the farthest position seen so far. This is breadth-first search without a queue.",
+"time": "O(n)",
+"space": "O(1)",
+"examples": [
+"fewest_jumps([2, 3, 1, 1, 4])\n# 2",
+"fewest_jumps([2, 3, 0, 1, 4])\n# 2"
+],
+"setup": "",
+"starter": "def fewest_jumps(jumps):\n    pass  # write your solution here\n",
+"solution": "def fewest_jumps(jumps):\n    count = end = farthest = 0\n    for i in range(len(jumps) - 1):\n        farthest = max(farthest, i + jumps[i])\n        if i == end:\n            count, end = count + 1, farthest\n    return count",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: fewest_jumps([2, 3, 1, 1, 4]), 2)\ncheck(lambda: fewest_jumps([2, 3, 0, 1, 4]), 2)\ncheck(lambda: fewest_jumps([0]), 0)\n"
+},
+{
+"id": "gas-station",
+"title": "Gas station",
+"level": "M",
+"lesson": "greedy",
+"text": "Stations stand in a circle. `gas[i]` is what you get at station i and `cost[i]` is what you need to reach the next one. Return the station from which you can drive the full circle with an empty tank at the start, or -1. If there is an answer, it is unique.",
+"hint": "If you run dry between A and B, could a station between them be a better start?",
+"idea": "No. You reached it from A with at least an empty tank, so starting there is no better. So the next possible start is after the failure. A full circle exists exactly when the total gas covers the total cost.",
+"time": "O(n)",
+"space": "O(1)",
+"examples": [
+"start_station([1, 2, 3, 4, 5], [3, 4, 5, 1, 2])\n# 3",
+"start_station([2, 3, 4], [3, 4, 3])\n# -1"
+],
+"setup": "",
+"starter": "def start_station(gas, cost):\n    pass  # write your solution here\n",
+"solution": "def start_station(gas, cost):\n    if sum(gas) < sum(cost):\n        return -1\n    start = tank = 0\n    for i in range(len(gas)):\n        tank += gas[i] - cost[i]\n        if tank < 0:\n            start, tank = i + 1, 0\n    return start",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: start_station([1, 2, 3, 4, 5], [3, 4, 5, 1, 2]), 3)\ncheck(lambda: start_station([2, 3, 4], [3, 4, 3]), -1)\ncheck(lambda: start_station([5], [4]), 0)\n"
+},
+{
+"id": "partition-labels",
+"title": "Partition labels",
+"level": "M",
+"lesson": "greedy",
+"text": "Cut a text into as many pieces as possible so that each letter appears in only one piece. Return the lengths of the pieces.",
+"hint": "A piece that contains \"a\" must reach at least the last \"a\".",
+"idea": "Store the last position of every letter. While walking, push the end of the piece out to the last position of each letter. When you arrive at that end, cut.",
+"time": "O(n)",
+"space": "O(26)",
+"examples": [
+"partition_labels(\"ababcbacadefegdehijhklij\")\n# [9, 7, 8]",
+"partition_labels(\"abc\")\n# [1, 1, 1]"
+],
+"setup": "",
+"starter": "def partition_labels(s):\n    pass  # write your solution here\n",
+"solution": "def partition_labels(s):\n    last = {ch: i for i, ch in enumerate(s)}\n    out, start, end = [], 0, 0\n    for i, ch in enumerate(s):\n        end = max(end, last[ch])\n        if i == end:\n            out.append(i - start + 1)\n            start = i + 1\n    return out",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: partition_labels(\"ababcbacadefegdehijhklij\"), [9, 7, 8])\ncheck(lambda: partition_labels(\"abc\"), [1, 1, 1])\ncheck(lambda: partition_labels(\"eccbbbbdec\"), [10])\n"
+},
+{
+"id": "task-scheduler",
+"title": "Task scheduler",
+"level": "M",
+"lesson": "greedy",
+"text": "Each task takes one unit of time. Two equal tasks need at least `n` units between them. Return the shortest total time, including idle units.",
+"hint": "The most frequent task decides the frame. How many gaps does it create?",
+"idea": "If the top task appears `m` times, it makes `m - 1` blocks of length `n + 1`, plus a last row with all tasks that are equally frequent. If there are so many other tasks that no idle time is needed, the answer is simply the number of tasks.",
+"time": "O(n)",
+"space": "O(26)",
+"examples": [
+"shortest_time([\"A\", \"A\", \"A\", \"B\", \"B\", \"B\"], 2)\n# 8",
+"shortest_time([\"A\", \"A\", \"A\", \"B\", \"B\", \"B\"], 0)\n# 6"
+],
+"setup": "",
+"starter": "from collections import Counter\n\ndef shortest_time(tasks, n):\n    pass  # write your solution here\n",
+"solution": "from collections import Counter\n\ndef shortest_time(tasks, n):\n    counts = Counter(tasks).values()\n    top = max(counts)\n    ties = sum(c == top for c in counts)\n    return max(len(tasks), (top - 1) * (n + 1) + ties)",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: shortest_time([\"A\", \"A\", \"A\", \"B\", \"B\", \"B\"], 2), 8)\ncheck(lambda: shortest_time([\"A\", \"A\", \"A\", \"B\", \"B\", \"B\"], 0), 6)\ncheck(lambda: shortest_time([\"A\", \"B\", \"C\", \"A\"], 1), 4)\n"
+},
+{
+"id": "candy",
+"title": "Candy",
+"level": "H",
+"lesson": "greedy",
+"text": "Children stand in a line, each with a rating. Everyone gets at least one candy, and a child with a higher rating than a neighbour gets more than that neighbour. Return the smallest total.",
+"hint": "Handle the left neighbour and the right neighbour in separate passes.",
+"idea": "From left to right, give one more than the left neighbour where the rating is higher. From right to left, do the same for the right neighbour and keep the larger of the two numbers. Each child then has the least that both rules allow.",
+"time": "O(n)",
+"space": "O(n)",
+"examples": [
+"candy([1, 0, 2])\n# 5",
+"candy([1, 2, 2])\n# 4"
+],
+"setup": "",
+"starter": "def candy(ratings):\n    pass  # write your solution here\n",
+"solution": "def candy(ratings):\n    n = len(ratings)\n    give = [1] * n\n    for i in range(1, n):\n        if ratings[i] > ratings[i - 1]:\n            give[i] = give[i - 1] + 1\n    for i in range(n - 2, -1, -1):\n        if ratings[i] > ratings[i + 1]:\n            give[i] = max(give[i], give[i + 1] + 1)\n    return sum(give)",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: candy([1, 0, 2]), 5)\ncheck(lambda: candy([1, 2, 2]), 4)\ncheck(lambda: candy([1, 3, 4, 5, 2]), 11)\n"
+},
+{
+"id": "kth-largest",
+"title": "K-th largest value",
+"level": "M",
+"lesson": "heap-patterns",
+"text": "Return the k-th largest value of an unsorted list. Repeats count separately.",
+"hint": "You only need to remember k values. Which one do you throw away first?",
+"idea": "Keep a min-heap of the k largest values so far. Its smallest element is the answer. Sorting takes O(n log n), and quickselect takes O(n) on average.",
+"time": "O(n log k)",
+"space": "O(k)",
+"examples": [
+"kth_largest([3, 2, 1, 5, 6, 4], 2)\n# 5",
+"kth_largest([3, 2, 3, 1, 2, 4, 5, 5, 6], 4)\n# 4"
+],
+"setup": "",
+"starter": "import heapq\n\ndef kth_largest(nums, k):\n    pass  # write your solution here\n",
+"solution": "import heapq\n\ndef kth_largest(nums, k):\n    heap = []\n    for x in nums:\n        heapq.heappush(heap, x)\n        if len(heap) > k:\n            heapq.heappop(heap)\n    return heap[0]",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: kth_largest([3, 2, 1, 5, 6, 4], 2), 5)\ncheck(lambda: kth_largest([3, 2, 3, 1, 2, 4, 5, 5, 6], 4), 4)\ncheck(lambda: kth_largest([1], 1), 1)\n"
+},
+{
+"id": "k-closest-points",
+"title": "K closest points",
+"level": "M",
+"lesson": "heap-patterns",
+"text": "Return the `k` points closest to (0, 0), nearest first.",
+"hint": "You compare distances. Do you need the square root?",
+"idea": "No, because the squared distance gives the same order. `heapq.nsmallest` keeps a heap of size k for you. To write it by hand, use a max-heap of size k by storing negative distances.",
+"time": "O(n log k)",
+"space": "O(k)",
+"examples": [
+"closest([[1, 3], [-2, 2]], 1)\n# [[-2, 2]]",
+"closest([[3, 3], [5, -1], [-2, 4]], 2)\n# [[3, 3], [-2, 4]]"
+],
+"setup": "",
+"starter": "import heapq\n\ndef closest(points, k):\n    pass  # write your solution here\n",
+"solution": "import heapq\n\ndef closest(points, k):\n    return heapq.nsmallest(k, points, key=lambda p: p[0] ** 2 + p[1] ** 2)",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: closest([[1, 3], [-2, 2]], 1), [[-2, 2]])\ncheck(lambda: closest([[3, 3], [5, -1], [-2, 4]], 2), [[3, 3], [-2, 4]])\ncheck(lambda: closest([[0, 1]], 1), [[0, 1]])\n"
+},
+{
+"id": "top-k-frequent",
+"title": "Top k frequent elements",
+"level": "M",
+"lesson": "heap-patterns",
+"text": "Return the `k` most frequent values, most frequent first. The tests have no ties.",
+"hint": "Count first. Then it is a \"top k\" problem on the counts.",
+"idea": "Use a heap of size k on the counts. An O(n) answer uses buckets: a value that appears c times goes into bucket c, and you read the buckets from the top.",
+"time": "O(n log k)",
+"space": "O(n)",
+"examples": [
+"top_k([1, 1, 1, 2, 2, 3], 2)\n# [1, 2]",
+"top_k([4], 1)\n# [4]"
+],
+"setup": "",
+"starter": "import heapq\nfrom collections import Counter\n\ndef top_k(nums, k):\n    pass  # write your solution here\n",
+"solution": "import heapq\nfrom collections import Counter\n\ndef top_k(nums, k):\n    counts = Counter(nums)\n    return heapq.nlargest(k, counts, key=counts.get)",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: top_k([1, 1, 1, 2, 2, 3], 2), [1, 2])\ncheck(lambda: top_k([4], 1), [4])\ncheck(lambda: top_k([\"a\", \"b\", \"b\"], 1), [\"b\"])\n"
+},
+{
+"id": "merge-k-lists",
+"title": "Merge k sorted lists",
+"level": "H",
+"lesson": "heap-patterns",
+"text": "Join `k` sorted Python lists into one sorted list.",
+"hint": "The next value of the result is at the front of one of the lists. How do you find the smallest of k fronts quickly?",
+"idea": "Keep one entry per list in a heap: the value, the list's number and the position. The list's number also breaks ties. After popping an entry, push the next value of the same list.",
+"time": "O(n log k) for n values in total",
+"space": "O(k)",
+"examples": [
+"merge_k([[1, 4, 5], [1, 3, 4], [2, 6]])\n# [1, 1, 2, 3, 4, 4, 5, 6]",
+"merge_k([[], [1]])\n# [1]"
+],
+"setup": "",
+"starter": "import heapq\n\ndef merge_k(lists):\n    pass  # write your solution here\n",
+"solution": "import heapq\n\ndef merge_k(lists):\n    heap = [(lst[0], i, 0) for i, lst in enumerate(lists) if lst]\n    heapq.heapify(heap)\n    out = []\n    while heap:\n        value, i, pos = heapq.heappop(heap)\n        out.append(value)\n        if pos + 1 < len(lists[i]):\n            heapq.heappush(heap, (lists[i][pos + 1], i, pos + 1))\n    return out",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: merge_k([[1, 4, 5], [1, 3, 4], [2, 6]]), [1, 1, 2, 3, 4, 4, 5, 6])\ncheck(lambda: merge_k([[], [1]]), [1])\ncheck(lambda: merge_k([]), [])\n"
+},
+{
+"id": "median-stream",
+"title": "Median of a stream",
+"level": "H",
+"lesson": "heap-patterns",
+"text": "Write a class with `add(number)` and `median()`. Numbers keep arriving, and the median can be asked for at any time.",
+"hint": "The median needs only the largest of the lower half and the smallest of the upper half.",
+"idea": "Two heaps: `low` is a max-heap (stored as negatives) with the lower half, `high` is a min-heap with the upper half. Pass every new number through `low` to `high`, then move one back if `high` became larger.",
+"time": "O(log n) to add, O(1) for the median",
+"space": "O(n)",
+"examples": [
+"x = MedianStream()\nx.add(1)\nx.add(2)\nx.median()  # 1.5\nx.add(3)\nx.median()  # 2",
+"x = MedianStream()\nx.add(5)\nx.median()  # 5"
+],
+"setup": "",
+"starter": "import heapq\n\nclass MedianStream:\n    def __init__(self):\n        pass\n\n    def add(self, x):\n        pass\n\n    def median(self):\n        pass\n",
+"solution": "import heapq\n\nclass MedianStream:\n    def __init__(self):\n        self.low, self.high = [], []              # low holds negative numbers\n\n    def add(self, x):\n        heapq.heappush(self.high, -heapq.heappushpop(self.low, -x))\n        if len(self.high) > len(self.low):\n            heapq.heappush(self.low, -heapq.heappop(self.high))\n\n    def median(self):\n        if len(self.low) > len(self.high):\n            return -self.low[0]\n        return (self.high[0] - self.low[0]) / 2",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ndef play(thing, *steps):                    # calls the methods one after another, returns all results\n    return [getattr(thing, name)(*args) for name, *args in steps]\n\ncheck(lambda: play(MedianStream(), (\"add\", 1), (\"add\", 2), (\"median\",), (\"add\", 3), (\"median\",)), [None, None, 1.5, None, 2])\ncheck(lambda: play(MedianStream(), (\"add\", 5), (\"median\",)), [None, 5])\ncheck(lambda: play(MedianStream(), (\"add\", 9), (\"add\", 1), (\"add\", 8), (\"add\", 2), (\"median\",)), [None, None, None, None, 5.0])\n"
+},
+{
+"id": "max-depth",
+"title": "Maximum depth of a binary tree",
+"level": "E",
+"lesson": "tree-patterns",
+"text": "Return the number of nodes on the longest way from the root down to a leaf.",
+"hint": "If you know the depth of both children, what is yours?",
+"idea": "One more than the deeper child. An empty tree has depth 0.",
+"time": "O(n)",
+"space": "O(height)",
+"examples": [
+"max_depth(tree([3, 9, 20, None, None, 15, 7]))\n# 3",
+"max_depth(tree([1, None, 2]))\n# 2"
+],
+"setup": "class TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val, self.left, self.right = val, left, right\n\ndef tree(values):                             # level by level, None for a missing child\n    nodes = [None if v is None else TreeNode(v) for v in values]\n    children = iter(nodes[1:])\n    for node in nodes:\n        if node:\n            node.left, node.right = next(children, None), next(children, None)\n    return nodes[0] if nodes else None\n\ndef values(root):                             # tree -> list, level by level\n    out, level = [], [root]\n    while any(level):\n        node = level.pop(0)\n        out.append(node.val if node else None)\n        level += [node.left, node.right] if node else []\n    return out\n\n",
+"starter": "def max_depth(root):\n    pass  # write your solution here\n",
+"solution": "def max_depth(root):\n    if not root:\n        return 0\n    return 1 + max(max_depth(root.left), max_depth(root.right))",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: max_depth(tree([3, 9, 20, None, None, 15, 7])), 3)\ncheck(lambda: max_depth(tree([1, None, 2])), 2)\ncheck(lambda: max_depth(None), 0)\n"
+},
+{
+"id": "invert-tree",
+"title": "Invert a binary tree",
+"level": "E",
+"lesson": "tree-patterns",
+"text": "Mirror a tree, so that every left child becomes a right child and the other way round. Return the root.",
+"hint": "Swap at one node and let recursion do the rest.",
+"idea": "Swap the two inverted subtrees. In Python, the assignment on one line evaluates both sides first, so no temporary variable is needed.",
+"time": "O(n)",
+"space": "O(height)",
+"examples": [
+"values(invert(tree([4, 2, 7, 1, 3, 6, 9])))\n# [4, 7, 2, 9, 6, 3, 1]",
+"values(invert(tree([1, 2])))\n# [1, None, 2]"
+],
+"setup": "class TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val, self.left, self.right = val, left, right\n\ndef tree(values):                             # level by level, None for a missing child\n    nodes = [None if v is None else TreeNode(v) for v in values]\n    children = iter(nodes[1:])\n    for node in nodes:\n        if node:\n            node.left, node.right = next(children, None), next(children, None)\n    return nodes[0] if nodes else None\n\ndef values(root):                             # tree -> list, level by level\n    out, level = [], [root]\n    while any(level):\n        node = level.pop(0)\n        out.append(node.val if node else None)\n        level += [node.left, node.right] if node else []\n    return out\n\n",
+"starter": "def invert(root):\n    pass  # write your solution here\n",
+"solution": "def invert(root):\n    if root:\n        root.left, root.right = invert(root.right), invert(root.left)\n    return root",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: values(invert(tree([4, 2, 7, 1, 3, 6, 9]))), [4, 7, 2, 9, 6, 3, 1])\ncheck(lambda: values(invert(tree([1, 2]))), [1, None, 2])\ncheck(lambda: values(invert(None)), [])\n"
+},
+{
+"id": "tree-diameter",
+"title": "Diameter of a binary tree",
+"level": "E",
+"lesson": "tree-patterns",
+"text": "Return the number of links on the longest path between any two nodes. It does not have to go through the root.",
+"hint": "For each node, how long is the longest path that turns there?",
+"idea": "It is the depth on the left plus the depth on the right. Compute depths from the bottom up and update the best value on the way. The function **returns** one thing (depth) and **records** another (diameter).",
+"time": "O(n)",
+"space": "O(height)",
+"examples": [
+"diameter(tree([1, 2, 3, 4, 5]))\n# 3",
+"diameter(tree([1, 2]))\n# 1"
+],
+"setup": "class TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val, self.left, self.right = val, left, right\n\ndef tree(values):                             # level by level, None for a missing child\n    nodes = [None if v is None else TreeNode(v) for v in values]\n    children = iter(nodes[1:])\n    for node in nodes:\n        if node:\n            node.left, node.right = next(children, None), next(children, None)\n    return nodes[0] if nodes else None\n\ndef values(root):                             # tree -> list, level by level\n    out, level = [], [root]\n    while any(level):\n        node = level.pop(0)\n        out.append(node.val if node else None)\n        level += [node.left, node.right] if node else []\n    return out\n\n",
+"starter": "def diameter(root):\n    pass  # write your solution here\n",
+"solution": "def diameter(root):\n    best = 0\n\n    def depth(node):\n        nonlocal best\n        if not node:\n            return 0\n        left, right = depth(node.left), depth(node.right)\n        best = max(best, left + right)\n        return 1 + max(left, right)\n\n    depth(root)\n    return best",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: diameter(tree([1, 2, 3, 4, 5])), 3)\ncheck(lambda: diameter(tree([1, 2])), 1)\ncheck(lambda: diameter(tree([1, 2, None, 3, 4, 5, None, None, 6])), 4)\n"
+},
+{
+"id": "level-order",
+"title": "Level-order traversal",
+"level": "M",
+"lesson": "tree-patterns",
+"text": "Return the values level by level, as a list of lists.",
+"hint": "Use a queue. How do you know where one level ends?",
+"idea": "At the start of each round the queue holds exactly one level. Process that many nodes and collect their children.",
+"time": "O(n)",
+"space": "O(widest level)",
+"examples": [
+"level_order(tree([3, 9, 20, None, None, 15, 7]))\n# [[3], [9, 20], [15, 7]]",
+"level_order(tree([1]))\n# [[1]]"
+],
+"setup": "class TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val, self.left, self.right = val, left, right\n\ndef tree(values):                             # level by level, None for a missing child\n    nodes = [None if v is None else TreeNode(v) for v in values]\n    children = iter(nodes[1:])\n    for node in nodes:\n        if node:\n            node.left, node.right = next(children, None), next(children, None)\n    return nodes[0] if nodes else None\n\ndef values(root):                             # tree -> list, level by level\n    out, level = [], [root]\n    while any(level):\n        node = level.pop(0)\n        out.append(node.val if node else None)\n        level += [node.left, node.right] if node else []\n    return out\n\n",
+"starter": "from collections import deque\n\ndef level_order(root):\n    pass  # write your solution here\n",
+"solution": "from collections import deque\n\ndef level_order(root):\n    out, queue = [], deque([root] if root else [])\n    while queue:\n        level = []\n        for _ in range(len(queue)):\n            node = queue.popleft()\n            level.append(node.val)\n            queue.extend(child for child in (node.left, node.right) if child)\n        out.append(level)\n    return out",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: level_order(tree([3, 9, 20, None, None, 15, 7])), [[3], [9, 20], [15, 7]])\ncheck(lambda: level_order(tree([1])), [[1]])\ncheck(lambda: level_order(None), [])\n"
+},
+{
+"id": "validate-bst",
+"title": "Validate a binary search tree",
+"level": "M",
+"lesson": "tree-patterns",
+"text": "Return `True` if every node is larger than **everything** in its left subtree and smaller than everything in its right subtree.",
+"hint": "Comparing a node with its two children is not enough. Which limits does a node inherit?",
+"idea": "Pass an allowed range down. Going left lowers the upper limit and going right raises the lower limit.",
+"time": "O(n)",
+"space": "O(height)",
+"examples": [
+"is_bst(tree([2, 1, 3]))\n# True",
+"is_bst(tree([5, 4, 6, None, None, 3, 7]))\n# False"
+],
+"setup": "class TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val, self.left, self.right = val, left, right\n\ndef tree(values):                             # level by level, None for a missing child\n    nodes = [None if v is None else TreeNode(v) for v in values]\n    children = iter(nodes[1:])\n    for node in nodes:\n        if node:\n            node.left, node.right = next(children, None), next(children, None)\n    return nodes[0] if nodes else None\n\ndef values(root):                             # tree -> list, level by level\n    out, level = [], [root]\n    while any(level):\n        node = level.pop(0)\n        out.append(node.val if node else None)\n        level += [node.left, node.right] if node else []\n    return out\n\n",
+"starter": "def is_bst(node, low=float(\"-inf\"), high=float(\"inf\")):\n    pass  # write your solution here\n",
+"solution": "def is_bst(node, low=float(\"-inf\"), high=float(\"inf\")):\n    if not node:\n        return True\n    return (low < node.val < high\n            and is_bst(node.left, low, node.val)\n            and is_bst(node.right, node.val, high))",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: is_bst(tree([2, 1, 3])), True)\ncheck(lambda: is_bst(tree([5, 4, 6, None, None, 3, 7])), False)\ncheck(lambda: is_bst(tree([2, 2])), False)\n"
+},
+{
+"id": "lca-bst",
+"title": "Lowest common ancestor in a BST",
+"level": "M",
+"lesson": "tree-patterns",
+"text": "Return the value of the deepest node of a binary search tree that has both `p` and `q` below it. A node counts as below itself. Both values are in the tree.",
+"hint": "Where do the paths to p and q separate?",
+"idea": "If both are smaller, go left. If both are larger, go right. Otherwise they separate here, and this is the answer.",
+"time": "O(height)",
+"space": "O(1)",
+"examples": [
+"lca(tree([6, 2, 8, 0, 4, 7, 9]), 2, 8)\n# 6",
+"lca(tree([6, 2, 8, 0, 4, 7, 9]), 2, 4)\n# 2"
+],
+"setup": "class TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val, self.left, self.right = val, left, right\n\ndef tree(values):                             # level by level, None for a missing child\n    nodes = [None if v is None else TreeNode(v) for v in values]\n    children = iter(nodes[1:])\n    for node in nodes:\n        if node:\n            node.left, node.right = next(children, None), next(children, None)\n    return nodes[0] if nodes else None\n\ndef values(root):                             # tree -> list, level by level\n    out, level = [], [root]\n    while any(level):\n        node = level.pop(0)\n        out.append(node.val if node else None)\n        level += [node.left, node.right] if node else []\n    return out\n\n",
+"starter": "def lca(root, p, q):\n    pass  # write your solution here\n",
+"solution": "def lca(root, p, q):\n    node = root\n    while node:\n        if max(p, q) < node.val:\n            node = node.left\n        elif min(p, q) > node.val:\n            node = node.right\n        else:\n            return node.val",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: lca(tree([6, 2, 8, 0, 4, 7, 9]), 2, 8), 6)\ncheck(lambda: lca(tree([6, 2, 8, 0, 4, 7, 9]), 2, 4), 2)\ncheck(lambda: lca(tree([2, 1]), 1, 2), 2)\n"
+},
+{
+"id": "kth-smallest-bst",
+"title": "K-th smallest in a BST",
+"level": "M",
+"lesson": "tree-patterns",
+"text": "Return the k-th smallest value of a binary search tree, counting from 1.",
+"hint": "In which order does an in-order walk visit the values?",
+"idea": "In sorted order. Walk with your own stack and stop at the k-th node, so you do not visit the rest.",
+"time": "O(height + k)",
+"space": "O(height)",
+"examples": [
+"kth_smallest(tree([3, 1, 4, None, 2]), 1)\n# 1",
+"kth_smallest(tree([5, 3, 6, 2, 4, None, None, 1]), 3)\n# 3"
+],
+"setup": "class TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val, self.left, self.right = val, left, right\n\ndef tree(values):                             # level by level, None for a missing child\n    nodes = [None if v is None else TreeNode(v) for v in values]\n    children = iter(nodes[1:])\n    for node in nodes:\n        if node:\n            node.left, node.right = next(children, None), next(children, None)\n    return nodes[0] if nodes else None\n\ndef values(root):                             # tree -> list, level by level\n    out, level = [], [root]\n    while any(level):\n        node = level.pop(0)\n        out.append(node.val if node else None)\n        level += [node.left, node.right] if node else []\n    return out\n\n",
+"starter": "def kth_smallest(root, k):\n    pass  # write your solution here\n",
+"solution": "def kth_smallest(root, k):\n    stack, node = [], root\n    while stack or node:\n        while node:\n            stack.append(node)\n            node = node.left\n        node = stack.pop()\n        k -= 1\n        if k == 0:\n            return node.val\n        node = node.right",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: kth_smallest(tree([3, 1, 4, None, 2]), 1), 1)\ncheck(lambda: kth_smallest(tree([5, 3, 6, 2, 4, None, None, 1]), 3), 3)\ncheck(lambda: kth_smallest(tree([1]), 1), 1)\n"
+},
+{
+"id": "max-path-sum",
+"title": "Maximum path sum",
+"level": "H",
+"lesson": "tree-patterns",
+"text": "A path joins nodes along links and may turn once. It needs at least one node. Return the largest sum of values on a path. Values can be negative.",
+"hint": "This is the diameter problem with sums. What do you do with a branch whose sum is negative?",
+"idea": "Leave it out, which is what `max(0, ...)` does. At each node, record the path that turns there. Return only the better side, because the parent can use just one.",
+"time": "O(n)",
+"space": "O(height)",
+"examples": [
+"max_path_sum(tree([1, 2, 3]))\n# 6",
+"max_path_sum(tree([-10, 9, 20, None, None, 15, 7]))\n# 42"
+],
+"setup": "class TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val, self.left, self.right = val, left, right\n\ndef tree(values):                             # level by level, None for a missing child\n    nodes = [None if v is None else TreeNode(v) for v in values]\n    children = iter(nodes[1:])\n    for node in nodes:\n        if node:\n            node.left, node.right = next(children, None), next(children, None)\n    return nodes[0] if nodes else None\n\ndef values(root):                             # tree -> list, level by level\n    out, level = [], [root]\n    while any(level):\n        node = level.pop(0)\n        out.append(node.val if node else None)\n        level += [node.left, node.right] if node else []\n    return out\n\n",
+"starter": "def max_path_sum(root):\n    pass  # write your solution here\n",
+"solution": "def max_path_sum(root):\n    best = float(\"-inf\")\n\n    def gain(node):\n        nonlocal best\n        if not node:\n            return 0\n        left, right = max(0, gain(node.left)), max(0, gain(node.right))\n        best = max(best, node.val + left + right)\n        return node.val + max(left, right)\n\n    gain(root)\n    return best",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: max_path_sum(tree([1, 2, 3])), 6)\ncheck(lambda: max_path_sum(tree([-10, 9, 20, None, None, 15, 7])), 42)\ncheck(lambda: max_path_sum(tree([-3])), -3)\n"
+},
+{
+"id": "flood-fill",
+"title": "Flood fill",
+"level": "E",
+"lesson": "graph-traversal",
+"text": "Starting at one cell of a picture, give the new colour to it and to all connected cells with the same old colour. Neighbours are up, down, left and right. Return the picture.",
+"hint": "What happens if the new colour equals the old one?",
+"idea": "Then nothing marks a cell as done, and the search never ends. Check that case first. Otherwise the new colour itself is the \"visited\" mark.",
+"time": "O(cells)",
+"space": "O(cells)",
+"examples": [
+"flood_fill([[1, 1, 1], [1, 1, 0], [1, 0, 1]], 1, 1, 2)\n# [[2, 2, 2], [2, 2, 0], [2, 0, 1]]",
+"flood_fill([[0, 0]], 0, 0, 0)\n# [[0, 0]]"
+],
+"setup": "",
+"starter": "def flood_fill(image, row, col, color):\n    pass  # write your solution here\n",
+"solution": "def flood_fill(image, row, col, color):\n    old = image[row][col]\n    if old == color:\n        return image\n    stack = [(row, col)]\n    while stack:\n        r, c = stack.pop()\n        if 0 <= r < len(image) and 0 <= c < len(image[0]) and image[r][c] == old:\n            image[r][c] = color\n            stack += [(r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)]\n    return image",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: flood_fill([[1, 1, 1], [1, 1, 0], [1, 0, 1]], 1, 1, 2), [[2, 2, 2], [2, 2, 0], [2, 0, 1]])\ncheck(lambda: flood_fill([[0, 0]], 0, 0, 0), [[0, 0]])\ncheck(lambda: flood_fill([[3]], 0, 0, 9), [[9]])\n"
+},
+{
+"id": "number-of-islands",
+"title": "Number of islands",
+"level": "M",
+"lesson": "graph-traversal",
+"text": "A grid has land `\"1\"` and water `\"0\"`. Return the number of groups of land cells connected up, down, left or right. Do not change the grid.",
+"hint": "Each time you find land that you have not visited, what have you discovered?",
+"idea": "A new island. Count it and visit all of it, so that it is not counted again.",
+"time": "O(cells)",
+"space": "O(cells)",
+"examples": [
+"count_islands([\"11000\", \"11000\", \"00100\", \"00011\"])\n# 3",
+"count_islands([\"000\"])\n# 0"
+],
+"setup": "",
+"starter": "def count_islands(grid):\n    pass  # write your solution here\n",
+"solution": "def count_islands(grid):\n    seen, count = set(), 0\n    for r in range(len(grid)):\n        for c in range(len(grid[0])):\n            if grid[r][c] == \"0\" or (r, c) in seen:\n                continue\n            count += 1\n            stack = [(r, c)]\n            seen.add((r, c))\n            while stack:\n                y, x = stack.pop()\n                for ny, nx in ((y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)):\n                    if (0 <= ny < len(grid) and 0 <= nx < len(grid[0])\n                            and grid[ny][nx] == \"1\" and (ny, nx) not in seen):\n                        seen.add((ny, nx))\n                        stack.append((ny, nx))\n    return count",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: count_islands([\"11000\", \"11000\", \"00100\", \"00011\"]), 3)\ncheck(lambda: count_islands([\"000\"]), 0)\ncheck(lambda: count_islands([\"101\", \"010\", \"101\"]), 5)\n"
+},
+{
+"id": "rotting-oranges",
+"title": "Rotting oranges",
+"level": "M",
+"lesson": "graph-traversal",
+"text": "In a grid, 0 is empty, 1 is a fresh orange and 2 a rotten one. Every minute, fresh oranges next to a rotten one go bad. Return the minutes until no fresh one is left, or -1 if some never rot.",
+"hint": "All rotten oranges spread at the same time. What goes into the queue first?",
+"idea": "All of them. This is breadth-first search from several starts. Each round is one minute. Count the fresh ones, so you know at the end whether any survived.",
+"time": "O(cells)",
+"space": "O(cells)",
+"examples": [
+"minutes_to_rot([[2, 1, 1], [1, 1, 0], [0, 1, 1]])\n# 4",
+"minutes_to_rot([[2, 1, 1], [0, 1, 1], [1, 0, 1]])\n# -1"
+],
+"setup": "",
+"starter": "def minutes_to_rot(grid):\n    pass  # write your solution here\n",
+"solution": "def minutes_to_rot(grid):\n    rows, cols = len(grid), len(grid[0])\n    grid = [row[:] for row in grid]\n    rotten = [(r, c) for r in range(rows) for c in range(cols) if grid[r][c] == 2]\n    fresh = sum(row.count(1) for row in grid)\n    minutes = 0\n    while rotten and fresh:\n        minutes += 1\n        nxt = []\n        for r, c in rotten:\n            for y, x in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):\n                if 0 <= y < rows and 0 <= x < cols and grid[y][x] == 1:\n                    grid[y][x] = 2\n                    fresh -= 1\n                    nxt.append((y, x))\n        rotten = nxt\n    return -1 if fresh else minutes",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: minutes_to_rot([[2, 1, 1], [1, 1, 0], [0, 1, 1]]), 4)\ncheck(lambda: minutes_to_rot([[2, 1, 1], [0, 1, 1], [1, 0, 1]]), -1)\ncheck(lambda: minutes_to_rot([[0, 2]]), 0)\n"
+},
+{
+"id": "pacific-atlantic",
+"title": "Water to two oceans",
+"level": "M",
+"lesson": "graph-traversal",
+"text": "Each cell has a height. Water flows to neighbours of equal or lower height. One ocean touches the top and left edges, the other the bottom and right edges. Return all cells `[row, column]` from which water reaches both, sorted.",
+"hint": "Starting from every cell is slow. What if you start at the oceans and walk uphill?",
+"idea": "Search backwards from each ocean, moving only to equal or higher cells. The answer is the set of cells reached by both searches. Reversing the direction turns many searches into two.",
+"time": "O(cells)",
+"space": "O(cells)",
+"examples": [
+"both_oceans([[1, 2, 2, 3, 5], [3, 2, 3, 4, 4], [2, 4, 5, 3, 1], [6, 7, 1, 4, 5], [5, 1, 1, 2, 4]])\n# [[0, 4], [1, 3], [1, 4], [2, 2], [3, 0], [3, 1], [4, 0]]",
+"both_oceans([[1]])\n# [[0, 0]]"
+],
+"setup": "",
+"starter": "def both_oceans(heights):\n    pass  # write your solution here\n",
+"solution": "def both_oceans(heights):\n    rows, cols = len(heights), len(heights[0])\n\n    def reach(starts):\n        seen, stack = set(starts), list(starts)\n        while stack:\n            r, c = stack.pop()\n            for y, x in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):\n                if (0 <= y < rows and 0 <= x < cols and (y, x) not in seen\n                        and heights[y][x] >= heights[r][c]):\n                    seen.add((y, x))\n                    stack.append((y, x))\n        return seen\n\n    first = reach([(0, c) for c in range(cols)] + [(r, 0) for r in range(rows)])\n    second = reach([(rows - 1, c) for c in range(cols)] + [(r, cols - 1) for r in range(rows)])\n    return [list(cell) for cell in sorted(first & second)]",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: both_oceans([[1, 2, 2, 3, 5], [3, 2, 3, 4, 4], [2, 4, 5, 3, 1], [6, 7, 1, 4, 5], [5, 1, 1, 2, 4]]), [[0, 4], [1, 3], [1, 4], [2, 2], [3, 0], [3, 1], [4, 0]])\ncheck(lambda: both_oceans([[1]]), [[0, 0]])\ncheck(lambda: both_oceans([[1, 1], [1, 1]]), [[0, 0], [0, 1], [1, 0], [1, 1]])\n"
+},
+{
+"id": "word-ladder",
+"title": "Word ladder",
+"level": "H",
+"lesson": "graph-traversal",
+"text": "Change `start` into `end` one letter at a time. Every word on the way, including `end`, must be in the list. Return the number of words in the shortest chain, counting both ends, or 0.",
+"hint": "Words are the nodes. Which ones are neighbours? Which search finds shortest paths?",
+"idea": "Breadth-first search. To find neighbours quickly, try all 26 letters in each position and look the result up in a set. Removing a word from the set marks it as visited.",
+"time": "O(n × m² × 26) for n words of length m",
+"space": "O(n × m)",
+"examples": [
+"ladder_length(\"hit\", \"cog\", [\"hot\", \"dot\", \"dog\", \"lot\", \"log\", \"cog\"])\n# 5",
+"ladder_length(\"hit\", \"cog\", [\"hot\", \"dot\", \"dog\", \"lot\", \"log\"])\n# 0"
+],
+"setup": "",
+"starter": "def ladder_length(start, end, words):\n    pass  # write your solution here\n",
+"solution": "def ladder_length(start, end, words):\n    left = set(words)\n    if end not in left:\n        return 0\n    layer, steps = [start], 1\n    while layer:\n        nxt = []\n        for word in layer:\n            if word == end:\n                return steps\n            for i in range(len(word)):\n                for ch in \"abcdefghijklmnopqrstuvwxyz\":\n                    w = word[:i] + ch + word[i + 1:]\n                    if w in left:\n                        left.remove(w)\n                        nxt.append(w)\n        layer, steps = nxt, steps + 1\n    return 0",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: ladder_length(\"hit\", \"cog\", [\"hot\", \"dot\", \"dog\", \"lot\", \"log\", \"cog\"]), 5)\ncheck(lambda: ladder_length(\"hit\", \"cog\", [\"hot\", \"dot\", \"dog\", \"lot\", \"log\"]), 0)\ncheck(lambda: ladder_length(\"a\", \"c\", [\"a\", \"b\", \"c\"]), 2)\n"
+},
+{
+"id": "course-schedule",
+"title": "Course schedule",
+"level": "M",
+"lesson": "graph-algorithms",
+"text": "There are `n` courses, numbered from 0. A pair `[a, b]` means that b must be done before a. Return `True` if all courses can be finished.",
+"hint": "Which courses can you take first? What becomes possible after that?",
+"idea": "Start with courses that need nothing. Taking one lowers the count of open requirements for the courses that depend on it. If some are never freed, they form a circle. This is Kahn's topological sort.",
+"time": "O(courses + pairs)",
+"space": "O(courses + pairs)",
+"examples": [
+"can_finish(2, [[1, 0]])\n# True",
+"can_finish(2, [[1, 0], [0, 1]])\n# False"
+],
+"setup": "",
+"starter": "from collections import deque\n\ndef can_finish(n, pairs):\n    pass  # write your solution here\n",
+"solution": "from collections import deque\n\ndef can_finish(n, pairs):\n    after, needs = [[] for _ in range(n)], [0] * n\n    for a, b in pairs:\n        after[b].append(a)\n        needs[a] += 1\n    ready, done = deque(i for i in range(n) if needs[i] == 0), 0\n    while ready:\n        course = ready.popleft()\n        done += 1\n        for nxt in after[course]:\n            needs[nxt] -= 1\n            if needs[nxt] == 0:\n                ready.append(nxt)\n    return done == n",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: can_finish(2, [[1, 0]]), True)\ncheck(lambda: can_finish(2, [[1, 0], [0, 1]]), False)\ncheck(lambda: can_finish(4, [[1, 0], [2, 0], [3, 1], [3, 2]]), True)\n"
+},
+{
+"id": "network-delay",
+"title": "Network delay time",
+"level": "M",
+"lesson": "graph-algorithms",
+"text": "`times` holds `[from, to, time]` for one-way connections between computers 1 to n. A signal starts at `k`. Return the time until all have received it, or -1.",
+"hint": "You need the shortest time to every computer. Connections have different lengths, so plain breadth-first search is wrong.",
+"idea": "Dijkstra's algorithm. A heap always gives the closest computer that is not finished. The first time one is popped, its time is final.",
+"time": "O(e log e) for e connections",
+"space": "O(n + e)",
+"examples": [
+"delay([[2, 1, 1], [2, 3, 1], [3, 4, 1]], 4, 2)\n# 2",
+"delay([[1, 2, 1]], 2, 2)\n# -1"
+],
+"setup": "",
+"starter": "import heapq\n\ndef delay(times, n, k):\n    pass  # write your solution here\n",
+"solution": "import heapq\n\ndef delay(times, n, k):\n    links = {i: [] for i in range(1, n + 1)}\n    for a, b, t in times:\n        links[a].append((b, t))\n    done, heap = {}, [(0, k)]\n    while heap:\n        time, node = heapq.heappop(heap)\n        if node in done:\n            continue\n        done[node] = time\n        for nxt, t in links[node]:\n            if nxt not in done:\n                heapq.heappush(heap, (time + t, nxt))\n    return max(done.values()) if len(done) == n else -1",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: delay([[2, 1, 1], [2, 3, 1], [3, 4, 1]], 4, 2), 2)\ncheck(lambda: delay([[1, 2, 1]], 2, 2), -1)\ncheck(lambda: delay([[1, 2, 5], [1, 3, 1], [3, 2, 1]], 3, 1), 2)\n"
+},
+{
+"id": "redundant-connection",
+"title": "Redundant connection",
+"level": "M",
+"lesson": "graph-algorithms",
+"text": "A network without circles got one extra connection, which made a circle. Return the connection to remove. If several would work, return the one that comes last in the list.",
+"hint": "Add the connections one at a time. When does a new one create a circle?",
+"idea": "When its two ends are already connected. Union-find answers that in nearly constant time.",
+"time": "O(n) in practice",
+"space": "O(n)",
+"examples": [
+"redundant([[1, 2], [1, 3], [2, 3]])\n# [2, 3]",
+"redundant([[1, 2], [2, 3], [3, 4], [1, 4], [1, 5]])\n# [1, 4]"
+],
+"setup": "",
+"starter": "def redundant(edges):\n    pass  # write your solution here\n",
+"solution": "def redundant(edges):\n    parent = {}\n\n    def find(x):\n        parent.setdefault(x, x)\n        while parent[x] != x:\n            parent[x] = parent[parent[x]]         # shorten the path\n            x = parent[x]\n        return x\n\n    for a, b in edges:\n        ra, rb = find(a), find(b)\n        if ra == rb:\n            return [a, b]\n        parent[ra] = rb",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: redundant([[1, 2], [1, 3], [2, 3]]), [2, 3])\ncheck(lambda: redundant([[1, 2], [2, 3], [3, 4], [1, 4], [1, 5]]), [1, 4])\n"
+},
+{
+"id": "subsets",
+"title": "All subsets",
+"level": "M",
+"lesson": "backtracking",
+"text": "Return every subset of a list of different numbers. The tests sort the result, so any order is fine.",
+"hint": "For each number there are two choices.",
+"idea": "Take it or leave it. Copy the current choice when it is complete, because the same list keeps changing.",
+"time": "O(n × 2ⁿ)",
+"space": "O(n) besides the answer",
+"examples": [
+"sorted(subsets([1, 2, 3]))\n# [[], [1], [1, 2], [1, 2, 3], [1, 3], [2], [2, 3], [3]]",
+"sorted(subsets([]))\n# [[]]"
+],
+"setup": "",
+"starter": "def subsets(nums):\n    pass  # write your solution here\n",
+"solution": "def subsets(nums):\n    out, path = [], []\n\n    def go(i):\n        if i == len(nums):\n            out.append(path[:])\n            return\n        go(i + 1)                                 # leave nums[i]\n        path.append(nums[i])                      # take nums[i]\n        go(i + 1)\n        path.pop()\n\n    go(0)\n    return out",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: sorted(subsets([1, 2, 3])), [[], [1], [1, 2], [1, 2, 3], [1, 3], [2], [2, 3], [3]])\ncheck(lambda: sorted(subsets([])), [[]])\n"
+},
+{
+"id": "permutations",
+"title": "All permutations",
+"level": "M",
+"lesson": "backtracking",
+"text": "Return every order of a list of different numbers. The tests sort the result.",
+"hint": "For each place, which numbers are still available?",
+"idea": "Choose any number that is not used yet, continue, and undo the choice. There are n! results, so no solution can be fast for large n.",
+"time": "O(n × n!)",
+"space": "O(n) besides the answer",
+"examples": [
+"sorted(permutations([1, 2, 3]))\n# [[1, 2, 3], [1, 3, 2], [2, 1, 3], [2, 3, 1], [3, 1, 2], [3, 2, 1]]",
+"permutations([7])\n# [[7]]"
+],
+"setup": "",
+"starter": "def permutations(nums):\n    pass  # write your solution here\n",
+"solution": "def permutations(nums):\n    out, path = [], []\n\n    def go():\n        if len(path) == len(nums):\n            out.append(path[:])\n            return\n        for x in nums:\n            if x not in path:\n                path.append(x)\n                go()\n                path.pop()\n\n    go()\n    return out",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: sorted(permutations([1, 2, 3])), [[1, 2, 3], [1, 3, 2], [2, 1, 3], [2, 3, 1], [3, 1, 2], [3, 2, 1]])\ncheck(lambda: permutations([7]), [[7]])\n"
+},
+{
+"id": "combination-sum",
+"title": "Combination sum",
+"level": "M",
+"lesson": "backtracking",
+"text": "Return all combinations of the given different positive numbers that add up to `target`. A number may be used more than once. `[2, 3]` and `[3, 2]` are the same. The tests sort the result.",
+"hint": "How do you avoid finding the same combination in two orders?",
+"idea": "Only choose numbers from the current position onwards, never earlier ones. Sorting first lets you stop as soon as a number is too large.",
+"time": "exponential in target / smallest number",
+"space": "O(target / smallest number)",
+"examples": [
+"sorted(combination_sum([2, 3, 6, 7], 7))\n# [[2, 2, 3], [7]]",
+"sorted(combination_sum([2, 3, 5], 8))\n# [[2, 2, 2, 2], [2, 3, 3], [3, 5]]"
+],
+"setup": "",
+"starter": "def combination_sum(numbers, target):\n    pass  # write your solution here\n",
+"solution": "def combination_sum(numbers, target):\n    numbers, out, path = sorted(numbers), [], []\n\n    def go(start, left):\n        if left == 0:\n            out.append(path[:])\n            return\n        for i in range(start, len(numbers)):\n            if numbers[i] > left:\n                break\n            path.append(numbers[i])\n            go(i, left - numbers[i])              # i, not i + 1: it may be used again\n            path.pop()\n\n    go(0, target)\n    return out",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: sorted(combination_sum([2, 3, 6, 7], 7)), [[2, 2, 3], [7]])\ncheck(lambda: sorted(combination_sum([2, 3, 5], 8)), [[2, 2, 2, 2], [2, 3, 3], [3, 5]])\ncheck(lambda: combination_sum([2], 1), [])\n"
+},
+{
+"id": "generate-parentheses",
+"title": "Generate parentheses",
+"level": "M",
+"lesson": "backtracking",
+"text": "Return all correct texts made of `n` pairs of round brackets. The tests sort the result.",
+"hint": "When may you add an opening bracket, and when a closing one?",
+"idea": "Open while fewer than n are open. Close only if there is something to close. With these two rules every finished text is correct, so nothing has to be checked at the end.",
+"time": "about O(4ⁿ / √n)",
+"space": "O(n) besides the answer",
+"examples": [
+"sorted(parentheses(3))\n# [\"((()))\", \"(()())\", \"(())()\", \"()(())\", \"()()()\"]",
+"parentheses(1)\n# [\"()\"]"
+],
+"setup": "",
+"starter": "def parentheses(n):\n    pass  # write your solution here\n",
+"solution": "def parentheses(n):\n    out = []\n\n    def go(text, opened, closed):\n        if len(text) == 2 * n:\n            out.append(text)\n            return\n        if opened < n:\n            go(text + \"(\", opened + 1, closed)\n        if closed < opened:\n            go(text + \")\", opened, closed + 1)\n\n    go(\"\", 0, 0)\n    return out",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: sorted(parentheses(3)), [\"((()))\", \"(()())\", \"(())()\", \"()(())\", \"()()()\"])\ncheck(lambda: parentheses(1), [\"()\"])\n"
+},
+{
+"id": "word-search",
+"title": "Word search",
+"level": "M",
+"lesson": "backtracking",
+"text": "Return `True` if the word can be found in a grid of letters by moving up, down, left or right. A cell may be used only once.",
+"hint": "How do you remember which cells are on the current path, and forget them when you go back?",
+"idea": "Mark the cell, search the neighbours, then restore it. Restoring is essential, since another path may need that cell.",
+"time": "O(cells × 3ᵐ) for a word of length m",
+"space": "O(m)",
+"examples": [
+"exists([\"ABCE\", \"SFCS\", \"ADEE\"], \"ABCCED\")\n# True",
+"exists([\"ABCE\", \"SFCS\", \"ADEE\"], \"SEE\")\n# True"
+],
+"setup": "",
+"starter": "def exists(board, word):\n    pass  # write your solution here\n",
+"solution": "def exists(board, word):\n    rows, cols = len(board), len(board[0])\n    board = [list(row) for row in board]\n\n    def go(r, c, i):\n        if i == len(word):\n            return True\n        if not (0 <= r < rows and 0 <= c < cols) or board[r][c] != word[i]:\n            return False\n        board[r][c] = \"#\"                         # in use\n        found = any(go(r + dr, c + dc, i + 1) for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)))\n        board[r][c] = word[i]                     # free again\n        return found\n\n    return any(go(r, c, 0) for r in range(rows) for c in range(cols))",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: exists([\"ABCE\", \"SFCS\", \"ADEE\"], \"ABCCED\"), True)\ncheck(lambda: exists([\"ABCE\", \"SFCS\", \"ADEE\"], \"SEE\"), True)\ncheck(lambda: exists([\"ABCE\", \"SFCS\", \"ADEE\"], \"ABCB\"), False)\n"
+},
+{
+"id": "n-queens",
+"title": "N queens",
+"level": "H",
+"lesson": "backtracking",
+"text": "Return in how many ways `n` queens can stand on an n × n board so that none attacks another.",
+"hint": "Place one queen per row. What do all cells on one diagonal have in common?",
+"idea": "`row - col` is constant on one kind of diagonal and `row + col` on the other. Three sets tell you in O(1) whether a cell is free.",
+"time": "about O(n!)",
+"space": "O(n)",
+"examples": [
+"count_queens(4)\n# 2",
+"count_queens(6)\n# 4"
+],
+"setup": "",
+"starter": "def count_queens(n):\n    pass  # write your solution here\n",
+"solution": "def count_queens(n):\n    cols, down, up = set(), set(), set()\n\n    def place(row):\n        if row == n:\n            return 1\n        total = 0\n        for col in range(n):\n            if col in cols or row - col in down or row + col in up:\n                continue\n            cols.add(col), down.add(row - col), up.add(row + col)\n            total += place(row + 1)\n            cols.remove(col), down.remove(row - col), up.remove(row + col)\n        return total\n\n    return place(0)",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: count_queens(4), 2)\ncheck(lambda: count_queens(6), 4)\ncheck(lambda: count_queens(1), 1)\ncheck(lambda: count_queens(3), 0)\n"
+},
+{
+"id": "climbing-stairs",
+"title": "Climbing stairs",
+"level": "E",
+"lesson": "dynamic-programming",
+"text": "You climb one or two steps at a time. In how many ways can you climb `n` steps?",
+"hint": "From which steps can you arrive at step n?",
+"idea": "From n − 1 and n − 2, so the counts add up. These are the Fibonacci numbers, and two variables are enough.",
+"time": "O(n)",
+"space": "O(1)",
+"examples": [
+"climb(2)\n# 2",
+"climb(5)\n# 8"
+],
+"setup": "",
+"starter": "def climb(n):\n    pass  # write your solution here\n",
+"solution": "def climb(n):\n    before, now = 0, 1\n    for _ in range(n):\n        before, now = now, before + now\n    return now",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: climb(2), 2)\ncheck(lambda: climb(5), 8)\ncheck(lambda: climb(1), 1)\n"
+},
+{
+"id": "house-robber",
+"title": "House robber",
+"level": "M",
+"lesson": "dynamic-programming",
+"text": "Choose numbers with the largest sum, but never two neighbours.",
+"hint": "For the current house there are two options. What does each leave you with?",
+"idea": "Skip it and keep the best so far, or take it and add the best from two houses back.",
+"time": "O(n)",
+"space": "O(1)",
+"examples": [
+"rob([2, 7, 9, 3, 1])\n# 12",
+"rob([2, 1, 1, 2])\n# 4"
+],
+"setup": "",
+"starter": "def rob(money):\n    pass  # write your solution here\n",
+"solution": "def rob(money):\n    two_back = one_back = 0\n    for m in money:\n        two_back, one_back = one_back, max(one_back, two_back + m)\n    return one_back",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: rob([2, 7, 9, 3, 1]), 12)\ncheck(lambda: rob([2, 1, 1, 2]), 4)\ncheck(lambda: rob([]), 0)\n"
+},
+{
+"id": "maximum-subarray",
+"title": "Maximum subarray sum",
+"level": "M",
+"lesson": "dynamic-programming",
+"text": "Return the largest sum of a run of neighbouring numbers. The run needs at least one number.",
+"hint": "What is the best run that **ends** at the current number?",
+"idea": "Either the number alone or the number added to the best run that ends just before it. This is Kadane's algorithm. Starting `best` at 0 would be wrong when all numbers are negative.",
+"time": "O(n)",
+"space": "O(1)",
+"examples": [
+"max_subarray([-2, 1, -3, 4, -1, 2, 1, -5, 4])\n# 6",
+"max_subarray([-3, -1, -2])\n# -1"
+],
+"setup": "",
+"starter": "def max_subarray(nums):\n    pass  # write your solution here\n",
+"solution": "def max_subarray(nums):\n    best = current = nums[0]\n    for x in nums[1:]:\n        current = max(x, current + x)\n        best = max(best, current)\n    return best",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: max_subarray([-2, 1, -3, 4, -1, 2, 1, -5, 4]), 6)\ncheck(lambda: max_subarray([-3, -1, -2]), -1)\ncheck(lambda: max_subarray([5]), 5)\n"
+},
+{
+"id": "coin-change",
+"title": "Coin change",
+"level": "M",
+"lesson": "dynamic-programming",
+"text": "Return the smallest number of coins that make `amount`, or -1. Each coin can be used any number of times.",
+"hint": "If the last coin is c, what remains?",
+"idea": "`best[a]` is one more than the smallest `best[a - c]`. Taking the largest coin first is wrong in general: for 6 with coins 1, 3, 4 it gives three coins, not two.",
+"time": "O(amount × coins)",
+"space": "O(amount)",
+"examples": [
+"coin_change([1, 2, 5], 11)\n# 3",
+"coin_change([1, 3, 4], 6)\n# 2"
+],
+"setup": "",
+"starter": "def coin_change(coins, amount):\n    pass  # write your solution here\n",
+"solution": "def coin_change(coins, amount):\n    best = [0] + [float(\"inf\")] * amount\n    for a in range(1, amount + 1):\n        for c in coins:\n            if c <= a:\n                best[a] = min(best[a], best[a - c] + 1)\n    return best[amount] if best[amount] != float(\"inf\") else -1",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: coin_change([1, 2, 5], 11), 3)\ncheck(lambda: coin_change([1, 3, 4], 6), 2)\ncheck(lambda: coin_change([2], 3), -1)\ncheck(lambda: coin_change([1], 0), 0)\n"
+},
+{
+"id": "longest-increasing",
+"title": "Longest increasing subsequence",
+"level": "M",
+"lesson": "dynamic-programming",
+"text": "Return the length of the longest selection of numbers, in their original order, in which each is larger than the one before.",
+"hint": "With O(n²) you look back at all earlier numbers. Can you remember only the best last value for each length?",
+"idea": "`tails[i]` is the smallest possible last value of a selection of length i + 1. It is always sorted, so binary search finds where a new number belongs. Its length is the answer, although its contents may not be a real selection.",
+"time": "O(n log n)",
+"space": "O(n)",
+"examples": [
+"longest_increasing([10, 9, 2, 5, 3, 7, 101, 18])\n# 4",
+"longest_increasing([7, 7, 7])\n# 1"
+],
+"setup": "",
+"starter": "from bisect import bisect_left\n\ndef longest_increasing(nums):\n    pass  # write your solution here\n",
+"solution": "from bisect import bisect_left\n\ndef longest_increasing(nums):\n    tails = []\n    for x in nums:\n        i = bisect_left(tails, x)\n        if i == len(tails):\n            tails.append(x)\n        else:\n            tails[i] = x\n    return len(tails)",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: longest_increasing([10, 9, 2, 5, 3, 7, 101, 18]), 4)\ncheck(lambda: longest_increasing([7, 7, 7]), 1)\ncheck(lambda: longest_increasing([]), 0)\n"
+},
+{
+"id": "word-break",
+"title": "Word break",
+"level": "M",
+"lesson": "dynamic-programming",
+"text": "Return `True` if the text can be cut completely into words from the list. Words may be used more than once.",
+"hint": "The first `i` characters can be cut if some earlier cut works and the rest is a word.",
+"idea": "`ok[i]` says whether the first i characters work. `ok[0]` is true, since nothing is left to cut. Always taking the longest word fails for \"aaab\" with \"aaa\", \"aa\" and \"ab\".",
+"time": "O(n² × longest word)",
+"space": "O(n)",
+"examples": [
+"word_break(\"leetcode\", [\"leet\", \"code\"])\n# True",
+"word_break(\"catsandog\", [\"cats\", \"dog\", \"sand\", \"and\", \"cat\"])\n# False"
+],
+"setup": "",
+"starter": "def word_break(s, words):\n    pass  # write your solution here\n",
+"solution": "def word_break(s, words):\n    words = set(words)\n    ok = [True] + [False] * len(s)\n    for i in range(1, len(s) + 1):\n        ok[i] = any(ok[j] and s[j:i] in words for j in range(i))\n    return ok[-1]",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: word_break(\"leetcode\", [\"leet\", \"code\"]), True)\ncheck(lambda: word_break(\"catsandog\", [\"cats\", \"dog\", \"sand\", \"and\", \"cat\"]), False)\ncheck(lambda: word_break(\"aaab\", [\"aaa\", \"aa\", \"ab\"]), True)\n"
+},
+{
+"id": "decode-ways",
+"title": "Decode ways",
+"level": "M",
+"lesson": "dynamic-programming",
+"text": "Letters are written as numbers: A = 1 up to Z = 26. Return the number of ways to read a text of digits. \"12\" can be AB or L. A code never starts with 0.",
+"hint": "The last letter used one digit or two. When is each allowed?",
+"idea": "One digit is allowed if it is not 0. Two are allowed if they form 10 to 26. Add the ways of the text before. Zeroes are the source of most errors here.",
+"time": "O(n)",
+"space": "O(1)",
+"examples": [
+"decode_ways(\"12\")\n# 2",
+"decode_ways(\"226\")\n# 3"
+],
+"setup": "",
+"starter": "def decode_ways(s):\n    pass  # write your solution here\n",
+"solution": "def decode_ways(s):\n    before, now = 0, 1\n    for i, ch in enumerate(s):\n        ways = now if ch != \"0\" else 0\n        if i and 10 <= int(s[i - 1:i + 1]) <= 26:\n            ways += before\n        before, now = now, ways\n    return now",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: decode_ways(\"12\"), 2)\ncheck(lambda: decode_ways(\"226\"), 3)\ncheck(lambda: decode_ways(\"06\"), 0)\ncheck(lambda: decode_ways(\"10\"), 1)\n"
+},
+{
+"id": "unique-paths",
+"title": "Unique paths in a grid",
+"level": "M",
+"lesson": "dp-two-dimensional",
+"text": "You move only right or down from the top left to the bottom right of a grid. Return the number of ways.",
+"hint": "From which two cells can you arrive at a cell?",
+"idea": "From above and from the left, so add the two counts. One row is enough: `row[c]` still holds the value from above when you add the one from the left.",
+"time": "O(rows × columns)",
+"space": "O(columns)",
+"examples": [
+"unique_paths(3, 7)\n# 28",
+"unique_paths(3, 2)\n# 3"
+],
+"setup": "",
+"starter": "def unique_paths(rows, cols):\n    pass  # write your solution here\n",
+"solution": "def unique_paths(rows, cols):\n    row = [1] * cols\n    for _ in range(rows - 1):\n        for c in range(1, cols):\n            row[c] += row[c - 1]\n    return row[-1]",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: unique_paths(3, 7), 28)\ncheck(lambda: unique_paths(3, 2), 3)\ncheck(lambda: unique_paths(1, 5), 1)\n"
+},
+{
+"id": "min-path-sum",
+"title": "Minimum path sum",
+"level": "M",
+"lesson": "dp-two-dimensional",
+"text": "Every cell has a cost of 0 or more. Moving only right or down, return the lowest total cost from the top left to the bottom right.",
+"hint": "Always stepping to the cheaper neighbour can lead into an expensive area.",
+"idea": "The best cost of a cell is its own cost plus the cheaper of the cells above and to the left. The infinite value outside the grid removes the special cases.",
+"time": "O(rows × columns)",
+"space": "O(columns)",
+"examples": [
+"min_path([[1, 3, 1], [1, 5, 1], [4, 2, 1]])\n# 7",
+"min_path([[1, 2, 3], [4, 5, 6]])\n# 12"
+],
+"setup": "",
+"starter": "def min_path(grid):\n    pass  # write your solution here\n",
+"solution": "def min_path(grid):\n    best = [0] + [float(\"inf\")] * (len(grid[0]) - 1)\n    for line in grid:\n        left = float(\"inf\")\n        for c, cost in enumerate(line):\n            left = best[c] = cost + min(best[c], left)\n    return best[-1]",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: min_path([[1, 3, 1], [1, 5, 1], [4, 2, 1]]), 7)\ncheck(lambda: min_path([[1, 2, 3], [4, 5, 6]]), 12)\ncheck(lambda: min_path([[5]]), 5)\n"
+},
+{
+"id": "longest-common-subsequence",
+"title": "Longest common subsequence",
+"level": "M",
+"lesson": "dp-two-dimensional",
+"text": "Return the length of the longest text that you can get from both inputs by deleting characters. \"abcde\" and \"ace\" share \"ace\".",
+"hint": "Compare the last characters. What are the options if they are equal, and if they are not?",
+"idea": "Equal: one more than the answer without both. Different: the better answer after dropping one of the two.",
+"time": "O(n × m)",
+"space": "O(m)",
+"examples": [
+"lcs(\"abcde\", \"ace\")\n# 3",
+"lcs(\"abc\", \"def\")\n# 0"
+],
+"setup": "",
+"starter": "def lcs(a, b):\n    pass  # write your solution here\n",
+"solution": "def lcs(a, b):\n    prev = [0] * (len(b) + 1)\n    for x in a:\n        row = [0]\n        for j, y in enumerate(b):\n            row.append(prev[j] + 1 if x == y else max(prev[j + 1], row[j]))\n        prev = row\n    return prev[-1]",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: lcs(\"abcde\", \"ace\"), 3)\ncheck(lambda: lcs(\"abc\", \"def\"), 0)\ncheck(lambda: lcs(\"\", \"a\"), 0)\n"
+},
+{
+"id": "edit-distance",
+"title": "Edit distance",
+"level": "H",
+"lesson": "dp-two-dimensional",
+"text": "Return the smallest number of steps that turn one word into another. A step inserts, deletes or replaces one character.",
+"hint": "If the last characters are equal, nothing happens. If not, there are three possible last steps.",
+"idea": "Each cell takes one plus the smallest of three neighbours: delete (above), insert (left), replace (diagonal). The first row and column count pure insertions and deletions. Spelling correction uses this measure.",
+"time": "O(n × m)",
+"space": "O(m)",
+"examples": [
+"edit_distance(\"horse\", \"ros\")\n# 3",
+"edit_distance(\"intention\", \"execution\")\n# 5"
+],
+"setup": "",
+"starter": "def edit_distance(a, b):\n    pass  # write your solution here\n",
+"solution": "def edit_distance(a, b):\n    prev = list(range(len(b) + 1))\n    for i, x in enumerate(a, 1):\n        row = [i]\n        for j, y in enumerate(b, 1):\n            row.append(prev[j - 1] if x == y else 1 + min(prev[j], row[j - 1], prev[j - 1]))\n        prev = row\n    return prev[-1]",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: edit_distance(\"horse\", \"ros\"), 3)\ncheck(lambda: edit_distance(\"intention\", \"execution\"), 5)\ncheck(lambda: edit_distance(\"\", \"abc\"), 3)\n"
+},
+{
+"id": "partition-equal",
+"title": "Split into two equal sums",
+"level": "M",
+"lesson": "dp-two-dimensional",
+"text": "Return `True` if a list of positive numbers can be divided into two groups with the same sum.",
+"hint": "Each group has half of the total. So the question is whether some numbers add up to that half.",
+"idea": "This is the 0/1 knapsack. Keep the set of sums that can be reached. For every number, add it to each existing sum. Building a new set makes sure that each number is used once.",
+"time": "O(n × total)",
+"space": "O(total)",
+"examples": [
+"can_split([1, 5, 11, 5])\n# True",
+"can_split([1, 2, 3, 5])\n# False"
+],
+"setup": "",
+"starter": "def can_split(nums):\n    pass  # write your solution here\n",
+"solution": "def can_split(nums):\n    total = sum(nums)\n    if total % 2:\n        return False\n    reachable = {0}\n    for x in nums:\n        reachable |= {s + x for s in reachable if s + x <= total // 2}\n    return total // 2 in reachable",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: can_split([1, 5, 11, 5]), True)\ncheck(lambda: can_split([1, 2, 3, 5]), False)\ncheck(lambda: can_split([2, 2, 2]), False)\n"
+},
+{
+"id": "palindromic-subsequence",
+"title": "Longest palindromic subsequence",
+"level": "M",
+"lesson": "dp-two-dimensional",
+"text": "Return the length of the longest palindrome that you can get by deleting characters from a text.",
+"hint": "Look at the first and the last character of a part of the text.",
+"idea": "If they are equal, they surround the best answer of the inside, which gives two more. If not, drop one of them. Fill the table from short parts to long ones, here by moving the start from right to left.",
+"time": "O(n²)",
+"space": "O(n)",
+"examples": [
+"longest_palindrome(\"bbbab\")\n# 4",
+"longest_palindrome(\"cbbd\")\n# 2"
+],
+"setup": "",
+"starter": "def longest_palindrome(s):\n    pass  # write your solution here\n",
+"solution": "def longest_palindrome(s):\n    n = len(s)\n    prev = [0] * n\n    for i in range(n - 1, -1, -1):                # prev belongs to the start i + 1\n        row = [0] * n\n        row[i] = 1\n        for j in range(i + 1, n):\n            row[j] = prev[j - 1] + 2 if s[i] == s[j] else max(prev[j], row[j - 1])\n        prev = row\n    return prev[-1] if s else 0",
+"tests": "\n# ---------- tests: press Run ----------\ndef check(call, want):\n    try:\n        got = call()\n    except Exception as e:\n        got = f\"{type(e).__name__}: {e}\"\n    check.n = getattr(check, \"n\", 0) + 1\n    print(f\"Test {check.n}: passed\" if got == want else f\"Test {check.n}: expected {want!r}, got {got!r}\")\n\ncheck(lambda: longest_palindrome(\"bbbab\"), 4)\ncheck(lambda: longest_palindrome(\"cbbd\"), 2)\ncheck(lambda: longest_palindrome(\"a\"), 1)\ncheck(lambda: longest_palindrome(\"\"), 0)\n"
+}
+]

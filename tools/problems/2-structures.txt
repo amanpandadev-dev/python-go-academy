@@ -1,0 +1,638 @@
+@@ reverse-list | Reverse a linked list | E | linked-list-patterns | list
+Reverse a singly linked list and return the new head.
+?? Before you change a node's link, what must you save?
+!! Carry `prev` behind `node`. Save the next node, turn the link around, then move both forward. At the end `prev` is the new head.
+$$ O(n) | O(1)
+==
+def reverse(head):
+    prev, node = None, head
+    while node:
+        node.next, prev, node = prev, node, node.next
+    return prev
+==
+to_list(reverse(build([1, 2, 3]))) => [3, 2, 1]
+to_list(reverse(build([1]))) => [1]
+to_list(reverse(None)) => []
+@@ middle-node | Middle of a linked list | E | linked-list-patterns | list
+Return the middle node. If there are two, return the second.
+?? If one runner is twice as fast, where is the slow one when the fast one finishes?
+!! Fast moves two steps for each step of slow. When fast reaches the end, slow is in the middle. No counting is needed.
+$$ O(n) | O(1)
+==
+def middle(head):
+    slow = fast = head
+    while fast and fast.next:
+        slow, fast = slow.next, fast.next.next
+    return slow
+==
+to_list(middle(build([1, 2, 3, 4, 5]))) => [3, 4, 5]
+to_list(middle(build([1, 2, 3, 4]))) => [3, 4]
+to_list(middle(build([1]))) => [1]
+@@ merge-two-lists | Merge two sorted lists | E | linked-list-patterns | list
+Join two sorted linked lists into one sorted list by reusing the nodes.
+?? A placeholder node before the real head removes the special case for the first node.
+!! Attach the smaller of the two front nodes each time. When one list is empty, attach the rest of the other, which is already sorted.
+$$ O(n + m) | O(1)
+==
+def merge(a, b):
+    dummy = tail = ListNode()
+    while a and b:
+        if a.val <= b.val:
+            tail.next, a = a, a.next
+        else:
+            tail.next, b = b, b.next
+        tail = tail.next
+    tail.next = a or b
+    return dummy.next
+==
+to_list(merge(build([1, 2, 4]), build([1, 3, 4]))) => [1, 1, 2, 3, 4, 4]
+to_list(merge(None, build([0]))) => [0]
+to_list(merge(None, None)) => []
+@@ cycle-start | Where a cycle begins | M | linked-list-patterns | list
+A linked list may loop back to an earlier node. Return the value of the node where the loop begins, or `None` if there is no loop. Use O(1) memory.
+?? First find out whether fast and slow meet. Then think about the distance from the head to the loop.
+!! If fast and slow meet, there is a loop. Start one pointer at the head and keep the other at the meeting point. Moving one step at a time, they meet at the start of the loop, because fast has walked a whole number of loops more than slow.
+$$ O(n) | O(1)
+==
+def cycle_start(head):
+    slow = fast = head
+    while fast and fast.next:
+        slow, fast = slow.next, fast.next.next
+        if slow is fast:
+            slow = head
+            while slow is not fast:
+                slow, fast = slow.next, fast.next
+            return slow.val
+    return None
+==
+cycle_start(build([3, 2, 0, -4], loop=1)) => 2
+cycle_start(build([1, 2], loop=0)) => 1
+cycle_start(build([1, 2, 3])) => None
+@@ remove-nth | Remove the n-th node from the end | M | linked-list-patterns | list
+Remove the n-th node counted from the end and return the head. Do it in one pass.
+?? Two pointers with a fixed gap between them.
+!! Move `fast` n steps ahead, then move both. When `fast` is at the last node, `slow` is just before the one to remove. The placeholder handles removing the head itself.
+$$ O(n) | O(1)
+==
+def remove_nth(head, n):
+    dummy = ListNode(0, head)
+    slow = fast = dummy
+    for _ in range(n):
+        fast = fast.next
+    while fast.next:
+        slow, fast = slow.next, fast.next
+    slow.next = slow.next.next
+    return dummy.next
+==
+to_list(remove_nth(build([1, 2, 3, 4, 5]), 2)) => [1, 2, 3, 5]
+to_list(remove_nth(build([1]), 1)) => []
+to_list(remove_nth(build([1, 2]), 2)) => [2]
+@@ add-two-numbers | Add two numbers stored as lists | M | linked-list-patterns | list
+Two numbers are stored with one digit per node, lowest digit first. Return their sum in the same form. `[2, 4, 3]` stands for 342.
+?? Add as you did at school. When does the loop have to run once more?
+!! Continue while either list has digits **or a carry remains**. Forgetting the last carry is the usual bug, as in 5 + 5.
+$$ O(n + m) | O(1) besides the answer
+==
+def add_lists(a, b):
+    dummy = tail = ListNode()
+    carry = 0
+    while a or b or carry:
+        total = carry + (a.val if a else 0) + (b.val if b else 0)
+        carry, digit = divmod(total, 10)
+        tail.next = tail = ListNode(digit)
+        a, b = a and a.next, b and b.next
+    return dummy.next
+==
+to_list(add_lists(build([2, 4, 3]), build([5, 6, 4]))) => [7, 0, 8]
+to_list(add_lists(build([5]), build([5]))) => [0, 1]
+to_list(add_lists(build([9, 9]), build([1]))) => [0, 0, 1]
+@@ reorder-list | Reorder a list | M | linked-list-patterns | list
+Change 1 → 2 → 3 → 4 → 5 into 1 → 5 → 2 → 4 → 3: first, last, second, second last and so on. Return the head.
+?? You have already solved the three parts: find the middle, reverse, merge.
+!! Find the middle, cut the list there, reverse the second half and weave the two halves together. Cutting matters. Without it the list ends in a loop.
+$$ O(n) | O(1)
+==
+def reorder(head):
+    if not head:
+        return head
+    slow, fast = head, head.next
+    while fast and fast.next:
+        slow, fast = slow.next, fast.next.next
+    node, slow.next = slow.next, None             # cut into two halves
+    prev = None
+    while node:                                   # reverse the second half
+        node.next, prev, node = prev, node, node.next
+    a, b = head, prev
+    while b:                                      # weave
+        a.next, b.next, a, b = b, a.next, a.next, b.next
+    return head
+==
+to_list(reorder(build([1, 2, 3, 4, 5]))) => [1, 5, 2, 4, 3]
+to_list(reorder(build([1, 2, 3, 4]))) => [1, 4, 2, 3]
+to_list(reorder(build([1]))) => [1]
+@@ valid-parentheses | Valid parentheses | E | monotonic-stack
+Return `True` if every bracket in the text is closed by the right kind of bracket in the right order. The text has only `()[]{}`.
+?? Which open bracket must be closed first?
+!! The most recent one, so use a stack. At the end the stack must be empty, or some bracket was never closed.
+$$ O(n) | O(n)
+==
+def is_valid(s):
+    pairs, stack = {")": "(", "]": "[", "}": "{"}, []
+    for ch in s:
+        if ch not in pairs:
+            stack.append(ch)
+        elif not stack or stack.pop() != pairs[ch]:
+            return False
+    return not stack
+==
+is_valid("()[]{}") => True
+is_valid("([)]") => False
+is_valid("(") => False
+is_valid("]") => False
+@@ min-stack | Min stack | M | monotonic-stack
+Build a stack with `push`, `pop`, `top` and `minimum`, each in O(1).
+?? When a value is popped, the minimum goes back to what it was before. How can you remember that?
+!! Store with each value the minimum of the stack at that moment. Popping then restores the earlier minimum by itself.
+$$ O(1) for each operation | O(n)
+==
+class MinStack:
+    def __init__(self):
+        self.items = []                           # pairs (value, minimum so far)
+
+    def push(self, x):
+        low = min(x, self.items[-1][1]) if self.items else x
+        self.items.append((x, low))
+
+    def pop(self):
+        return self.items.pop()[0]
+
+    def top(self):
+        return self.items[-1][0]
+
+    def minimum(self):
+        return self.items[-1][1]
+==
+~ MinStack(); push(-2); push(0); push(-3); minimum(); pop(); top(); minimum() => [None, None, None, -3, -3, 0, -2]
+~ MinStack(); push(1); push(1); pop(); minimum() => [None, None, 1, 1]
+@@ evaluate-rpn | Evaluate Reverse Polish notation | M | monotonic-stack
+In this notation the operator follows its two numbers: `["2", "1", "+", "3", "*"]` means (2 + 1) × 3. Evaluate it. Division drops the fraction, towards zero.
+?? Numbers wait until their operator arrives. Which two does it use?
+!! Push numbers. For an operator, pop two values, and remember that the **first** popped is the right-hand one. In Python, `//` rounds down, so use `int(a / b)` for division towards zero with small numbers.
+$$ O(n) | O(n)
+==
+def eval_rpn(tokens):
+    stack = []
+    for t in tokens:
+        if t in ("+", "-", "*", "/"):
+            b, a = stack.pop(), stack.pop()
+            stack.append(a + b if t == "+" else a - b if t == "-" else a * b if t == "*" else int(a / b))
+        else:
+            stack.append(int(t))
+    return stack[0]
+==
+eval_rpn(["2", "1", "+", "3", "*"]) => 9
+eval_rpn(["4", "13", "5", "/", "+"]) => 6
+eval_rpn(["-7", "2", "/"]) => -3
+@@ daily-temperatures | Daily temperatures | M | monotonic-stack
+For each day, return how many days you must wait for a warmer one, or 0 if none comes.
+?? Keep the days that are still waiting. What do you know about their temperatures?
+!! The waiting days have falling temperatures. A warm day answers all cooler ones on top of the stack. Each day is pushed once and popped at most once, so the total is O(n).
+$$ O(n) | O(n)
+==
+def days_to_wait(temps):
+    out, waiting = [0] * len(temps), []
+    for i, t in enumerate(temps):
+        while waiting and temps[waiting[-1]] < t:
+            j = waiting.pop()
+            out[j] = i - j
+        waiting.append(i)
+    return out
+==
+days_to_wait([73, 74, 75, 71, 69, 72, 76, 73]) => [1, 1, 4, 2, 1, 1, 0, 0]
+days_to_wait([30, 20, 10]) => [0, 0, 0]
+days_to_wait([50, 50, 60]) => [2, 1, 0]
+@@ sliding-window-maximum | Sliding window maximum | H | monotonic-stack
+Return the largest value of every window of `k` neighbours.
+?? If a newer value is larger than an older one, can the older one ever be a maximum again?
+!! No, so throw it away. Keep positions in a double-ended queue with falling values. The front is the maximum. Remove it when it leaves the window.
+$$ O(n) | O(k)
+==
+from collections import deque
+
+def window_max(nums, k):
+    queue, out = deque(), []
+    for i, x in enumerate(nums):
+        while queue and nums[queue[-1]] <= x:
+            queue.pop()
+        queue.append(i)
+        if queue[0] <= i - k:
+            queue.popleft()
+        if i >= k - 1:
+            out.append(nums[queue[0]])
+    return out
+==
+window_max([1, 3, -1, -3, 5, 3, 6, 7], 3) => [3, 3, 5, 5, 6, 7]
+window_max([1], 1) => [1]
+window_max([9, 8, 7], 2) => [9, 8]
+@@ largest-rectangle | Largest rectangle in a histogram | H | monotonic-stack
+Each number is the height of a bar of width 1. Return the area of the largest rectangle that fits inside the bars.
+?? For one bar as the full height, how far can the rectangle stretch to each side?
+!! It stretches until a lower bar on each side. Keep bars with rising heights on a stack. When a lower bar arrives, the popped bar's right limit is the new bar and its left limit is the bar now on top. A final height of 0 empties the stack.
+$$ O(n) | O(n)
+==
+def largest_rectangle(heights):
+    stack, best = [], 0
+    for i, h in enumerate(heights + [0]):
+        while stack and heights[stack[-1]] >= h:
+            height = heights[stack.pop()]
+            left = stack[-1] if stack else -1
+            best = max(best, height * (i - left - 1))
+        stack.append(i)
+    return best
+==
+largest_rectangle([2, 1, 5, 6, 2, 3]) => 10
+largest_rectangle([2, 4]) => 4
+largest_rectangle([3, 3, 3]) => 9
+largest_rectangle([]) => 0
+@@ search-insert | Search insert position | E | binary-search-patterns
+Return the position of `target` in a sorted list, or the position where it would have to be inserted.
+?? You are looking for the first value that is not smaller than the target.
+!! This is the "first position where a condition is true" template. The search range includes `len(nums)`, because the target can belong at the very end.
+$$ O(log n) | O(1)
+==
+def search_insert(nums, target):
+    lo, hi = 0, len(nums)
+    while lo < hi:
+        mid = (lo + hi) // 2
+        if nums[mid] >= target:
+            hi = mid
+        else:
+            lo = mid + 1
+    return lo
+==
+search_insert([1, 3, 5, 6], 5) => 2
+search_insert([1, 3, 5, 6], 2) => 1
+search_insert([1, 3, 5, 6], 7) => 4
+search_insert([], 1) => 0
+@@ first-last-position | First and last position | M | binary-search-patterns
+Return the first and the last position of `target` in a sorted list with repeats, or `[-1, -1]`. Aim for O(log n).
+?? The last position of 8 comes just before the first position of a value of at least 9.
+!! Run the same search twice: for the first value ≥ target, and for the first value ≥ target + 1. Walking outwards from one match would take O(n) when all values are equal.
+$$ O(log n) | O(1)
+==
+def search_range(nums, target):
+    def first_at_least(x):
+        lo, hi = 0, len(nums)
+        while lo < hi:
+            mid = (lo + hi) // 2
+            if nums[mid] >= x:
+                hi = mid
+            else:
+                lo = mid + 1
+        return lo
+
+    start = first_at_least(target)
+    if start == len(nums) or nums[start] != target:
+        return [-1, -1]
+    return [start, first_at_least(target + 1) - 1]
+==
+search_range([5, 7, 7, 8, 8, 10], 8) => [3, 4]
+search_range([5, 7, 7, 8, 8, 10], 6) => [-1, -1]
+search_range([2, 2], 2) => [0, 1]
+@@ search-rotated | Search in a rotated sorted list | M | binary-search-patterns
+A sorted list of different numbers was rotated, for example `[4, 5, 6, 7, 0, 1, 2]`. Return the position of `target`, or -1, in O(log n).
+?? Cut the list in the middle. At least one half is properly sorted.
+!! Find the sorted half by comparing its ends. If the target lies between them, search there, otherwise in the other half.
+$$ O(log n) | O(1)
+==
+def search_rotated(nums, target):
+    lo, hi = 0, len(nums) - 1
+    while lo <= hi:
+        mid = (lo + hi) // 2
+        if nums[mid] == target:
+            return mid
+        if nums[lo] <= nums[mid]:                 # the left half is sorted
+            if nums[lo] <= target < nums[mid]:
+                hi = mid - 1
+            else:
+                lo = mid + 1
+        elif nums[mid] < target <= nums[hi]:      # the right half is sorted
+            lo = mid + 1
+        else:
+            hi = mid - 1
+    return -1
+==
+search_rotated([4, 5, 6, 7, 0, 1, 2], 0) => 4
+search_rotated([4, 5, 6, 7, 0, 1, 2], 3) => -1
+search_rotated([3, 1], 1) => 1
+@@ eating-bananas | Slowest eating speed | M | binary-search-patterns
+There are piles of bananas and `hours` hours. Each hour you eat up to `speed` bananas from one pile. Return the lowest whole speed that finishes everything in time.
+?? If speed 6 is fast enough, what about 7? That one-way behaviour is what binary search needs.
+!! Search over the **answer**, from 1 to the largest pile. A helper checks one speed. `(p + speed - 1) // speed` is division rounded up.
+$$ O(n log(largest pile)) | O(1)
+==
+def slowest_speed(piles, hours):
+    def fast_enough(speed):
+        return sum((p + speed - 1) // speed for p in piles) <= hours
+
+    lo, hi = 1, max(piles)
+    while lo < hi:
+        mid = (lo + hi) // 2
+        if fast_enough(mid):
+            hi = mid
+        else:
+            lo = mid + 1
+    return lo
+==
+slowest_speed([3, 6, 7, 11], 8) => 4
+slowest_speed([30, 11, 23, 4, 20], 5) => 30
+slowest_speed([1], 10) => 1
+@@ ship-capacity | Smallest ship | M | binary-search-patterns
+Packages must be loaded in the given order. Return the smallest daily capacity that ships them all within `days` days.
+?? What are the smallest and the largest capacities that make sense?
+!! The lowest possible value is the heaviest package and the highest is the total weight. The check loads each day as full as it can and counts the days.
+$$ O(n log(total weight)) | O(1)
+==
+def smallest_capacity(weights, days):
+    def days_needed(capacity):
+        used, load = 1, 0
+        for w in weights:
+            if load + w > capacity:
+                used, load = used + 1, 0
+            load += w
+        return used
+
+    lo, hi = max(weights), sum(weights)
+    while lo < hi:
+        mid = (lo + hi) // 2
+        if days_needed(mid) <= days:
+            hi = mid
+        else:
+            lo = mid + 1
+    return lo
+==
+smallest_capacity([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 5) => 15
+smallest_capacity([3, 2, 2, 4, 1, 4], 3) => 6
+smallest_capacity([5], 3) => 5
+@@ median-two-arrays | Median of two sorted lists | H | binary-search-patterns
+Return the median of all values in two sorted lists together, in O(log n) and without merging them. At least one list is not empty.
+?? The median cuts all values into two halves. If you choose how many come from the shorter list, the rest is fixed.
+!! Search for the number `i` taken from the shorter list. The other list then gives `half - i`. The cut is right when the largest value on the left is not above the smallest on the right, on both lists. Infinities stand in for empty sides.
+$$ O(log(min(n, m))) | O(1)
+==
+def median(a, b):
+    if len(a) > len(b):
+        a, b = b, a
+    inf, half = float("inf"), (len(a) + len(b) + 1) // 2
+    lo, hi = 0, len(a)
+    while True:
+        i = (lo + hi) // 2
+        j = half - i
+        a_left, a_right = a[i - 1] if i else -inf, a[i] if i < len(a) else inf
+        b_left, b_right = b[j - 1] if j else -inf, b[j] if j < len(b) else inf
+        if a_left > b_right:
+            hi = i - 1
+        elif b_left > a_right:
+            lo = i + 1
+        elif (len(a) + len(b)) % 2:
+            return max(a_left, b_left)
+        else:
+            return (max(a_left, b_left) + min(a_right, b_right)) / 2
+==
+median([1, 3], [2]) => 2
+median([1, 2], [3, 4]) => 2.5
+median([], [7]) => 7
+median([5, 6], [1, 2, 3, 4]) => 3.5
+@@ merge-intervals | Merge intervals | M | intervals
+Join all overlapping intervals and return the result sorted. Intervals that only touch, such as `[1, 4]` and `[4, 5]`, count as overlapping.
+?? After sorting by start, an interval can only overlap with the last one you kept.
+!! Extend the last interval or add a new one. Use `max` for the end, because an interval can lie completely inside the previous one.
+$$ O(n log n) | O(n)
+==
+def merge_intervals(intervals):
+    out = []
+    for start, end in sorted(intervals):
+        if out and start <= out[-1][1]:
+            out[-1][1] = max(out[-1][1], end)
+        else:
+            out.append([start, end])
+    return out
+==
+merge_intervals([[1, 3], [2, 6], [8, 10], [15, 18]]) => [[1, 6], [8, 10], [15, 18]]
+merge_intervals([[1, 4], [4, 5]]) => [[1, 5]]
+merge_intervals([[1, 10], [2, 3]]) => [[1, 10]]
+@@ insert-interval | Insert an interval | M | intervals
+A sorted list of intervals has no overlaps. Add a new one, merge where needed and return the list. Do it in O(n).
+?? There are three groups: before, overlapping and after.
+!! Copy what ends before the new interval begins. Let the new interval absorb everything that overlaps it. Copy the rest.
+$$ O(n) | O(n)
+==
+def insert_interval(intervals, new):
+    start, end = new
+    before = [x for x in intervals if x[1] < start]
+    after = [x for x in intervals if x[0] > end]
+    for x in intervals[len(before):len(intervals) - len(after)]:
+        start, end = min(start, x[0]), max(end, x[1])
+    return before + [[start, end]] + after
+==
+insert_interval([[1, 3], [6, 9]], [2, 5]) => [[1, 5], [6, 9]]
+insert_interval([[1, 2], [3, 5], [6, 7], [8, 10], [12, 16]], [4, 8]) => [[1, 2], [3, 10], [12, 16]]
+insert_interval([], [5, 7]) => [[5, 7]]
+insert_interval([[1, 2]], [5, 6]) => [[1, 2], [5, 6]]
+@@ interval-intersections | Intersections of two calendars | M | intervals
+Two sorted lists hold the free times of two people. Each list has no overlaps. Return all times when both are free. A single shared point counts.
+?? Two intervals overlap from the later start to the earlier end. Which list moves on afterwards?
+!! Compare the front intervals. The overlap is `max(starts)` to `min(ends)` if that is not empty. Move on in the list whose interval ends first, since it cannot overlap anything else.
+$$ O(n + m) | O(1) besides the answer
+==
+def intersections(a, b):
+    i = j = 0
+    out = []
+    while i < len(a) and j < len(b):
+        start, end = max(a[i][0], b[j][0]), min(a[i][1], b[j][1])
+        if start <= end:
+            out.append([start, end])
+        if a[i][1] < b[j][1]:
+            i += 1
+        else:
+            j += 1
+    return out
+==
+intersections([[0, 2], [5, 10], [13, 23]], [[1, 5], [8, 12], [15, 24]]) => [[1, 2], [5, 5], [8, 10], [15, 23]]
+intersections([[1, 3]], []) => []
+intersections([[1, 7]], [[3, 10]]) => [[3, 7]]
+@@ meeting-rooms | Fewest meeting rooms | M | intervals
+Return the smallest number of rooms needed for all meetings. A meeting may start at the moment another one ends in the same room.
+?? How many meetings run at the busiest moment?
+!! Turn each meeting into two events: +1 at the start and -1 at the end. Sort them and keep a running count. At equal times the -1 sorts first, which frees the room in time.
+$$ O(n log n) | O(n)
+==
+def rooms_needed(meetings):
+    events = [(s, 1) for s, e in meetings] + [(e, -1) for s, e in meetings]
+    busy = most = 0
+    for _, change in sorted(events):
+        busy += change
+        most = max(most, busy)
+    return most
+==
+rooms_needed([[0, 30], [5, 10], [15, 20]]) => 2
+rooms_needed([[7, 10], [2, 4]]) => 1
+rooms_needed([[1, 5], [5, 9]]) => 1
+rooms_needed([]) => 0
+@@ non-overlapping | Remove the fewest intervals | M | intervals
+Return the smallest number of intervals to remove so that no two of the rest overlap. Touching is allowed.
+?? Turn it around: how many can you keep?
+!! Keep as many as possible by always taking the one that ends first. The answer is the total minus the kept ones. The greedy lesson proves why "ends first" is right.
+$$ O(n log n) | O(1) besides sorting
+==
+def removals(intervals):
+    kept, last_end = 0, float("-inf")
+    for start, end in sorted(intervals, key=lambda x: x[1]):
+        if start >= last_end:
+            kept, last_end = kept + 1, end
+    return len(intervals) - kept
+==
+removals([[1, 2], [2, 3], [3, 4], [1, 3]]) => 1
+removals([[1, 2], [1, 2], [1, 2]]) => 2
+removals([[1, 100], [11, 22], [1, 11], [2, 12]]) => 2
+@@ best-time-stock | Best time to buy and sell a stock | E | greedy
+Given daily prices, return the largest profit from buying once and selling once later. Return 0 if no profit is possible.
+?? If you sold today, on which earlier day should you have bought?
+!! On the cheapest day so far. Walk once, keep that minimum and compare each day's profit.
+$$ O(n) | O(1)
+==
+def max_profit(prices):
+    lowest, best = float("inf"), 0
+    for p in prices:
+        lowest = min(lowest, p)
+        best = max(best, p - lowest)
+    return best
+==
+max_profit([7, 1, 5, 3, 6, 4]) => 5
+max_profit([7, 6, 4, 3, 1]) => 0
+max_profit([]) => 0
+@@ assign-cookies | Assign cookies | E | greedy
+Each child has a smallest cookie size that makes them happy. Each cookie can go to one child. Return the largest number of happy children.
+?? Which child is easiest to please, and which cookie should you spend on them?
+!! Sort both. Give each child, from least to most demanding, the smallest cookie that is enough. A larger cookie would only be wasted on them.
+$$ O(n log n + m log m) | O(1) besides sorting
+==
+def happy_children(needs, cookies):
+    needs, happy = sorted(needs), 0
+    for size in sorted(cookies):
+        if happy < len(needs) and size >= needs[happy]:
+            happy += 1
+    return happy
+==
+happy_children([1, 2, 3], [1, 1]) => 1
+happy_children([1, 2], [1, 2, 3]) => 2
+happy_children([5], []) => 0
+@@ jump-game | Jump game | M | greedy
+Each number is the longest jump forward from that position. You start at the first. Return `True` if you can reach the last.
+?? You do not need the path. What single number describes everything you can reach?
+!! Keep the farthest reachable position. If the current position is beyond it, you are stuck.
+$$ O(n) | O(1)
+==
+def can_reach(jumps):
+    farthest = 0
+    for i, j in enumerate(jumps):
+        if i > farthest:
+            return False
+        farthest = max(farthest, i + j)
+    return True
+==
+can_reach([2, 3, 1, 1, 4]) => True
+can_reach([3, 2, 1, 0, 4]) => False
+can_reach([0]) => True
+@@ jump-game-2 | Jump game II | M | greedy
+As before, but the end can always be reached. Return the smallest number of jumps.
+?? Think in rounds: which positions can you reach with one jump, with two, and so on?
+!! `end` is the limit of the current number of jumps. When you get there you must jump again, and the new limit is the farthest position seen so far. This is breadth-first search without a queue.
+$$ O(n) | O(1)
+==
+def fewest_jumps(jumps):
+    count = end = farthest = 0
+    for i in range(len(jumps) - 1):
+        farthest = max(farthest, i + jumps[i])
+        if i == end:
+            count, end = count + 1, farthest
+    return count
+==
+fewest_jumps([2, 3, 1, 1, 4]) => 2
+fewest_jumps([2, 3, 0, 1, 4]) => 2
+fewest_jumps([0]) => 0
+@@ gas-station | Gas station | M | greedy
+Stations stand in a circle. `gas[i]` is what you get at station i and `cost[i]` is what you need to reach the next one. Return the station from which you can drive the full circle with an empty tank at the start, or -1. If there is an answer, it is unique.
+?? If you run dry between A and B, could a station between them be a better start?
+!! No. You reached it from A with at least an empty tank, so starting there is no better. So the next possible start is after the failure. A full circle exists exactly when the total gas covers the total cost.
+$$ O(n) | O(1)
+==
+def start_station(gas, cost):
+    if sum(gas) < sum(cost):
+        return -1
+    start = tank = 0
+    for i in range(len(gas)):
+        tank += gas[i] - cost[i]
+        if tank < 0:
+            start, tank = i + 1, 0
+    return start
+==
+start_station([1, 2, 3, 4, 5], [3, 4, 5, 1, 2]) => 3
+start_station([2, 3, 4], [3, 4, 3]) => -1
+start_station([5], [4]) => 0
+@@ partition-labels | Partition labels | M | greedy
+Cut a text into as many pieces as possible so that each letter appears in only one piece. Return the lengths of the pieces.
+?? A piece that contains "a" must reach at least the last "a".
+!! Store the last position of every letter. While walking, push the end of the piece out to the last position of each letter. When you arrive at that end, cut.
+$$ O(n) | O(26)
+==
+def partition_labels(s):
+    last = {ch: i for i, ch in enumerate(s)}
+    out, start, end = [], 0, 0
+    for i, ch in enumerate(s):
+        end = max(end, last[ch])
+        if i == end:
+            out.append(i - start + 1)
+            start = i + 1
+    return out
+==
+partition_labels("ababcbacadefegdehijhklij") => [9, 7, 8]
+partition_labels("abc") => [1, 1, 1]
+partition_labels("eccbbbbdec") => [10]
+@@ task-scheduler | Task scheduler | M | greedy
+Each task takes one unit of time. Two equal tasks need at least `n` units between them. Return the shortest total time, including idle units.
+?? The most frequent task decides the frame. How many gaps does it create?
+!! If the top task appears `m` times, it makes `m - 1` blocks of length `n + 1`, plus a last row with all tasks that are equally frequent. If there are so many other tasks that no idle time is needed, the answer is simply the number of tasks.
+$$ O(n) | O(26)
+==
+from collections import Counter
+
+def shortest_time(tasks, n):
+    counts = Counter(tasks).values()
+    top = max(counts)
+    ties = sum(c == top for c in counts)
+    return max(len(tasks), (top - 1) * (n + 1) + ties)
+==
+shortest_time(["A", "A", "A", "B", "B", "B"], 2) => 8
+shortest_time(["A", "A", "A", "B", "B", "B"], 0) => 6
+shortest_time(["A", "B", "C", "A"], 1) => 4
+@@ candy | Candy | H | greedy
+Children stand in a line, each with a rating. Everyone gets at least one candy, and a child with a higher rating than a neighbour gets more than that neighbour. Return the smallest total.
+?? Handle the left neighbour and the right neighbour in separate passes.
+!! From left to right, give one more than the left neighbour where the rating is higher. From right to left, do the same for the right neighbour and keep the larger of the two numbers. Each child then has the least that both rules allow.
+$$ O(n) | O(n)
+==
+def candy(ratings):
+    n = len(ratings)
+    give = [1] * n
+    for i in range(1, n):
+        if ratings[i] > ratings[i - 1]:
+            give[i] = give[i - 1] + 1
+    for i in range(n - 2, -1, -1):
+        if ratings[i] > ratings[i + 1]:
+            give[i] = max(give[i], give[i + 1] + 1)
+    return sum(give)
+==
+candy([1, 0, 2]) => 5
+candy([1, 2, 2]) => 4
+candy([1, 3, 4, 5, 2]) => 11

@@ -19,7 +19,7 @@ window.Lab = (() => {
       gutters: ["bps", "CodeMirror-linenumbers"], extraKeys: { "Ctrl-Enter": run, "Cmd-Enter": run, Tab: c => c.replaceSelection("    ") },
     });
     cm.on("gutterClick", (c, n) => toggleBp(n));
-    cm.on("change", () => { if (!debugging) { drafts[lang] = cm.getValue(); clearMarks(); save(); } });
+    cm.on("change", () => { if (!debugging) { drafts[lang] = cm.getValue(); clearMarks(); save(); if (problem) Problems.keep(problem, cm.getValue()); } });
     $("lang-python").onclick = () => setLang("python");
     $("lang-go").onclick = () => setLang("go");
     $("lab-example").onchange = e => loadExample(e.target.value);
@@ -49,10 +49,11 @@ window.Lab = (() => {
       let lang0 = st.lang;
       try { lang0 = lang0 || localStorage.getItem("pga-track"); } catch (e) {} // default to the current course
       setLang(lang0 === "go" ? "go" : "python", true);
+      if (st.problem && lang === "python") setProblem(st.problem);
     }).catch(() => status("The examples could not load. Check your connection and reload."));
     return ready;
   }
-  function save() { try { localStorage.setItem("pga-lab", JSON.stringify({ lang, python: drafts.python, go: drafts.go })); } catch (e) {} }
+  function save() { try { localStorage.setItem("pga-lab", JSON.stringify({ lang, problem, python: drafts.python, go: drafts.go })); } catch (e) {} }
   function status(t) { $("lab-status").textContent = t; }
   function tab(name) {
     document.querySelectorAll(".tabs [data-tab]").forEach(b => { b.classList.toggle("on", b.dataset.tab === name); b.setAttribute("aria-selected", b.dataset.tab === name); });
@@ -62,6 +63,7 @@ window.Lab = (() => {
 
   function setLang(l, first) {
     if (debugging) stopDebug();
+    setProblem(null);
     lang = l;
     $("lang-python").classList.toggle("on", l === "python"); $("lang-python").setAttribute("aria-pressed", l === "python");
     $("lang-go").classList.toggle("on", l === "go"); $("lang-go").setAttribute("aria-pressed", l === "go");
@@ -79,6 +81,7 @@ window.Lab = (() => {
   function loadExample(id) {
     const e = (examples[lang] || []).find(x => x.id === id); if (!e) return;
     if (debugging) stopDebug();
+    setProblem(null);
     cm.setValue(e.code); bps.clear(); cm.clearGutter("bps");
     status(e.steps ? "This example can be traced step by step. Press Debug." : "");
   }
@@ -99,6 +102,7 @@ window.Lab = (() => {
   }
 
   // ---------- Python ----------
+  let problem = null;                       // id of the problem being solved, if any
   let py = null, traceFn = null, pyodide = null;
   function loadPy() {
     if (py) return py;
@@ -162,7 +166,7 @@ window.Lab = (() => {
         out(r.out || "");
         if (r.error) { out((r.out ? "\n" : "") + r.error + "\n", "err"); mark(errLine(r.error), "ln-err"); }
         else if (!r.out) out("(The program printed nothing.)\n", "sys");
-        status(r.error ? "Finished with an error. The red line shows where." : "Finished.");
+        status(r.error ? "Finished with an error. The red line shows where." : problem ? Problems.result(problem, r.out || "") : "Finished.");
       } else {
         status("Compiling with the official Go Playground...");
         const d = await goCompile(code);
@@ -249,11 +253,18 @@ window.Lab = (() => {
   }
 
   // Called by lessons: "Open in Code Lab"
-  async function open(l, code) {
+  function setProblem(id) {
+    problem = id;
+    $("lab-problem").hidden = !id;
+    if (id) $("lab-problem").innerHTML = `Solving a problem. <a href="#problem-${esc(id)}">Back to the question</a>`;
+  }
+  async function open(l, code, problemId) {
     await init();
     if (debugging) stopDebug();
     if (l !== lang) setLang(l);
-    cm.setValue(code); $("lab-example").value = "";
+    setProblem(null);
+    cm.setValue(code); setProblem(problemId || null); save();
+    $("console").innerHTML = ""; status(problemId ? "Write your solution, then press Run. The tests are at the end of the file." : ""); tab("out"); $("lab-example").value = "";
     setTimeout(() => cm.refresh(), 0);
   }
   function shown() { init().then(() => setTimeout(() => cm.refresh(), 0)); }

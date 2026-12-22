@@ -61,7 +61,7 @@ In a coding interview, the interviewer judges **how you think** as much as wheth
 
 ## A practice plan
 
-1. Work through the 50 problems on the previous pages: arrays, hashing, lists, trees, then DP.
+1. Work through the practice problems one pattern at a time: arrays, hashing, lists, trees, then DP.
 2. For each one, set a 25-minute timer, talk out loud, and write the Big-O before looking at the solution.
 3. Revisit the ones you missed after three days, then after a week.
 4. Do at least three mock interviews with a friend, taking turns as interviewer.

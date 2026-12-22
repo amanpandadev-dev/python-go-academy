@@ -270,6 +270,11 @@ One good version:
 It names the reader, the goal, the length with a reason, a rule with a reason, and a plan for missing information.
 </details>
 
+<details><summary>Solution to exercise 2</summary>
+
+Add `("The refund button is hard to find, please move it to the top", "feature")`. The case is confusing because the word "refund" suggests billing. But nobody lost money. The customer asks for a change to the product. The example teaches the difference between *having* a money problem and *mentioning* money, without repeating the exact sentence that you want to test. If you put the test sentence itself into the examples, you would only measure whether the model can copy.
+</details>
+
 <details><summary>Solution to exercise 3</summary>
 
 In the prompt: "Reply with the category name only, for example: refund". In code: use structured output with an enum, so no other value is possible. The code fix is stronger, because it cannot be ignored.

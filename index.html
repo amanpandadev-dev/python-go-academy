@@ -19,7 +19,8 @@
     <nav class="mainnav" aria-label="Main">
       <a href="#python" data-nav="python">Python for AI</a>
       <a href="#go" data-nav="go">Go backend</a>
-      <a href="#questions" data-nav="questions">Question bank</a>
+      <a href="#problems" data-nav="problems">Problems</a>
+      <a href="#questions" data-nav="questions">Questions</a>
       <a href="#lab" data-nav="lab">Code Lab</a>
       <a href="#playgrounds" data-nav="playgrounds">Playgrounds</a>
     </nav>
@@ -60,7 +61,7 @@ fmt.Println("Sum:", total)</code></pre>
             <span class="btn go" id="cta-go">Start the Go track</span>
           </a>
         </div>
-        <p class="lead small">Interview soon? Open the <a href="#questions">question bank</a> and run a timed mock interview.</p>
+        <p class="lead small">Interview soon? Solve the <a href="#problems">100 coding problems</a> in your browser, and use the <a href="#questions">question bank</a> for a timed mock interview.</p>
       </div>
     </div>
   </section>
@@ -126,6 +127,7 @@ fmt.Println("Sum:", total)</code></pre>
         <button class="btn" id="lab-fmt" hidden>Format</button>
         <button class="btn" id="lab-share">Copy code</button>
       </div>
+      <p class="labproblem" id="lab-problem" hidden></p>
       <div class="labgrid">
         <div class="edcol">
           <div id="editor" class="editor"></div>
@@ -193,6 +195,25 @@ fmt.Println("Sum:", total)</code></pre>
     </div>
   </section>
 
+  <!-- PROBLEM SET -->
+  <section class="view" data-view="problems">
+    <div class="band bank">
+      <div id="prob-list">
+        <h1>Problem set</h1>
+        <p class="lead">100 coding problems in Python, grouped by pattern. Solve them in the Code Lab. When all tests pass, the problem is marked as solved.</p>
+        <div class="bankbar">
+          <label>Pattern <select id="prob-pattern"></select></label>
+          <label>Level <select id="prob-level"><option value="">All levels</option><option value="E">Easy</option><option value="M">Medium</option><option value="H">Hard</option></select></label>
+          <label>Show <select id="prob-show"><option value="">All</option><option value="todo">Not solved yet</option><option value="done">Solved</option></select></label>
+          <label class="grow">Find <input id="prob-find" type="search" placeholder="For example: palindrome" autocomplete="off"></label>
+        </div>
+        <div class="row bankact"><span id="prob-count" role="status"></span><button class="btn go" id="prob-random">Pick one for me</button></div>
+        <div id="prob-items"></div>
+      </div>
+      <article id="prob-one" class="lesson" hidden></article>
+    </div>
+  </section>
+
   <!-- PLAYGROUNDS -->
   <section class="view" data-view="playgrounds">
     <div class="band">
@@ -227,6 +248,7 @@ fmt.Println("Sum:", total)</code></pre>
 <script src="assets/lab.js"></script>
 <script src="assets/playgrounds.js"></script>
 <script src="assets/bank.js"></script>
+<script src="assets/problems.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>

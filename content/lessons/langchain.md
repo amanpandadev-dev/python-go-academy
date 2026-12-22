@@ -296,6 +296,26 @@ A shop starts with three tools: `get_order`, `search_help` (its RAG pipeline) an
 2. Write middleware that blocks a tool named `delete_file` and returns a message instead of running it.
 3. Agent or workflow? (a) summarise each new support ticket, (b) find out why last night's build failed, (c) translate a document and check the terms.
 
+<details><summary>Solution to exercise 1</summary>
+
+```python
+# env: local
+from langchain.agents import create_agent
+from fake_model import scripted
+
+def convert(amount: float, rate: float) -> str:
+    """Convert money with a given exchange rate. Use it for every conversion instead of calculating yourself.
+    amount is in the source currency; rate is how much of the target currency one unit buys."""
+    return f"{amount * rate:.2f}"
+
+agent = create_agent(scripted(("convert", {"amount": 50, "rate": 84.5}), "50 dollars are 4225 rupees."), [convert])
+for m in agent.invoke({"messages": [{"role": "user", "content": "50 dollars in rupees at 84.5?"}]})["messages"]:
+    print(type(m).__name__, m.text)
+```
+
+The docstring says when to use the tool and what each number means. "Convert money" alone would leave the model guessing which way the rate works.
+</details>
+
 <details><summary>Solution to exercise 2</summary>
 
 ```python

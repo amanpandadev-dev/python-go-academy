@@ -990,15 +990,6 @@
 "a": "No: any comparison-based sort needs Ω(n log n) comparisons in the worst case. Counting sort and radix sort go faster by not comparing, which only works for keys like small integers."
 },
 {
-"id": "5499354d",
-"track": "python",
-"part": "algorithms",
-"lesson": "two-pointers",
-"level": "I",
-"q": "Why is a sliding window O(n) even with a nested while loop?",
-"a": "The inner loop only moves `left` forward, and `left` can never pass `right` or move back. Across the whole run, `left` moves at most n times in total, so both pointers together do O(n) work."
-},
-{
 "id": "38266f54",
 "track": "go",
 "part": "algorithms",
@@ -1008,15 +999,6 @@
 "a": "The inner loop only moves `left` forward, and `left` can never pass `right` or move back. Across the whole run, `left` moves at most n times in total, so both pointers together do O(n) work."
 },
 {
-"id": "764abe4a",
-"track": "python",
-"part": "algorithms",
-"lesson": "prefix-sums",
-"level": "I",
-"q": "Why does subarray-sum-equals-k need a hash map rather than a sliding window?",
-"a": "With negative numbers, growing the window can decrease the sum, so the window rule \"shrink when too big\" breaks. Prefix sums with a map work for any integers."
-},
-{
 "id": "157addbd",
 "track": "go",
 "part": "algorithms",
@@ -1024,24 +1006,6 @@
 "level": "I",
 "q": "Why does subarray-sum-equals-k need a hash map rather than a sliding window?",
 "a": "With negative numbers, growing the window can decrease the sum, so the window rule \"shrink when too big\" breaks. Prefix sums with a map work for any integers."
-},
-{
-"id": "ef748c9d",
-"track": "python",
-"part": "algorithms",
-"lesson": "graph-algorithms",
-"level": "A",
-"q": "Why does Dijkstra fail with negative weights?",
-"a": "It finalises the closest node first, assuming no later path can be shorter. A negative edge discovered later could make it shorter, breaking that assumption. Bellman-Ford relaxes every edge V - 1 times and handles negatives (and detects negative cycles)."
-},
-{
-"id": "09454f63",
-"track": "python",
-"part": "algorithms",
-"lesson": "graph-algorithms",
-"level": "A",
-"q": "What is the complexity of union-find with both optimisations?",
-"a": "O(α(n)) per operation, where α is the inverse Ackermann function, which is at most 4 for any realistic n: effectively constant."
 },
 {
 "id": "ba860977",
@@ -1062,15 +1026,6 @@
 "a": "O(α(n)) per operation, where α is the inverse Ackermann function, which is at most 4 for any realistic n: effectively constant."
 },
 {
-"id": "aac0842c",
-"track": "python",
-"part": "algorithms",
-"lesson": "greedy",
-"level": "A",
-"q": "How do you know a greedy algorithm is correct?",
-"a": "Prove two things: the greedy choice is part of some optimal solution (often by an exchange argument), and after making it, what remains is a smaller instance of the same problem. If you cannot, look for a counterexample, and fall back to dynamic programming."
-},
-{
 "id": "4be99716",
 "track": "go",
 "part": "algorithms",
@@ -1080,15 +1035,6 @@
 "a": "Prove two things: the greedy choice is part of some optimal solution (often by an exchange argument), and after making it, what remains is a smaller instance of the same problem. If you cannot, look for a counterexample, and fall back to dynamic programming."
 },
 {
-"id": "ce75f5c6",
-"track": "python",
-"part": "algorithms",
-"lesson": "backtracking",
-"level": "A",
-"q": "Backtracking or dynamic programming?",
-"a": "Backtracking when you must list every solution, or the search space can be pruned heavily. Dynamic programming when you only need a count or an optimum and the same sub-problems repeat, so their answers can be reused."
-},
-{
 "id": "be022348",
 "track": "go",
 "part": "algorithms",
@@ -1096,24 +1042,6 @@
 "level": "A",
 "q": "Backtracking or dynamic programming?",
 "a": "Backtracking when you must list every solution, or the search space can be pruned heavily. Dynamic programming when you only need a count or an optimum and the same sub-problems repeat, so their answers can be reused."
-},
-{
-"id": "be515280",
-"track": "python",
-"part": "algorithms",
-"lesson": "dynamic-programming",
-"level": "A",
-"q": "Memoisation or tabulation?",
-"a": "Memoisation (top-down) computes only the states you need and follows the problem's natural recursion. Tabulation (bottom-up) avoids recursion depth limits and makes it easy to keep only the last row or two, cutting memory."
-},
-{
-"id": "6542b261",
-"track": "python",
-"part": "algorithms",
-"lesson": "dynamic-programming",
-"level": "A",
-"q": "How do you work out a DP's complexity?",
-"a": "Number of states × work per state. LCS has (m + 1)(n + 1) states with O(1) work each: O(mn). Coin change has amount + 1 states with O(coins) work each: O(amount × coins)."
 },
 {
 "id": "714f7775",
@@ -1132,6 +1060,1230 @@
 "level": "A",
 "q": "How do you work out a DP's complexity?",
 "a": "Number of states × work per state. LCS has (m + 1)(n + 1) states with O(1) work each: O(mn). Coin change has amount + 1 states with O(coins) work each: O(amount × coins)."
+},
+{
+"id": "41d0241c",
+"track": "python",
+"part": "patterns",
+"lesson": "pattern-map",
+"level": "B",
+"q": "What should you do before you write any code in an interview?",
+"a": "Repeat the problem, ask about limits and edge cases, work through a small example, and describe a simple solution with its cost. Then improve it."
+},
+{
+"id": "839b00b7",
+"track": "python",
+"part": "patterns",
+"lesson": "pattern-map",
+"level": "B",
+"q": "What is the difference between a subarray and a subsequence?",
+"a": "A subarray consists of neighbouring elements. A subsequence keeps the order but may skip elements. A window fits the first, and DP often fits the second."
+},
+{
+"id": "cdab5f58",
+"track": "python",
+"part": "patterns",
+"lesson": "pattern-map",
+"level": "B",
+"q": "Which edge cases do you always test?",
+"a": "Empty input, one element, all elements equal, already sorted or reversed, negative numbers and zero, and the largest size."
+},
+{
+"id": "8c9647b7",
+"track": "python",
+"part": "patterns",
+"lesson": "pattern-map",
+"level": "I",
+"q": "How do input limits help you choose an algorithm?",
+"a": "They show the highest cost that is acceptable. For n up to 20, exponential solutions are fine. For 5,000, O(n²) is fine. For 100,000 or more you need about O(n log n)."
+},
+{
+"id": "f809360a",
+"track": "python",
+"part": "patterns",
+"lesson": "pattern-map",
+"level": "I",
+"q": "How do you decide between BFS and DFS?",
+"a": "BFS finds the fewest steps in an unweighted graph and uses memory for a whole level. DFS is simpler for connectivity, cycles and paths, and uses memory for the depth."
+},
+{
+"id": "44739430",
+"track": "python",
+"part": "patterns",
+"lesson": "pattern-map",
+"level": "I",
+"q": "What do you say when you cannot find a good solution?",
+"a": "Explain the simple one and its bottleneck, say what you have tried, and ask for a hint about a specific point. Then code the simple version correctly."
+},
+{
+"id": "a47e0a63",
+"track": "python",
+"part": "patterns",
+"lesson": "pattern-map",
+"level": "A",
+"q": "How do you show that your solution is correct?",
+"a": "For loops, name an invariant that holds before and after each step. For greedy, use an exchange argument. For DP, show that the recurrence covers all last steps. For recursion, use induction on the size."
+},
+{
+"id": "94a9a0a0",
+"track": "python",
+"part": "patterns",
+"lesson": "pattern-map",
+"level": "A",
+"q": "An interviewer accepts O(n log n) and asks for better. How do you think about it?",
+"a": "Ask what a lower limit could be: you must read the input, so O(n) is the floor for most problems. Then see whether sorting is really needed, or whether hashing, counting, a bounded value range or a linear pass with a stack gives the same information."
+},
+{
+"id": "02c299c7",
+"track": "python",
+"part": "patterns",
+"lesson": "two-pointers",
+"level": "B",
+"q": "What is the two-pointer technique?",
+"a": "Two positions move through the data by a rule, often from both ends of a sorted list. Each step rules out elements, so one pass replaces two nested loops."
+},
+{
+"id": "45683bba",
+"track": "python",
+"part": "patterns",
+"lesson": "two-pointers",
+"level": "B",
+"q": "When do you prefer a hash table to two pointers?",
+"a": "When the data is not sorted and you need the original positions, or when sorting costs too much. The hash table takes O(n) extra memory."
+},
+{
+"id": "cdf9e6f0",
+"track": "python",
+"part": "patterns",
+"lesson": "two-pointers",
+"level": "B",
+"q": "What is the reader and writer form used for?",
+"a": "For changing a list in place: removing values, removing repeats or moving zeroes. The writer marks where the next kept element goes."
+},
+{
+"id": "6dd7c1c6",
+"track": "python",
+"part": "patterns",
+"lesson": "two-pointers",
+"level": "I",
+"q": "Why is it correct to move the left pointer when the sum is too small?",
+"a": "The left number is already paired with the largest number still available. If that is too small, it is too small with every other one, so it cannot be part of an answer."
+},
+{
+"id": "60caf688",
+"track": "python",
+"part": "patterns",
+"lesson": "two-pointers",
+"level": "I",
+"q": "What is the cost of Three Sum, and how do you avoid repeated triples?",
+"a": "O(n²) after sorting. Skip the first number if it equals the one before, and after a match skip equal values at the inner pointers."
+},
+{
+"id": "7b8ec95c",
+"track": "python",
+"part": "patterns",
+"lesson": "two-pointers",
+"level": "I",
+"q": "In Container With Most Water, why move the shorter side?",
+"a": "The shorter side limits the amount. Any narrower container that keeps it can hold no more, so this side can be dropped safely."
+},
+{
+"id": "5a1276e2",
+"track": "python",
+"part": "patterns",
+"lesson": "two-pointers",
+"level": "A",
+"q": "How would you find four numbers with a given sum?",
+"a": "Fix two numbers and use two pointers for the rest: O(n³). Alternatively, store all pair sums in a hash table and look for the complement, which is O(n²) on average but needs O(n²) memory and care with overlapping positions."
+},
+{
+"id": "fa93c1c4",
+"track": "python",
+"part": "patterns",
+"lesson": "two-pointers",
+"level": "A",
+"q": "How do you intersect two sorted files that do not fit into memory?",
+"a": "Read both in blocks and advance the one with the smaller key, holding one block of each. If they are not sorted, use an external merge sort first or split both by a hash of the key and compare the parts."
+},
+{
+"id": "7eb3e60c",
+"track": "python",
+"part": "patterns",
+"lesson": "sliding-window",
+"level": "B",
+"q": "What is a sliding window?",
+"a": "A range of neighbouring elements whose two ends only move forward. When it moves, you add the new element and remove the old one instead of computing everything again."
+},
+{
+"id": "a0cebf81",
+"track": "python",
+"part": "patterns",
+"lesson": "sliding-window",
+"level": "B",
+"q": "What is the difference between a fixed and a variable window?",
+"a": "A fixed window always has k elements. A variable one grows on the right and shrinks on the left to keep or reach a condition."
+},
+{
+"id": "7520346b",
+"track": "python",
+"part": "patterns",
+"lesson": "sliding-window",
+"level": "B",
+"q": "Which words in a problem suggest a window?",
+"a": "Subarray, substring, consecutive, in a row, together with longest, shortest, at most k or a maximum sum."
+},
+{
+"id": "9fd3d492",
+"track": "python",
+"part": "patterns",
+"lesson": "sliding-window",
+"level": "I",
+"q": "Why is a variable window O(n) with two nested loops?",
+"a": "Each end moves at most n times during the whole run, so there are at most 2n moves. The inner loop's work is shared over all outer steps."
+},
+{
+"id": "d0699264",
+"track": "python",
+"part": "patterns",
+"lesson": "sliding-window",
+"level": "I",
+"q": "Why does a window fail for sums with negative numbers?",
+"a": "Shrinking no longer always lowers the sum, and growing no longer always raises it. So dropping an element can lose the answer. Prefix sums do not have this problem."
+},
+{
+"id": "89756f7d",
+"track": "python",
+"part": "patterns",
+"lesson": "sliding-window",
+"level": "I",
+"q": "When do you record the answer for the longest and for the shortest window?",
+"a": "Longest: after repairing the window, when it is valid again. Shortest: inside the loop, while it is still valid, before each removal."
+},
+{
+"id": "c0c19a24",
+"track": "python",
+"part": "patterns",
+"lesson": "sliding-window",
+"level": "A",
+"q": "How do you count subarrays with exactly k different values?",
+"a": "Count those with at most k and subtract those with at most k − 1. At each right end, every start from left to right is valid, which adds right − left + 1."
+},
+{
+"id": "4edb9613",
+"track": "python",
+"part": "patterns",
+"lesson": "sliding-window",
+"level": "A",
+"q": "How would you design a rate limiter for many servers?",
+"a": "Keep a sorted set of request times per user in Redis and, in one atomic script, remove old entries, count and add. To save memory, use a sliding counter that weighs the current and the previous fixed window, which is approximate. Set an expiry on the keys and decide what happens when Redis is down."
+},
+{
+"id": "2fd0adba",
+"track": "python",
+"part": "patterns",
+"lesson": "prefix-sums",
+"level": "B",
+"q": "What is a prefix sum array?",
+"a": "An array in which position i holds the sum of the first i elements. The sum of any range is then the difference of two entries."
+},
+{
+"id": "76ca4e7a",
+"track": "python",
+"part": "patterns",
+"lesson": "prefix-sums",
+"level": "B",
+"q": "What does it cost to build and to use?",
+"a": "O(n) time and memory to build, and O(1) for each range question."
+},
+{
+"id": "d6f1ecc5",
+"track": "python",
+"part": "patterns",
+"lesson": "prefix-sums",
+"level": "B",
+"q": "Why does it start with 0?",
+"a": "It stands for the empty prefix, so ranges that begin at the first element need no special case."
+},
+{
+"id": "0c8faf2d",
+"track": "python",
+"part": "patterns",
+"lesson": "prefix-sums",
+"level": "I",
+"q": "How do you count subarrays with the sum k?",
+"a": "Keep a hash table with the number of times each prefix sum has occurred, starting with {0: 1}. At each position add the count of prefix − k, then store the current prefix."
+},
+{
+"id": "895d5e0d",
+"track": "python",
+"part": "patterns",
+"lesson": "prefix-sums",
+"level": "I",
+"q": "What is a difference array?",
+"a": "The reverse of a prefix sum. You record +x where a range starts and −x after it ends, so each range update is O(1), and one prefix sum at the end gives the values."
+},
+{
+"id": "b9d3f93f",
+"track": "python",
+"part": "patterns",
+"lesson": "prefix-sums",
+"level": "I",
+"q": "When would you use a Fenwick tree instead?",
+"a": "When values change between the questions. It gives O(log n) for both an update and a prefix sum, while a plain prefix array needs O(n) for each update."
+},
+{
+"id": "0785178e",
+"track": "python",
+"part": "patterns",
+"lesson": "prefix-sums",
+"level": "A",
+"q": "How do you find subarrays whose sum is divisible by k?",
+"a": "Two prefixes with the same remainder modulo k differ by a multiple of k. Count prefixes by remainder and add the number of earlier ones in the same group. In languages where % can be negative, correct it first."
+},
+{
+"id": "06089148",
+"track": "python",
+"part": "patterns",
+"lesson": "prefix-sums",
+"level": "A",
+"q": "How do you find the shortest subarray with a sum of at least k when numbers can be negative?",
+"a": "Use prefix sums with a deque of positions whose prefix values rise. For each new prefix, take positions from the front while the difference is at least k and record the length, then remove positions at the back with a value that is not smaller. That is O(n)."
+},
+{
+"id": "13fa6639",
+"track": "python",
+"part": "patterns",
+"lesson": "hashing",
+"level": "B",
+"q": "What does a hash table give you?",
+"a": "Insert, find and delete in O(1) on average. It costs extra memory and does not keep values sorted."
+},
+{
+"id": "6671e8bd",
+"track": "python",
+"part": "patterns",
+"lesson": "hashing",
+"level": "B",
+"q": "What is the difference between a set and a dictionary?",
+"a": "A set stores only keys and answers membership. A dictionary stores a value with every key."
+},
+{
+"id": "de85c475",
+"track": "python",
+"part": "patterns",
+"lesson": "hashing",
+"level": "B",
+"q": "What can be a key in Python?",
+"a": "Anything hashable, which in practice means values that do not change: numbers, text, and tuples of such values. Lists, sets and dictionaries cannot."
+},
+{
+"id": "1287ac5d",
+"track": "python",
+"part": "patterns",
+"lesson": "hashing",
+"level": "I",
+"q": "What is a collision, and how is it handled?",
+"a": "Two keys lead to the same slot. The table keeps a small list there (chaining) or searches for another slot (open addressing, as in Python). Too many collisions make operations slow, so the table grows before it is full."
+},
+{
+"id": "808f15d7",
+"track": "python",
+"part": "patterns",
+"lesson": "hashing",
+"level": "I",
+"q": "Why is the average insertion O(1) although the table sometimes copies everything?",
+"a": "The size grows by a factor, so copies become rarer as the table grows. Spread over all insertions, the copying costs a constant amount each. This is amortised O(1)."
+},
+{
+"id": "d0921483",
+"track": "python",
+"part": "patterns",
+"lesson": "hashing",
+"level": "I",
+"q": "How do you choose a key for grouping?",
+"a": "Find a value that is equal exactly for the members of a group, such as the sorted letters for anagrams or the reduced direction for points on a line. It must be unchangeable and cheap to compute."
+},
+{
+"id": "ab172da9",
+"track": "python",
+"part": "patterns",
+"lesson": "hashing",
+"level": "A",
+"q": "How does an LRU cache reach O(1) for all operations?",
+"a": "A hash table finds the node of a key, and a doubly linked list keeps the order of use. Moving a node to the front and removing the last one need only a few link changes."
+},
+{
+"id": "534f8ea9",
+"track": "python",
+"part": "patterns",
+"lesson": "hashing",
+"level": "A",
+"q": "How would you find duplicates in 10 TB of ids?",
+"a": "Split the ids into files by a hash of the id, so that equal ids land in the same file, then check each file with a set in memory. This works in parallel on many machines. If a few false alarms are acceptable, a Bloom filter needs far less memory."
+},
+{
+"id": "b5af13b0",
+"track": "python",
+"part": "patterns",
+"lesson": "linked-list-patterns",
+"level": "B",
+"q": "What are the advantages and disadvantages of a linked list compared with an array?",
+"a": "Inserting or removing at a known node is O(1) without shifting. But reaching the i-th element is O(n), each node needs extra memory for links, and nodes are spread in memory, which is slower for the processor's cache."
+},
+{
+"id": "6923618b",
+"track": "python",
+"part": "patterns",
+"lesson": "linked-list-patterns",
+"level": "B",
+"q": "What is a dummy node for?",
+"a": "It stands before the head, so inserting or removing at the front needs no special case. You return dummy.next."
+},
+{
+"id": "2badf065",
+"track": "python",
+"part": "patterns",
+"lesson": "linked-list-patterns",
+"level": "B",
+"q": "How do you find the middle in one pass?",
+"a": "Move one pointer a step at a time and another two steps. When the fast one is at the end, the slow one is in the middle."
+},
+{
+"id": "bfa279c0",
+"track": "python",
+"part": "patterns",
+"lesson": "linked-list-patterns",
+"level": "I",
+"q": "Explain how to reverse a list in place.",
+"a": "Carry prev and the current node. Save the next node, point the current one back to prev, and move both forward. At the end prev is the new head. O(n) time and O(1) memory."
+},
+{
+"id": "bad4efe3",
+"track": "python",
+"part": "patterns",
+"lesson": "linked-list-patterns",
+"level": "I",
+"q": "Why do a fast and a slow pointer always meet in a loop?",
+"a": "Inside the loop, the gap between them shrinks by one with each step, so it must reach zero and cannot be jumped over."
+},
+{
+"id": "71c407b5",
+"track": "python",
+"part": "patterns",
+"lesson": "linked-list-patterns",
+"level": "I",
+"q": "How do you delete a node if you only have that node and not the one before?",
+"a": "Copy the value of the next node into it and skip the next node. It does not work for the last node, and it breaks other references to the next node."
+},
+{
+"id": "96e9eba0",
+"track": "python",
+"part": "patterns",
+"lesson": "linked-list-patterns",
+"level": "A",
+"q": "Prove where the pointers meet when you search for the start of a loop.",
+"a": "Let a be the distance to the loop and b the distance from its start to the meeting point. The fast pointer walked 2(a + b), the slow one a + b, so a + b is a multiple of the loop length. So a steps from the meeting point lead to the loop's start, and so do a steps from the head."
+},
+{
+"id": "09d327f2",
+"track": "python",
+"part": "patterns",
+"lesson": "linked-list-patterns",
+"level": "A",
+"q": "How do you copy a list whose nodes also have a link to a random node?",
+"a": "Keep a table from old to new nodes and connect the copies in a second pass, with O(n) memory. With O(1) extra memory, insert each copy directly after its original, set copy.random = original.random.next, and then separate the two lists."
+},
+{
+"id": "f6ae8a4f",
+"track": "python",
+"part": "patterns",
+"lesson": "monotonic-stack",
+"level": "B",
+"q": "What is a stack, and where is it used?",
+"a": "A structure in which the last element added is the first one removed. Examples are function calls, undo, bracket matching and depth-first search."
+},
+{
+"id": "f9314c10",
+"track": "python",
+"part": "patterns",
+"lesson": "monotonic-stack",
+"level": "B",
+"q": "How do you check that brackets match?",
+"a": "Push each opening bracket. For a closing one, the top of the stack must be its partner. At the end the stack must be empty."
+},
+{
+"id": "895d4552",
+"track": "python",
+"part": "patterns",
+"lesson": "monotonic-stack",
+"level": "B",
+"q": "What is a monotonic stack?",
+"a": "A stack whose values always rise or always fall. Before you push, you remove the elements that would break the order, and each removal answers a question about the next larger or smaller element."
+},
+{
+"id": "f8e551d5",
+"track": "python",
+"part": "patterns",
+"lesson": "monotonic-stack",
+"level": "I",
+"q": "Why is the monotonic stack O(n)?",
+"a": "Each element is pushed once and removed at most once, so there are at most 2n stack operations in total, although a single step may remove many."
+},
+{
+"id": "0f6935d2",
+"track": "python",
+"part": "patterns",
+"lesson": "monotonic-stack",
+"level": "I",
+"q": "Why store positions rather than values?",
+"a": "From a position you can get the value, compute distances and write into the answer at the right place. From a value you can do none of these."
+},
+{
+"id": "8e643004",
+"track": "python",
+"part": "patterns",
+"lesson": "monotonic-stack",
+"level": "I",
+"q": "How do you get the maximum of each sliding window in O(n)?",
+"a": "Keep positions in a deque with falling values. Remove smaller ones at the back before adding, and remove the front when it leaves the window. The front is the maximum."
+},
+{
+"id": "b89b093c",
+"track": "python",
+"part": "patterns",
+"lesson": "monotonic-stack",
+"level": "A",
+"q": "How does the largest rectangle under a histogram extend to a grid of 0s and 1s?",
+"a": "Treat each row as the ground of a histogram whose heights count the 1s above it without a gap. Update the heights row by row and solve each histogram in O(columns), so the total is O(rows × columns)."
+},
+{
+"id": "852449c9",
+"track": "python",
+"part": "patterns",
+"lesson": "monotonic-stack",
+"level": "A",
+"q": "How would you build a queue from two stacks, and what does it cost?",
+"a": "Push onto the first. To remove, take from the second, and if it is empty, first move everything over from the first, which reverses the order. Each element moves at most once, so the cost is O(1) amortised, although a single removal can take O(n)."
+},
+{
+"id": "a680309a",
+"track": "python",
+"part": "patterns",
+"lesson": "binary-search-patterns",
+"level": "B",
+"q": "What does binary search need in order to work?",
+"a": "A one-directional condition: from some point on, the answer is always yes. A sorted list provides this, but so do many yes-or-no checks on numbers."
+},
+{
+"id": "237499b1",
+"track": "python",
+"part": "patterns",
+"lesson": "binary-search-patterns",
+"level": "B",
+"q": "What is the cost of binary search?",
+"a": "O(log n) time and O(1) memory for the loop version. A billion elements need about 30 steps."
+},
+{
+"id": "5a68cd0b",
+"track": "python",
+"part": "patterns",
+"lesson": "binary-search-patterns",
+"level": "B",
+"q": "What is the difference between bisect_left and bisect_right?",
+"a": "bisect_left returns the first position whose value is at least x, bisect_right the first whose value is greater than x. Their difference is the number of times x occurs."
+},
+{
+"id": "8eb52765",
+"track": "python",
+"part": "patterns",
+"lesson": "binary-search-patterns",
+"level": "I",
+"q": "What does \"binary search on the answer\" mean?",
+"a": "You search the range of possible answers. For each guess, a check says whether it is good enough. It works when every value beyond a good one is also good."
+},
+{
+"id": "e63ac118",
+"track": "python",
+"part": "patterns",
+"lesson": "binary-search-patterns",
+"level": "I",
+"q": "Why can `lo = mid` cause an endless loop?",
+"a": "When hi = lo + 1, mid equals lo, so the range does not shrink. Use lo = mid + 1, or round mid up in that version."
+},
+{
+"id": "bf5bba50",
+"track": "python",
+"part": "patterns",
+"lesson": "binary-search-patterns",
+"level": "I",
+"q": "How do you search in a rotated sorted list?",
+"a": "At least one half is sorted. Check whether the target lies in the sorted half and go there, otherwise go to the other half. It stays O(log n) if there are no repeats."
+},
+{
+"id": "26f9c7e5",
+"track": "python",
+"part": "patterns",
+"lesson": "binary-search-patterns",
+"level": "A",
+"q": "How do you find the median of two sorted lists in O(log(min(n, m)))?",
+"a": "Search for the number of elements taken from the shorter list, and the rest comes from the longer one. The cut is right when the largest element on the left of each list is not greater than the smallest on the right of the other. Then the median is next to the cut."
+},
+{
+"id": "3a24b17e",
+"track": "python",
+"part": "patterns",
+"lesson": "binary-search-patterns",
+"level": "A",
+"q": "With repeats, why can search in a rotated list become O(n)?",
+"a": "If the first, middle and last elements are equal, you cannot tell which half is sorted, so you can only drop one element at each end. For a list like [1, 1, 1, 0, 1] this may happen again and again."
+},
+{
+"id": "421f381b",
+"track": "python",
+"part": "patterns",
+"lesson": "intervals",
+"level": "B",
+"q": "When do two intervals overlap?",
+"a": "When each one starts before the other ends: a.start < b.end and b.start < a.end. Use <= if touching counts."
+},
+{
+"id": "6e0d477e",
+"track": "python",
+"part": "patterns",
+"lesson": "intervals",
+"level": "B",
+"q": "How do you merge overlapping intervals?",
+"a": "Sort by start. For each interval, extend the last result if it overlaps, using the larger end, or else append it. O(n log n)."
+},
+{
+"id": "7d370b74",
+"track": "python",
+"part": "patterns",
+"lesson": "intervals",
+"level": "B",
+"q": "What is a half-open interval, and why is it practical?",
+"a": "The start belongs to it and the end does not. Neighbours touch without overlapping, and the length is end − start."
+},
+{
+"id": "1c1b99be",
+"track": "python",
+"part": "patterns",
+"lesson": "intervals",
+"level": "I",
+"q": "When do you sort by start and when by end?",
+"a": "By start for merging and for walking through time. By end for choosing the largest number that do not overlap, because finishing early leaves the most room."
+},
+{
+"id": "befbd360",
+"track": "python",
+"part": "patterns",
+"lesson": "intervals",
+"level": "I",
+"q": "How do you compute the smallest number of meeting rooms?",
+"a": "Sweep over sorted start and end events with a running count and take its maximum. Or keep a heap of end times and reuse a room when the earliest end is not after the new start. Both take O(n log n)."
+},
+{
+"id": "62d3b6f0",
+"track": "python",
+"part": "patterns",
+"lesson": "intervals",
+"level": "I",
+"q": "How do you insert an interval into a sorted list without sorting again?",
+"a": "Copy everything that ends before it, merge everything that overlaps, and copy the rest. O(n)."
+},
+{
+"id": "14045cd8",
+"track": "python",
+"part": "patterns",
+"lesson": "intervals",
+"level": "A",
+"q": "How do you prevent double bookings when many requests arrive at once?",
+"a": "A check followed by an insert is a race. Use a database guarantee, such as an exclusion constraint on room and time range, or lock the room's row within the transaction. The application then handles the conflict error and offers another time."
+},
+{
+"id": "ad08a1f8",
+"track": "python",
+"part": "patterns",
+"lesson": "intervals",
+"level": "A",
+"q": "Intervals arrive as a stream and you must report the merged list at any time. What do you use?",
+"a": "Keep the disjoint intervals in a sorted structure. For a new one, find its neighbours by binary search and merge with those it touches. With a balanced tree this is O(log n) amortised, since each interval is merged away at most once. A Python list with bisect needs O(n) for shifting but is fast in practice."
+},
+{
+"id": "a800b3ff",
+"track": "python",
+"part": "patterns",
+"lesson": "greedy",
+"level": "B",
+"q": "What is a greedy algorithm?",
+"a": "It builds a solution step by step, takes the choice that looks best at each step, and never changes an earlier choice."
+},
+{
+"id": "e2894b26",
+"track": "python",
+"part": "patterns",
+"lesson": "greedy",
+"level": "B",
+"q": "Give an example where greedy works and one where it fails.",
+"a": "It works for the most meetings in one room, sorted by end time. It fails for the fewest coins with 1, 3 and 4 for the amount 6: greedy takes 4 + 1 + 1, and the best is 3 + 3."
+},
+{
+"id": "934b35a8",
+"track": "python",
+"part": "patterns",
+"lesson": "greedy",
+"level": "B",
+"q": "Which two properties make greedy correct?",
+"a": "The greedy choice property, meaning that some best solution contains the greedy choice, and optimal substructure, meaning that the rest is a smaller problem of the same kind."
+},
+{
+"id": "4a9fcaec",
+"track": "python",
+"part": "patterns",
+"lesson": "greedy",
+"level": "I",
+"q": "What is an exchange argument?",
+"a": "A proof that takes any best solution and swaps the greedy choice into it without making it worse. Repeating this turns the best solution into the greedy one, so the greedy one is also best."
+},
+{
+"id": "f2c941e9",
+"track": "python",
+"part": "patterns",
+"lesson": "greedy",
+"level": "I",
+"q": "How do you choose between greedy and dynamic programming?",
+"a": "Ask whether a choice that is good now can hurt later. If it can, as with whole items in a knapsack or weighted meetings, use DP. If you can prove that it cannot, greedy is simpler and faster."
+},
+{
+"id": "c40529ed",
+"track": "python",
+"part": "patterns",
+"lesson": "greedy",
+"level": "I",
+"q": "Why is the fractional knapsack greedy and the 0/1 knapsack not?",
+"a": "With parts allowed, the room is always filled completely with the best value per kilogram. With whole items, an early choice can leave room that nothing fills, and greedy cannot undo it."
+},
+{
+"id": "7c4f4d21",
+"track": "python",
+"part": "patterns",
+"lesson": "greedy",
+"level": "A",
+"q": "Prove that in the gas station problem no station before the failure can be the start.",
+"a": "If a trip from A first fails on the way to B + 1, then at every station between them the tank was at least zero. Starting at such a station gives a tank that is not larger at any later point, so it also fails by B + 1. Thus the next candidate is B + 1. If the total gas covers the total cost, the last candidate completes the circle."
+},
+{
+"id": "5bf4b9e3",
+"track": "python",
+"part": "patterns",
+"lesson": "greedy",
+"level": "A",
+"q": "Greedy for set cover is not optimal. Why is it still used?",
+"a": "Finding the best set cover is NP-hard. Taking the set that covers the most new elements each time gives a result within a factor of about ln(n) of the best, runs fast, and in general no polynomial algorithm can do essentially better unless P = NP. When you use it, say that it is an approximation."
+},
+{
+"id": "4ffc53b2",
+"track": "python",
+"part": "patterns",
+"lesson": "heap-patterns",
+"level": "B",
+"q": "What does a heap guarantee?",
+"a": "That the smallest element (or the largest, in a max-heap) is at the top. The rest is only partly ordered."
+},
+{
+"id": "7fe254b3",
+"track": "python",
+"part": "patterns",
+"lesson": "heap-patterns",
+"level": "B",
+"q": "What do push, pop and peek cost?",
+"a": "Push and pop take O(log n) and reading the top takes O(1). Building a heap from a list takes O(n)."
+},
+{
+"id": "3c13ff09",
+"track": "python",
+"part": "patterns",
+"lesson": "heap-patterns",
+"level": "B",
+"q": "How do you get a max-heap in Python?",
+"a": "Store negative numbers in heapq and negate them again when you read. For objects, use a tuple with a negative priority."
+},
+{
+"id": "c1b375aa",
+"track": "python",
+"part": "patterns",
+"lesson": "heap-patterns",
+"level": "I",
+"q": "Why use a min-heap for the k largest elements?",
+"a": "It holds the best k so far with the weakest on top. A new element only has to be compared with that one, which gives O(n log k) time and O(k) memory."
+},
+{
+"id": "4e7b0823",
+"track": "python",
+"part": "patterns",
+"lesson": "heap-patterns",
+"level": "I",
+"q": "How do you keep the median of a stream?",
+"a": "A max-heap for the lower half and a min-heap for the upper half, with sizes that differ by at most one. The median is at the tops. Adding takes O(log n)."
+},
+{
+"id": "88ab4307",
+"track": "python",
+"part": "patterns",
+"lesson": "heap-patterns",
+"level": "I",
+"q": "Compare a heap, sorting and quickselect for the k-th largest.",
+"a": "Sorting is O(n log n) and simple. A heap of size k is O(n log k) and works on streams. Quickselect is O(n) on average but O(n²) in the worst case and needs all data in memory."
+},
+{
+"id": "fcb3151e",
+"track": "python",
+"part": "patterns",
+"lesson": "heap-patterns",
+"level": "A",
+"q": "Why is building a heap O(n)?",
+"a": "Sinking a node costs at most its height. There are n/2 leaves with height 0, n/4 nodes with height 1 and so on, so the sum n × (1/4 + 2/8 + 3/16 + ...) is bounded by n."
+},
+{
+"id": "c5938b26",
+"track": "python",
+"part": "patterns",
+"lesson": "heap-patterns",
+"level": "A",
+"q": "How would you keep the median of only the last k numbers?",
+"a": "Use two heaps with lazy deletion: count the numbers that should be gone and drop them when they reach a top, and keep track of the real sizes of both halves. That is O(log n) amortised. A sorted list with bisect takes O(k) per step and is often fast enough for small k."
+},
+{
+"id": "e3fb6284",
+"track": "python",
+"part": "patterns",
+"lesson": "tree-patterns",
+"level": "B",
+"q": "What are the pre-order, in-order and post-order walks?",
+"a": "Pre-order visits the node before its children, in-order between them, and post-order after them. In a BST, in-order gives sorted values. Post-order suits results that are built from the children."
+},
+{
+"id": "0b9030ca",
+"track": "python",
+"part": "patterns",
+"lesson": "tree-patterns",
+"level": "B",
+"q": "What is the difference between DFS and BFS on a tree?",
+"a": "DFS follows one branch down before the next and uses memory for the height. BFS goes level by level with a queue and uses memory for the widest level."
+},
+{
+"id": "1dc3618b",
+"track": "python",
+"part": "patterns",
+"lesson": "tree-patterns",
+"level": "B",
+"q": "What makes a tree a binary search tree?",
+"a": "For each node, all values in the left subtree are smaller and all in the right subtree are larger. This holds for whole subtrees, not only for the children."
+},
+{
+"id": "4c6f7565",
+"track": "python",
+"part": "patterns",
+"lesson": "tree-patterns",
+"level": "I",
+"q": "Why does the diameter function return the depth and not the diameter?",
+"a": "The parent can extend only one arm. So the function returns the longest arm and records the best sum of two arms on the side."
+},
+{
+"id": "04b29752",
+"track": "python",
+"part": "patterns",
+"lesson": "tree-patterns",
+"level": "I",
+"q": "When is BFS better than DFS on a tree?",
+"a": "For questions about levels, for the smallest depth or the nearest node with a property, and for very deep trees where recursion would fail."
+},
+{
+"id": "8fb128b9",
+"track": "python",
+"part": "patterns",
+"lesson": "tree-patterns",
+"level": "I",
+"q": "What does a search in a BST cost?",
+"a": "O(height). That is O(log n) if the tree is balanced, and O(n) if it has become a chain, for example after inserting sorted values without rebalancing."
+},
+{
+"id": "e84809b1",
+"track": "python",
+"part": "patterns",
+"lesson": "tree-patterns",
+"level": "A",
+"q": "How do you find the lowest common ancestor in a tree that is not a search tree?",
+"a": "Recursively: if the node is empty, p or q, return it. Ask both children. If both return something, this node is the answer, and otherwise pass on whichever is not empty. O(n) time and O(height) memory. For many questions, prepare binary lifting tables and answer each in O(log n)."
+},
+{
+"id": "9b0a2b6d",
+"track": "python",
+"part": "patterns",
+"lesson": "tree-patterns",
+"level": "A",
+"q": "How would you store a tree as text and restore it?",
+"a": "Write the values in pre-order and a marker for each empty child. Reading them back in the same order rebuilds the tree without ambiguity. Without markers you need two walks, such as pre-order and in-order, and different values. For a BST, pre-order alone is enough."
+},
+{
+"id": "4f9b2098",
+"track": "python",
+"part": "patterns",
+"lesson": "graph-traversal",
+"level": "B",
+"q": "What is the difference between BFS and DFS?",
+"a": "BFS uses a queue and visits nodes in the order of their distance from the start. DFS uses a stack or recursion and follows one path to its end before trying another. Both take O(nodes + connections)."
+},
+{
+"id": "f1610ddb",
+"track": "python",
+"part": "patterns",
+"lesson": "graph-traversal",
+"level": "B",
+"q": "Why does BFS find the shortest path when all steps cost the same?",
+"a": "It finishes all nodes at distance d before any at distance d + 1. So the first time it reaches a node, no shorter way can exist."
+},
+{
+"id": "5982f0a1",
+"track": "python",
+"part": "patterns",
+"lesson": "graph-traversal",
+"level": "B",
+"q": "What are an adjacency list and an adjacency matrix?",
+"a": "A list stores the neighbours of each node and uses O(nodes + connections) memory. A matrix stores a yes or no for each pair, uses O(nodes²), and answers \"are these two connected?\" in O(1). Most real graphs have few connections, so the list is better."
+},
+{
+"id": "d5b942a6",
+"track": "python",
+"part": "patterns",
+"lesson": "graph-traversal",
+"level": "I",
+"q": "When should a node be marked as visited?",
+"a": "When it is added to the queue or stack. If you wait until it is taken out, it can be added many times, which costs time and memory."
+},
+{
+"id": "06ae2a5a",
+"track": "python",
+"part": "patterns",
+"lesson": "graph-traversal",
+"level": "I",
+"q": "What is multi-source BFS?",
+"a": "You put all starting nodes into the queue at distance 0. The search then finds the distance to the nearest start for every node in a single pass."
+},
+{
+"id": "f8cf8b60",
+"track": "python",
+"part": "patterns",
+"lesson": "graph-traversal",
+"level": "I",
+"q": "How do you detect a circle in an undirected and in a directed graph?",
+"a": "Undirected: a visited neighbour that is not the node you came from. Directed: a neighbour that is still on the current path, tracked with three states (new, in progress, done), or nodes that are left over in Kahn's algorithm."
+},
+{
+"id": "61aa2bbe",
+"track": "python",
+"part": "patterns",
+"lesson": "graph-traversal",
+"level": "A",
+"q": "What is bidirectional BFS, and when does it help?",
+"a": "Search from the start and from the goal at once, always expanding the smaller side, until they meet. With b neighbours per node and distance d, it visits about 2 × b^(d/2) nodes instead of b^d. It needs a known goal and steps that can be reversed."
+},
+{
+"id": "06b0c02d",
+"track": "python",
+"part": "patterns",
+"lesson": "graph-traversal",
+"level": "A",
+"q": "How do you find shortest paths when connections cost only 0 or 1?",
+"a": "Use a deque: put a neighbour reached at cost 0 at the front and one at cost 1 at the back. The nodes still leave in the order of their distance, so it takes O(nodes + connections) without a heap. This is called 0-1 BFS."
+},
+{
+"id": "d987fc12",
+"track": "python",
+"part": "patterns",
+"lesson": "graph-algorithms",
+"level": "B",
+"q": "What is a topological order?",
+"a": "An order of the nodes of a directed graph in which each node comes after everything it depends on. It exists exactly when the graph has no circle."
+},
+{
+"id": "100ddc54",
+"track": "python",
+"part": "patterns",
+"lesson": "graph-algorithms",
+"level": "B",
+"q": "What does union-find do?",
+"a": "It keeps elements in separate groups. find returns a group's representative and union joins two groups. Both are nearly constant in time with path shortening and union by size."
+},
+{
+"id": "6bc3d18f",
+"track": "python",
+"part": "patterns",
+"lesson": "graph-algorithms",
+"level": "B",
+"q": "What does Dijkstra's algorithm compute, and what does it need?",
+"a": "The lowest cost from one start to all other nodes. All costs must be zero or more."
+},
+{
+"id": "594f7144",
+"track": "python",
+"part": "patterns",
+"lesson": "graph-algorithms",
+"level": "I",
+"q": "Why does Dijkstra fail with negative costs?",
+"a": "It treats the cost of a node as final when the node is taken out, since other ways could only add more. A negative connection could still make a detour cheaper."
+},
+{
+"id": "632fda46",
+"track": "python",
+"part": "patterns",
+"lesson": "graph-algorithms",
+"level": "I",
+"q": "How does Kahn's algorithm detect a circle?",
+"a": "Nodes in a circle always have an open requirement, so they never enter the queue. If fewer nodes come out than exist, there is a circle."
+},
+{
+"id": "fd717c5b",
+"track": "python",
+"part": "patterns",
+"lesson": "graph-algorithms",
+"level": "I",
+"q": "When do you prefer union-find to BFS?",
+"a": "When connections are added over time and you ask about connectivity in between, or when you must find connections that create a circle. For a single question on a fixed graph, BFS is enough."
+},
+{
+"id": "051e907d",
+"track": "python",
+"part": "patterns",
+"lesson": "graph-algorithms",
+"level": "A",
+"q": "How does A* differ from Dijkstra?",
+"a": "It orders the heap by the cost so far plus an estimate of the rest. If the estimate is never too high, the result is still optimal. A good one, such as the straight-line distance, leads to far fewer visited nodes. With an estimate of zero it is Dijkstra."
+},
+{
+"id": "f6ea69df",
+"track": "python",
+"part": "patterns",
+"lesson": "graph-algorithms",
+"level": "A",
+"q": "What do you use for shortest paths between all pairs?",
+"a": "Floyd-Warshall takes O(n³), is three short loops, and allows negative costs but no negative circles. For sparse graphs with non-negative costs, running Dijkstra from each node takes O(n × e log n) and is faster. With negative costs, Johnson's algorithm first changes the weights so that Dijkstra can be used."
+},
+{
+"id": "74d3c245",
+"track": "python",
+"part": "patterns",
+"lesson": "backtracking",
+"level": "B",
+"q": "What is backtracking?",
+"a": "A depth-first search through partial solutions. You make a choice, go on, and undo it if it fails or after you have explored it."
+},
+{
+"id": "9647bea9",
+"track": "python",
+"part": "patterns",
+"lesson": "backtracking",
+"level": "B",
+"q": "Why must you copy the path when you save it?",
+"a": "The same list keeps changing. Without a copy, all saved results point to one list, which is empty at the end."
+},
+{
+"id": "a7c0abae",
+"track": "python",
+"part": "patterns",
+"lesson": "backtracking",
+"level": "B",
+"q": "How many subsets and permutations do n elements have?",
+"a": "2ⁿ subsets and n! permutations. So these solutions work only for small n."
+},
+{
+"id": "4118ffdb",
+"track": "python",
+"part": "patterns",
+"lesson": "backtracking",
+"level": "I",
+"q": "How do you avoid repeated results when the input has equal values?",
+"a": "Sort, and at each level skip a value that equals the previous one if that one was already tried at the same level (i > start)."
+},
+{
+"id": "ab9fba83",
+"track": "python",
+"part": "patterns",
+"lesson": "backtracking",
+"level": "I",
+"q": "What is pruning?",
+"a": "Giving up a partial solution as soon as it cannot become valid or better than the best one found. It does not change the worst case but often removes most of the work."
+},
+{
+"id": "7f50f6fa",
+"track": "python",
+"part": "patterns",
+"lesson": "backtracking",
+"level": "I",
+"q": "When do you use dynamic programming instead?",
+"a": "When only a count or a best value is asked and different paths lead to the same remaining problem. Then you store the result of each state instead of listing every path."
+},
+{
+"id": "33a2d4f6",
+"track": "python",
+"part": "patterns",
+"lesson": "backtracking",
+"level": "A",
+"q": "How would you speed up a sudoku solver?",
+"a": "Choose the empty cell with the fewest options first, use bit masks for rows, columns and boxes, and after each choice fill all cells with a single option (constraint propagation). Knuth's dancing links solve it as an exact cover problem."
+},
+{
+"id": "ba40e88d",
+"track": "python",
+"part": "patterns",
+"lesson": "backtracking",
+"level": "A",
+"q": "What is a ReDoS attack?",
+"a": "A regular expression with nested repetition, such as (a+)+$, can be matched against a text in exponentially many ways. A backtracking engine tries them all when the text fails to match. Avoid such patterns, limit the input length, set a timeout, or use an engine without backtracking such as RE2."
+},
+{
+"id": "4e6be0ef",
+"track": "python",
+"part": "patterns",
+"lesson": "dynamic-programming",
+"level": "B",
+"q": "What is dynamic programming?",
+"a": "Solving a problem through smaller problems of the same kind, where each is solved once and its answer is stored for later use."
+},
+{
+"id": "df903661",
+"track": "python",
+"part": "patterns",
+"lesson": "dynamic-programming",
+"level": "B",
+"q": "What are memoization and tabulation?",
+"a": "Memoization is recursion that stores results as it goes, so it works top-down. Tabulation fills a table from the smallest cases upwards, so it works bottom-up."
+},
+{
+"id": "6543ac24",
+"track": "python",
+"part": "patterns",
+"lesson": "dynamic-programming",
+"level": "B",
+"q": "Which two properties does a DP problem have?",
+"a": "Overlapping sub-problems, so storing pays off, and optimal substructure, so best answers can be built from smaller best answers."
+},
+{
+"id": "70928fad",
+"track": "python",
+"part": "patterns",
+"lesson": "dynamic-programming",
+"level": "I",
+"q": "How do you find the cost of a DP solution?",
+"a": "Multiply the number of different states by the work for each state. For coin change that is amount × number of coins."
+},
+{
+"id": "2886ffa1",
+"track": "python",
+"part": "patterns",
+"lesson": "dynamic-programming",
+"level": "I",
+"q": "What is the difference between divide and conquer and DP?",
+"a": "Divide and conquer splits into separate parts, as merge sort does, and nothing is computed twice. In DP, the parts overlap, so results are stored."
+},
+{
+"id": "24f07afa",
+"track": "python",
+"part": "patterns",
+"lesson": "dynamic-programming",
+"level": "I",
+"q": "Why does the order of loops matter when you count ways to pay?",
+"a": "With coins outside, each coin type is decided once, so combinations are counted. With the amount outside, any coin can come last at each amount, so different orders count separately."
+},
+{
+"id": "c705ac08",
+"track": "python",
+"part": "patterns",
+"lesson": "dynamic-programming",
+"level": "A",
+"q": "Explain the O(n log n) solution for the longest increasing subsequence.",
+"a": "Keep, for each length, the smallest possible last value. This list is always sorted. For each number, binary search finds the first entry that is not smaller and replaces it, or appends the number if there is none. The length of the list is the answer, though its contents need not be a real subsequence."
+},
+{
+"id": "1084ebe6",
+"track": "python",
+"part": "patterns",
+"lesson": "dynamic-programming",
+"level": "A",
+"q": "How do you choose a good state?",
+"a": "Include exactly what future decisions depend on. Two histories with the same future must share a state. If something is missing, the results are wrong, and if there is too much, there are too many states. Look for a value that you can compute from others, or that can be dropped because only its best value matters."
+},
+{
+"id": "db83e1d1",
+"track": "python",
+"part": "patterns",
+"lesson": "dp-two-dimensional",
+"level": "B",
+"q": "When does a DP need two dimensions?",
+"a": "When two independent values describe the situation, such as a row and a column, a position in each of two texts, or an item and the room that is left."
+},
+{
+"id": "10cecd89",
+"track": "python",
+"part": "patterns",
+"lesson": "dp-two-dimensional",
+"level": "B",
+"q": "What is the 0/1 knapsack problem?",
+"a": "Choose items with a value and a weight so that the total value is as large as possible and the weight stays within a limit. Each item is taken whole or not at all."
+},
+{
+"id": "6d6107e7",
+"track": "python",
+"part": "patterns",
+"lesson": "dp-two-dimensional",
+"level": "B",
+"q": "What is edit distance?",
+"a": "The smallest number of insertions, deletions and replacements that turn one text into another."
+},
+{
+"id": "5269d981",
+"track": "python",
+"part": "patterns",
+"lesson": "dp-two-dimensional",
+"level": "I",
+"q": "Why does the one-row knapsack go backwards?",
+"a": "Going backwards, the smaller amounts still hold the values from before the current item, so it is used at most once. Going forwards, they may already contain it, which allows repeated use."
+},
+{
+"id": "283a3bad",
+"track": "python",
+"part": "patterns",
+"lesson": "dp-two-dimensional",
+"level": "I",
+"q": "How do you recover the solution and not only its value?",
+"a": "Keep the full table, or remember the choice in each cell, and walk back from the last cell to see which option produced each value."
+},
+{
+"id": "62a9ee2d",
+"track": "python",
+"part": "patterns",
+"lesson": "dp-two-dimensional",
+"level": "I",
+"q": "Why can you not use grid DP when all four moves are allowed?",
+"a": "Cells would depend on each other in circles, so there is no order in which to fill the table. Use BFS for equal costs or Dijkstra for different ones."
+},
+{
+"id": "40db8abd",
+"track": "python",
+"part": "patterns",
+"lesson": "dp-two-dimensional",
+"level": "A",
+"q": "What does pseudo-polynomial mean?",
+"a": "The running time is polynomial in the numeric value of the input but not in its length in bits. The knapsack takes O(n × W), and W can be exponential in the number of bits needed to write it. The problem is NP-hard, which is consistent with this."
+},
+{
+"id": "4d7cbf04",
+"track": "python",
+"part": "patterns",
+"lesson": "dp-two-dimensional",
+"level": "A",
+"q": "How do you get the actual alignment of two long texts with little memory?",
+"a": "Hirschberg's algorithm. Compute the last row for the first half forwards and for the second half backwards with linear memory, find the best splitting point, and solve both halves recursively. O(n × m) time and O(min(n, m)) memory."
 },
 {
 "id": "95b0d435",

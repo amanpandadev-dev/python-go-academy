@@ -285,6 +285,35 @@ print(with_title("Refund policy > Gift cards", ["They cannot be refunded."]))
 Do it after splitting, so every chunk gets the title. Remember that the title uses part of your size limit.
 </details>
 
+<details><summary>Solution to exercise 2</summary>
+
+```python
+import numpy as np
+from sklearn.cluster import KMeans
+
+rng = np.random.default_rng(0)
+centres = rng.normal(size=(20, 32))
+X = np.vstack([c + 0.6 * rng.normal(size=(200, 32)) for c in centres])
+X /= np.linalg.norm(X, axis=1, keepdims=True)
+km = KMeans(n_clusters=40, n_init=1, random_state=0).fit(X)
+lists = [np.where(km.labels_ == c)[0] for c in range(40)]
+queries = X[rng.choice(len(X), 50, replace=False)]
+
+for probe in range(1, 41):
+    found = 0
+    for q in queries:
+        near = np.argsort(-(km.cluster_centers_ @ q))[:probe]
+        ids = np.concatenate([lists[c] for c in near])
+        got = ids[np.argsort(-(X[ids] @ q))[:10]]
+        found += len(set(got) & set(np.argsort(-(X @ q))[:10]))
+    if found / 500 >= 0.99:
+        print("probe", probe, "gives a recall of", found / 500)
+        break
+```
+
+A small number of extra clusters is enough here, because this data has clear groups. On your own data you would run the same loop and pick the smallest value that reaches your goal.
+</details>
+
 <details><summary>Solution to exercise 3</summary>
 
 The step is 200 − 50 = 150 words. Chunks start at 0, 150, 300, 450 and 600, and the last covers words 600 to 800. That makes 5 chunks.

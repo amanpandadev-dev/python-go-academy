@@ -248,6 +248,34 @@ The team also sets a budget before the run: at most five workers, ten pages each
 2. Write a full task for a worker who must check the opening hours of three museums.
 3. Which pattern fits: (a) translating a book by chapters, (b) customer chat that moves from sales to support, (c) checking generated SQL?
 
+<details><summary>Solution to exercise 1</summary>
+
+```python
+# env: local
+# file: cancel_server.py
+from mcp.server.fastmcp import FastMCP
+
+mcp = FastMCP("orders")
+ORDERS = {"1042": "packed, leaves tonight", "1043": "delivered"}
+
+@mcp.tool()
+def cancel_order(order_id: str) -> str:
+    """Cancel one order that has not left yet. Only use it after the customer has confirmed the number."""
+    status = ORDERS.get(order_id)
+    if status is None:
+        return "No such order. Order numbers have 4 digits."
+    if not status.startswith("packed"):
+        return f"Cannot cancel: the order is {status}."
+    ORDERS[order_id] = "cancelled"
+    return f"Order {order_id} is cancelled."
+
+if __name__ == "__main__":
+    mcp.run()
+```
+
+It returns readable messages instead of raising errors, so the model can explain the problem. In a real server you would also check that the order belongs to the logged-in customer, and ask a person before the change is made.
+</details>
+
 <details><summary>Solution to exercise 2</summary>
 
 "Find the opening hours of these three museums in Bhubaneswar: [names]. The user visits on a Monday, when many museums close, so check that day in particular. Prefer the museum's own site. Return one line for each: name, Monday hours or 'closed', link. If two sources disagree, list both. If you find nothing reliable, say so instead of guessing."
