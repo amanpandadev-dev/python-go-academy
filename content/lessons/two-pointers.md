@@ -1,4 +1,4 @@
-Two pointers and sliding windows turn many O(n²) "check every pair or every subarray" problems into O(n) single passes. They are among the most common interview patterns.
+Two pointers and sliding windows turn many O(n²) "check every pair or every subarray" problems into O(n) single passes.
 
 ## Two pointers
 

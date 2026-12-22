@@ -9,7 +9,7 @@
   const esc = Viz.esc;
   const TRACKS = {
     python: { name: "Python", pre: "py", job: "Applied AI Engineer", lead: "Learn Python from zero, then data, machine learning and deep learning, then build with AI: LLM calls, RAG, agents with LangChain and LangGraph, evaluation and safety, plus algorithms and interview prep. A label on examples that cannot run in the browser says where it runs and how it was checked.", other: "Go" },
-    go: { name: "Go", pre: "go", job: "Backend Engineer", lead: "Learn Go for backend work: syntax, structs and interfaces, goroutines, channels, context, testing and interview prep. The backend parts on APIs, databases and distributed systems are being written next.", other: "Python" },
+    go: { name: "Go", pre: "go", job: "Backend Engineer", lead: "Learn Go from zero, then build one order system through the whole track: an API with PostgreSQL and Redis, events with pub/sub, Docker and Kubernetes, and the cloud described in Terraform. Every part goes from the first steps to what production needs. A label on examples that cannot run in the browser says where they run and how they were checked.", other: "Python" },
   };
   let TOC = null, view = "home", track = "python", cache = {};
   try { track = localStorage.getItem("pga-track") === "go" ? "go" : "python"; } catch (e) {}
@@ -17,7 +17,7 @@
   // ---------- lessons per course ----------
   const title = (l, t) => (l.titles && l.titles[t]) || l.title;
   const inTrack = (l, t) => !l.only || l.only === t;
-  const partsFor = t => TOC.parts.map(p => ({ ...p, lessons: p.lessons.filter(l => inTrack(l, t)) })).filter(p => p.lessons.length).map((p, i) => ({ ...p, title: `Part ${i + 1}: ${p.title}` }));
+  const partsFor = t => TOC.parts.map(p => ({ ...p, lessons: p.lessons.filter(l => inTrack(l, t)) })).filter(p => p.lessons.length).map((p, i) => ({ ...p, title: /^Appendix/.test(p.title) ? p.title : `Part ${i + 1}: ${(p.titles && p.titles[t]) || p.title}` }));
   const listFor = t => partsFor(t).flatMap(p => p.lessons.map(l => ({ ...l, part: p.title, t: title(l, t) })));
   const hashOf = (t, id) => `#${TRACKS[t].pre}-${id}`;
 
@@ -32,6 +32,7 @@
     if (h === "home" || h === "lab" || h === "playgrounds" || h === "questions" || h === "problems" || h === "queue" || (h === "account" && Account.on)) show(h);
     else if (h.startsWith("problem-")) { show("problems"); Problems.open(h.slice(8)); }
     else if (h.startsWith("py-problems-")) { location.replace("#problems"); return; } // these pages became the problem set
+    else if (/^go-(problems-|cheat-sheet$|complexity$|interview-tips$)/.test(h)) { location.replace("#go"); return; } // the Go track has no interview part any more
     else if (h === "python" || h === "go") { setTrack(h); show("track"); }
     else if (m && TOC) {
       const t = m[1] === "py" ? "python" : "go", l = listFor(t).find(x => x.id === m[2]);
@@ -118,6 +119,8 @@
   function drawToc(t, id) {
     $("toc").innerHTML = `<h4><a href="#${t}" style="padding:0;color:var(--cobalt-ink)">${TRACKS[t].job}</a></h4>` + partsFor(t).map(p => `<h4>${esc(p.title)}</h4>` + p.lessons.map(l =>
       `<a href="${hashOf(t, l.id)}" ${l.id === id ? 'aria-current="page"' : ""}><i class="${Store.lesson(t, l.id) ? "ok" : ""}"></i>${esc(title(l, t))}</a>`).join("")).join("");
+    const box = $("toc"), cur = box.querySelector("[aria-current]");          // bring the current lesson into view
+    if (cur && (cur.offsetTop < box.scrollTop || cur.offsetTop > box.scrollTop + box.clientHeight - 60)) box.scrollTop = cur.offsetTop - box.clientHeight / 3;
   }
   const getFile = id => cache[id] || (cache[id] = fetch(`content/lessons/${id}.md`).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }));
 
@@ -135,6 +138,7 @@
       last = re.lastIndex;
     }
     out += strip(md.slice(last));
+    if (t === "go") out = out.replace(/^## Interview questions$/gm, "## Check yourself");
     return out.replace(new RegExp("```quiz-" + t + "\\n", "g"), "```quiz\n");
   }
 

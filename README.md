@@ -2,12 +2,12 @@
 
 A free, static learning site with **two career tracks**, both starting from zero:
 
-- **Applied AI Engineer (Python), 96 lessons**: foundations, data structures, OOP, algorithms, 16 interview patterns (DSA by pattern), advanced Python, statistics, linear algebra, NumPy, pandas, SQL, machine learning with scikit-learn, deep learning with PyTorch, FastAPI and async, LLM engineering, search and RAG, LangChain and LangGraph, evaluation and safety, interview prep.
-- **Backend Engineer (Go), 54 lessons**: foundations, data structures, structs and interfaces, algorithms, concurrency and testing, interview prep. The backend parts (APIs, databases, distributed systems) are planned and listed on the track page.
+- **Applied AI Engineer (Python), 114 lessons**: foundations, data structures, OOP, algorithms, 16 interview patterns (DSA by pattern), advanced Python, statistics, linear algebra, NumPy, pandas, SQL, machine learning with scikit-learn, deep learning with PyTorch, FastAPI and async, LLM engineering, search and RAG, LangChain and LangGraph, evaluation and safety, fine-tuning (LoRA, DPO, serving), MLOps (MLflow, Docker, Kubernetes, CI/CD, monitoring, Databricks), AI system design, four portfolio projects, interview prep.
+- **Backend Engineer (Go), 71 lessons**: foundations, types and design, concurrency and testing, then one order system through the whole track: HTTP APIs, sign-in, PostgreSQL, Redis, production services, pub/sub (Google Cloud Pub/Sub with a free local stand-in), Docker and Kubernetes, Terraform, backend design and a capstone. Data structures and algorithms are an appendix.
 - **Problem set**: 100 coding problems in Python, grouped by pattern, with hints, tests and full solutions. Students solve them in the Code Lab, and a problem is marked as solved when all its tests pass.
 - **My queue**: students line up lessons and problems in their own order, and a bar at the bottom of the page leads to the next one. Works with or without an account.
 - **Accounts (optional)**: sign in with Google to keep progress on every device. Off until you connect a database (see below).
-- **Question bank**: every interview question from the lessons, with full answers. Filter by topic and level, mark questions, rate yourself, and run a timed mock interview.
+- **Question bank**: every question from the lessons, with full answers. Filter by topic and level, mark questions, rate yourself, and run a timed mock interview (Python) or a timed quiz (Go).
 - **Code Lab**: run Python and Go in the browser. Python can be debugged step by step (breakpoints, variables, objects, call stack).
 - **Playgrounds**: animated stack, queue, linked list, hash table, binary search tree, heap, graph BFS/DFS, sorting and binary search with matching Python and Go code, plus token sampling, RAG retrieval and the agent loop. The AI playgrounds use a scripted model, so the site never needs an API key.
 

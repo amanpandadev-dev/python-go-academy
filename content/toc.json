@@ -165,7 +165,7 @@
         },
         {
           "id": "errors",
-          "title": "Errors and exceptions",
+          "title": "Errors",
           "level": "Intermediate",
           "mins": 20,
           "only": "go"
@@ -191,19 +191,28 @@
           "id": "lists-slices",
           "title": "Lists, arrays and slices",
           "level": "Beginner",
-          "mins": 25
+          "mins": 25,
+          "titles": {
+            "go": "Arrays and slices"
+          }
         },
         {
           "id": "tuples-structs",
           "title": "Tuples, structs and records",
           "level": "Beginner",
-          "mins": 15
+          "mins": 15,
+          "titles": {
+            "go": "Structs as records"
+          }
         },
         {
           "id": "dicts-maps",
           "title": "Dictionaries and maps",
           "level": "Beginner",
-          "mins": 20
+          "mins": 20,
+          "titles": {
+            "go": "Maps"
+          }
         },
         {
           "id": "sets",
@@ -215,42 +224,51 @@
           "id": "stacks-queues",
           "title": "Stacks and queues",
           "level": "Intermediate",
-          "mins": 20
+          "mins": 20,
+          "only": "python"
         },
         {
           "id": "linked-lists",
           "title": "Linked lists",
           "level": "Intermediate",
-          "mins": 25
+          "mins": 25,
+          "only": "python"
         },
         {
           "id": "hash-tables",
           "title": "How hash tables work",
           "level": "Intermediate",
-          "mins": 20
+          "mins": 20,
+          "only": "python"
         },
         {
           "id": "trees",
           "title": "Trees and binary search trees",
           "level": "Intermediate",
-          "mins": 30
+          "mins": 30,
+          "only": "python"
         },
         {
           "id": "heaps",
           "title": "Heaps and priority queues",
           "level": "Intermediate",
-          "mins": 20
+          "mins": 20,
+          "only": "python"
         },
         {
           "id": "graphs",
           "title": "Graphs",
           "level": "Intermediate",
-          "mins": 30
+          "mins": 30,
+          "only": "python"
         }
       ],
       "blurbs": {
         "python": "Lists, dicts, sets and the classic structures, built yourself, with the cost of every operation.",
-        "go": "Slices, maps, structs and the classic structures, built yourself, with the cost of every operation."
+        "go": "The five ways to hold data that every Go service uses, with the cost of every operation. The classic structures are in the appendix."
+      },
+      "titles": {
+        "go": "Strings, slices and maps"
       }
     },
     {
@@ -322,84 +340,45 @@
       "blurbs": {
         "python": "Model real problems with classes: objects, inheritance, polymorphism, type hints and special methods.",
         "go": "Model real problems with structs, methods, embedding, interfaces and generics."
+      },
+      "titles": {
+        "go": "Types and design"
       }
     },
     {
       "id": "algorithms",
       "title": "Algorithms",
-      "blurb": "Measure code with Big-O and learn the patterns behind most coding interview questions.",
+      "blurb": "Measure code with Big-O and learn recursion, searching and sorting. The next part builds on them.",
       "lessons": [
         {
           "id": "big-o",
           "title": "Big-O: measuring algorithms",
           "level": "Intermediate",
-          "mins": 20
+          "mins": 20,
+          "only": "python"
         },
         {
           "id": "recursion",
           "title": "Recursion",
           "level": "Intermediate",
-          "mins": 20
+          "mins": 20,
+          "only": "python"
         },
         {
           "id": "searching",
           "title": "Searching and binary search",
           "level": "Intermediate",
-          "mins": 20
+          "mins": 20,
+          "only": "python"
         },
         {
           "id": "sorting",
           "title": "Sorting algorithms",
           "level": "Intermediate",
-          "mins": 30
-        },
-        {
-          "id": "two-pointers",
-          "title": "Two pointers and sliding window",
-          "level": "Intermediate",
-          "mins": 25,
-          "only": "go"
-        },
-        {
-          "id": "prefix-sums",
-          "title": "Prefix sums",
-          "level": "Intermediate",
-          "mins": 15,
-          "only": "go"
-        },
-        {
-          "id": "graph-algorithms",
-          "title": "Shortest paths and union-find",
-          "level": "Advanced",
           "mins": 30,
-          "only": "go"
-        },
-        {
-          "id": "greedy",
-          "title": "Greedy algorithms",
-          "level": "Advanced",
-          "mins": 20,
-          "only": "go"
-        },
-        {
-          "id": "backtracking",
-          "title": "Backtracking",
-          "level": "Advanced",
-          "mins": 25,
-          "only": "go"
-        },
-        {
-          "id": "dynamic-programming",
-          "title": "Dynamic programming",
-          "level": "Advanced",
-          "mins": 35,
-          "only": "go"
+          "only": "python"
         }
-      ],
-      "blurbs": {
-        "python": "Measure code with Big-O and learn recursion, searching and sorting. The next part builds on them.",
-        "go": "Measure code with Big-O and learn the patterns behind most coding interview questions, all in Go."
-      }
+      ]
     },
     {
       "id": "patterns",
@@ -618,6 +597,9 @@
       "blurbs": {
         "python": "Decorators, generators, context managers, async, packages, testing, files and memory.",
         "go": "Goroutines, channels, select, context, modules, testing, files and memory."
+      },
+      "titles": {
+        "go": "Concurrency and tooling"
       }
     },
     {
@@ -1078,104 +1060,374 @@
     {
       "id": "interview",
       "title": "Interview prep",
-      "blurb": "Cheat sheets, a complexity reference and interview advice.",
+      "blurb": "A Python cheat sheet, a complexity reference and how to talk through a coding question. The 100 problems are in the problem set.",
       "lessons": [
         {
           "id": "cheat-sheet",
           "title": "Cheat sheet",
           "level": "All levels",
-          "mins": 15
+          "mins": 15,
+          "only": "python"
         },
         {
           "id": "complexity",
           "title": "Complexity reference",
           "level": "All levels",
-          "mins": 10
-        },
-        {
-          "id": "problems-arrays",
-          "title": "Problems 1–10: arrays and strings",
-          "level": "Interview",
-          "mins": 60,
-          "only": "go"
-        },
-        {
-          "id": "problems-hashing",
-          "title": "Problems 11–20: hashing and two pointers",
-          "level": "Interview",
-          "mins": 60,
-          "only": "go"
-        },
-        {
-          "id": "problems-lists-stacks",
-          "title": "Problems 21–30: linked lists, stacks and queues",
-          "level": "Interview",
-          "mins": 60,
-          "only": "go"
-        },
-        {
-          "id": "problems-trees-graphs",
-          "title": "Problems 31–40: trees and graphs",
-          "level": "Interview",
-          "mins": 60,
-          "only": "go"
-        },
-        {
-          "id": "problems-dp",
-          "title": "Problems 41–50: DP, greedy and backtracking",
-          "level": "Interview",
-          "mins": 60,
-          "only": "go"
+          "mins": 10,
+          "only": "python"
         },
         {
           "id": "interview-tips",
           "title": "How to talk through a coding question",
           "level": "All levels",
-          "mins": 15
+          "mins": 15,
+          "only": "python"
         }
-      ],
-      "blurbs": {
-        "python": "A Python cheat sheet, a complexity reference and how to talk through a coding question. The 100 problems are in the problem set.",
-        "go": "A Go cheat sheet, a complexity reference and 50 classic problems with Go solutions."
-      }
-    }
-  ],
-  "soon": [
+      ]
+    },
     {
       "id": "go-apis",
-      "only": "go",
-      "title": "APIs in Go",
-      "blurb": "net/http, routing, middleware, validation, JWT and gRPC."
+      "title": "APIs",
+      "blurb": "Start the order service of this course: routes, JSON, validation, middleware, logs, passwords, tokens and rights.",
+      "lessons": [
+        {
+          "id": "go-http-api",
+          "title": "Your first HTTP API",
+          "level": "Intermediate",
+          "mins": 45,
+          "only": "go"
+        },
+        {
+          "id": "go-validation",
+          "title": "Middleware, validation and errors",
+          "level": "Intermediate",
+          "mins": 45,
+          "only": "go"
+        },
+        {
+          "id": "go-auth",
+          "title": "Sign-in, tokens and rights",
+          "level": "Intermediate",
+          "mins": 50,
+          "only": "go"
+        }
+      ]
     },
     {
       "id": "go-data",
-      "only": "go",
-      "title": "Data and storage",
-      "blurb": "PostgreSQL, transactions, indexes, migrations and Redis."
+      "title": "Databases",
+      "blurb": "Keep the orders safe in PostgreSQL, change tables without a pause, and use Redis where it really helps.",
+      "lessons": [
+        {
+          "id": "go-postgres",
+          "title": "PostgreSQL from Go",
+          "level": "Intermediate",
+          "mins": 50,
+          "only": "go"
+        },
+        {
+          "id": "go-transactions",
+          "title": "Transactions, indexes and migrations",
+          "level": "Intermediate",
+          "mins": 50,
+          "only": "go"
+        },
+        {
+          "id": "go-redis",
+          "title": "Redis: cache and rate limits",
+          "level": "Intermediate",
+          "mins": 40,
+          "only": "go"
+        }
+      ]
     },
     {
       "id": "go-prod",
-      "only": "go",
-      "title": "Concurrency in production",
-      "blurb": "Worker pools, rate limiting, graceful shutdown and profiling."
+      "title": "Production services",
+      "blurb": "What makes a program a service: controlled concurrency, clean stops, retries, metrics, traces and profiles.",
+      "lessons": [
+        {
+          "id": "go-workers",
+          "title": "Workers with limits",
+          "level": "Intermediate",
+          "mins": 45,
+          "only": "go"
+        },
+        {
+          "id": "go-shutdown",
+          "title": "Configuration, clean stops and retries",
+          "level": "Intermediate",
+          "mins": 45,
+          "only": "go"
+        },
+        {
+          "id": "go-observability",
+          "title": "Metrics, traces and profiles",
+          "level": "Advanced",
+          "mins": 45,
+          "only": "go"
+        }
+      ]
     },
     {
-      "id": "go-dist",
-      "only": "go",
-      "title": "Distributed systems",
-      "blurb": "Kafka, retries, idempotency, circuit breakers and the outbox pattern."
+      "id": "go-pubsub",
+      "title": "Pub/sub and events",
+      "blurb": "Build a broker yourself, then use Google Cloud Pub/Sub with a free stand-in on your laptop. Lose nothing, and do nothing twice.",
+      "lessons": [
+        {
+          "id": "pubsub-ideas",
+          "title": "Pub/sub from the idea to a broker of your own",
+          "level": "Beginner",
+          "mins": 40,
+          "only": "go"
+        },
+        {
+          "id": "pubsub-client",
+          "title": "Google Cloud Pub/Sub from Go",
+          "level": "Intermediate",
+          "mins": 45,
+          "only": "go"
+        },
+        {
+          "id": "pubsub-reliable",
+          "title": "Repeated messages, dead letters and order",
+          "level": "Advanced",
+          "mins": 50,
+          "only": "go"
+        },
+        {
+          "id": "pubsub-outbox",
+          "title": "The outbox: never lose an event",
+          "level": "Advanced",
+          "mins": 50,
+          "only": "go"
+        }
+      ]
     },
     {
-      "id": "go-ship",
-      "only": "go",
-      "title": "Shipping services",
-      "blurb": "Testing, Docker, Kubernetes, CI/CD, logs, metrics and tracing."
+      "id": "go-kubernetes",
+      "title": "Docker and Kubernetes",
+      "blurb": "Pack the order system into small images and run it on Kubernetes: first steps, settings, scaling by queue length, and safety.",
+      "lessons": [
+        {
+          "id": "go-docker",
+          "title": "Docker for Go services",
+          "level": "Beginner",
+          "mins": 40,
+          "only": "go"
+        },
+        {
+          "id": "k8s-first",
+          "title": "Kubernetes: first steps",
+          "level": "Beginner",
+          "mins": 50,
+          "only": "go"
+        },
+        {
+          "id": "k8s-config",
+          "title": "Settings, secrets, probes and limits",
+          "level": "Intermediate",
+          "mins": 50,
+          "only": "go"
+        },
+        {
+          "id": "k8s-scaling",
+          "title": "Scaling workers by the queue",
+          "level": "Advanced",
+          "mins": 45,
+          "only": "go"
+        },
+        {
+          "id": "k8s-production",
+          "title": "Kubernetes in production",
+          "level": "Advanced",
+          "mins": 50,
+          "only": "go"
+        }
+      ]
     },
     {
-      "id": "go-design",
-      "only": "go",
-      "title": "System design and projects",
-      "blurb": "Backend design interviews and three projects."
+      "id": "go-terraform",
+      "title": "Terraform",
+      "blurb": "Describe the cloud in files: first a file on your laptop, then modules, the complete pub/sub setup, the cluster, and work in a team.",
+      "lessons": [
+        {
+          "id": "tf-first",
+          "title": "Terraform: first steps",
+          "level": "Beginner",
+          "mins": 40,
+          "only": "go"
+        },
+        {
+          "id": "tf-language",
+          "title": "Variables, loops and modules",
+          "level": "Intermediate",
+          "mins": 45,
+          "only": "go"
+        },
+        {
+          "id": "tf-pubsub",
+          "title": "Terraform for pub/sub",
+          "level": "Intermediate",
+          "mins": 50,
+          "only": "go"
+        },
+        {
+          "id": "tf-kubernetes",
+          "title": "Terraform for the cluster",
+          "level": "Advanced",
+          "mins": 50,
+          "only": "go"
+        },
+        {
+          "id": "tf-teams",
+          "title": "Terraform in a team",
+          "level": "Advanced",
+          "mins": 45,
+          "only": "go"
+        }
+      ]
+    },
+    {
+      "id": "go-system",
+      "title": "Design and capstone",
+      "blurb": "A method for designing backends, and the complete order system, tested by killing it in the middle of its work.",
+      "lessons": [
+        {
+          "id": "go-design",
+          "title": "Designing a backend",
+          "level": "Advanced",
+          "mins": 45,
+          "only": "go"
+        },
+        {
+          "id": "go-capstone",
+          "title": "Capstone: the complete order system",
+          "level": "Advanced",
+          "mins": 180,
+          "only": "go"
+        }
+      ]
+    },
+    {
+      "id": "go-appendix",
+      "title": "Appendix: data structures and algorithms",
+      "blurb": "Good to know, and not needed for the parts above: the classic structures, Big-O and the usual algorithms, all in Go.",
+      "lessons": [
+        {
+          "id": "stacks-queues",
+          "title": "Stacks and queues",
+          "level": "Intermediate",
+          "mins": 20,
+          "only": "go"
+        },
+        {
+          "id": "linked-lists",
+          "title": "Linked lists",
+          "level": "Intermediate",
+          "mins": 25,
+          "only": "go"
+        },
+        {
+          "id": "hash-tables",
+          "title": "How hash tables work",
+          "level": "Intermediate",
+          "mins": 20,
+          "only": "go"
+        },
+        {
+          "id": "trees",
+          "title": "Trees and binary search trees",
+          "level": "Intermediate",
+          "mins": 30,
+          "only": "go"
+        },
+        {
+          "id": "heaps",
+          "title": "Heaps and priority queues",
+          "level": "Intermediate",
+          "mins": 20,
+          "only": "go"
+        },
+        {
+          "id": "graphs",
+          "title": "Graphs",
+          "level": "Intermediate",
+          "mins": 30,
+          "only": "go"
+        },
+        {
+          "id": "big-o",
+          "title": "Big-O: measuring algorithms",
+          "level": "Intermediate",
+          "mins": 20,
+          "only": "go"
+        },
+        {
+          "id": "recursion",
+          "title": "Recursion",
+          "level": "Intermediate",
+          "mins": 20,
+          "only": "go"
+        },
+        {
+          "id": "searching",
+          "title": "Searching and binary search",
+          "level": "Intermediate",
+          "mins": 20,
+          "only": "go"
+        },
+        {
+          "id": "sorting",
+          "title": "Sorting algorithms",
+          "level": "Intermediate",
+          "mins": 30,
+          "only": "go"
+        },
+        {
+          "id": "two-pointers",
+          "title": "Two pointers and sliding window",
+          "level": "Intermediate",
+          "mins": 25,
+          "only": "go"
+        },
+        {
+          "id": "prefix-sums",
+          "title": "Prefix sums",
+          "level": "Intermediate",
+          "mins": 15,
+          "only": "go"
+        },
+        {
+          "id": "graph-algorithms",
+          "title": "Shortest paths and union-find",
+          "level": "Advanced",
+          "mins": 30,
+          "only": "go"
+        },
+        {
+          "id": "greedy",
+          "title": "Greedy algorithms",
+          "level": "Advanced",
+          "mins": 20,
+          "only": "go"
+        },
+        {
+          "id": "backtracking",
+          "title": "Backtracking",
+          "level": "Advanced",
+          "mins": 25,
+          "only": "go"
+        },
+        {
+          "id": "dynamic-programming",
+          "title": "Dynamic programming",
+          "level": "Advanced",
+          "mins": 35,
+          "only": "go"
+        }
+      ]
     }
-  ]
+  ],
+  "soon": []
 }

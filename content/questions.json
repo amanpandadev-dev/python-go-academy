@@ -1134,24 +1134,6 @@
 "a": "Push new items onto an \"in\" stack. To dequeue, if the \"out\" stack is empty, pop everything from \"in\" onto \"out\", which reverses the order; then pop from \"out\". Each item moves at most twice, so every operation is O(1) amortised."
 },
 {
-"id": "4555b5ca",
-"track": "go",
-"part": "data-structures",
-"lesson": "stacks-queues",
-"level": "I",
-"q": "How would you implement a queue with two stacks?",
-"a": "Push new items onto an \"in\" stack. To dequeue, if the \"out\" stack is empty, pop everything from \"in\" onto \"out\", which reverses the order; then pop from \"out\". Each item moves at most twice, so every operation is O(1) amortised."
-},
-{
-"id": "6c21d446",
-"track": "go",
-"part": "data-structures",
-"lesson": "stacks-queues",
-"level": "I",
-"q": "What is a ring buffer?",
-"a": "A fixed-size array with head and tail indexes that wrap around with `% size`. Enqueue and dequeue are O(1) with no copying or memory growth, which suits bounded queues."
-},
-{
 "id": "b66032c4",
 "track": "python",
 "part": "data-structures",
@@ -1168,24 +1150,6 @@
 "level": "I",
 "q": "How does Floyd's cycle detection work?",
 "a": "A slow pointer moves one step and a fast pointer two. If there is no cycle, fast reaches the end. If there is one, fast gains one step per move on slow inside the loop, so they must meet. Time O(n), space O(1)."
-},
-{
-"id": "c492397b",
-"track": "go",
-"part": "data-structures",
-"lesson": "linked-lists",
-"level": "I",
-"q": "When is a linked list better than a slice?",
-"a": "When you insert and remove often at the front or in the middle at positions you already hold. Slices win for index access, searching and memory locality, so they are the right default in Go."
-},
-{
-"id": "e89c9f50",
-"track": "go",
-"part": "data-structures",
-"lesson": "linked-lists",
-"level": "I",
-"q": "How does Floyd's cycle detection work?",
-"a": "A slow pointer moves one step and a fast pointer two. If there is no cycle, fast reaches nil. If there is one, fast gains one step per move on slow inside the loop, so they must meet. Time O(n), space O(1)."
 },
 {
 "id": "1981f267",
@@ -1206,24 +1170,6 @@
 "a": "O(n), when all keys collide. Randomised string hashing makes this very unlikely in practice."
 },
 {
-"id": "2fec8ae5",
-"track": "go",
-"part": "data-structures",
-"lesson": "hash-tables",
-"level": "I",
-"q": "How does a hash map achieve O(1) lookups?",
-"a": "It turns the key into an array index with a hash function, so it reads one bucket instead of searching. Resizing keeps the load factor low, so each bucket holds only a few entries on average."
-},
-{
-"id": "26b397e1",
-"track": "go",
-"part": "data-structures",
-"lesson": "hash-tables",
-"level": "I",
-"q": "What is the worst-case time for a map lookup?",
-"a": "O(n), when all keys collide into one bucket. Go's per-map random hash seed makes this very unlikely."
-},
-{
 "id": "ef0f5ac5",
 "track": "python",
 "part": "data-structures",
@@ -1242,24 +1188,6 @@
 "a": "DFS keeps one path: O(height). BFS keeps a whole level in its queue: up to about n/2 nodes for the bottom level of a full tree."
 },
 {
-"id": "47215ce4",
-"track": "go",
-"part": "data-structures",
-"lesson": "trees",
-"level": "I",
-"q": "Why does an inorder traversal of a BST come out sorted?",
-"a": "Inorder visits the left subtree (all smaller values), then the node, then the right subtree (all larger values). Applying that rule at every node produces ascending order."
-},
-{
-"id": "5dc20750",
-"track": "go",
-"part": "data-structures",
-"lesson": "trees",
-"level": "I",
-"q": "BFS or DFS for trees: which uses more memory?",
-"a": "DFS keeps one path: O(height). BFS keeps a whole level in its queue: up to about n/2 nodes for the bottom level of a full tree."
-},
-{
 "id": "7fcec075",
 "track": "python",
 "part": "data-structures",
@@ -1269,26 +1197,8 @@
 "a": "It sifts down from the last parent backwards. Most nodes are near the bottom and sift only a step or two; only a few near the top travel far. The total work adds up to a constant times n."
 },
 {
-"id": "5ca85c12",
-"track": "go",
-"part": "data-structures",
-"lesson": "heaps",
-"level": "I",
-"q": "Heap or balanced BST for a priority queue?",
-"a": "A heap: O(1) access to the minimum, a simpler array layout, and better memory locality. A BST is better when you also need to search for arbitrary items or walk them in order."
-},
-{
 "id": "3c44737d",
 "track": "python",
-"part": "data-structures",
-"lesson": "graphs",
-"level": "I",
-"q": "When would you use BFS instead of DFS?",
-"a": "BFS for the shortest path in an unweighted graph, or anything \"closest first\". DFS for exploring everything, detecting cycles, topological sort and backtracking; it also uses less memory on wide graphs."
-},
-{
-"id": "495697fe",
-"track": "go",
 "part": "data-structures",
 "lesson": "graphs",
 "level": "I",
@@ -1503,24 +1413,6 @@
 "a": "About O(2ⁿ): each call makes two more, and the same values are recomputed many times. With memoisation it becomes O(n)."
 },
 {
-"id": "c9308d45",
-"track": "go",
-"part": "algorithms",
-"lesson": "big-o",
-"level": "I",
-"q": "Why do we drop constants in Big-O?",
-"a": "Big-O describes growth as n becomes large. A constant factor changes the speed on a particular machine but not the shape of the growth, so O(2n) and O(n) scale the same way. Constants still matter in practice, which is why you measure too."
-},
-{
-"id": "94e83afa",
-"track": "go",
-"part": "algorithms",
-"lesson": "big-o",
-"level": "I",
-"q": "What is the time complexity of a recursive Fibonacci without memoisation?",
-"a": "About O(2ⁿ): each call makes two more, and the same values are recomputed many times. With memoisation it becomes O(n)."
-},
-{
 "id": "0b34767f",
 "track": "python",
 "part": "algorithms",
@@ -1539,35 +1431,8 @@
 "a": "At least O(depth), because every active call keeps a frame on the stack. Recursive factorial uses O(n) space even though it stores no data structure."
 },
 {
-"id": "072160ff",
-"track": "go",
-"part": "algorithms",
-"lesson": "recursion",
-"level": "I",
-"q": "Recursion or iteration?",
-"a": "Recursion is clearer for naturally recursive structures (trees, divide and conquer, backtracking). Iteration avoids call overhead and stack limits. Any recursion can be rewritten with an explicit stack."
-},
-{
-"id": "472194db",
-"track": "go",
-"part": "algorithms",
-"lesson": "recursion",
-"level": "I",
-"q": "What is the space complexity of recursion?",
-"a": "At least O(depth), because every active call keeps a frame on the stack. Recursive factorial uses O(n) space even though it stores no data structure."
-},
-{
 "id": "013ac1f9",
 "track": "python",
-"part": "algorithms",
-"lesson": "searching",
-"level": "I",
-"q": "How do you avoid off-by-one errors in binary search?",
-"a": "Pick one invariant and stick to it, for example \"the answer is always in [lo, hi]\". Then the loop condition (`lo <= hi`) and the updates (`mid + 1`, `mid - 1`) follow from it. Test on arrays of length 0, 1 and 2."
-},
-{
-"id": "94b178be",
-"track": "go",
 "part": "algorithms",
 "lesson": "searching",
 "level": "I",
@@ -1591,96 +1456,6 @@
 "level": "I",
 "q": "Can comparison sorting beat O(n log n)?",
 "a": "No: any comparison-based sort needs Ω(n log n) comparisons in the worst case. Counting sort and radix sort go faster by not comparing, which only works for keys like small integers."
-},
-{
-"id": "b697e51e",
-"track": "go",
-"part": "algorithms",
-"lesson": "sorting",
-"level": "I",
-"q": "Merge sort or quick sort?",
-"a": "Merge sort guarantees O(n log n) and is stable but needs O(n) extra space; it suits linked lists and external sorting. Quick sort is in-place and usually faster thanks to cache-friendly access, but has an O(n²) worst case unless the pivot is chosen well."
-},
-{
-"id": "f6a0b25e",
-"track": "go",
-"part": "algorithms",
-"lesson": "sorting",
-"level": "I",
-"q": "Can comparison sorting beat O(n log n)?",
-"a": "No: any comparison-based sort needs Ω(n log n) comparisons in the worst case. Counting sort and radix sort go faster by not comparing, which only works for keys like small integers."
-},
-{
-"id": "38266f54",
-"track": "go",
-"part": "algorithms",
-"lesson": "two-pointers",
-"level": "I",
-"q": "Why is a sliding window O(n) even with a nested while loop?",
-"a": "The inner loop only moves `left` forward, and `left` can never pass `right` or move back. Across the whole run, `left` moves at most n times in total, so both pointers together do O(n) work."
-},
-{
-"id": "157addbd",
-"track": "go",
-"part": "algorithms",
-"lesson": "prefix-sums",
-"level": "I",
-"q": "Why does subarray-sum-equals-k need a hash map rather than a sliding window?",
-"a": "With negative numbers, growing the window can decrease the sum, so the window rule \"shrink when too big\" breaks. Prefix sums with a map work for any integers."
-},
-{
-"id": "ba860977",
-"track": "go",
-"part": "algorithms",
-"lesson": "graph-algorithms",
-"level": "A",
-"q": "Why does Dijkstra fail with negative weights?",
-"a": "It finalises the closest node first, assuming no later path can be shorter. A negative edge discovered later could make it shorter, breaking that assumption. Bellman-Ford relaxes every edge V - 1 times and handles negatives (and detects negative cycles)."
-},
-{
-"id": "ca5b54d0",
-"track": "go",
-"part": "algorithms",
-"lesson": "graph-algorithms",
-"level": "A",
-"q": "What is the complexity of union-find with both optimisations?",
-"a": "O(α(n)) per operation, where α is the inverse Ackermann function, which is at most 4 for any realistic n: effectively constant."
-},
-{
-"id": "4be99716",
-"track": "go",
-"part": "algorithms",
-"lesson": "greedy",
-"level": "A",
-"q": "How do you know a greedy algorithm is correct?",
-"a": "Prove two things: the greedy choice is part of some optimal solution (often by an exchange argument), and after making it, what remains is a smaller instance of the same problem. If you cannot, look for a counterexample, and fall back to dynamic programming."
-},
-{
-"id": "be022348",
-"track": "go",
-"part": "algorithms",
-"lesson": "backtracking",
-"level": "A",
-"q": "Backtracking or dynamic programming?",
-"a": "Backtracking when you must list every solution, or the search space can be pruned heavily. Dynamic programming when you only need a count or an optimum and the same sub-problems repeat, so their answers can be reused."
-},
-{
-"id": "714f7775",
-"track": "go",
-"part": "algorithms",
-"lesson": "dynamic-programming",
-"level": "A",
-"q": "Memoisation or tabulation?",
-"a": "Memoisation (top-down) computes only the states you need and follows the problem's natural recursion. Tabulation (bottom-up) avoids recursion depth limits and makes it easy to keep only the last row or two, cutting memory."
-},
-{
-"id": "f35b104d",
-"track": "go",
-"part": "algorithms",
-"lesson": "dynamic-programming",
-"level": "A",
-"q": "How do you work out a DP's complexity?",
-"a": "Number of states × work per state. LCS has (m + 1)(n + 1) states with O(1) work each: O(mn). Coin change has amount + 1 states with O(coins) work each: O(amount × coins)."
 },
 {
 "id": "41d0241c",
@@ -6829,5 +6604,2030 @@
 "level": "A",
 "q": "When does a fine-tuned small model beat a large model with a prompt?",
 "a": "With a narrow stable task, good data, high volume, strict limits for time or privacy, and equal quality on the hard cases. Otherwise the flexibility and lower effort of the large model usually win."
+},
+{
+"id": "98dca19c",
+"track": "go",
+"part": "go-apis",
+"lesson": "go-http-api",
+"level": "B",
+"q": "What does a handler in net/http get and do?",
+"a": "It gets a ResponseWriter and a Request, reads the input, does its work and writes status, headers and body."
+},
+{
+"id": "6de66f06",
+"track": "go",
+"part": "go-apis",
+"lesson": "go-http-api",
+"level": "B",
+"q": "What is the difference between the status codes 400, 404 and 500?",
+"a": "400 means the request is malformed, 404 that the thing does not exist, 500 that the server itself failed."
+},
+{
+"id": "ce5216e2",
+"track": "go",
+"part": "go-apis",
+"lesson": "go-http-api",
+"level": "B",
+"q": "What are struct tags like json:\"id\" for?",
+"a": "They tell the JSON package which name a field has outside of Go, and can hide or skip fields."
+},
+{
+"id": "f9402556",
+"track": "go",
+"part": "go-apis",
+"lesson": "go-http-api",
+"level": "I",
+"q": "How does Go handle many requests at the same time?",
+"a": "Each connection is served in its own goroutine. Handlers run concurrently, so shared data needs a mutex, a channel or a database."
+},
+{
+"id": "6789dd53",
+"track": "go",
+"part": "go-apis",
+"lesson": "go-http-api",
+"level": "I",
+"q": "Why should you set timeouts on http.Server?",
+"a": "The default has none. Slow or hostile clients could hold connections open for ever until the server has no resources left."
+},
+{
+"id": "73d5fe64",
+"track": "go",
+"part": "go-apis",
+"lesson": "go-http-api",
+"level": "I",
+"q": "Why test handlers with httptest?",
+"a": "It calls the handler directly without a network, so tests are fast, need no free port and can check status and body exactly."
+},
+{
+"id": "d99951ee",
+"track": "go",
+"part": "go-apis",
+"lesson": "go-http-api",
+"level": "A",
+"q": "How do you change a public API without breaking clients?",
+"a": "Add optional fields only, never change meanings. For breaking changes, offer a new version next to the old one, measure who still uses the old one, announce a date, then remove it."
+},
+{
+"id": "0cb5471f",
+"track": "go",
+"part": "go-apis",
+"lesson": "go-http-api",
+"level": "A",
+"q": "A handler starts a goroutine and uses r.Context() in it. What goes wrong?",
+"a": "The context is cancelled as soon as the handler returns, so the work stops half done. Give background work its own context, or better, hand it to a queue."
+},
+{
+"id": "7b87426c",
+"track": "go",
+"part": "go-apis",
+"lesson": "go-validation",
+"level": "B",
+"q": "What is middleware?",
+"a": "A function that wraps a handler and does something before or after it, such as logging, login checks or limits."
+},
+{
+"id": "6aaa878f",
+"track": "go",
+"part": "go-apis",
+"lesson": "go-validation",
+"level": "B",
+"q": "Why must the server validate input even if the web page already does?",
+"a": "Requests can come from any program. Checks in the browser are only for comfort."
+},
+{
+"id": "bb9c2fc8",
+"track": "go",
+"part": "go-apis",
+"lesson": "go-validation",
+"level": "B",
+"q": "What is a request id good for?",
+"a": "It connects all log lines of one request and lets support find exactly the case that a user reports."
+},
+{
+"id": "ef03257d",
+"track": "go",
+"part": "go-apis",
+"lesson": "go-validation",
+"level": "I",
+"q": "Why does the order of middleware matter?",
+"a": "Outer layers see everything that happens inside. Logging must be outside of recovery and login to see their results, and cheap protection should come before expensive work."
+},
+{
+"id": "7bbe30c1",
+"track": "go",
+"part": "go-apis",
+"lesson": "go-validation",
+"level": "I",
+"q": "What does errors.Is do with wrapped errors?",
+"a": "It searches the whole chain created with %w for the given error, so callers can add context without breaking the check."
+},
+{
+"id": "73e555b9",
+"track": "go",
+"part": "go-apis",
+"lesson": "go-validation",
+"level": "I",
+"q": "What is structured logging?",
+"a": "Each line consists of named fields, usually as JSON, so that logs can be filtered and counted by machines."
+},
+{
+"id": "353130bc",
+"track": "go",
+"part": "go-apis",
+"lesson": "go-validation",
+"level": "A",
+"q": "Recover catches panics in handlers. Which panics does it miss?",
+"a": "Panics in goroutines that the handler started. They end the whole program, so each such goroutine needs its own recovery or should not be started from a handler."
+},
+{
+"id": "7582b359",
+"track": "go",
+"part": "go-apis",
+"lesson": "go-validation",
+"level": "A",
+"q": "How do you validate rules that need the database, such as a unique email?",
+"a": "Do not check first and insert later, because two requests can pass the check together. Put a unique constraint in the database, insert, and translate the violation into status 409."
+},
+{
+"id": "210af88b",
+"track": "go",
+"part": "go-apis",
+"lesson": "go-auth",
+"level": "B",
+"q": "What is the difference between authentication and authorization?",
+"a": "Authentication finds out who somebody is. Authorization decides what this person may do."
+},
+{
+"id": "2458beca",
+"track": "go",
+"part": "go-apis",
+"lesson": "go-auth",
+"level": "B",
+"q": "How are passwords stored?",
+"a": "As a slow, salted hash such as bcrypt or argon2id, never as text and never with a fast hash like SHA-256."
+},
+{
+"id": "b1542b75",
+"track": "go",
+"part": "go-apis",
+"lesson": "go-auth",
+"level": "B",
+"q": "What do the status codes 401 and 403 mean?",
+"a": "401: we do not know who you are, please log in. 403: we know you, but you may not do this."
+},
+{
+"id": "14126b2c",
+"track": "go",
+"part": "go-apis",
+"lesson": "go-auth",
+"level": "I",
+"q": "What does a signature on a token protect, and what not?",
+"a": "It protects against changes. The content can still be read by everybody who has the token."
+},
+{
+"id": "522b36fb",
+"track": "go",
+"part": "go-apis",
+"lesson": "go-auth",
+"level": "I",
+"q": "What is CSRF and how do you prevent it?",
+"a": "Another website makes the browser of a logged-in user send a request. SameSite cookies, checks of the origin, or tokens in a header prevent it."
+},
+{
+"id": "af7ea5e5",
+"track": "go",
+"part": "go-apis",
+"lesson": "go-auth",
+"level": "I",
+"q": "Why return 404 for an order of another person?",
+"a": "A 403 would confirm that the order exists. The same answer for both cases gives nothing away."
+},
+{
+"id": "a79a1173",
+"track": "go",
+"part": "go-apis",
+"lesson": "go-auth",
+"level": "A",
+"q": "Sessions or JWT for a system with ten services?",
+"a": "Often both: a session or revocable refresh token at the edge, and short-lived signed tokens between the services, so they can check locally while a logout still works within minutes."
+},
+{
+"id": "543fc95d",
+"track": "go",
+"part": "go-apis",
+"lesson": "go-auth",
+"level": "A",
+"q": "How do you replace a signing secret without logging everyone out?",
+"a": "Give each key an id and write it into the token. Sign with the new key, accept both for as long as old tokens live, then remove the old one."
+},
+{
+"id": "380a5ca9",
+"track": "go",
+"part": "go-data",
+"lesson": "go-postgres",
+"level": "B",
+"q": "What is a connection pool?",
+"a": "A set of open database connections that are lent to requests and reused, because opening one is slow and each costs memory."
+},
+{
+"id": "293f9262",
+"track": "go",
+"part": "go-data",
+"lesson": "go-postgres",
+"level": "B",
+"q": "How do you prevent SQL injection?",
+"a": "Send values only as placeholders such as $1, never as glued text."
+},
+{
+"id": "2349057a",
+"track": "go",
+"part": "go-data",
+"lesson": "go-postgres",
+"level": "B",
+"q": "Why put NOT NULL and CHECK into the table?",
+"a": "Rules in the database hold for all programs and people that write, not only for one service."
+},
+{
+"id": "d46cae3b",
+"track": "go",
+"part": "go-data",
+"lesson": "go-postgres",
+"level": "I",
+"q": "What is the N+1 problem?",
+"a": "One query loads a list, and then one more query runs for each element. Load the related data with a join or with ANY in one query."
+},
+{
+"id": "b302a8fe",
+"track": "go",
+"part": "go-data",
+"lesson": "go-postgres",
+"level": "I",
+"q": "Why is keyset pagination better than OFFSET?",
+"a": "It continues after the last seen key with the help of an index, so every page is equally fast and new rows do not shift the pages."
+},
+{
+"id": "1fe873e7",
+"track": "go",
+"part": "go-data",
+"lesson": "go-postgres",
+"level": "I",
+"q": "Why pass the context to each query?",
+"a": "The query stops when the client goes away or a time limit is reached, so slow queries do not use up all connections."
+},
+{
+"id": "6f65c3a6",
+"track": "go",
+"part": "go-data",
+"lesson": "go-postgres",
+"level": "A",
+"q": "How do you choose the pool size?",
+"a": "Start from what the database can do at the same time, roughly a small multiple of its cores, divide by the number of copies of the service, stay below max_connections, and measure waiting time in the pool."
+},
+{
+"id": "48085673",
+"track": "go",
+"part": "go-data",
+"lesson": "go-postgres",
+"level": "A",
+"q": "How do you find out why a query is slow?",
+"a": "Look at EXPLAIN (ANALYZE, BUFFERS) with real parameters, compare estimated and real rows, check for a missing or unused index, outdated statistics, locks, and too many rows read for a small result."
+},
+{
+"id": "307dc7dd",
+"track": "go",
+"part": "go-data",
+"lesson": "go-transactions",
+"level": "B",
+"q": "What is a transaction?",
+"a": "A group of changes that become valid together or not at all."
+},
+{
+"id": "ccbdfd6e",
+"track": "go",
+"part": "go-data",
+"lesson": "go-transactions",
+"level": "B",
+"q": "What does an index do and what does it cost?",
+"a": "It finds rows quickly without reading the whole table. It needs space and makes writing a little slower."
+},
+{
+"id": "73e95cdc",
+"track": "go",
+"part": "go-data",
+"lesson": "go-transactions",
+"level": "B",
+"q": "What is a migration?",
+"a": "A numbered, stored step that changes the structure of the database and runs exactly once per database."
+},
+{
+"id": "6af4193a",
+"track": "go",
+"part": "go-data",
+"lesson": "go-transactions",
+"level": "I",
+"q": "What is a lost update?",
+"a": "Two processes read the same value, both calculate a new one and write it back, and one of the changes disappears."
+},
+{
+"id": "56485c94",
+"track": "go",
+"part": "go-data",
+"lesson": "go-transactions",
+"level": "I",
+"q": "What does SELECT FOR UPDATE do?",
+"a": "It locks the selected rows until the end of the transaction, so that others who want to change them have to wait."
+},
+{
+"id": "675acf40",
+"track": "go",
+"part": "go-data",
+"lesson": "go-transactions",
+"level": "I",
+"q": "Why should you not call other services inside a transaction?",
+"a": "Locks and connections are held while you wait for the network. One slow partner can block the whole application."
+},
+{
+"id": "52e46746",
+"track": "go",
+"part": "go-data",
+"lesson": "go-transactions",
+"level": "A",
+"q": "What do the isolation levels Read Committed and Serializable mean in PostgreSQL?",
+"a": "With Read Committed, each statement sees the data committed before it started, so values can change between two statements. Serializable guarantees a result as if all ran one after another, and aborts transactions that would break this, which must then be repeated."
+},
+{
+"id": "3f53d949",
+"track": "go",
+"part": "go-data",
+"lesson": "go-transactions",
+"level": "A",
+"q": "How do you rename a column without downtime?",
+"a": "Add the new column, write both, fill old rows in portions, switch reading, stop writing the old one, and remove it later. Each release works with the state before and after."
+},
+{
+"id": "920a6b29",
+"track": "go",
+"part": "go-data",
+"lesson": "go-redis",
+"level": "B",
+"q": "What is a cache?",
+"a": "A fast store for answers that were calculated before, so that the slow source is asked less often. Its answers can be out of date."
+},
+{
+"id": "fbd0a27b",
+"track": "go",
+"part": "go-data",
+"lesson": "go-redis",
+"level": "B",
+"q": "What is a TTL?",
+"a": "Time to live: how long an entry stays before it disappears by itself."
+},
+{
+"id": "65351b9d",
+"track": "go",
+"part": "go-data",
+"lesson": "go-redis",
+"level": "B",
+"q": "What is the cache-aside pattern?",
+"a": "The application looks into the cache first. If nothing is found, it asks the source and stores the answer in the cache."
+},
+{
+"id": "b2fd459d",
+"track": "go",
+"part": "go-data",
+"lesson": "go-redis",
+"level": "I",
+"q": "What is a cache stampede and how do you prevent it?",
+"a": "Many requests miss the same expired key at once and all hit the database. Let one request load the value while the others wait, and add random variation to lifetimes."
+},
+{
+"id": "9b0d2145",
+"track": "go",
+"part": "go-data",
+"lesson": "go-redis",
+"level": "I",
+"q": "Why delete a key after a change instead of writing the new value?",
+"a": "With parallel changes, an older value could be written last and stay. After a delete, the next reader loads the current state."
+},
+{
+"id": "b0c089e1",
+"track": "go",
+"part": "go-data",
+"lesson": "go-redis",
+"level": "I",
+"q": "What should happen when Redis is not reachable?",
+"a": "The service continues with the database, with short time limits for Redis and an alarm, because the cache is only an addition."
+},
+{
+"id": "b6d9b589",
+"track": "go",
+"part": "go-data",
+"lesson": "go-redis",
+"level": "A",
+"q": "How can cache and database still disagree although you delete after the commit?",
+"a": "A reader loaded the old value before the commit and stores it after the delete, or the delete is lost. A lifetime limits the damage. Delayed second deletes, versions in the key, or deletes driven by change events reduce it further."
+},
+{
+"id": "85d24ad3",
+"track": "go",
+"part": "go-data",
+"lesson": "go-redis",
+"level": "A",
+"q": "Is a lock in Redis safe enough for payments?",
+"a": "Not alone. The holder can pause longer than the lifetime of the lock, and then two hold it. Protect the write itself with a unique key, a condition or a growing token in the database."
+},
+{
+"id": "cdd7d0c5",
+"track": "go",
+"part": "go-prod",
+"lesson": "go-workers",
+"level": "B",
+"q": "What is a worker pool?",
+"a": "A fixed number of goroutines that take jobs from a shared channel, so that the amount of parallel work is limited."
+},
+{
+"id": "6cceb0c0",
+"track": "go",
+"part": "go-prod",
+"lesson": "go-workers",
+"level": "B",
+"q": "Who closes a channel?",
+"a": "The sender, when nothing more will be sent. Sending on a closed channel panics."
+},
+{
+"id": "78607df2",
+"track": "go",
+"part": "go-prod",
+"lesson": "go-workers",
+"level": "B",
+"q": "What is a data race?",
+"a": "Two goroutines access the same memory at the same time, at least one writes, and nothing coordinates them. go test -race finds it."
+},
+{
+"id": "07d6fc22",
+"track": "go",
+"part": "go-prod",
+"lesson": "go-workers",
+"level": "I",
+"q": "What does errgroup do for you?",
+"a": "It starts goroutines, waits for all, returns the first error, can cancel the others through a context, and limits how many run at once."
+},
+{
+"id": "4fb9c485",
+"track": "go",
+"part": "go-prod",
+"lesson": "go-workers",
+"level": "I",
+"q": "What is backpressure?",
+"a": "A signal to the producer that the consumer cannot keep up, for example a full queue that answers with \"try again later\", instead of taking in more work until the memory is full."
+},
+{
+"id": "7171f9ff",
+"track": "go",
+"part": "go-prod",
+"lesson": "go-workers",
+"level": "I",
+"q": "What happens if a goroutine panics?",
+"a": "If the panic is not recovered in the same goroutine, the whole program ends, not only that goroutine."
+},
+{
+"id": "6dd65849",
+"track": "go",
+"part": "go-prod",
+"lesson": "go-workers",
+"level": "A",
+"q": "How do you find and fix a goroutine leak?",
+"a": "Watch runtime.NumGoroutine, look at the goroutine profile of pprof to see where they wait, and give each one a way to end, usually a context or a closed channel."
+},
+{
+"id": "083558c7",
+"track": "go",
+"part": "go-prod",
+"lesson": "go-workers",
+"level": "A",
+"q": "How do you choose the number of workers for calls to another service?",
+"a": "Its limits decide. Use Little's law for a first value, calls per second times duration, then measure latency and errors while raising it, and lower it automatically when the service returns 429 or gets slower."
+},
+{
+"id": "2628cff3",
+"track": "go",
+"part": "go-prod",
+"lesson": "go-shutdown",
+"level": "B",
+"q": "What is a graceful shutdown?",
+"a": "After the stop signal, the service takes no new work, finishes the running requests, closes its connections and then ends."
+},
+{
+"id": "1820877e",
+"track": "go",
+"part": "go-prod",
+"lesson": "go-shutdown",
+"level": "B",
+"q": "Why does configuration come from environment variables?",
+"a": "The same program can then run unchanged in every environment, and secrets stay out of the code."
+},
+{
+"id": "2abd2461",
+"track": "go",
+"part": "go-prod",
+"lesson": "go-shutdown",
+"level": "B",
+"q": "What is the difference between SIGTERM and SIGKILL?",
+"a": "SIGTERM asks the program to stop and can be handled. SIGKILL ends it at once and cannot be caught."
+},
+{
+"id": "9a4e77ae",
+"track": "go",
+"part": "go-prod",
+"lesson": "go-shutdown",
+"level": "I",
+"q": "What is the difference between liveness and readiness?",
+"a": "Liveness: is the process stuck and should it be restarted? Readiness: should it get requests at the moment?"
+},
+{
+"id": "c784d713",
+"track": "go",
+"part": "go-prod",
+"lesson": "go-shutdown",
+"level": "I",
+"q": "Why should a liveness check not test the database?",
+"a": "If the database has a problem, all copies would be restarted together, which does not help and makes the situation worse."
+},
+{
+"id": "6663e9aa",
+"track": "go",
+"part": "go-prod",
+"lesson": "go-shutdown",
+"level": "I",
+"q": "Which requests may be repeated automatically?",
+"a": "Those without side effects, or those the receiver can recognise as repeated, after errors such as timeouts, 429 or 5xx, with growing random pauses and a limit."
+},
+{
+"id": "b6ae9f53",
+"track": "go",
+"part": "go-prod",
+"lesson": "go-shutdown",
+"level": "A",
+"q": "During a rollout, some requests fail although Shutdown is used. Why?",
+"a": "The load balancer still sends requests for a moment after the process stopped accepting them. Report not ready, wait a few seconds, and only then call Shutdown."
+},
+{
+"id": "b553aeee",
+"track": "go",
+"part": "go-prod",
+"lesson": "go-shutdown",
+"level": "A",
+"q": "What is a circuit breaker and when does it help?",
+"a": "It counts failures of a called service and, above a limit, refuses calls at once for a while, then lets a few through as a test. It saves the caller from waiting and gives the other side time to recover."
+},
+{
+"id": "83ab4a9b",
+"track": "go",
+"part": "go-prod",
+"lesson": "go-observability",
+"level": "B",
+"q": "What are the three pillars of observability?",
+"a": "Logs for single events, metrics for numbers over time, and traces for the path of one request through several services."
+},
+{
+"id": "5b620101",
+"track": "go",
+"part": "go-prod",
+"lesson": "go-observability",
+"level": "B",
+"q": "What is the difference between a counter and a gauge?",
+"a": "A counter only increases, such as the number of requests. A gauge can rise and fall, such as the length of a queue."
+},
+{
+"id": "e93e4b9c",
+"track": "go",
+"part": "go-prod",
+"lesson": "go-observability",
+"level": "B",
+"q": "What does p95 mean?",
+"a": "95 % of the requests were at least this fast, and 5 % were slower."
+},
+{
+"id": "f33a5c64",
+"track": "go",
+"part": "go-prod",
+"lesson": "go-observability",
+"level": "I",
+"q": "Why must labels of a metric have few different values?",
+"a": "Each combination of values is stored as its own time series. Ids as labels create millions of them and overload the monitoring."
+},
+{
+"id": "0d87d94c",
+"track": "go",
+"part": "go-prod",
+"lesson": "go-observability",
+"level": "I",
+"q": "What are the four golden signals?",
+"a": "Traffic, errors, latency and saturation."
+},
+{
+"id": "3588ba54",
+"track": "go",
+"part": "go-prod",
+"lesson": "go-observability",
+"level": "I",
+"q": "How do traces work across several services?",
+"a": "Each request has a trace id that is passed on in a header. Every step records a span with start, end and parent, and a central system puts them together."
+},
+{
+"id": "cca28091",
+"track": "go",
+"part": "go-prod",
+"lesson": "go-observability",
+"level": "A",
+"q": "What is an error budget and how does it guide decisions?",
+"a": "The share of failures that the target allows. While it lasts, teams can take risks with releases. When it is used up, stability gets priority. It replaces opinions with a number."
+},
+{
+"id": "0897fec4",
+"track": "go",
+"part": "go-prod",
+"lesson": "go-observability",
+"level": "A",
+"q": "A service gets slower over days until it is restarted. What do you look at?",
+"a": "Memory, number of goroutines and open connections over time. Then compare two heap or goroutine profiles from different moments to see what grows, for example a map without a limit or goroutines that wait for ever."
+},
+{
+"id": "4b00a98f",
+"track": "go",
+"part": "go-pubsub",
+"lesson": "pubsub-ideas",
+"level": "B",
+"q": "What is the difference between a topic and a subscription?",
+"a": "A topic receives messages. Each subscription of it gets a copy of every message and is read by one group of workers."
+},
+{
+"id": "2a4e56cc",
+"track": "go",
+"part": "go-pubsub",
+"lesson": "pubsub-ideas",
+"level": "B",
+"q": "What happens if two workers read from the same subscription?",
+"a": "They share the messages: each message is processed by one of them."
+},
+{
+"id": "881aebe3",
+"track": "go",
+"part": "go-pubsub",
+"lesson": "pubsub-ideas",
+"level": "B",
+"q": "What does loose coupling mean?",
+"a": "The sender does not know who processes its messages, and works even if a receiver is slow or not running."
+},
+{
+"id": "a66d591e",
+"track": "go",
+"part": "go-pubsub",
+"lesson": "pubsub-ideas",
+"level": "I",
+"q": "What is the difference between an event and a command?",
+"a": "An event says that something has happened and can have any number of readers. A command asks one receiver to do something."
+},
+{
+"id": "b146c877",
+"track": "go",
+"part": "go-pubsub",
+"lesson": "pubsub-ideas",
+"level": "I",
+"q": "What is eventual consistency?",
+"a": "After a change, different systems show different states for a short time, but reach the same state when all messages are processed."
+},
+{
+"id": "a17d1f0c",
+"track": "go",
+"part": "go-pubsub",
+"lesson": "pubsub-ideas",
+"level": "I",
+"q": "When is a direct call better than a message?",
+"a": "When the sender needs the result to continue, for example a price, a permission or a check."
+},
+{
+"id": "1316ac31",
+"track": "go",
+"part": "go-pubsub",
+"lesson": "pubsub-ideas",
+"level": "A",
+"q": "How do you change the format of an event that many teams use?",
+"a": "Add optional fields only. For a breaking change, publish the new version in parallel with a version number, find out who still reads the old one, and remove it after an agreed time. Checks against a schema protect against accidents."
+},
+{
+"id": "6da35e00",
+"track": "go",
+"part": "go-pubsub",
+"lesson": "pubsub-ideas",
+"level": "A",
+"q": "Queue or log: when do you choose Kafka over a classic broker?",
+"a": "When several consumers read the same stream at their own pace, when messages must be read again after days, or when order per key and very high throughput matter. For work distribution with acks per message, a queue is simpler."
+},
+{
+"id": "d79b3624",
+"track": "go",
+"part": "go-pubsub",
+"lesson": "pubsub-client",
+"level": "B",
+"q": "What do Ack and Nack mean?",
+"a": "Ack: the message is processed and may be deleted. Nack: it was not processed and should be delivered again."
+},
+{
+"id": "1cd44f32",
+"track": "go",
+"part": "go-pubsub",
+"lesson": "pubsub-client",
+"level": "B",
+"q": "When do you send the Ack?",
+"a": "After the work is completely done, so that nothing is lost if the worker crashes in between."
+},
+{
+"id": "0e9e9314",
+"track": "go",
+"part": "go-pubsub",
+"lesson": "pubsub-client",
+"level": "B",
+"q": "What is the ack deadline?",
+"a": "The time a worker has before the broker assumes that it failed and gives the message to another one."
+},
+{
+"id": "f311d410",
+"track": "go",
+"part": "go-pubsub",
+"lesson": "pubsub-client",
+"level": "I",
+"q": "Why must you check the result of Publish?",
+"a": "The call only puts the message into a local buffer. Only the result tells you whether the broker has stored it."
+},
+{
+"id": "29296afa",
+"track": "go",
+"part": "go-pubsub",
+"lesson": "pubsub-client",
+"level": "I",
+"q": "What does MaxOutstandingMessages control?",
+"a": "How many messages one program processes at the same time, which protects memory, the database and other services."
+},
+{
+"id": "c3b9f45d",
+"track": "go",
+"part": "go-pubsub",
+"lesson": "pubsub-client",
+"level": "I",
+"q": "What is the difference between push and pull delivery?",
+"a": "With pull, workers fetch messages and control the speed. With push, the broker calls an HTTPS address for each message."
+},
+{
+"id": "e40ceded",
+"track": "go",
+"part": "go-pubsub",
+"lesson": "pubsub-client",
+"level": "A",
+"q": "How do you publish at a high rate without losing messages?",
+"a": "Send asynchronously in batches, collect the results and check them, limit the buffer with flow control, call Stop at shutdown, and store events first in the database if they must never be lost."
+},
+{
+"id": "d2a1e917",
+"track": "go",
+"part": "go-pubsub",
+"lesson": "pubsub-client",
+"level": "A",
+"q": "A worker holds messages for 15 minutes each. What can go wrong?",
+"a": "Lease extension has a maximum, a crash repeats 15 minutes of work, and a release waits that long. Split the work into steps, store progress, or let the message only start a job whose state is in the database."
+},
+{
+"id": "c6cd0ce7",
+"track": "go",
+"part": "go-pubsub",
+"lesson": "pubsub-reliable",
+"level": "B",
+"q": "What does at-least-once delivery mean?",
+"a": "Every message arrives, but some can arrive more than once, for example when an ack gets lost."
+},
+{
+"id": "5b923bb6",
+"track": "go",
+"part": "go-pubsub",
+"lesson": "pubsub-reliable",
+"level": "B",
+"q": "What does idempotent mean?",
+"a": "Doing something twice has the same effect as doing it once."
+},
+{
+"id": "ae31f2e3",
+"track": "go",
+"part": "go-pubsub",
+"lesson": "pubsub-reliable",
+"level": "B",
+"q": "What is a dead letter queue?",
+"a": "A place for messages that failed too often, so that they do not block others and can be examined and sent again."
+},
+{
+"id": "7303d415",
+"track": "go",
+"part": "go-pubsub",
+"lesson": "pubsub-reliable",
+"level": "I",
+"q": "How do you make a consumer safe against duplicates?",
+"a": "Store the event id with a unique key in the same transaction as the effect. If the id already exists, skip the work and ack."
+},
+{
+"id": "889f43cc",
+"track": "go",
+"part": "go-pubsub",
+"lesson": "pubsub-reliable",
+"level": "I",
+"q": "Why do retries need growing pauses?",
+"a": "Immediate repetition loads a system that already has trouble. Pauses give it time to recover, and a random part prevents all from returning together."
+},
+{
+"id": "6a68281c",
+"track": "go",
+"part": "go-pubsub",
+"lesson": "pubsub-reliable",
+"level": "I",
+"q": "Which metric shows best that consumers fall behind?",
+"a": "The age of the oldest unacknowledged message, because it says directly how long somebody has been waiting."
+},
+{
+"id": "ae0a6c0d",
+"track": "go",
+"part": "go-pubsub",
+"lesson": "pubsub-reliable",
+"level": "A",
+"q": "How do you handle events that arrive in the wrong order?",
+"a": "Prefer events with the full state and a version, and ignore older ones. Otherwise use ordering keys per entity, or store early events until the missing one arrives. A single worker is the last choice."
+},
+{
+"id": "352b09ed",
+"track": "go",
+"part": "go-pubsub",
+"lesson": "pubsub-reliable",
+"level": "A",
+"q": "What does exactly-once delivery guarantee and what not?",
+"a": "Within its limits, a successfully acknowledged message is not redelivered. It does not make your side effects happen once, because a crash between effect and ack or a second publish still leads to a repetition."
+},
+{
+"id": "c28b35cb",
+"track": "go",
+"part": "go-pubsub",
+"lesson": "pubsub-outbox",
+"level": "B",
+"q": "What is the dual write problem?",
+"a": "A service must change two systems, such as database and broker, without a common transaction. A crash in between leaves them in contradiction."
+},
+{
+"id": "7b9c75d8",
+"track": "go",
+"part": "go-pubsub",
+"lesson": "pubsub-outbox",
+"level": "B",
+"q": "How does the outbox pattern solve it?",
+"a": "The event is stored in a table in the same transaction as the business data. A separate process sends it to the broker and then deletes it."
+},
+{
+"id": "5c51c7c8",
+"track": "go",
+"part": "go-pubsub",
+"lesson": "pubsub-outbox",
+"level": "B",
+"q": "What is a saga?",
+"a": "A process over several services in which each step is its own transaction and has a compensation that is run if a later step fails."
+},
+{
+"id": "b35140da",
+"track": "go",
+"part": "go-pubsub",
+"lesson": "pubsub-outbox",
+"level": "I",
+"q": "What does FOR UPDATE SKIP LOCKED do?",
+"a": "It locks the selected rows and skips those already locked by others, so several workers can take different jobs from one table."
+},
+{
+"id": "135a448c",
+"track": "go",
+"part": "go-pubsub",
+"lesson": "pubsub-outbox",
+"level": "I",
+"q": "Why do you still need idempotent consumers with an outbox?",
+"a": "The relay can crash after sending and before deleting, and then sends the same event again."
+},
+{
+"id": "3f635df2",
+"track": "go",
+"part": "go-pubsub",
+"lesson": "pubsub-outbox",
+"level": "I",
+"q": "What is the difference between a compensation and a rollback?",
+"a": "A rollback makes a change as if it never happened. A compensation is a new, visible action that balances the first one, such as a refund."
+},
+{
+"id": "ee9fe4db",
+"track": "go",
+"part": "go-pubsub",
+"lesson": "pubsub-outbox",
+"level": "A",
+"q": "Choreography or orchestration for sagas?",
+"a": "Choreography for a few steps with loose coupling, orchestration when the process is long, has branches and time limits, or must be visible and changeable in one place."
+},
+{
+"id": "9b035ed5",
+"track": "go",
+"part": "go-pubsub",
+"lesson": "pubsub-outbox",
+"level": "A",
+"q": "Your outbox table grows to 50 million rows. What happened and what do you do?",
+"a": "The relay or the broker has been failing, or rows are only marked and never deleted. Fix the cause, send in large batches with several relays, watch the age of the oldest row, and use partitions or deletion so that index and vacuum stay fast."
+},
+{
+"id": "315c7bbd",
+"track": "go",
+"part": "go-kubernetes",
+"lesson": "go-docker",
+"level": "B",
+"q": "What is the difference between an image and a container?",
+"a": "An image is the unchangeable package, a container is a running process started from it."
+},
+{
+"id": "5226178e",
+"track": "go",
+"part": "go-kubernetes",
+"lesson": "go-docker",
+"level": "B",
+"q": "Why are Go images so small?",
+"a": "Go builds one static file without external libraries, so the final image needs only this file, certificates and time zone data."
+},
+{
+"id": "348b34c7",
+"track": "go",
+"part": "go-kubernetes",
+"lesson": "go-docker",
+"level": "B",
+"q": "What does a multi-stage build do?",
+"a": "It uses one stage with all tools for building and copies only the result into a small final image."
+},
+{
+"id": "b13d59b7",
+"track": "go",
+"part": "go-kubernetes",
+"lesson": "go-docker",
+"level": "I",
+"q": "Why is go.mod copied before the source code?",
+"a": "Downloading libraries then stays in the cache as long as the dependencies do not change, and builds take seconds."
+},
+{
+"id": "60c290e6",
+"track": "go",
+"part": "go-kubernetes",
+"lesson": "go-docker",
+"level": "I",
+"q": "Why does the exec form of ENTRYPOINT matter for shutdown?",
+"a": "The program is then process number 1 and receives SIGTERM directly, instead of a shell that does not pass it on."
+},
+{
+"id": "c8c1ce59",
+"track": "go",
+"part": "go-kubernetes",
+"lesson": "go-docker",
+"level": "I",
+"q": "What does distroless mean?",
+"a": "A base image without shell and package manager, with only what is needed to run a program. Less can be attacked and less has to be updated."
+},
+{
+"id": "1819aeca",
+"track": "go",
+"part": "go-kubernetes",
+"lesson": "go-docker",
+"level": "A",
+"q": "How do you make sure that the image in production is the one that was tested?",
+"a": "Build once, push it, and refer to it by digest in all environments. Sign it, check the signature at deployment, and never build again per environment."
+},
+{
+"id": "9537b375",
+"track": "go",
+"part": "go-kubernetes",
+"lesson": "go-docker",
+"level": "A",
+"q": "How do you get secrets into a build, for example for private modules?",
+"a": "With BuildKit secrets, mounted for one RUN step, so that they are neither in a layer nor in the history. Never with ARG or COPY."
+},
+{
+"id": "3279524e",
+"track": "go",
+"part": "go-kubernetes",
+"lesson": "k8s-first",
+"level": "B",
+"q": "What is the desired state in Kubernetes?",
+"a": "The description of what you want, such as three copies. Controllers compare it with reality all the time and correct differences."
+},
+{
+"id": "e5b20563",
+"track": "go",
+"part": "go-kubernetes",
+"lesson": "k8s-first",
+"level": "B",
+"q": "What is the difference between a Pod and a Deployment?",
+"a": "A pod is one running copy. A Deployment keeps the wanted number of pods alive and exchanges them during updates."
+},
+{
+"id": "cb4da91b",
+"track": "go",
+"part": "go-kubernetes",
+"lesson": "k8s-first",
+"level": "B",
+"q": "Why do you need a Service?",
+"a": "Pods get new addresses whenever they are replaced. The Service gives them one stable name and spreads requests."
+},
+{
+"id": "a943e8b4",
+"track": "go",
+"part": "go-kubernetes",
+"lesson": "k8s-first",
+"level": "I",
+"q": "How does a Service find its pods?",
+"a": "Through labels: it sends requests to all ready pods whose labels fit its selector."
+},
+{
+"id": "f32fe3a9",
+"track": "go",
+"part": "go-kubernetes",
+"lesson": "k8s-first",
+"level": "I",
+"q": "How does a rolling update work?",
+"a": "A new ReplicaSet grows step by step while the old one shrinks. New pods must be ready before old ones are removed, so there is always enough capacity."
+},
+{
+"id": "bfbb1cbc",
+"track": "go",
+"part": "go-kubernetes",
+"lesson": "k8s-first",
+"level": "I",
+"q": "What does GitOps mean?",
+"a": "The wanted state is in Git, and a controller in the cluster applies it. Changes happen through pull requests and are recorded."
+},
+{
+"id": "f2d7bc79",
+"track": "go",
+"part": "go-kubernetes",
+"lesson": "k8s-first",
+"level": "A",
+"q": "What happens step by step after kubectl apply of a Deployment?",
+"a": "The API server checks and stores the object. The Deployment controller creates a ReplicaSet, which creates pods. The scheduler assigns nodes. The kubelet there pulls the image and starts the container, and once it is ready, it is added to the endpoints of the Service."
+},
+{
+"id": "274eac60",
+"track": "go",
+"part": "go-kubernetes",
+"lesson": "k8s-first",
+"level": "A",
+"q": "When would you advise a team against Kubernetes?",
+"a": "With few services, a small team and no special needs. A managed container platform offers scaling, updates and HTTPS with much less work, and the containers can move to Kubernetes later."
+},
+{
+"id": "952cfe08",
+"track": "go",
+"part": "go-kubernetes",
+"lesson": "k8s-config",
+"level": "B",
+"q": "What is a ConfigMap for?",
+"a": "It holds settings outside of the image and passes them to pods as environment variables or files."
+},
+{
+"id": "423d8cef",
+"track": "go",
+"part": "go-kubernetes",
+"lesson": "k8s-config",
+"level": "B",
+"q": "Are Kubernetes Secrets encrypted?",
+"a": "By default they are only encoded in base64. Protection comes from access rights, encryption of the storage and external secret managers."
+},
+{
+"id": "94c2b439",
+"track": "go",
+"part": "go-kubernetes",
+"lesson": "k8s-config",
+"level": "B",
+"q": "What does a readiness probe do?",
+"a": "It decides whether a pod gets requests from the Service. A failing pod is taken out but not restarted."
+},
+{
+"id": "5140d6d7",
+"track": "go",
+"part": "go-kubernetes",
+"lesson": "k8s-config",
+"level": "I",
+"q": "What is the difference between requests and limits?",
+"a": "Requests are reserved and used for scheduling. Limits are the maximum: exceeding the memory limit ends the container, exceeding the CPU limit slows it down."
+},
+{
+"id": "dd492f08",
+"track": "go",
+"part": "go-kubernetes",
+"lesson": "k8s-config",
+"level": "I",
+"q": "Why does a preStop pause prevent errors during updates?",
+"a": "The pod gets SIGTERM while other nodes still send requests for a moment. The pause keeps it working until the removal has reached everyone."
+},
+{
+"id": "47bfd8d2",
+"track": "go",
+"part": "go-kubernetes",
+"lesson": "k8s-config",
+"level": "I",
+"q": "What do maxUnavailable and maxSurge control?",
+"a": "How many pods may be missing and how many may exist additionally during a rolling update."
+},
+{
+"id": "cc0932f4",
+"track": "go",
+"part": "go-kubernetes",
+"lesson": "k8s-config",
+"level": "A",
+"q": "Why do many teams set no CPU limit?",
+"a": "The limit throttles even if the node is idle, which causes hard-to-explain latency. Requests already guarantee a fair share when it gets tight. Exceptions are shared clusters that need strict separation or accounting."
+},
+{
+"id": "05417f65",
+"track": "go",
+"part": "go-kubernetes",
+"lesson": "k8s-config",
+"level": "A",
+"q": "How do pods access cloud services without stored keys?",
+"a": "With workload identity: the pod gets a short-lived token for its service account, the cloud trusts the cluster as an issuer and exchanges it for temporary access with exactly defined rights."
+},
+{
+"id": "411d3f7b",
+"track": "go",
+"part": "go-kubernetes",
+"lesson": "k8s-scaling",
+"level": "B",
+"q": "What does a HorizontalPodAutoscaler do?",
+"a": "It changes the number of pods so that a measured value, such as CPU load, stays near its target."
+},
+{
+"id": "05150dc4",
+"track": "go",
+"part": "go-kubernetes",
+"lesson": "k8s-scaling",
+"level": "B",
+"q": "What does the percentage of a CPU target refer to?",
+"a": "To the CPU request of the pods, not to the size of the node."
+},
+{
+"id": "aae5b825",
+"track": "go",
+"part": "go-kubernetes",
+"lesson": "k8s-scaling",
+"level": "B",
+"q": "What does KEDA add?",
+"a": "It scales by external signals such as the length of a queue, and can go down to zero copies."
+},
+{
+"id": "c47f4b58",
+"track": "go",
+"part": "go-kubernetes",
+"lesson": "k8s-scaling",
+"level": "I",
+"q": "Why is CPU a bad signal for queue workers?",
+"a": "They often wait for the network. Their CPU stays low although thousands of messages are waiting, so a CPU based autoscaler would not react or even remove workers."
+},
+{
+"id": "5b7695e9",
+"track": "go",
+"part": "go-kubernetes",
+"lesson": "k8s-scaling",
+"level": "I",
+"q": "Why scale up quickly and down slowly?",
+"a": "Missing capacity harms customers at once, while extra copies for some minutes cost little. Slow reduction also avoids constant changes."
+},
+{
+"id": "99287f24",
+"track": "go",
+"part": "go-kubernetes",
+"lesson": "k8s-scaling",
+"level": "I",
+"q": "What happens if new pods find no room on any node?",
+"a": "They stay Pending until capacity is free or a cluster autoscaler adds a node, which takes minutes."
+},
+{
+"id": "c5ab4ea6",
+"track": "go",
+"part": "go-kubernetes",
+"lesson": "k8s-scaling",
+"level": "A",
+"q": "How can autoscaling make an overload worse?",
+"a": "More workers put more load on a shared bottleneck such as the database. It gets slower, the queue grows, and even more workers start. The maximum must follow from the capacity of the bottleneck, together with limits per worker and backpressure."
+},
+{
+"id": "c5671f15",
+"track": "go",
+"part": "go-kubernetes",
+"lesson": "k8s-scaling",
+"level": "A",
+"q": "Queue length or age of the oldest message as a signal?",
+"a": "Length reacts proportionally and is simple, but its meaning depends on the processing speed. Age matches the promise to the customer but reacts late and does not say how many workers are missing. Many scale by length and raise alarms by age."
+},
+{
+"id": "a4bbe936",
+"track": "go",
+"part": "go-kubernetes",
+"lesson": "k8s-production",
+"level": "B",
+"q": "What is RBAC?",
+"a": "Role-based access control: roles list allowed actions, and bindings give them to users or service accounts."
+},
+{
+"id": "a771d6b6",
+"track": "go",
+"part": "go-kubernetes",
+"lesson": "k8s-production",
+"level": "B",
+"q": "What does a NetworkPolicy do?",
+"a": "It defines which pods may talk to each other. Without one, everything may talk to everything."
+},
+{
+"id": "8926991f",
+"track": "go",
+"part": "go-kubernetes",
+"lesson": "k8s-production",
+"level": "B",
+"q": "What is Kustomize for?",
+"a": "It creates variants of the same files for different environments from one base and small descriptions of the differences."
+},
+{
+"id": "b07590f7",
+"track": "go",
+"part": "go-kubernetes",
+"lesson": "k8s-production",
+"level": "I",
+"q": "What does a PodDisruptionBudget protect against?",
+"a": "Against too many pods being removed at the same time by planned actions such as draining a node. It does not help against crashes."
+},
+{
+"id": "eeedc94d",
+"track": "go",
+"part": "go-kubernetes",
+"lesson": "k8s-production",
+"level": "I",
+"q": "What do runAsNonRoot and readOnlyRootFilesystem achieve?",
+"a": "After a break-in, the attacker has no administrator rights and cannot store or change programs in the container."
+},
+{
+"id": "fa4cda09",
+"track": "go",
+"part": "go-kubernetes",
+"lesson": "k8s-production",
+"level": "I",
+"q": "Why does Kustomize add a hash to the names of ConfigMaps?",
+"a": "A changed value gives a new name, which changes the Deployment and starts new pods, so they really use the new settings."
+},
+{
+"id": "e55e7ef9",
+"track": "go",
+"part": "go-kubernetes",
+"lesson": "k8s-production",
+"level": "A",
+"q": "How do you separate several teams in one cluster?",
+"a": "A namespace per team with RBAC, quotas and default limits, enforced pod security, network policies that deny by default, and separate nodes for sensitive work. If the teams do not trust each other, use separate clusters."
+},
+{
+"id": "6686cf54",
+"track": "go",
+"part": "go-kubernetes",
+"lesson": "k8s-production",
+"level": "A",
+"q": "What does a safe release process on Kubernetes look like?",
+"a": "One image per commit, identified by digest, promoted unchanged through the environments by pull requests, applied by a GitOps controller, released to a growing share of traffic, judged by error rate and latency, and rolled back automatically."
+},
+{
+"id": "d2a9c655",
+"track": "go",
+"part": "go-terraform",
+"lesson": "tf-first",
+"level": "B",
+"q": "What does infrastructure as code mean?",
+"a": "Servers, networks and services are described in files that are versioned, reviewed and applied automatically, instead of being created by hand."
+},
+{
+"id": "218c8d96",
+"track": "go",
+"part": "go-terraform",
+"lesson": "tf-first",
+"level": "B",
+"q": "What is the difference between plan and apply?",
+"a": "plan shows what would change without doing it. apply carries out the changes."
+},
+{
+"id": "a7bcb7e9",
+"track": "go",
+"part": "go-terraform",
+"lesson": "tf-first",
+"level": "B",
+"q": "What is a provider?",
+"a": "A plugin through which Terraform talks to a certain system, such as a cloud, Kubernetes or GitHub."
+},
+{
+"id": "a06f09c8",
+"track": "go",
+"part": "go-terraform",
+"lesson": "tf-first",
+"level": "I",
+"q": "What is the state for?",
+"a": "It maps the names in the files to real resources, so that Terraform knows what it manages and can calculate differences."
+},
+{
+"id": "a1dea549",
+"track": "go",
+"part": "go-terraform",
+"lesson": "tf-first",
+"level": "I",
+"q": "What does \"forces replacement\" mean?",
+"a": "The changed property cannot be modified, so the resource is destroyed and created again. For things with data, that means loss."
+},
+{
+"id": "6c0f7743",
+"track": "go",
+"part": "go-terraform",
+"lesson": "tf-first",
+"level": "I",
+"q": "What is drift?",
+"a": "A difference between the described and the real state, usually caused by changes made by hand. plan shows it."
+},
+{
+"id": "cf535fa1",
+"track": "go",
+"part": "go-terraform",
+"lesson": "tf-first",
+"level": "A",
+"q": "How does Terraform decide on the order of its actions?",
+"a": "It builds a graph from the references between resources, creates independent ones in parallel, and destroys in the opposite order. depends_on adds dependencies that are not visible through references."
+},
+{
+"id": "02d1df7f",
+"track": "go",
+"part": "go-terraform",
+"lesson": "tf-first",
+"level": "A",
+"q": "Why is the state sensitive, and how do you protect it?",
+"a": "It contains all attributes in plain text, including generated passwords. Use a remote storage with encryption, versions, locking and strict access, and keep secrets out of it with ephemeral values or a secret manager."
+},
+{
+"id": "8977730c",
+"track": "go",
+"part": "go-terraform",
+"lesson": "tf-language",
+"level": "B",
+"q": "What is the difference between a variable and a local?",
+"a": "A variable is set from outside. A local is a named value that is calculated inside the configuration."
+},
+{
+"id": "c8a5fcaa",
+"track": "go",
+"part": "go-terraform",
+"lesson": "tf-language",
+"level": "B",
+"q": "What is a module?",
+"a": "A folder with Terraform files that is used as a building block, with variables as inputs and outputs as results."
+},
+{
+"id": "2b78a0b4",
+"track": "go",
+"part": "go-terraform",
+"lesson": "tf-language",
+"level": "B",
+"q": "What does for_each do?",
+"a": "It creates one instance of a resource or module for each entry of a map or set, addressed by its key."
+},
+{
+"id": "ca9a30d0",
+"track": "go",
+"part": "go-terraform",
+"lesson": "tf-language",
+"level": "I",
+"q": "Why is for_each usually better than count?",
+"a": "Instances are identified by a name and not by a number, so removing one entry does not shift and change the others."
+},
+{
+"id": "2bcfb1c3",
+"track": "go",
+"part": "go-terraform",
+"lesson": "tf-language",
+"level": "I",
+"q": "What does sensitive = true do, and what not?",
+"a": "It hides the value in the output of commands. The value is still stored in plain text in the state."
+},
+{
+"id": "b6bee720",
+"track": "go",
+"part": "go-terraform",
+"lesson": "tf-language",
+"level": "I",
+"q": "When is a module not worth it?",
+"a": "If it only wraps one resource and passes on its settings. It should combine several things or fix a decision."
+},
+{
+"id": "b82df86d",
+"track": "go",
+"part": "go-terraform",
+"lesson": "tf-language",
+"level": "A",
+"q": "How do you version modules for several teams?",
+"a": "Keep them in a repository with releases by semantic versioning, refer to exact versions, test them automatically, describe changes, and let the teams update through pull requests at their own pace."
+},
+{
+"id": "a3de3658",
+"track": "go",
+"part": "go-terraform",
+"lesson": "tf-language",
+"level": "A",
+"q": "A for_each fails with \"keys known only after apply\". What is the reason?",
+"a": "Terraform must know the keys while planning, but they come from a resource that does not exist yet. Use static names as keys and put only the values from resources, or split the work into two steps."
+},
+{
+"id": "99d77ad1",
+"track": "go",
+"part": "go-terraform",
+"lesson": "tf-pubsub",
+"level": "B",
+"q": "Why should an application not create its own topics in production?",
+"a": "It would need far-reaching rights, the settings would not be reviewed, and subscriptions must exist before the first message is sent."
+},
+{
+"id": "e2674430",
+"track": "go",
+"part": "go-terraform",
+"lesson": "tf-pubsub",
+"level": "B",
+"q": "What does a data block do?",
+"a": "It reads information about something that already exists, without creating or changing it."
+},
+{
+"id": "9b1ca3eb",
+"track": "go",
+"part": "go-terraform",
+"lesson": "tf-pubsub",
+"level": "B",
+"q": "What is a service account?",
+"a": "An identity for a program, to which rights are given, instead of using the account of a person."
+},
+{
+"id": "7329318c",
+"track": "go",
+"part": "go-terraform",
+"lesson": "tf-pubsub",
+"level": "I",
+"q": "Which rights does a dead letter queue in Google Pub/Sub need?",
+"a": "The service agent of Pub/Sub must be allowed to publish to the dead letter topic and to read from the original subscription."
+},
+{
+"id": "c90b2549",
+"track": "go",
+"part": "go-terraform",
+"lesson": "tf-pubsub",
+"level": "I",
+"q": "What can terraform test with a mocked provider check, and what not?",
+"a": "It checks your own logic: numbers, names, rights, validations. It does not check whether the cloud accepts the values."
+},
+{
+"id": "9cbdd29e",
+"track": "go",
+"part": "go-terraform",
+"lesson": "tf-pubsub",
+"level": "I",
+"q": "What is the difference between iam_member, iam_binding and iam_policy?",
+"a": "member adds one right, binding sets all members of one role, and policy replaces all rights of the resource."
+},
+{
+"id": "0df282a0",
+"track": "go",
+"part": "go-terraform",
+"lesson": "tf-pubsub",
+"level": "A",
+"q": "How do you change a filter of a subscription without losing messages?",
+"a": "A filter cannot be changed, so the resource is replaced. Create a second subscription with the new filter, let the worker read both until the old one is empty, then remove the old one. Duplicates are caught by the idempotent consumer."
+},
+{
+"id": "8a8ee82e",
+"track": "go",
+"part": "go-terraform",
+"lesson": "tf-pubsub",
+"level": "A",
+"q": "How do you organise topics when many teams publish and subscribe?",
+"a": "The publishing team owns the topic and its schema, each consumer owns its subscriptions in its own configuration and project, and rights are granted across projects through reviewed changes."
+},
+{
+"id": "52e49813",
+"track": "go",
+"part": "go-terraform",
+"lesson": "tf-kubernetes",
+"level": "B",
+"q": "What is Workload Identity?",
+"a": "A way for pods to use cloud services with a short-lived identity instead of a stored key."
+},
+{
+"id": "1deb7b15",
+"track": "go",
+"part": "go-terraform",
+"lesson": "tf-kubernetes",
+"level": "B",
+"q": "Why are key files of service accounts dangerous?",
+"a": "They do not expire by themselves, can be copied, and give access from everywhere to anyone who has them."
+},
+{
+"id": "235487a2",
+"track": "go",
+"part": "go-terraform",
+"lesson": "tf-kubernetes",
+"level": "B",
+"q": "What does deletion_protection do?",
+"a": "It prevents the resource from being deleted until someone switches it off in a separate, visible step."
+},
+{
+"id": "5bc1974e",
+"track": "go",
+"part": "go-terraform",
+"lesson": "tf-kubernetes",
+"level": "I",
+"q": "Why is the infrastructure divided into several states?",
+"a": "Smaller plans are read more carefully, mistakes have a limited reach, rights can differ, and frequent changes do not touch the rare ones."
+},
+{
+"id": "89229780",
+"track": "go",
+"part": "go-terraform",
+"lesson": "tf-kubernetes",
+"level": "I",
+"q": "Why not manage Deployments with Terraform?",
+"a": "They change often, autoscalers change them at runtime, and a GitOps controller watches and repairs them all the time. Two managers for one object conflict."
+},
+{
+"id": "89bf575e",
+"track": "go",
+"part": "go-terraform",
+"lesson": "tf-kubernetes",
+"level": "I",
+"q": "When do you need depends_on?",
+"a": "Only if there is a dependency that is not visible through a reference, for example an API that must be activated first."
+},
+{
+"id": "270f90dc",
+"track": "go",
+"part": "go-terraform",
+"lesson": "tf-kubernetes",
+"level": "A",
+"q": "Describe the way of a request from a pod to Pub/Sub without a key.",
+"a": "The pod gets a signed token for its Kubernetes service account. The library exchanges it at the token service of the cloud, which trusts the issuer of the cluster, for short-lived access. IAM then checks the right to the subscription."
+},
+{
+"id": "39da67e4",
+"track": "go",
+"part": "go-terraform",
+"lesson": "tf-kubernetes",
+"level": "A",
+"q": "How do you upgrade a cluster without risk?",
+"a": "Use release channels, upgrade the test cluster first, look for removed API versions, make sure that disruption budgets and several copies exist, upgrade the control plane before the nodes, and watch error rates. For large jumps, build a second cluster and move over."
+},
+{
+"id": "3bb0b8a2",
+"track": "go",
+"part": "go-terraform",
+"lesson": "tf-teams",
+"level": "B",
+"q": "What is a remote backend?",
+"a": "A shared place for the state, for example a storage bucket, with locking, encryption and versions."
+},
+{
+"id": "5f9255c5",
+"track": "go",
+"part": "go-terraform",
+"lesson": "tf-teams",
+"level": "B",
+"q": "Why does Terraform lock the state?",
+"a": "So that two people or pipelines cannot change the same infrastructure at the same time and overwrite each other."
+},
+{
+"id": "872445db",
+"track": "go",
+"part": "go-terraform",
+"lesson": "tf-teams",
+"level": "B",
+"q": "What does an import block do?",
+"a": "It takes an existing resource into the state, so that Terraform manages it from now on without creating it again."
+},
+{
+"id": "434364df",
+"track": "go",
+"part": "go-terraform",
+"lesson": "tf-teams",
+"level": "I",
+"q": "What is a moved block for?",
+"a": "It tells Terraform that a resource only got a new address, so that it is not destroyed and created again."
+},
+{
+"id": "5c346423",
+"track": "go",
+"part": "go-terraform",
+"lesson": "tf-teams",
+"level": "I",
+"q": "Why do you apply a saved plan in the pipeline?",
+"a": "Exactly what was reviewed is carried out. If something changed in the meantime, the plan is refused."
+},
+{
+"id": "b3c5660b",
+"track": "go",
+"part": "go-terraform",
+"lesson": "tf-teams",
+"level": "I",
+"q": "How does a pipeline get access to the cloud without a stored key?",
+"a": "Through OIDC: the pipeline service issues a signed, short-lived proof of identity, and the cloud exchanges it for access, limited to certain repositories and branches."
+},
+{
+"id": "766749f5",
+"track": "go",
+"part": "go-terraform",
+"lesson": "tf-teams",
+"level": "A",
+"q": "An apply failed in the middle. How do you go on?",
+"a": "Read the error, check with plan what remains, correct the files and apply again. There is no automatic rollback. If necessary, revert the commit and apply the former description."
+},
+{
+"id": "7634fb26",
+"track": "go",
+"part": "go-terraform",
+"lesson": "tf-teams",
+"level": "A",
+"q": "How do you divide a grown state with 600 resources?",
+"a": "Choose borders by rhythm of change and responsibility, move parts step by step with removed and import blocks or state commands on a backup, check after each step that both plans show no changes, and connect the parts through outputs or data sources."
+},
+{
+"id": "c24b01da",
+"track": "go",
+"part": "go-system",
+"lesson": "go-design",
+"level": "B",
+"q": "What is a modular monolith?",
+"a": "One program with clearly separated modules inside. It is simple to run and can be divided into services later."
+},
+{
+"id": "26e3c464",
+"track": "go",
+"part": "go-system",
+"lesson": "go-design",
+"level": "B",
+"q": "What do RPO and RTO mean?",
+"a": "RPO: how much data may be lost at most. RTO: how long the recovery may take at most."
+},
+{
+"id": "440d04a9",
+"track": "go",
+"part": "go-system",
+"lesson": "go-design",
+"level": "B",
+"q": "Why should each service own its data?",
+"a": "If others read its tables directly, it can no longer change them, and the services are tied together in a hidden way."
+},
+{
+"id": "4e2c3963",
+"track": "go",
+"part": "go-system",
+"lesson": "go-design",
+"level": "I",
+"q": "Where do you cut a system into services?",
+"a": "Along business areas that belong to different teams or have different needs for load, security or releases, and not along technical layers."
+},
+{
+"id": "ed3f09b5",
+"track": "go",
+"part": "go-system",
+"lesson": "go-design",
+"level": "I",
+"q": "What happens to availability with chains of direct calls?",
+"a": "The probabilities multiply, so every further service lowers the availability of the whole."
+},
+{
+"id": "11c09cdd",
+"track": "go",
+"part": "go-system",
+"lesson": "go-design",
+"level": "I",
+"q": "What is CQRS?",
+"a": "Separating the model for writing from one or more views for reading, which are kept up to date by events."
+},
+{
+"id": "2c822f68",
+"track": "go",
+"part": "go-system",
+"lesson": "go-design",
+"level": "A",
+"q": "How do you take a service out of a monolith without a big bang?",
+"a": "First separate the module and its tables inside the program, publish its events through an outbox, build the new service beside it, send a part of the traffic to it, compare, switch, and then remove the old code."
+},
+{
+"id": "11193b27",
+"track": "go",
+"part": "go-system",
+"lesson": "go-design",
+"level": "A",
+"q": "How do you design a payment so that nobody pays twice?",
+"a": "One key per payment intention, stored with a unique constraint before calling the provider and sent along. States for started, confirmed, failed and unknown, a regular comparison with the provider for unknown ones, and events only after confirmation."
+},
+{
+"id": "fe4a25ac",
+"track": "go",
+"part": "go-system",
+"lesson": "go-capstone",
+"level": "B",
+"q": "What does an idempotency key from the client do?",
+"a": "It marks one intention. If the request is repeated, the server recognises the key and returns the first result instead of doing the work again."
+},
+{
+"id": "03be5f62",
+"track": "go",
+"part": "go-system",
+"lesson": "go-capstone",
+"level": "B",
+"q": "Why does the test kill the worker with kill -9?",
+"a": "Because real crashes do not announce themselves. Only so do you see whether the system is correct without a clean stop."
+},
+{
+"id": "cea1fa67",
+"track": "go",
+"part": "go-system",
+"lesson": "go-capstone",
+"level": "B",
+"q": "Why does the API answer 201 only after the commit?",
+"a": "Because the answer is a promise. Before the commit, a crash would lose the order although the customer has been told that it was accepted."
+},
+{
+"id": "76d234e5",
+"track": "go",
+"part": "go-system",
+"lesson": "go-capstone",
+"level": "I",
+"q": "The worker dies after its commit, but before the ack. What happens?",
+"a": "The message is delivered again. The inbox already contains its id, so the work is skipped, and the message is acknowledged."
+},
+{
+"id": "d7c18c81",
+"track": "go",
+"part": "go-system",
+"lesson": "go-capstone",
+"level": "I",
+"q": "Why do we check that the test fails without the inbox?",
+"a": "A test that passes with and without the protection does not test the protection. Only a test that can fail proves something."
+},
+{
+"id": "ef7a49ed",
+"track": "go",
+"part": "go-system",
+"lesson": "go-capstone",
+"level": "I",
+"q": "Which four mechanisms together lead to exactly one invoice per order?",
+"a": "A unique key for incoming requests, the outbox for sending, acks after the work for repeated delivery, and the inbox for recognising repetitions."
+},
+{
+"id": "416d8c51",
+"track": "go",
+"part": "go-system",
+"lesson": "go-capstone",
+"level": "I",
+"q": "Why does the relay run in the API and not in the database?",
+"a": "It has to talk to the broker. Every copy of the API can run one, since SKIP LOCKED divides the work between them."
+},
+{
+"id": "37f237cd",
+"track": "go",
+"part": "go-system",
+"lesson": "go-capstone",
+"level": "A",
+"q": "Where would this design reach its limits first, and what then?",
+"a": "Usually the outbox table and the single database under very high writing load: larger batches, more relays, partitioned tables, change data capture instead of polling, and finally dividing the orders by customer over several databases."
+},
+{
+"id": "4555b5ca",
+"track": "go",
+"part": "go-appendix",
+"lesson": "stacks-queues",
+"level": "I",
+"q": "How would you implement a queue with two stacks?",
+"a": "Push new items onto an \"in\" stack. To dequeue, if the \"out\" stack is empty, pop everything from \"in\" onto \"out\", which reverses the order; then pop from \"out\". Each item moves at most twice, so every operation is O(1) amortised."
+},
+{
+"id": "6c21d446",
+"track": "go",
+"part": "go-appendix",
+"lesson": "stacks-queues",
+"level": "I",
+"q": "What is a ring buffer?",
+"a": "A fixed-size array with head and tail indexes that wrap around with `% size`. Enqueue and dequeue are O(1) with no copying or memory growth, which suits bounded queues."
+},
+{
+"id": "c492397b",
+"track": "go",
+"part": "go-appendix",
+"lesson": "linked-lists",
+"level": "I",
+"q": "When is a linked list better than a slice?",
+"a": "When you insert and remove often at the front or in the middle at positions you already hold. Slices win for index access, searching and memory locality, so they are the right default in Go."
+},
+{
+"id": "e89c9f50",
+"track": "go",
+"part": "go-appendix",
+"lesson": "linked-lists",
+"level": "I",
+"q": "How does Floyd's cycle detection work?",
+"a": "A slow pointer moves one step and a fast pointer two. If there is no cycle, fast reaches nil. If there is one, fast gains one step per move on slow inside the loop, so they must meet. Time O(n), space O(1)."
+},
+{
+"id": "2fec8ae5",
+"track": "go",
+"part": "go-appendix",
+"lesson": "hash-tables",
+"level": "I",
+"q": "How does a hash map achieve O(1) lookups?",
+"a": "It turns the key into an array index with a hash function, so it reads one bucket instead of searching. Resizing keeps the load factor low, so each bucket holds only a few entries on average."
+},
+{
+"id": "26b397e1",
+"track": "go",
+"part": "go-appendix",
+"lesson": "hash-tables",
+"level": "I",
+"q": "What is the worst-case time for a map lookup?",
+"a": "O(n), when all keys collide into one bucket. Go's per-map random hash seed makes this very unlikely."
+},
+{
+"id": "47215ce4",
+"track": "go",
+"part": "go-appendix",
+"lesson": "trees",
+"level": "I",
+"q": "Why does an inorder traversal of a BST come out sorted?",
+"a": "Inorder visits the left subtree (all smaller values), then the node, then the right subtree (all larger values). Applying that rule at every node produces ascending order."
+},
+{
+"id": "5dc20750",
+"track": "go",
+"part": "go-appendix",
+"lesson": "trees",
+"level": "I",
+"q": "BFS or DFS for trees: which uses more memory?",
+"a": "DFS keeps one path: O(height). BFS keeps a whole level in its queue: up to about n/2 nodes for the bottom level of a full tree."
+},
+{
+"id": "5ca85c12",
+"track": "go",
+"part": "go-appendix",
+"lesson": "heaps",
+"level": "I",
+"q": "Heap or balanced BST for a priority queue?",
+"a": "A heap: O(1) access to the minimum, a simpler array layout, and better memory locality. A BST is better when you also need to search for arbitrary items or walk them in order."
+},
+{
+"id": "495697fe",
+"track": "go",
+"part": "go-appendix",
+"lesson": "graphs",
+"level": "I",
+"q": "When would you use BFS instead of DFS?",
+"a": "BFS for the shortest path in an unweighted graph, or anything \"closest first\". DFS for exploring everything, detecting cycles, topological sort and backtracking; it also uses less memory on wide graphs."
+},
+{
+"id": "c9308d45",
+"track": "go",
+"part": "go-appendix",
+"lesson": "big-o",
+"level": "I",
+"q": "Why do we drop constants in Big-O?",
+"a": "Big-O describes growth as n becomes large. A constant factor changes the speed on a particular machine but not the shape of the growth, so O(2n) and O(n) scale the same way. Constants still matter in practice, which is why you measure too."
+},
+{
+"id": "94e83afa",
+"track": "go",
+"part": "go-appendix",
+"lesson": "big-o",
+"level": "I",
+"q": "What is the time complexity of a recursive Fibonacci without memoisation?",
+"a": "About O(2ⁿ): each call makes two more, and the same values are recomputed many times. With memoisation it becomes O(n)."
+},
+{
+"id": "072160ff",
+"track": "go",
+"part": "go-appendix",
+"lesson": "recursion",
+"level": "I",
+"q": "Recursion or iteration?",
+"a": "Recursion is clearer for naturally recursive structures (trees, divide and conquer, backtracking). Iteration avoids call overhead and stack limits. Any recursion can be rewritten with an explicit stack."
+},
+{
+"id": "472194db",
+"track": "go",
+"part": "go-appendix",
+"lesson": "recursion",
+"level": "I",
+"q": "What is the space complexity of recursion?",
+"a": "At least O(depth), because every active call keeps a frame on the stack. Recursive factorial uses O(n) space even though it stores no data structure."
+},
+{
+"id": "94b178be",
+"track": "go",
+"part": "go-appendix",
+"lesson": "searching",
+"level": "I",
+"q": "How do you avoid off-by-one errors in binary search?",
+"a": "Pick one invariant and stick to it, for example \"the answer is always in [lo, hi]\". Then the loop condition (`lo <= hi`) and the updates (`mid + 1`, `mid - 1`) follow from it. Test on arrays of length 0, 1 and 2."
+},
+{
+"id": "b697e51e",
+"track": "go",
+"part": "go-appendix",
+"lesson": "sorting",
+"level": "I",
+"q": "Merge sort or quick sort?",
+"a": "Merge sort guarantees O(n log n) and is stable but needs O(n) extra space; it suits linked lists and external sorting. Quick sort is in-place and usually faster thanks to cache-friendly access, but has an O(n²) worst case unless the pivot is chosen well."
+},
+{
+"id": "f6a0b25e",
+"track": "go",
+"part": "go-appendix",
+"lesson": "sorting",
+"level": "I",
+"q": "Can comparison sorting beat O(n log n)?",
+"a": "No: any comparison-based sort needs Ω(n log n) comparisons in the worst case. Counting sort and radix sort go faster by not comparing, which only works for keys like small integers."
+},
+{
+"id": "38266f54",
+"track": "go",
+"part": "go-appendix",
+"lesson": "two-pointers",
+"level": "I",
+"q": "Why is a sliding window O(n) even with a nested while loop?",
+"a": "The inner loop only moves `left` forward, and `left` can never pass `right` or move back. Across the whole run, `left` moves at most n times in total, so both pointers together do O(n) work."
+},
+{
+"id": "157addbd",
+"track": "go",
+"part": "go-appendix",
+"lesson": "prefix-sums",
+"level": "I",
+"q": "Why does subarray-sum-equals-k need a hash map rather than a sliding window?",
+"a": "With negative numbers, growing the window can decrease the sum, so the window rule \"shrink when too big\" breaks. Prefix sums with a map work for any integers."
+},
+{
+"id": "ba860977",
+"track": "go",
+"part": "go-appendix",
+"lesson": "graph-algorithms",
+"level": "A",
+"q": "Why does Dijkstra fail with negative weights?",
+"a": "It finalises the closest node first, assuming no later path can be shorter. A negative edge discovered later could make it shorter, breaking that assumption. Bellman-Ford relaxes every edge V - 1 times and handles negatives (and detects negative cycles)."
+},
+{
+"id": "ca5b54d0",
+"track": "go",
+"part": "go-appendix",
+"lesson": "graph-algorithms",
+"level": "A",
+"q": "What is the complexity of union-find with both optimisations?",
+"a": "O(α(n)) per operation, where α is the inverse Ackermann function, which is at most 4 for any realistic n: effectively constant."
+},
+{
+"id": "4be99716",
+"track": "go",
+"part": "go-appendix",
+"lesson": "greedy",
+"level": "A",
+"q": "How do you know a greedy algorithm is correct?",
+"a": "Prove two things: the greedy choice is part of some optimal solution (often by an exchange argument), and after making it, what remains is a smaller instance of the same problem. If you cannot, look for a counterexample, and fall back to dynamic programming."
+},
+{
+"id": "be022348",
+"track": "go",
+"part": "go-appendix",
+"lesson": "backtracking",
+"level": "A",
+"q": "Backtracking or dynamic programming?",
+"a": "Backtracking when you must list every solution, or the search space can be pruned heavily. Dynamic programming when you only need a count or an optimum and the same sub-problems repeat, so their answers can be reused."
+},
+{
+"id": "714f7775",
+"track": "go",
+"part": "go-appendix",
+"lesson": "dynamic-programming",
+"level": "A",
+"q": "Memoisation or tabulation?",
+"a": "Memoisation (top-down) computes only the states you need and follows the problem's natural recursion. Tabulation (bottom-up) avoids recursion depth limits and makes it easy to keep only the last row or two, cutting memory."
+},
+{
+"id": "f35b104d",
+"track": "go",
+"part": "go-appendix",
+"lesson": "dynamic-programming",
+"level": "A",
+"q": "How do you work out a DP's complexity?",
+"a": "Number of states × work per state. LCS has (m + 1)(n + 1) states with O(1) work each: O(mn). Coin change has amount + 1 states with O(coins) work each: O(amount × coins)."
 }
 ]

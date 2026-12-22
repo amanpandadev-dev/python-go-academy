@@ -33,6 +33,7 @@ window.Bank = (() => {
     document.querySelectorAll(".bankbar [data-track]").forEach(b => { b.classList.toggle("on", b.dataset.track === t); b.setAttribute("aria-pressed", b.dataset.track === t); });
     const has = new Set(all.filter(q => q.track === t).map(q => q.part));
     $("bank-part").innerHTML = `<option value="">All topics</option>` + info.parts(t).filter(p => has.has(p.id)).map(p => `<option value="${p.id}">${esc(p.title.replace(/^Part \d+: /, ""))}</option>`).join("");
+    $("mock-open").textContent = t === "go" ? "Start a timed quiz" : "Start a mock interview";
     draw();
   }
   function press(e) {
@@ -63,7 +64,7 @@ window.Bank = (() => {
     $("mock").innerHTML = `<p class="mhead"><span>Question ${mock.i + 1} of ${mock.qs.length}</span><b id="mock-clock" role="timer">${clock(mock.secs)}</b></p>
       <h2 tabindex="-1" id="mock-q">${marked.parseInline(q.q)}</h2><p><span class="lv ${q.level}">${LEVELS[q.level]}</span></p>
       <label class="sr" for="mock-note">Your notes</label><textarea id="mock-note" rows="5" placeholder="Answer aloud. You can also type key points here."></textarea>
-      <div class="row"><button class="btn go" id="mock-reveal">Show the answer</button><button class="btn" id="mock-quit">End interview</button></div><div id="mock-ans"></div>`;
+      <div class="row"><button class="btn go" id="mock-reveal">Show the answer</button><button class="btn" id="mock-quit">${track === "go" ? "End quiz" : "End interview"}</button></div><div id="mock-ans"></div>`;
     $("mock-q").focus({ preventScroll: true }); scrollTo(0, 0);
     const end = Date.now() + mock.secs * 1000;
     clearInterval(tick);
@@ -89,10 +90,10 @@ window.Bank = (() => {
     clearInterval(tick);
     const n = k => mock.res.filter(r => r === k).length, total = mock.res.filter(Boolean).length;
     const again = mock.qs.map((q, i) => ({ q, r: mock.res[i] })).filter(x => x.r === "miss" || x.r === "part");
-    $("mock").innerHTML = `<h2>${total ? `You answered ${n("good")} of ${total} well` : "Interview ended"}</h2>
+    $("mock").innerHTML = `<h2>${total ? `You answered ${n("good")} of ${total} well` : track === "go" ? "Quiz ended" : "Interview ended"}</h2>
       ${total ? `<p>Got it: ${n("good")}. Partly: ${n("part")}. Missed: ${n("miss")}.</p>` : `<p>You ended it before rating a question.</p>`}
       ${again.length ? `<h3>Read these again</h3><ul>${again.map(({ q }) => `<li>${marked.parseInline(q.q)}<br>${source(q)}</li>`).join("")}</ul>` : ""}
-      <div class="row"><button class="btn go" id="mock-again">New interview</button><button class="btn" id="mock-back">Back to the questions</button></div>`;
+      <div class="row"><button class="btn go" id="mock-again">${track === "go" ? "New quiz" : "New interview"}</button><button class="btn" id="mock-back">Back to the questions</button></div>`;
     $("mock-again").onclick = start;
     $("mock-back").onclick = left;
     scrollTo(0, 0);

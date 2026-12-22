@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://play.golang.org https://lfnsvhvjacxoqupcqsgj.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Python and Go Academy</title>
-<meta name="claude:search" content="A free learning site with two career tracks: Applied AI Engineer (Python: foundations, algorithms, statistics, NumPy, pandas, SQL, scikit-learn, PyTorch, transformers, FastAPI, LLM API calls, prompting, tool calling, RAG, LangChain, LangGraph, MCP, evaluation, Langfuse, Opik, guardrails) and Backend Engineer (Go). Has a question bank with a timed mock interview, a Code Lab that runs and debugs code in the browser, and playgrounds for data structures, token sampling, RAG retrieval and the agent loop. Styled like an engineering datasheet with a cobalt header.">
+<meta name="claude:search" content="A free learning site with two career tracks: Applied AI Engineer (Python: foundations, algorithms, statistics, NumPy, pandas, SQL, scikit-learn, PyTorch, transformers, FastAPI, LLM API calls, prompting, tool calling, RAG, LangChain, LangGraph, MCP, evaluation, Langfuse, Opik, guardrails) and Backend Engineer (Go: HTTP APIs, PostgreSQL, Redis, pub/sub, outbox, Docker, Kubernetes, Terraform, system design). Has a question bank with a timed mock interview, a Code Lab that runs and debugs code in the browser, and playgrounds for data structures, token sampling, RAG retrieval and the agent loop. Styled like an engineering datasheet with a cobalt header.">
 <meta name="description" content="Prepare for applied AI engineering with Python or backend engineering with Go: lessons from zero, a question bank with mock interviews, and code that runs in your browser.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -54,13 +54,12 @@ check_sources(reply, docs)</code></pre>
           </a>
           <a class="course" href="#go">
             <span class="ctag">Backend Engineer</span>
-            <strong>Go from the first line to concurrent programs</strong>
-            <pre><code class="language-go">nums := []int{4, 7, 1}
-total := 0
-for _, n := range nums {
-    total += n
+            <strong>Go, databases, pub/sub, Kubernetes and Terraform</strong>
+            <pre><code class="language-go">order, err := db.PlaceOrder(ctx, cart)
+if err != nil {
+    return err
 }
-fmt.Println("Sum:", total)</code></pre>
+fmt.Println("stored:", order.ID)</code></pre>
             <span class="cprog"><i><b id="prog-go"></b></i><em id="progt-go"></em></span>
             <span class="btn go" id="cta-go">Start the Go track</span>
           </a>
