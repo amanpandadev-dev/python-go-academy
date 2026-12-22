@@ -8,7 +8,7 @@
   const $ = id => document.getElementById(id);
   const esc = Viz.esc;
   const TRACKS = {
-    python: { name: "Python", pre: "py", job: "Applied AI Engineer", lead: "Learn Python, then build with AI: LLM calls, search and RAG, agents with LangChain and LangGraph, evaluation and safety, plus algorithms and interview prep. A label on each AI example says where it runs and how it was checked.", other: "Go" },
+    python: { name: "Python", pre: "py", job: "Applied AI Engineer", lead: "Learn Python from zero, then data, machine learning and deep learning, then build with AI: LLM calls, RAG, agents with LangChain and LangGraph, evaluation and safety, plus algorithms and interview prep. A label on examples that cannot run in the browser says where it runs and how it was checked.", other: "Go" },
     go: { name: "Go", pre: "go", job: "Backend Engineer", lead: "Learn Go for backend work: syntax, structs and interfaces, goroutines, channels, context, testing and interview prep. The backend parts on APIs, databases and distributed systems are being written next.", other: "Python" },
   };
   let TOC = null, view = "home", track = "python", cache = {};

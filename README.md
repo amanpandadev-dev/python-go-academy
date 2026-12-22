@@ -2,7 +2,7 @@
 
 A free, static learning site with **two career tracks**, both starting from zero:
 
-- **Applied AI Engineer (Python), 78 lessons**: foundations, data structures, OOP, algorithms, 16 interview patterns (DSA by pattern), advanced Python, LLM engineering, search and RAG, LangChain and LangGraph, evaluation and safety, interview prep.
+- **Applied AI Engineer (Python), 96 lessons**: foundations, data structures, OOP, algorithms, 16 interview patterns (DSA by pattern), advanced Python, statistics, linear algebra, NumPy, pandas, SQL, machine learning with scikit-learn, deep learning with PyTorch, FastAPI and async, LLM engineering, search and RAG, LangChain and LangGraph, evaluation and safety, interview prep.
 - **Backend Engineer (Go), 54 lessons**: foundations, data structures, structs and interfaces, algorithms, concurrency and testing, interview prep. The backend parts (APIs, databases, distributed systems) are planned and listed on the track page.
 - **Problem set**: 100 coding problems in Python, grouped by pattern, with hints, tests and full solutions. Students solve them in the Code Lab, and a problem is marked as solved when all its tests pass.
 - **Question bank**: every interview question from the lessons, with full answers. Filter by topic and level, mark questions, rate yourself, and run a timed mock interview.
@@ -34,7 +34,7 @@ python3 -m http.server 8000
 
 | Language | Where it runs | Notes |
 | --- | --- | --- |
-| Python | In the browser, with [Pyodide](https://pyodide.org) (CPython compiled to WebAssembly) | The first run downloads about 10 MB, then it is cached. NumPy, pandas, scikit-learn and Pydantic are downloaded when a program imports them. `input()` returns an empty string. Programs stop after 3 million lines (an endless-loop guard). |
+| Python | In the browser, with [Pyodide](https://pyodide.org) (CPython compiled to WebAssembly) | The first run downloads about 10 MB, then it is cached. NumPy, pandas, scikit-learn and Pydantic are downloaded when a program imports them. Programs that call `asyncio.run(...)` run too, without step-by-step debugging. `input()` returns an empty string. Programs stop after 3 million lines (an endless-loop guard). |
 | Go | The official [Go Playground](https://go.dev/play/) compiles and runs the code | Needs an internet connection. The Playground allows requests from other websites, so this works from GitHub Pages. Programs get the Playground's limits (no network, short run time). |
 
 **Step-by-step debugging.** Python code is traced line by line with `sys.settrace` (see `assets/tracer.py`). Browsers cannot pause compiled Go, so Go step-through uses hand-written traces for the examples marked *(step-through)* in the Code Lab.
@@ -50,7 +50,7 @@ The first line of an example can say where it runs. The page removes the line an
 | `# env: api` | Needs an API key · tested without a real model | Was run against a local stand-in for the API; real replies differ |
 | `# env: docs` | Run on your computer · not tested | Written from the documentation |
 
-Versions used in December 2026: anthropic 2.24, openai 3.73, langchain 1.7, langgraph 1.3, mcp 1.30, langfuse 5.3, opik 2.5, pydantic 2.14, scikit-learn 1.10.
+Versions used in December 2026: anthropic 2.24, openai 3.73, langchain 1.7, langgraph 1.3, mcp 1.30, langfuse 5.3, opik 2.5, pydantic 2.14, scikit-learn 1.10, torch 2.16, fastapi 0.168.
 
 ## Project layout
 

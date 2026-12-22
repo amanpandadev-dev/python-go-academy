@@ -1,21 +1,795 @@
 [
 {
-"id": "fd4446ab",
+"id": "791a9973",
 "track": "python",
 "part": "foundations",
 "lesson": "getting-started",
 "level": "B",
-"q": "Is Python compiled or interpreted?",
-"a": "Both. Python first compiles your source into bytecode (`.pyc` files), then the Python virtual machine interprets that bytecode. People call it \"interpreted\" because there is no separate build step."
+"q": "What is Python, and what is it used for?",
+"a": "A general-purpose language that is easy to read. It is used for data analysis, machine learning, web services, automation and scripts."
 },
 {
-"id": "d366c84d",
+"id": "8bc3a238",
 "track": "python",
 "part": "foundations",
 "lesson": "getting-started",
 "level": "B",
-"q": "What is the difference between Python 2 and Python 3?",
-"a": "Python 3 (2008) fixed long-standing design problems: `print` became a function, text became Unicode by default, and `/` became true division. Python 2 reached end of life in 2020; use Python 3."
+"q": "What is the difference between an interpreter and a compiler?",
+"a": "An interpreter carries out the program step by step while it runs. A compiler translates the whole program into machine code first. Python's usual version compiles to bytecode, which the interpreter then runs."
+},
+{
+"id": "120fe334",
+"track": "python",
+"part": "foundations",
+"lesson": "getting-started",
+"level": "B",
+"q": "What does indentation do in Python?",
+"a": "It shows which lines belong together, such as the lines inside an if or a function. Wrong indentation is an error and not only bad style."
+},
+{
+"id": "c1486e73",
+"track": "python",
+"part": "foundations",
+"lesson": "getting-started",
+"level": "I",
+"q": "What is a virtual environment, and why use one?",
+"a": "A separate folder with its own Python packages for one project. It prevents projects from breaking each other through different library versions, and it lets you list exactly what a project needs."
+},
+{
+"id": "bf24811d",
+"track": "python",
+"part": "foundations",
+"lesson": "getting-started",
+"level": "I",
+"q": "Why is Python slower than C or Go, and why is it still used for AI?",
+"a": "The interpreter does extra work for each step and checks types while the program runs. In AI the heavy calculations run in libraries written in C, C++ or CUDA, so Python only directs the work."
+},
+{
+"id": "af61bf73",
+"track": "python",
+"part": "foundations",
+"lesson": "getting-started",
+"level": "I",
+"q": "What does if __name__ == \"__main__\" do?",
+"a": "The code below it runs only when the file is started directly and not when another file imports it. So one file can serve as both a program and a library."
+},
+{
+"id": "c758d156",
+"track": "python",
+"part": "foundations",
+"lesson": "getting-started",
+"level": "A",
+"q": "What is the GIL?",
+"a": "The global interpreter lock allows only one thread at a time to run Python bytecode in the standard build. Threads still help while waiting for a network or disk. For parallel calculation you use processes or libraries that release the lock. Newer versions also offer a build without it."
+},
+{
+"id": "532a4159",
+"track": "python",
+"part": "foundations",
+"lesson": "getting-started",
+"level": "A",
+"q": "What happens between typing python app.py and the first line of output?",
+"a": "Python starts, sets up its paths and built-ins, reads the file, parses it into a syntax tree, compiles that to bytecode, and runs the bytecode from top to bottom. Imported modules are compiled as well and stored in __pycache__, so later starts are faster."
+},
+{
+"id": "b678a77c",
+"track": "python",
+"part": "foundations",
+"lesson": "variables",
+"level": "B",
+"q": "What is a variable in Python?",
+"a": "A name that refers to a value (an object). Assignment connects the name to the object, and the same name can later refer to something else."
+},
+{
+"id": "9052a6b5",
+"track": "python",
+"part": "foundations",
+"lesson": "variables",
+"level": "B",
+"q": "What is the difference between = and ==?",
+"a": "= assigns a value to a name. == compares two values and gives True or False."
+},
+{
+"id": "47f7fa26",
+"track": "python",
+"part": "foundations",
+"lesson": "variables",
+"level": "B",
+"q": "What are the naming rules?",
+"a": "Letters, digits and underscores, no digit at the start, no reserved words, and capital letters matter. By convention, variables use small letters with underscores and constants use capitals."
+},
+{
+"id": "0dbd83af",
+"track": "python",
+"part": "foundations",
+"lesson": "variables",
+"level": "I",
+"q": "What does dynamically typed mean, and is Python strongly typed?",
+"a": "Types belong to values and are checked while the program runs, so a name can refer to different types. Python is also strongly typed: it does not silently mix unrelated types, so \"3\" + 4 is an error."
+},
+{
+"id": "d1eb7a49",
+"track": "python",
+"part": "foundations",
+"lesson": "variables",
+"level": "I",
+"q": "What is the difference between is and ==?",
+"a": "== asks whether two values are equal. is asks whether two names refer to the same object. Use is only for None and similar single objects."
+},
+{
+"id": "56862ca5",
+"track": "python",
+"part": "foundations",
+"lesson": "variables",
+"level": "I",
+"q": "What happens in b = a when a is a list?",
+"a": "No copy is made. Both names refer to the same list, so a change through one is visible through the other. Use a.copy() or a[:] for a separate list."
+},
+{
+"id": "dc40afe6",
+"track": "python",
+"part": "foundations",
+"lesson": "variables",
+"level": "A",
+"q": "What is the difference between a shallow and a deep copy?",
+"a": "A shallow copy creates a new outer object whose elements are still the same inner objects. copy.deepcopy also copies the inner ones. With nested lists, a change inside an inner list is visible through a shallow copy."
+},
+{
+"id": "afcb68e3",
+"track": "python",
+"part": "foundations",
+"lesson": "variables",
+"level": "A",
+"q": "Why can a is b be True for small numbers and False for larger ones?",
+"a": "The standard interpreter keeps the numbers from −5 to 256 ready and reuses them, and it may also share constants within one block of code. This is an implementation detail, so never compare numbers or text with is."
+},
+{
+"id": "6df0fe7b",
+"track": "python",
+"part": "foundations",
+"lesson": "data-types",
+"level": "B",
+"q": "Name Python's basic types.",
+"a": "int for whole numbers, float for decimal numbers, str for text, bool for True and False, and NoneType with the single value None."
+},
+{
+"id": "46606729",
+"track": "python",
+"part": "foundations",
+"lesson": "data-types",
+"level": "B",
+"q": "What is the difference between / and //?",
+"a": "/ always gives a float. // divides and rounds down to a whole number."
+},
+{
+"id": "c0b307a0",
+"track": "python",
+"part": "foundations",
+"lesson": "data-types",
+"level": "B",
+"q": "Which values count as False?",
+"a": "False, None, zero of any numeric type, and empty containers such as \"\", [], {} and set()."
+},
+{
+"id": "f1ffa3f5",
+"track": "python",
+"part": "foundations",
+"lesson": "data-types",
+"level": "I",
+"q": "Why is 0.1 + 0.2 not equal to 0.3?",
+"a": "Floats are stored in binary with limited precision, and 0.1 and 0.2 have no exact binary form. The small errors add up. Compare with math.isclose, and use Decimal or whole numbers for money."
+},
+{
+"id": "f78d8c79",
+"track": "python",
+"part": "foundations",
+"lesson": "data-types",
+"level": "I",
+"q": "What does it mean that strings are immutable?",
+"a": "A string cannot be changed after it is created. Methods return new strings. This allows strings to be dictionary keys and to be shared safely."
+},
+{
+"id": "72c05ae4",
+"track": "python",
+"part": "foundations",
+"lesson": "data-types",
+"level": "I",
+"q": "Why does isinstance(True, int) return True?",
+"a": "bool is a subclass of int, with True equal to 1 and False equal to 0. Check for bool first if you must tell them apart."
+},
+{
+"id": "08d02dcb",
+"track": "python",
+"part": "foundations",
+"lesson": "data-types",
+"level": "A",
+"q": "How does Python store integers of any size?",
+"a": "As an array of 30-bit digits with a sign and a length. Operations cost more as numbers grow: addition is linear in the number of digits, and multiplication uses Karatsuba's method for large ones. Libraries such as NumPy use fixed sizes, which are faster but can overflow."
+},
+{
+"id": "afa96c35",
+"track": "python",
+"part": "foundations",
+"lesson": "data-types",
+"level": "A",
+"q": "What is the difference between code points, characters and bytes?",
+"a": "A Python string is a sequence of Unicode code points. One visible character can consist of several, such as a letter with a vowel sign. Bytes appear when you encode the text, for example in UTF-8, which uses one to four bytes per code point. Normalise text with unicodedata before you compare it."
+},
+{
+"id": "dd757c40",
+"track": "python",
+"part": "foundations",
+"lesson": "type-conversion",
+"level": "B",
+"q": "How do you convert text to a number?",
+"a": "With int() or float(). They raise ValueError if the text is not a valid number."
+},
+{
+"id": "557dff09",
+"track": "python",
+"part": "foundations",
+"lesson": "type-conversion",
+"level": "B",
+"q": "What does int(3.9) return?",
+"a": "3. int cuts off the decimal part towards zero. Use round() for rounding."
+},
+{
+"id": "5721d2b6",
+"track": "python",
+"part": "foundations",
+"lesson": "type-conversion",
+"level": "B",
+"q": "Why does \"5\" + 5 raise an error?",
+"a": "Python does not convert between text and numbers on its own. You decide: int(\"5\") + 5 or \"5\" + str(5)."
+},
+{
+"id": "86410860",
+"track": "python",
+"part": "foundations",
+"lesson": "type-conversion",
+"level": "I",
+"q": "What is the difference between implicit and explicit conversion?",
+"a": "Implicit conversion happens by itself, as in 1 + 2.5, where the int becomes a float. Explicit conversion is written by you, as in int(\"5\"). Python does the first only between numeric types."
+},
+{
+"id": "ca5e7702",
+"track": "python",
+"part": "foundations",
+"lesson": "type-conversion",
+"level": "I",
+"q": "What do LBYL and EAFP mean?",
+"a": "Look before you leap means checking first. Easier to ask forgiveness than permission means trying and handling the error. For conversion, Python code usually prefers the second, because checks such as isdigit miss cases."
+},
+{
+"id": "59dea09e",
+"track": "python",
+"part": "foundations",
+"lesson": "type-conversion",
+"level": "I",
+"q": "Why is eval dangerous?",
+"a": "It runs the text as Python code. Text from outside could delete files or read secrets. Use json.loads for JSON, or ast.literal_eval for simple Python values."
+},
+{
+"id": "420ef5db",
+"track": "python",
+"part": "foundations",
+"lesson": "type-conversion",
+"level": "A",
+"q": "How would you load a CSV file with millions of untrusted rows?",
+"a": "Read it in chunks, define the expected type for each column, and convert with a rule for failures. Put rejected rows in a separate file with the reason. Report the rejection rate per column and stop if it passes a limit. Keep the raw file so that you can repeat the import."
+},
+{
+"id": "9e5d9815",
+"track": "python",
+"part": "foundations",
+"lesson": "type-conversion",
+"level": "A",
+"q": "Which types can json.dumps not handle, and what do you do?",
+"a": "Dates, sets, Decimal, bytes and your own classes, for example. Pass a default function that converts them, such as isoformat for dates, or let Pydantic produce the JSON. Also note that dictionary keys become text and tuples become lists, so a round trip can change types."
+},
+{
+"id": "fef91a07",
+"track": "python",
+"part": "foundations",
+"lesson": "operators",
+"level": "B",
+"q": "What does the modulo operator do?",
+"a": "It gives the rest of a division. It is used to test divisibility, take digits, and go round in circles such as hours or weekdays."
+},
+{
+"id": "c59bd79d",
+"track": "python",
+"part": "foundations",
+"lesson": "operators",
+"level": "B",
+"q": "What is the difference between == and is?",
+"a": "== compares values. is checks whether both names refer to the same object. Use is for None."
+},
+{
+"id": "932de7d0",
+"track": "python",
+"part": "foundations",
+"lesson": "operators",
+"level": "B",
+"q": "What does 7 / 2 give, and what does 7 // 2 give?",
+"a": "3.5 and 3. The single slash always gives a float."
+},
+{
+"id": "a7fbb572",
+"track": "python",
+"part": "foundations",
+"lesson": "operators",
+"level": "I",
+"q": "What is short-circuit evaluation?",
+"a": "and stops at the first false value, or stops at the first true one. The rest is not evaluated, so earlier conditions can protect later ones."
+},
+{
+"id": "bf1c6942",
+"track": "python",
+"part": "foundations",
+"lesson": "operators",
+"level": "I",
+"q": "What do \"\" or \"x\" and 0 and 5 return?",
+"a": "\"x\" and 0. These operators return one of their operands and not always a bool."
+},
+{
+"id": "277329a8",
+"track": "python",
+"part": "foundations",
+"lesson": "operators",
+"level": "I",
+"q": "Why is value or default sometimes a bug?",
+"a": "It replaces every value that counts as False, including 0, an empty text and an empty list. If those are valid, check for None instead."
+},
+{
+"id": "d4431d7f",
+"track": "python",
+"part": "foundations",
+"lesson": "operators",
+"level": "A",
+"q": "How do you make your own class work with + and ==?",
+"a": "Define the special methods __add__ and __eq__. Return NotImplemented for types you do not support, so that Python can try the other operand. If you define __eq__, define __hash__ as well when objects should be usable as keys, and keep both consistent."
+},
+{
+"id": "94494e1e",
+"track": "python",
+"part": "foundations",
+"lesson": "operators",
+"level": "A",
+"q": "How do you check whether a number is a power of two?",
+"a": "n > 0 and n & (n - 1) == 0. A power of two has a single 1 bit. Subtracting 1 turns that bit off and all lower bits on, so the two numbers share no bit."
+},
+{
+"id": "b38b3c1f",
+"track": "python",
+"part": "foundations",
+"lesson": "input-output",
+"level": "B",
+"q": "What does input() return?",
+"a": "Always a string. Convert it with int() or float() if you need a number."
+},
+{
+"id": "e482df44",
+"track": "python",
+"part": "foundations",
+"lesson": "input-output",
+"level": "B",
+"q": "What is an f-string?",
+"a": "A string with an f in front, in which expressions in curly brackets are replaced by their values. A format can follow after a colon, such as {x:.2f}."
+},
+{
+"id": "491da44f",
+"track": "python",
+"part": "foundations",
+"lesson": "input-output",
+"level": "B",
+"q": "How do you print without a new line at the end?",
+"a": "Use print(\"text\", end=\"\")."
+},
+{
+"id": "61b7381b",
+"track": "python",
+"part": "foundations",
+"lesson": "input-output",
+"level": "I",
+"q": "What is the difference between print and return?",
+"a": "print shows something to people. return hands a value back to the code that called the function, so it can be used further. A function that only prints cannot be reused in a calculation."
+},
+{
+"id": "79a0313b",
+"track": "python",
+"part": "foundations",
+"lesson": "input-output",
+"level": "I",
+"q": "Why use logging instead of print?",
+"a": "Log messages have levels, times and sources, can go to files or services, and can be switched on and off without changing code."
+},
+{
+"id": "0a5aca12",
+"track": "python",
+"part": "foundations",
+"lesson": "input-output",
+"level": "I",
+"q": "What are str() and repr() for?",
+"a": "str gives a readable form for people, repr an exact form for programmers, often valid Python code. In an f-string, !r uses repr, which shows quotation marks and hidden characters."
+},
+{
+"id": "2336fbaf",
+"track": "python",
+"part": "foundations",
+"lesson": "input-output",
+"level": "A",
+"q": "How do you read a very large input quickly?",
+"a": "Read from sys.stdin directly, for example line by line for constant memory, or all at once if it fits. Collect the output and write it once, because each print call is slow. For files, iterate over the file object, which reads in buffered blocks."
+},
+{
+"id": "e26b321b",
+"track": "python",
+"part": "foundations",
+"lesson": "input-output",
+"level": "A",
+"q": "What are stdin, stdout and stderr?",
+"a": "Three standard channels of a process. Normal output goes to stdout and messages about problems to stderr, so a user can send the data to a file or another program and still see the errors. A pipe connects one program's stdout to the next one's stdin."
+},
+{
+"id": "4dc54f1d",
+"track": "python",
+"part": "foundations",
+"lesson": "conditionals",
+"level": "B",
+"q": "What is the difference between if, elif and else?",
+"a": "if asks the first question. elif asks another one only if all before it were false. else covers the rest. At most one branch of the chain runs."
+},
+{
+"id": "b4cc0534",
+"track": "python",
+"part": "foundations",
+"lesson": "conditionals",
+"level": "B",
+"q": "Why is indentation important in Python?",
+"a": "It decides which lines belong to a block. Other languages use brackets for this."
+},
+{
+"id": "79ca7504",
+"track": "python",
+"part": "foundations",
+"lesson": "conditionals",
+"level": "B",
+"q": "What is a conditional expression?",
+"a": "A one-line choice between two values: a if condition else b."
+},
+{
+"id": "b4e827fc",
+"track": "python",
+"part": "foundations",
+"lesson": "conditionals",
+"level": "I",
+"q": "What is a guard clause?",
+"a": "A check at the beginning of a function that leaves at once in a special case. It avoids deep nesting and keeps the main path simple."
+},
+{
+"id": "8bbc0600",
+"track": "python",
+"part": "foundations",
+"lesson": "conditionals",
+"level": "I",
+"q": "When do you replace an if chain with a dictionary?",
+"a": "When every branch only maps a value of the same variable to another value or function. The rules become data that is easy to extend and test."
+},
+{
+"id": "8211cb85",
+"track": "python",
+"part": "foundations",
+"lesson": "conditionals",
+"level": "I",
+"q": "How does match differ from a switch in C?",
+"a": "It compares the structure of a value and can take it apart into names, with extra conditions. There is no fall-through into the next case."
+},
+{
+"id": "f0397c84",
+"track": "python",
+"part": "foundations",
+"lesson": "conditionals",
+"level": "A",
+"q": "Your function has 12 nested conditions. How do you make it maintainable?",
+"a": "Write a decision table to find overlaps and gaps. Use guard clauses for invalid cases, named boolean variables or small functions for the parts, and data or a strategy per case where rules differ by type. Cover each row of the table with a test before you change the code."
+},
+{
+"id": "177c9d6f",
+"track": "python",
+"part": "foundations",
+"lesson": "conditionals",
+"level": "A",
+"q": "How does Python evaluate if x: for your own class?",
+"a": "It calls __bool__ if it is defined, or else __len__, where 0 means false. Without either, the object is true. NumPy arrays and pandas Series with more than one element raise an error, because it is unclear whether any or all elements are meant."
+},
+{
+"id": "3324e9a6",
+"track": "python",
+"part": "foundations",
+"lesson": "loops",
+"level": "B",
+"q": "What is the difference between for and while?",
+"a": "for goes through the elements of a collection. while repeats as long as a condition is true. Use while when the number of rounds is unknown."
+},
+{
+"id": "7bcef0dd",
+"track": "python",
+"part": "foundations",
+"lesson": "loops",
+"level": "B",
+"q": "What do break and continue do?",
+"a": "break leaves the loop at once. continue skips the rest of the current round."
+},
+{
+"id": "7bfb0d53",
+"track": "python",
+"part": "foundations",
+"lesson": "loops",
+"level": "B",
+"q": "What does range(2, 10, 3) produce?",
+"a": "2, 5 and 8. It starts at 2, moves in steps of 3 and stops before 10."
+},
+{
+"id": "85beb355",
+"track": "python",
+"part": "foundations",
+"lesson": "loops",
+"level": "I",
+"q": "What does else after a loop mean?",
+"a": "It runs when the loop ended without break. It suits searches, where it handles the case that nothing was found."
+},
+{
+"id": "31fb9366",
+"track": "python",
+"part": "foundations",
+"lesson": "loops",
+"level": "I",
+"q": "Why should you not change a list while looping over it?",
+"a": "Removing or inserting moves elements, so some are skipped or visited twice. Build a new list or loop over a copy."
+},
+{
+"id": "60f4d539",
+"track": "python",
+"part": "foundations",
+"lesson": "loops",
+"level": "I",
+"q": "What is the difference between a list comprehension and a generator expression?",
+"a": "[...] builds the whole list in memory. (...) produces one element at a time. For sums or large data, the generator saves memory, but it can be used only once."
+},
+{
+"id": "2e209f10",
+"track": "python",
+"part": "foundations",
+"lesson": "loops",
+"level": "A",
+"q": "How does a for loop work inside?",
+"a": "Python calls iter() on the object to get an iterator and then next() again and again, until StopIteration is raised. Any object with __iter__ and __next__, or a generator function, works in a for loop."
+},
+{
+"id": "d1e2eda7",
+"track": "python",
+"part": "foundations",
+"lesson": "loops",
+"level": "A",
+"q": "A loop over a million rows is slow. What are your options?",
+"a": "Measure first. Move work out of the loop, use sets or dictionaries for lookups, and use built-in functions. For numbers, replace the loop with NumPy or pandas operations, which run in C. For waiting on a network, use async or threads, and for heavy calculation use processes, Numba or C."
+},
+{
+"id": "993e35ea",
+"track": "python",
+"part": "foundations",
+"lesson": "functions",
+"level": "B",
+"q": "What is the difference between a parameter and an argument?",
+"a": "A parameter is the name in the function's definition. An argument is the value that you pass in the call."
+},
+{
+"id": "2556daa7",
+"track": "python",
+"part": "foundations",
+"lesson": "functions",
+"level": "B",
+"q": "What does a function return if it has no return statement?",
+"a": "None."
+},
+{
+"id": "0cea1f5d",
+"track": "python",
+"part": "foundations",
+"lesson": "functions",
+"level": "B",
+"q": "What is a docstring?",
+"a": "A text at the beginning of a function that describes it. Tools, editors and help() read it."
+},
+{
+"id": "b6d64e30",
+"track": "python",
+"part": "foundations",
+"lesson": "functions",
+"level": "I",
+"q": "Why is a list as a default value dangerous?",
+"a": "The default is created once, at definition, and is shared by all calls that do not pass their own. Use None and create the list inside."
+},
+{
+"id": "807e00f1",
+"track": "python",
+"part": "foundations",
+"lesson": "functions",
+"level": "I",
+"q": "What do *args and **kwargs do?",
+"a": "They collect any number of positional arguments into a tuple and of named arguments into a dictionary. In a call, the stars unpack a sequence or a dictionary."
+},
+{
+"id": "ce034a1a",
+"track": "python",
+"part": "foundations",
+"lesson": "functions",
+"level": "I",
+"q": "Does Python pass arguments by value or by reference?",
+"a": "Neither in the classic sense. The parameter becomes a new name for the same object. Changes to a mutable object are visible outside, but giving the parameter a new value is not."
+},
+{
+"id": "4d624ca2",
+"track": "python",
+"part": "foundations",
+"lesson": "functions",
+"level": "A",
+"q": "What is a pure function, and why does it matter?",
+"a": "Its result depends only on its inputs, and it changes nothing outside. It can be tested without preparation, cached, and run in parallel. Keep input and output at the edges of a program and pure logic in the middle."
+},
+{
+"id": "3ceb8443",
+"track": "python",
+"part": "foundations",
+"lesson": "functions",
+"level": "A",
+"q": "What are positional-only and keyword-only parameters?",
+"a": "Parameters before a / can only be passed by position, and those after a * only by name. The first lets a library rename parameters later, and the second forces readable calls and prevents mix-ups of options."
+},
+{
+"id": "89f41465",
+"track": "python",
+"part": "foundations",
+"lesson": "scope-closures",
+"level": "B",
+"q": "What is scope?",
+"a": "The part of a program in which a name can be used. Names created in a function are local to it."
+},
+{
+"id": "7c003591",
+"track": "python",
+"part": "foundations",
+"lesson": "scope-closures",
+"level": "B",
+"q": "What does LEGB stand for?",
+"a": "Local, enclosing, global, built-in. This is the order in which Python looks for a name."
+},
+{
+"id": "50f522b5",
+"track": "python",
+"part": "foundations",
+"lesson": "scope-closures",
+"level": "B",
+"q": "What is a lambda?",
+"a": "A small function without a name that consists of one expression, such as lambda x: x * 2."
+},
+{
+"id": "66157052",
+"track": "python",
+"part": "foundations",
+"lesson": "scope-closures",
+"level": "I",
+"q": "What is a closure?",
+"a": "A function that keeps access to names of the function around it, even after that one has returned."
+},
+{
+"id": "ccc0fec8",
+"track": "python",
+"part": "foundations",
+"lesson": "scope-closures",
+"level": "I",
+"q": "What is the difference between global and nonlocal?",
+"a": "Both allow assignment to an outer name. global means a name at the top level of the file. nonlocal means a name in the nearest enclosing function."
+},
+{
+"id": "ce622d45",
+"track": "python",
+"part": "foundations",
+"lesson": "scope-closures",
+"level": "I",
+"q": "Why do lambdas created in a loop all return the last value?",
+"a": "They remember the variable and not its value. When they are called, the loop has finished. Bind the current value as a default argument."
+},
+{
+"id": "3c2a5d25",
+"track": "python",
+"part": "foundations",
+"lesson": "scope-closures",
+"level": "A",
+"q": "How does Python know that a name is local before the function runs?",
+"a": "The compiler looks at the whole body. If the name is assigned anywhere, without global or nonlocal, it is treated as local everywhere in the function. Reading it before the assignment raises UnboundLocalError."
+},
+{
+"id": "4a51d9dd",
+"track": "python",
+"part": "foundations",
+"lesson": "scope-closures",
+"level": "A",
+"q": "When can a closure cause a memory leak?",
+"a": "As long as the inner function is alive, everything it refers to stays alive, for example a large data frame captured by a callback in a long-lived registry. Capture only what you need, remove callbacks, or use weak references."
+},
+{
+"id": "32c80c61",
+"track": "python",
+"part": "foundations",
+"lesson": "errors",
+"level": "B",
+"q": "What is an exception?",
+"a": "A signal that something went wrong. It interrupts the normal course and travels up through the calling functions until somebody handles it, or the program stops."
+},
+{
+"id": "4b87af22",
+"track": "python",
+"part": "foundations",
+"lesson": "errors",
+"level": "B",
+"q": "What are try, except, else and finally for?",
+"a": "try holds the code that may fail. except handles certain errors. else runs if there was no error. finally always runs, for cleaning up."
+},
+{
+"id": "2d6f4768",
+"track": "python",
+"part": "foundations",
+"lesson": "errors",
+"level": "B",
+"q": "How do you raise an error yourself?",
+"a": "raise ValueError(\"a clear message\"). Choose the kind that fits and say what was expected and what was received."
+},
+{
+"id": "2274d6ce",
+"track": "python",
+"part": "foundations",
+"lesson": "errors",
+"level": "I",
+"q": "Why is a bare except bad?",
+"a": "It also catches spelling mistakes in your own code and even the user's attempt to stop the program. Errors become invisible. Catch only the kinds for which you have a plan."
+},
+{
+"id": "66128354",
+"track": "python",
+"part": "foundations",
+"lesson": "errors",
+"level": "I",
+"q": "What does raise ... from e do?",
+"a": "It raises a new exception and keeps the original as its cause, so the traceback shows both."
+},
+{
+"id": "16b3bee1",
+"track": "python",
+"part": "foundations",
+"lesson": "errors",
+"level": "I",
+"q": "What is the difference between a syntax error and an exception?",
+"a": "A syntax error is found before the program runs, because the text is not valid Python. An exception happens while a valid program is running."
+},
+{
+"id": "34462e6d",
+"track": "python",
+"part": "foundations",
+"lesson": "errors",
+"level": "A",
+"q": "How do you design exceptions for a library?",
+"a": "One base class for the library, so that callers can catch everything from it, and a few subclasses for cases that callers would treat differently. Attach useful data as attributes. Translate low-level errors with from, and document which function raises what."
+},
+{
+"id": "a4145af8",
+"track": "python",
+"part": "foundations",
+"lesson": "errors",
+"level": "A",
+"q": "What are exception groups?",
+"a": "Since Python 3.11, ExceptionGroup bundles several errors that happened together, for example in the tasks of an asyncio.TaskGroup. except* handles the matching ones and passes on the rest."
 },
 {
 "id": "3f098d08",
@@ -36,24 +810,6 @@
 "a": "A single statically linked executable: your code, the Go runtime (garbage collector and scheduler) and all the packages it uses. You can copy it to another machine with the same operating system and run it."
 },
 {
-"id": "69966195",
-"track": "python",
-"part": "foundations",
-"lesson": "variables",
-"level": "B",
-"q": "Is Python strongly or weakly typed?",
-"a": "Strongly and dynamically typed. Types are checked while the program runs (dynamic), and Python will not silently mix them: `\"3\" + 4` raises a `TypeError` (strong)."
-},
-{
-"id": "a4a1427a",
-"track": "python",
-"part": "foundations",
-"lesson": "variables",
-"level": "B",
-"q": "What does a Python variable actually store?",
-"a": "A reference to an object. `a = [1, 2]` creates a list object and makes `a` point to it; `b = a` makes `b` point to the same object. The lists lesson shows why that matters."
-},
-{
 "id": "998edb86",
 "track": "go",
 "part": "foundations",
@@ -70,24 +826,6 @@
 "level": "B",
 "q": "What are zero values and why are they useful?",
 "a": "Every type has a default: 0, \"\", false or nil. Because variables always start in a valid state, Go avoids a whole class of \"uninitialised variable\" bugs, and many types (such as `sync.Mutex` or `strings.Builder`) are ready to use without a constructor."
-},
-{
-"id": "296b1363",
-"track": "python",
-"part": "foundations",
-"lesson": "data-types",
-"level": "B",
-"q": "Why does 0.1 + 0.2 not equal 0.3?",
-"a": "Floats are stored in binary, and 0.1 has no exact binary form, just as 1/3 has no exact decimal form. The tiny rounding errors add up. Compare with a tolerance, or use `decimal.Decimal` for money."
-},
-{
-"id": "07c2d61e",
-"track": "python",
-"part": "foundations",
-"lesson": "data-types",
-"level": "B",
-"q": "Which built-in types are mutable?",
-"a": "`list`, `dict`, `set` and `bytearray` can change in place. `int`, `float`, `bool`, `str`, `tuple`, `frozenset` and `bytes` cannot; \"changing\" them creates a new object."
 },
 {
 "id": "356b742f",
@@ -108,15 +846,6 @@
 "a": "0 for all numeric types, \"\" for strings, false for bool, and nil for pointers, slices, maps, channels, functions and interfaces. Structs get the zero value of each field."
 },
 {
-"id": "3a084692",
-"track": "python",
-"part": "foundations",
-"lesson": "type-conversion",
-"level": "B",
-"q": "What is the difference between int(x) and round(x)?",
-"a": "`int` cuts off toward zero (`int(-2.7)` is `-2`). `round` goes to the nearest integer, using banker's rounding for halves: `round(2.5)` is `2` and `round(3.5)` is `4`."
-},
-{
 "id": "3a3fa0bf",
 "track": "go",
 "part": "foundations",
@@ -124,24 +853,6 @@
 "level": "B",
 "q": "Does Go have implicit type conversion?",
 "a": "No. Even `int` and `int64` need an explicit conversion. Only untyped constants, such as the literal `2`, adapt to the type they are used with."
-},
-{
-"id": "a7fbb572",
-"track": "python",
-"part": "foundations",
-"lesson": "operators",
-"level": "B",
-"q": "What is short-circuit evaluation?",
-"a": "In `A and B`, if A is false the result must be false, so B never runs. In `A or B`, if A is true, B is skipped. It avoids errors such as dividing by zero in `d != 0 and n / d > 2`."
-},
-{
-"id": "c6353947",
-"track": "python",
-"part": "foundations",
-"lesson": "operators",
-"level": "B",
-"q": "Why is -7 // 2 equal to -4?",
-"a": "Floor division rounds toward minus infinity, and the remainder takes the sign of the divisor, so that `(a // b) * b + a % b == a` always holds."
 },
 {
 "id": "f846d1ee",
@@ -162,15 +873,6 @@
 "a": "Go's integer division truncates toward zero, and the remainder takes the sign of the dividend (`-7 % 2` is `-1`), so `(a/b)*b + a%b == a` always holds."
 },
 {
-"id": "31d70d3f",
-"track": "python",
-"part": "foundations",
-"lesson": "input-output",
-"level": "B",
-"q": "Why is print slow in big loops, and how do you speed it up?",
-"a": "Each call writes to the terminal separately. Build the text first (`\"\\n\".join(lines)`) and print once, or write to `sys.stdout` directly."
-},
-{
 "id": "f1562bb4",
 "track": "go",
 "part": "foundations",
@@ -178,24 +880,6 @@
 "level": "B",
 "q": "What does %v do?",
 "a": "It prints any value in its default format. `%+v` adds struct field names and `%#v` prints Go syntax that could recreate the value."
-},
-{
-"id": "1b41e4eb",
-"track": "python",
-"part": "foundations",
-"lesson": "conditionals",
-"level": "B",
-"q": "What is the difference between \"is None\" and \"== None\"?",
-"a": "`is` checks that it is the very same object, and there is only one `None`. `==` calls the object's own equality method, which a class could redefine. PEP 8 says to use `is None`."
-},
-{
-"id": "f4eb81fc",
-"track": "python",
-"part": "foundations",
-"lesson": "conditionals",
-"level": "B",
-"q": "Does Python have a switch statement?",
-"a": "Since Python 3.10, `match`/`case` does that job and more: it can match types, sequences, mappings and object attributes. Before that, people used `if/elif` chains or a dictionary of functions."
 },
 {
 "id": "5049dcf6",
@@ -216,15 +900,6 @@
 "a": "`switch v := x.(type) { case int: ... case string: ... }` branches on the dynamic type stored in an interface value, with `v` already converted to that type inside each case. Part 3 uses it with interfaces."
 },
 {
-"id": "787dc8a7",
-"track": "python",
-"part": "foundations",
-"lesson": "loops",
-"level": "B",
-"q": "What does enumerate do?",
-"a": "It wraps an iterable and yields `(index, item)` pairs, so you get the position without managing a counter. `enumerate(items, start=1)` counts from 1."
-},
-{
 "id": "c11b33ce",
 "track": "go",
 "part": "foundations",
@@ -241,24 +916,6 @@
 "level": "B",
 "q": "Why is iterating a Go map in a random order?",
 "a": "Go deliberately randomises map iteration so programs cannot depend on an order the implementation does not promise. Sort the keys to get a stable order."
-},
-{
-"id": "f9c3eddc",
-"track": "python",
-"part": "foundations",
-"lesson": "functions",
-"level": "B",
-"q": "Is Python pass-by-value or pass-by-reference?",
-"a": "Neither, exactly. Python passes references to objects by value (\"pass by assignment\"). A function can change a mutable object you pass, but rebinding the parameter never affects the caller."
-},
-{
-"id": "06165b44",
-"track": "python",
-"part": "foundations",
-"lesson": "functions",
-"level": "B",
-"q": "What are *args and **kwargs?",
-"a": "`*args` gathers extra positional arguments into a tuple and `**kwargs` gathers extra keyword arguments into a dict. They let a function accept any number of arguments, and are common in wrappers and decorators."
 },
 {
 "id": "a1caf113",
@@ -279,24 +936,6 @@
 "a": "When the surrounding function returns, in last-in, first-out order. The arguments of a deferred call are evaluated immediately, when the `defer` line runs, not when the call finally happens."
 },
 {
-"id": "7b8a3679",
-"track": "python",
-"part": "foundations",
-"lesson": "scope-closures",
-"level": "I",
-"q": "Explain the LEGB rule.",
-"a": "Python looks up a name in the Local scope, then any Enclosing function scopes, then the module's Global scope, then Built-ins. Assigning to a name makes it local unless you declare it `global` or `nonlocal`."
-},
-{
-"id": "66157052",
-"track": "python",
-"part": "foundations",
-"lesson": "scope-closures",
-"level": "I",
-"q": "What is a closure?",
-"a": "A function together with the variables it captured from the scope where it was defined. The captured variables stay alive as long as the function does, even after the outer function has returned."
-},
-{
 "id": "c8815538",
 "track": "go",
 "part": "foundations",
@@ -313,24 +952,6 @@
 "level": "I",
 "q": "What is variable shadowing?",
 "a": "Declaring a new variable with the same name as one in an outer scope, usually with `:=` inside a block. Code inside the block then uses the new variable, and the outer one is left unchanged. Linters such as `staticcheck` or the `shadow` analyzer can find it."
-},
-{
-"id": "c62fc1b0",
-"track": "python",
-"part": "foundations",
-"lesson": "errors",
-"level": "I",
-"q": "What is the difference between else and finally in a try statement?",
-"a": "`else` runs only when the `try` block raised no exception. `finally` runs in every case: success, a caught exception, an uncaught exception, or a `return`."
-},
-{
-"id": "66128354",
-"track": "python",
-"part": "foundations",
-"lesson": "errors",
-"level": "I",
-"q": "What does raise ... from e do?",
-"a": "It sets the new exception's `__cause__` to the original one, so the traceback shows both: \"The above exception was the direct cause of the following exception\"."
 },
 {
 "id": "8309d74a",
@@ -2500,6 +3121,1302 @@
 "level": "A",
 "q": "Can a garbage-collected program leak memory?",
 "a": "Yes: if it keeps references it no longer needs, such as an ever-growing cache, a global list, a sub-slice pinning a huge array, or a goroutine blocked forever, the collector must keep that memory."
+},
+{
+"id": "c396cf98",
+"track": "python",
+"part": "data",
+"lesson": "statistics",
+"level": "B",
+"q": "What is the difference between mean and median?",
+"a": "The mean is the sum divided by the count. The median is the middle value after sorting. Extreme values pull the mean but hardly change the median."
+},
+{
+"id": "36e0a1a1",
+"track": "python",
+"part": "data",
+"lesson": "statistics",
+"level": "B",
+"q": "What does the standard deviation tell you?",
+"a": "How far values typically lie from the mean, in the same unit as the data."
+},
+{
+"id": "5dcf7d17",
+"track": "python",
+"part": "data",
+"lesson": "statistics",
+"level": "B",
+"q": "What are a population and a sample?",
+"a": "The population is everything you want to know about. The sample is the part you measured, and it should be chosen at random."
+},
+{
+"id": "1c8229c6",
+"track": "python",
+"part": "data",
+"lesson": "statistics",
+"level": "I",
+"q": "What is a p-value?",
+"a": "The probability of seeing a result at least as extreme as yours if there were no real effect. It is not the probability that your hypothesis is true."
+},
+{
+"id": "78feebba",
+"track": "python",
+"part": "data",
+"lesson": "statistics",
+"level": "I",
+"q": "Explain Bayes' theorem with an example.",
+"a": "It updates a probability after new evidence. With a rare illness, even a good test produces mostly false alarms, because the healthy are so many. The result depends on the base rate."
+},
+{
+"id": "a8ae5cd0",
+"track": "python",
+"part": "data",
+"lesson": "statistics",
+"level": "I",
+"q": "What does the central limit theorem say?",
+"a": "Averages of many independent values are approximately normally distributed, whatever the shape of the single values, as long as their variance is finite. Their spread shrinks with the square root of the sample size."
+},
+{
+"id": "4df446b7",
+"track": "python",
+"part": "data",
+"lesson": "statistics",
+"level": "A",
+"q": "What are type I and type II errors, and what is power?",
+"a": "Type I is a false alarm: you see an effect that is not there. Type II means missing a real one. Power is the chance of finding a real effect of a given size. It grows with the sample size, the effect and a looser threshold, and you calculate the needed sample before the test."
+},
+{
+"id": "336c4140",
+"track": "python",
+"part": "data",
+"lesson": "statistics",
+"level": "A",
+"q": "Your A/B test is significant on day 3 of 14. Do you stop?",
+"a": "No, not with a normal test. Looking every day and stopping at the first success raises the rate of false alarms far above 5%, and early days may not represent a full week. Wait, or use a method made for repeated looks, such as sequential testing."
+},
+{
+"id": "efc6e6fe",
+"track": "python",
+"part": "data",
+"lesson": "linear-algebra",
+"level": "B",
+"q": "What are a vector and a matrix?",
+"a": "A vector is an ordered list of numbers and can be seen as an arrow. A matrix is a table of numbers with rows and columns."
+},
+{
+"id": "ef7c9584",
+"track": "python",
+"part": "data",
+"lesson": "linear-algebra",
+"level": "B",
+"q": "When can you multiply two matrices?",
+"a": "When the number of columns of the first equals the number of rows of the second. (n × k) times (k × m) gives n × m."
+},
+{
+"id": "e06d2c71",
+"track": "python",
+"part": "data",
+"lesson": "linear-algebra",
+"level": "B",
+"q": "What is a dot product?",
+"a": "The sum of the products of matching positions. It is a weighted sum and measures how much two vectors point in the same direction."
+},
+{
+"id": "5dc8f335",
+"track": "python",
+"part": "data",
+"lesson": "linear-algebra",
+"level": "I",
+"q": "What do the eigenvectors of a covariance matrix tell you?",
+"a": "The directions in which the data varies, ordered by their eigenvalues. PCA projects the data onto the first few."
+},
+{
+"id": "796c4c9f",
+"track": "python",
+"part": "data",
+"lesson": "linear-algebra",
+"level": "I",
+"q": "What is the rank of a matrix?",
+"a": "The number of independent rows or columns. A lower rank means that some of them can be computed from others."
+},
+{
+"id": "12e1e37a",
+"track": "python",
+"part": "data",
+"lesson": "linear-algebra",
+"level": "I",
+"q": "Why normalise vectors before a similarity search?",
+"a": "With length 1, the dot product equals the cosine similarity, so long vectors have no unfair advantage and the search needs only one matrix multiplication."
+},
+{
+"id": "7eb34eac",
+"track": "python",
+"part": "data",
+"lesson": "linear-algebra",
+"level": "A",
+"q": "What is the SVD, and where is it used?",
+"a": "It writes any matrix as U Σ Vᵀ: a rotation, a stretching and another rotation. Keeping the k largest singular values gives the best approximation of rank k. It is used for PCA, latent semantic analysis, recommendations, compression and least squares."
+},
+{
+"id": "89a7a034",
+"track": "python",
+"part": "data",
+"lesson": "linear-algebra",
+"level": "A",
+"q": "Why does LoRA work with a low rank?",
+"a": "The change needed to adapt a model to a task appears to be concentrated in few directions. So the update can be written as a product of two thin matrices, which cuts the trained numbers by a large factor. The original weights stay fixed, and the update can be merged into them later."
+},
+{
+"id": "b21818cc",
+"track": "python",
+"part": "data",
+"lesson": "numpy",
+"level": "B",
+"q": "Why is NumPy faster than Python lists?",
+"a": "Its elements have one type and lie next to each other in memory, and the loops run in compiled code that can use the processor's vector instructions."
+},
+{
+"id": "c5ab6916",
+"track": "python",
+"part": "data",
+"lesson": "numpy",
+"level": "B",
+"q": "What is the shape of an array?",
+"a": "A tuple with the length of each axis, for example (100, 3) for 100 rows and 3 columns."
+},
+{
+"id": "20211dc6",
+"track": "python",
+"part": "data",
+"lesson": "numpy",
+"level": "B",
+"q": "What does axis=0 mean in a mean over a table?",
+"a": "The rows are averaged away, so one value per column remains."
+},
+{
+"id": "a3d487cc",
+"track": "python",
+"part": "data",
+"lesson": "numpy",
+"level": "I",
+"q": "Explain broadcasting.",
+"a": "Shapes are compared from the right. Axes are compatible if they are equal or one of them is 1 or missing. The smaller array is then used repeatedly without being copied."
+},
+{
+"id": "d10c523e",
+"track": "python",
+"part": "data",
+"lesson": "numpy",
+"level": "I",
+"q": "What is the difference between a view and a copy?",
+"a": "A view shares its memory with the original, as slices do, so changes appear in both. A copy is independent. Masks and lists of positions create copies."
+},
+{
+"id": "152cdeb5",
+"track": "python",
+"part": "data",
+"lesson": "numpy",
+"level": "I",
+"q": "What is vectorisation?",
+"a": "Replacing explicit Python loops with operations on whole arrays. It is shorter and usually much faster."
+},
+{
+"id": "6dd02680",
+"track": "python",
+"part": "data",
+"lesson": "numpy",
+"level": "A",
+"q": "What are strides?",
+"a": "The number of bytes to move in memory to get to the next element along each axis. Transposing or slicing only changes the strides and the starting point, so no data is copied. The memory order also explains why going along rows is faster than along columns in the default layout."
+},
+{
+"id": "fa16f9f4",
+"track": "python",
+"part": "data",
+"lesson": "numpy",
+"level": "A",
+"q": "An operation runs out of memory because of a huge temporary array. What do you do?",
+"a": "Process the data in blocks, write in place with out= or +=, use float32, avoid broadcasting to full pair tables, for example through (a − b)² = a² − 2ab + b², use einsum for combined operations, or memory-map the file with np.memmap."
+},
+{
+"id": "6c312f6b",
+"track": "python",
+"part": "data",
+"lesson": "pandas",
+"level": "B",
+"q": "What is the difference between a Series and a DataFrame?",
+"a": "A Series is one column with an index. A DataFrame is a table of several Series that share the index."
+},
+{
+"id": "e3ae233a",
+"track": "python",
+"part": "data",
+"lesson": "pandas",
+"level": "B",
+"q": "What is the difference between loc and iloc?",
+"a": "loc selects by label and includes the end of a slice. iloc selects by position and excludes it."
+},
+{
+"id": "ddf6feee",
+"track": "python",
+"part": "data",
+"lesson": "pandas",
+"level": "B",
+"q": "How do you find missing values?",
+"a": "df.isna().sum() counts them per column."
+},
+{
+"id": "8bbccb53",
+"track": "python",
+"part": "data",
+"lesson": "pandas",
+"level": "I",
+"q": "What is the difference between agg and transform after groupby?",
+"a": "agg returns one row for each group. transform returns a result with the same length as the original, so it can be stored as a new column."
+},
+{
+"id": "123acdc3",
+"track": "python",
+"part": "data",
+"lesson": "pandas",
+"level": "I",
+"q": "Explain the kinds of joins.",
+"a": "inner keeps rows with a partner in both tables, left keeps all left rows, right all right rows, and outer keeps everything. Missing partners become NaN."
+},
+{
+"id": "d2fc1b92",
+"track": "python",
+"part": "data",
+"lesson": "pandas",
+"level": "I",
+"q": "Why does the number of rows grow after a merge?",
+"a": "The key is repeated in the other table, so each match creates a row. Check for uniqueness, or use validate."
+},
+{
+"id": "358fb1a8",
+"track": "python",
+"part": "data",
+"lesson": "pandas",
+"level": "A",
+"q": "How do you deal with missing data for a model?",
+"a": "First ask why it is missing: at random, depending on other columns, or depending on the missing value itself. Then drop, fill with a statistic from the training data only, add an indicator column, or use a model that handles gaps. Compare the results, since each choice can bias them."
+},
+{
+"id": "fcd72493",
+"track": "python",
+"part": "data",
+"lesson": "pandas",
+"level": "A",
+"q": "A pandas job needs 60 GB but the machine has 16. What are your options?",
+"a": "Load only the needed columns and rows, choose smaller types and categories, and convert to Parquet. Process in chunks with partial aggregates. Or use a tool that streams or uses the disk, such as DuckDB or Polars in lazy mode, and Spark if the data is spread over a cluster."
+},
+{
+"id": "a462a9a5",
+"track": "python",
+"part": "data",
+"lesson": "sql",
+"level": "B",
+"q": "What are a primary key and a foreign key?",
+"a": "A primary key identifies each row uniquely. A foreign key refers to the primary key of another table and connects the two."
+},
+{
+"id": "69a0318d",
+"track": "python",
+"part": "data",
+"lesson": "sql",
+"level": "B",
+"q": "What is the difference between WHERE and HAVING?",
+"a": "WHERE filters rows before grouping. HAVING filters groups after the aggregates are computed."
+},
+{
+"id": "08f0e127",
+"track": "python",
+"part": "data",
+"lesson": "sql",
+"level": "B",
+"q": "What is the difference between an inner and a left join?",
+"a": "An inner join returns only matching pairs. A left join returns all rows of the left table, with NULL where nothing matches."
+},
+{
+"id": "13e5e598",
+"track": "python",
+"part": "data",
+"lesson": "sql",
+"level": "I",
+"q": "In which order is a query evaluated?",
+"a": "FROM and JOIN, WHERE, GROUP BY, HAVING, SELECT, ORDER BY, LIMIT."
+},
+{
+"id": "b84b1076",
+"track": "python",
+"part": "data",
+"lesson": "sql",
+"level": "I",
+"q": "What does an index do, and what does it cost?",
+"a": "It lets the database find rows without reading the whole table, usually with a B-tree. It takes space and slows down inserts, updates and deletes."
+},
+{
+"id": "953ff17e",
+"track": "python",
+"part": "data",
+"lesson": "sql",
+"level": "I",
+"q": "What is a window function?",
+"a": "A function that computes over related rows without folding them together, for example a rank within a group, a running total or the previous value."
+},
+{
+"id": "b0034f7b",
+"track": "python",
+"part": "data",
+"lesson": "sql",
+"level": "A",
+"q": "Explain ACID.",
+"a": "Atomicity: all changes or none. Consistency: the rules of the schema hold afterwards. Isolation: transactions running at the same time do not disturb each other, to the degree of the chosen level. Durability: committed changes survive a crash."
+},
+{
+"id": "42a0b980",
+"track": "python",
+"part": "data",
+"lesson": "sql",
+"level": "A",
+"q": "A query became slow as the table grew. How do you proceed?",
+"a": "Read the plan with EXPLAIN ANALYZE, compare estimated and actual row counts, and look for full scans, large sorts and nested loops over many rows. Then add a fitting composite or covering index, rewrite conditions that prevent its use, such as functions on the column, update the statistics, select fewer columns, use keyset pagination, and consider partitions or pre-computed summaries."
+},
+{
+"id": "a02e7342",
+"track": "python",
+"part": "ml",
+"lesson": "ml-first-model",
+"level": "B",
+"q": "What is the difference between supervised and unsupervised learning?",
+"a": "Supervised learning has examples with the right answers and learns to predict them. Unsupervised learning has no answers and looks for structure, such as groups."
+},
+{
+"id": "cc580ee3",
+"track": "python",
+"part": "ml",
+"lesson": "ml-first-model",
+"level": "B",
+"q": "Why do we split data into training and test sets?",
+"a": "To measure how the model does on data it has not seen. On the training data, memorising would look like learning."
+},
+{
+"id": "94aa085a",
+"track": "python",
+"part": "ml",
+"lesson": "ml-first-model",
+"level": "B",
+"q": "What are features and targets?",
+"a": "Features are the known inputs. The target is what the model should predict."
+},
+{
+"id": "48a115a6",
+"track": "python",
+"part": "ml",
+"lesson": "ml-first-model",
+"level": "I",
+"q": "What is overfitting, and how do you recognise it?",
+"a": "The model learns the noise of the training data. The training score is much better than the validation score. More data, a simpler model or regularisation help."
+},
+{
+"id": "debd2bb7",
+"track": "python",
+"part": "ml",
+"lesson": "ml-first-model",
+"level": "I",
+"q": "What is data leakage? Give an example.",
+"a": "Information enters the training that is not available at prediction time or comes from the test data, such as scaling with the mean of all rows, or a column that is only filled after the event."
+},
+{
+"id": "d713879a",
+"track": "python",
+"part": "ml",
+"lesson": "ml-first-model",
+"level": "I",
+"q": "How does k-fold cross-validation work?",
+"a": "The data is cut into k parts. The model is trained k times, each time tested on another part, and the scores are averaged. It uses all data and shows how much the score varies."
+},
+{
+"id": "43a7a8f4",
+"track": "python",
+"part": "ml",
+"lesson": "ml-first-model",
+"level": "A",
+"q": "Explain the bias-variance trade-off.",
+"a": "Expected error is made of bias squared, variance and noise that cannot be avoided. Simple models have high bias, flexible ones high variance. Regularisation, more data and averaging many models reduce variance. Very large neural networks do not follow the simple picture, since their test error can fall again (double descent)."
+},
+{
+"id": "a060b275",
+"track": "python",
+"part": "ml",
+"lesson": "ml-first-model",
+"level": "A",
+"q": "How do you validate a model for time series?",
+"a": "Never shuffle. Train on a window of the past and test on the period after it, then move forward and repeat. Leave a gap if features or labels overlap, compute rolling features only from the past, and compare with the last known value as a baseline."
+},
+{
+"id": "e9e53db8",
+"track": "python",
+"part": "ml",
+"lesson": "linear-models",
+"level": "B",
+"q": "What does linear regression do?",
+"a": "It predicts a number as a weighted sum of the features plus an intercept, and chooses the weights that make the mean squared error as small as possible."
+},
+{
+"id": "ecd3cb6f",
+"track": "python",
+"part": "ml",
+"lesson": "linear-models",
+"level": "B",
+"q": "What is gradient descent?",
+"a": "A method that lowers a loss step by step. It computes in which direction the loss rises and moves the weights a little in the opposite direction."
+},
+{
+"id": "7ba7cb91",
+"track": "python",
+"part": "ml",
+"lesson": "linear-models",
+"level": "B",
+"q": "Is logistic regression for regression or classification?",
+"a": "For classification. It outputs a probability by applying the sigmoid to a weighted sum."
+},
+{
+"id": "a8575e57",
+"track": "python",
+"part": "ml",
+"lesson": "linear-models",
+"level": "I",
+"q": "What does the learning rate do?",
+"a": "It sets the size of each step. If it is too small, training is slow. If it is too large, the loss jumps around or grows."
+},
+{
+"id": "1475f86c",
+"track": "python",
+"part": "ml",
+"lesson": "linear-models",
+"level": "I",
+"q": "What is the difference between ridge and lasso?",
+"a": "Ridge adds squared weights and shrinks all of them. Lasso adds absolute weights and sets many to exactly zero, so it selects features."
+},
+{
+"id": "c1479942",
+"track": "python",
+"part": "ml",
+"lesson": "linear-models",
+"level": "I",
+"q": "What does R² mean?",
+"a": "The share of the target's variation that the model explains. 1 is perfect, 0 equals predicting the mean, and it can be negative on new data."
+},
+{
+"id": "f2d63c69",
+"track": "python",
+"part": "ml",
+"lesson": "linear-models",
+"level": "A",
+"q": "Why cross-entropy and not squared error for classification?",
+"a": "Cross-entropy follows from maximum likelihood for categories. With a sigmoid or softmax it keeps large gradients when the model is confidently wrong, while squared error becomes flat there and learning stalls. For logistic regression it is also convex."
+},
+{
+"id": "ab0fbb9e",
+"track": "python",
+"part": "ml",
+"lesson": "linear-models",
+"level": "A",
+"q": "What are the assumptions of linear regression, and which matter for prediction?",
+"a": "A linear relation, independent errors, constant variance, normally distributed errors and no perfect collinearity. For prediction, the right functional form and independent, representative data matter most. The others mainly affect confidence intervals and tests for the weights."
+},
+{
+"id": "12128c08",
+"track": "python",
+"part": "ml",
+"lesson": "ml-metrics",
+"level": "B",
+"q": "What is a confusion matrix?",
+"a": "A table that counts predictions by true class and predicted class. For two classes it holds true and false positives and negatives."
+},
+{
+"id": "b90ae166",
+"track": "python",
+"part": "ml",
+"lesson": "ml-metrics",
+"level": "B",
+"q": "What are precision and recall?",
+"a": "Precision is the share of alarms that are right. Recall is the share of real cases that are found."
+},
+{
+"id": "675db999",
+"track": "python",
+"part": "ml",
+"lesson": "ml-metrics",
+"level": "B",
+"q": "Why can accuracy mislead?",
+"a": "If one class is rare, always predicting the other gives a high accuracy without finding a single case."
+},
+{
+"id": "03082749",
+"track": "python",
+"part": "ml",
+"lesson": "ml-metrics",
+"level": "I",
+"q": "What does the ROC-AUC mean?",
+"a": "The probability that a randomly chosen positive case gets a higher score than a randomly chosen negative one. 0.5 is guessing."
+},
+{
+"id": "8812e659",
+"track": "python",
+"part": "ml",
+"lesson": "ml-metrics",
+"level": "I",
+"q": "When do you use the precision-recall curve instead of ROC?",
+"a": "When positives are rare. ROC includes the many true negatives and can look good although most alarms are false."
+},
+{
+"id": "4056ed66",
+"track": "python",
+"part": "ml",
+"lesson": "ml-metrics",
+"level": "I",
+"q": "What is the difference between MAE and RMSE?",
+"a": "MAE averages absolute errors. RMSE squares them first, so large errors count more."
+},
+{
+"id": "aa267f7d",
+"track": "python",
+"part": "ml",
+"lesson": "ml-metrics",
+"level": "A",
+"q": "How do you choose a classification threshold?",
+"a": "From the cost of false alarms and misses, or from a limit such as the number of cases a team can check per day. Optimise it on validation data, use calibrated probabilities if you calculate with them, confirm it once on the test set, and review it when the base rate changes."
+},
+{
+"id": "dfbf5fa9",
+"track": "python",
+"part": "ml",
+"lesson": "ml-metrics",
+"level": "A",
+"q": "What do you do about strong class imbalance?",
+"a": "Choose fitting metrics and a threshold first, which often solves most of it. Then try class weights, or resampling of the training data only. Resampling changes the probabilities, so recalibrate. Collecting more rare cases usually helps most, and for extreme cases anomaly detection may fit better."
+},
+{
+"id": "2242b087",
+"track": "python",
+"part": "ml",
+"lesson": "trees-ensembles",
+"level": "B",
+"q": "How does a decision tree make a prediction?",
+"a": "It asks a series of questions about features, follows the answers down to a leaf, and returns the most common class or the average value there."
+},
+{
+"id": "61f9d4a2",
+"track": "python",
+"part": "ml",
+"lesson": "trees-ensembles",
+"level": "B",
+"q": "What is a random forest?",
+"a": "Many decision trees, each trained on a random sample of rows with random subsets of features. Their votes or averages are combined."
+},
+{
+"id": "368953eb",
+"track": "python",
+"part": "ml",
+"lesson": "trees-ensembles",
+"level": "B",
+"q": "Do you need to scale features for tree models?",
+"a": "No. A split only compares values with a limit, so the order matters and not the scale."
+},
+{
+"id": "01335cec",
+"track": "python",
+"part": "ml",
+"lesson": "trees-ensembles",
+"level": "I",
+"q": "What is the difference between bagging and boosting?",
+"a": "Bagging trains models independently on random samples and averages them, which reduces variance. Boosting trains them in sequence on the remaining errors, which reduces bias."
+},
+{
+"id": "35cc7b7f",
+"track": "python",
+"part": "ml",
+"lesson": "trees-ensembles",
+"level": "I",
+"q": "What does a learning rate do in boosting?",
+"a": "It shrinks the contribution of each tree. A smaller one needs more trees and usually generalises better."
+},
+{
+"id": "db9b1d2c",
+"track": "python",
+"part": "ml",
+"lesson": "trees-ensembles",
+"level": "I",
+"q": "How can you measure the importance of a feature?",
+"a": "Permutation importance shuffles one column and measures how much the score drops. SHAP values explain single predictions. Built-in impurity importances are quick but biased."
+},
+{
+"id": "92282a45",
+"track": "python",
+"part": "ml",
+"lesson": "trees-ensembles",
+"level": "A",
+"q": "Why do boosted trees often beat neural networks on tables?",
+"a": "Tabular features are of different kinds, partly irrelevant, and have sharp thresholds. Trees handle such things naturally and ignore useless columns. There is no spatial or sequential structure for a network to use, and data sets are often of moderate size. With very large data or text columns, the picture can change."
+},
+{
+"id": "45944a58",
+"track": "python",
+"part": "ml",
+"lesson": "trees-ensembles",
+"level": "A",
+"q": "How does XGBoost improve on plain gradient boosting?",
+"a": "It uses second derivatives of the loss, puts a penalty on the number of leaves and on leaf weights, learns a default direction for missing values, samples columns, and computes splits in parallel on sorted or binned features."
+},
+{
+"id": "2312776d",
+"track": "python",
+"part": "ml",
+"lesson": "ml-pipelines",
+"level": "B",
+"q": "What is a scikit-learn pipeline?",
+"a": "A chain of preparation steps with a model at the end that behaves like a single model, with one fit and one predict."
+},
+{
+"id": "8286624d",
+"track": "python",
+"part": "ml",
+"lesson": "ml-pipelines",
+"level": "B",
+"q": "What is one-hot encoding?",
+"a": "Turning a category into several columns with 0 or 1, one for each possible value, so that no false order is created."
+},
+{
+"id": "115b140b",
+"track": "python",
+"part": "ml",
+"lesson": "ml-pipelines",
+"level": "B",
+"q": "What is the difference between a parameter and a hyperparameter?",
+"a": "Parameters are learned from data during training. Hyperparameters are set before it, for example the depth of a tree or the learning rate."
+},
+{
+"id": "e1d56b70",
+"track": "python",
+"part": "ml",
+"lesson": "ml-pipelines",
+"level": "I",
+"q": "How does a pipeline prevent leakage?",
+"a": "In cross-validation, all steps are fitted on the training folds only. Statistics such as means never see the validation fold."
+},
+{
+"id": "71da86e5",
+"track": "python",
+"part": "ml",
+"lesson": "ml-pipelines",
+"level": "I",
+"q": "When is random search better than grid search?",
+"a": "With several hyperparameters of which only a few matter. It tests more different values of each one for the same effort."
+},
+{
+"id": "7e5cc87c",
+"track": "python",
+"part": "ml",
+"lesson": "ml-pipelines",
+"level": "I",
+"q": "What does a learning curve show?",
+"a": "The score as a function of the amount of training data. If the validation score is still rising, more data helps. If both curves are flat and low, the model or the features are too weak."
+},
+{
+"id": "83159857",
+"track": "python",
+"part": "ml",
+"lesson": "ml-pipelines",
+"level": "A",
+"q": "What is training-serving skew, and how do you avoid it?",
+"a": "Features are computed differently in training and in production, or at a different point in time. Share the code or use a feature store with point-in-time correctness, deploy the preparation with the model, log live features, and compare their distributions with the training data."
+},
+{
+"id": "ea319363",
+"track": "python",
+"part": "ml",
+"lesson": "ml-pipelines",
+"level": "A",
+"q": "What is nested cross-validation?",
+"a": "An inner loop chooses hyperparameters, and an outer loop measures the whole procedure on folds that the choice has not seen. It gives an honest estimate with little data, at the price of many more trainings."
+},
+{
+"id": "19948426",
+"track": "python",
+"part": "ml",
+"lesson": "clustering-pca",
+"level": "B",
+"q": "What is clustering?",
+"a": "Dividing data without labels into groups, so that members of one group are more similar to each other than to those of other groups."
+},
+{
+"id": "25540754",
+"track": "python",
+"part": "ml",
+"lesson": "clustering-pca",
+"level": "B",
+"q": "How does k-means work?",
+"a": "Choose k centres, assign each point to the nearest one, move each centre to the mean of its points, and repeat until nothing changes."
+},
+{
+"id": "de831ea3",
+"track": "python",
+"part": "ml",
+"lesson": "clustering-pca",
+"level": "B",
+"q": "What does PCA do?",
+"a": "It finds new axes, ordered by how much the data varies along them. Keeping the first few reduces the number of columns with little loss."
+},
+{
+"id": "2585a2e6",
+"track": "python",
+"part": "ml",
+"lesson": "clustering-pca",
+"level": "I",
+"q": "Why must you scale data before k-means or PCA?",
+"a": "Both depend on distances or variance, so features with large numbers would dominate only because of their unit."
+},
+{
+"id": "52317a01",
+"track": "python",
+"part": "ml",
+"lesson": "clustering-pca",
+"level": "I",
+"q": "What is the difference between k-means and DBSCAN?",
+"a": "k-means needs the number of groups, prefers round ones and assigns every point. DBSCAN finds groups of any shape from density, marks noise, and needs a distance and a minimum number of points."
+},
+{
+"id": "247c01b9",
+"track": "python",
+"part": "ml",
+"lesson": "clustering-pca",
+"level": "I",
+"q": "What does the silhouette score measure?",
+"a": "For each point, how much closer it is to its own cluster than to the nearest other one. The average lies between −1 and 1."
+},
+{
+"id": "4d84e4d4",
+"track": "python",
+"part": "ml",
+"lesson": "clustering-pca",
+"level": "A",
+"q": "How do you evaluate a clustering without labels?",
+"a": "Use internal measures such as the silhouette, stability under resampling and different seeds, comparison with random data, and descriptions of the groups that experts can check. In the end, test whether the groups predict something useful that was not used to build them."
+},
+{
+"id": "d35df570",
+"track": "python",
+"part": "ml",
+"lesson": "clustering-pca",
+"level": "A",
+"q": "What is the curse of dimensionality?",
+"a": "With many dimensions, data becomes sparse and the distances between points become nearly equal, so \"nearest\" loses its meaning. Reduce dimensions, choose relevant features, or use representations in which distance is meaningful, such as trained embeddings."
+},
+{
+"id": "df1f915e",
+"track": "python",
+"part": "deep-learning",
+"lesson": "neural-networks",
+"level": "B",
+"q": "What does an artificial neuron compute?",
+"a": "A weighted sum of its inputs plus a bias, followed by an activation function."
+},
+{
+"id": "0017cae9",
+"track": "python",
+"part": "deep-learning",
+"lesson": "neural-networks",
+"level": "B",
+"q": "Why do neural networks need activation functions?",
+"a": "Without them, all layers could be merged into a single linear one, and the network could only learn straight relations."
+},
+{
+"id": "d1e24d10",
+"track": "python",
+"part": "deep-learning",
+"lesson": "neural-networks",
+"level": "B",
+"q": "What are the steps of training?",
+"a": "Forward pass, loss, backward pass for the gradients, and an update of the weights. This is repeated many times."
+},
+{
+"id": "a13993bd",
+"track": "python",
+"part": "deep-learning",
+"lesson": "neural-networks",
+"level": "I",
+"q": "What is backpropagation?",
+"a": "An efficient use of the chain rule that computes the gradients of all weights in one backward pass, reusing the results of later layers."
+},
+{
+"id": "0c334ae8",
+"track": "python",
+"part": "deep-learning",
+"lesson": "neural-networks",
+"level": "I",
+"q": "What are vanishing and exploding gradients?",
+"a": "Gradients that become tiny or huge while they are multiplied through many layers. ReLU, good initialisation, normalisation, residual connections and gradient clipping help."
+},
+{
+"id": "ecc0c894",
+"track": "python",
+"part": "deep-learning",
+"lesson": "neural-networks",
+"level": "I",
+"q": "Why are weights initialised randomly?",
+"a": "With equal values, all neurons in a layer would receive the same gradient and learn the same thing. The size of the random values is chosen so that signals keep a similar strength from layer to layer."
+},
+{
+"id": "29c4a84d",
+"track": "python",
+"part": "deep-learning",
+"lesson": "neural-networks",
+"level": "A",
+"q": "What does the universal approximation theorem say, and what does it not say?",
+"a": "One hidden layer with enough neurons can approximate any continuous function on a bounded region. It does not say how many neurons are needed, that training will find the weights, or that the result works on new data."
+},
+{
+"id": "ea59d53e",
+"track": "python",
+"part": "deep-learning",
+"lesson": "neural-networks",
+"level": "A",
+"q": "Why is the gradient of softmax with cross-entropy so simple?",
+"a": "The derivative of the logarithm cancels with that of the exponential, which leaves predicted probability minus true label for each class. That is cheap, numerically stable if both are computed together, and does not vanish when the model is confidently wrong."
+},
+{
+"id": "f6680517",
+"track": "python",
+"part": "deep-learning",
+"lesson": "pytorch",
+"level": "B",
+"q": "What is a tensor?",
+"a": "A multi-dimensional array, similar to a NumPy array, that can live on a GPU and take part in automatic differentiation."
+},
+{
+"id": "8f0ec3b1",
+"track": "python",
+"part": "deep-learning",
+"lesson": "pytorch",
+"level": "B",
+"q": "What are the five steps of a PyTorch training loop?",
+"a": "Forward pass, loss, zero_grad, backward, and optimizer.step."
+},
+{
+"id": "e1a9a920",
+"track": "python",
+"part": "deep-learning",
+"lesson": "pytorch",
+"level": "B",
+"q": "What are an epoch and a batch?",
+"a": "An epoch is one pass through all training data. A batch is the group of examples used for one update."
+},
+{
+"id": "58c7a8b1",
+"track": "python",
+"part": "deep-learning",
+"lesson": "pytorch",
+"level": "I",
+"q": "What is the difference between model.eval() and torch.no_grad()?",
+"a": "eval switches layers such as dropout and batch normalisation to prediction mode. no_grad stops the recording of operations, which saves memory. For predictions you want both."
+},
+{
+"id": "992ff478",
+"track": "python",
+"part": "deep-learning",
+"lesson": "pytorch",
+"level": "I",
+"q": "Why do you pass logits to CrossEntropyLoss?",
+"a": "It computes log-softmax itself in a numerically stable way. A softmax before it would be applied twice, which flattens the gradients."
+},
+{
+"id": "3b8d94ce",
+"track": "python",
+"part": "deep-learning",
+"lesson": "pytorch",
+"level": "I",
+"q": "What does requires_grad do?",
+"a": "It tells PyTorch to record operations on this tensor, so that backward can compute its gradient."
+},
+{
+"id": "0f93ed42",
+"track": "python",
+"part": "deep-learning",
+"lesson": "pytorch",
+"level": "A",
+"q": "How do you reduce GPU memory in training?",
+"a": "A smaller batch with gradient accumulation, mixed precision, gradient checkpointing, which recomputes activations, freezing or LoRA, memory-efficient attention, 8-bit optimisers, and finally splitting the model over several GPUs."
+},
+{
+"id": "4cfd0f56",
+"track": "python",
+"part": "deep-learning",
+"lesson": "pytorch",
+"level": "A",
+"q": "What does torch.compile do?",
+"a": "It captures the model's operations as a graph and compiles them into optimised kernels, which reduces Python overhead and fuses operations. The first run is slower, and changing input shapes can trigger new compilations."
+},
+{
+"id": "0e555c2f",
+"track": "python",
+"part": "deep-learning",
+"lesson": "training-networks",
+"level": "B",
+"q": "What is early stopping?",
+"a": "Ending the training when the validation loss has not improved for some time, and keeping the weights from the best point."
+},
+{
+"id": "203c7487",
+"track": "python",
+"part": "deep-learning",
+"lesson": "training-networks",
+"level": "B",
+"q": "What does dropout do?",
+"a": "During training it switches off random neurons in each step, so the network cannot rely on single ones. For predictions all neurons are active."
+},
+{
+"id": "1af95e7b",
+"track": "python",
+"part": "deep-learning",
+"lesson": "training-networks",
+"level": "B",
+"q": "What is data augmentation?",
+"a": "Creating additional training examples by changing existing ones in ways that keep the label right, such as mirroring a photo."
+},
+{
+"id": "c770a974",
+"track": "python",
+"part": "deep-learning",
+"lesson": "training-networks",
+"level": "I",
+"q": "What is the difference between batch norm and layer norm?",
+"a": "Batch norm normalises each feature over the batch, layer norm normalises all features of one example. Layer norm does not depend on the batch size, so it suits transformers and generation of text."
+},
+{
+"id": "e7e24d16",
+"track": "python",
+"part": "deep-learning",
+"lesson": "training-networks",
+"level": "I",
+"q": "Why do residual connections help?",
+"a": "The layer learns a correction to its input, and the gradient can flow back through the addition without being weakened. That makes very deep networks trainable."
+},
+{
+"id": "1630f021",
+"track": "python",
+"part": "deep-learning",
+"lesson": "training-networks",
+"level": "I",
+"q": "What is transfer learning?",
+"a": "Using a network trained on a large general data set for a new task, either as a fixed feature extractor or by continuing the training with a small learning rate."
+},
+{
+"id": "c2626ae3",
+"track": "python",
+"part": "deep-learning",
+"lesson": "training-networks",
+"level": "A",
+"q": "What is the difference between Adam with L2 regularisation and AdamW?",
+"a": "In Adam, an L2 term is added to the gradient and then scaled by the adaptive step size, so weights with large gradients are decayed less. AdamW applies the decay directly to the weights, separate from the gradient, which works as intended and generalises better."
+},
+{
+"id": "f89e20ed",
+"track": "python",
+"part": "deep-learning",
+"lesson": "training-networks",
+"level": "A",
+"q": "How do you find a good learning rate?",
+"a": "Run a range test: raise the rate step by step over a few hundred batches and plot the loss. Choose a value somewhat below the point where the loss begins to rise sharply. Use warm-up and decay, and check again when the batch size or the model changes."
+},
+{
+"id": "2d43c076",
+"track": "python",
+"part": "deep-learning",
+"lesson": "cnns",
+"level": "B",
+"q": "What is a convolution?",
+"a": "A small filter slides over the input and computes a weighted sum at each position. It shows where a pattern occurs."
+},
+{
+"id": "29dd8759",
+"track": "python",
+"part": "deep-learning",
+"lesson": "cnns",
+"level": "B",
+"q": "What does pooling do?",
+"a": "It makes a feature map smaller, for example by keeping the maximum of each 2 × 2 field, which lowers cost and makes the exact position less important."
+},
+{
+"id": "bda1fbec",
+"track": "python",
+"part": "deep-learning",
+"lesson": "cnns",
+"level": "B",
+"q": "What are channels?",
+"a": "The layers of values at each position. A colour picture has three, and each filter of a layer produces one new channel."
+},
+{
+"id": "03a3e9f8",
+"track": "python",
+"part": "deep-learning",
+"lesson": "cnns",
+"level": "I",
+"q": "How do you compute the output size of a convolution?",
+"a": "(input + 2 × padding − kernel) / stride + 1, rounded down."
+},
+{
+"id": "dad0fb24",
+"track": "python",
+"part": "deep-learning",
+"lesson": "cnns",
+"level": "I",
+"q": "What is a receptive field?",
+"a": "The region of the input that can affect one output value. It grows with depth, kernel size, stride and pooling."
+},
+{
+"id": "431fad50",
+"track": "python",
+"part": "deep-learning",
+"lesson": "cnns",
+"level": "I",
+"q": "How do you adapt a pretrained network to a new task?",
+"a": "Replace the last layer, freeze the rest and train the new layer. If that is not enough, unfreeze further layers and continue with a small learning rate."
+},
+{
+"id": "ee4ebfd1",
+"track": "python",
+"part": "deep-learning",
+"lesson": "cnns",
+"level": "A",
+"q": "What is a 1 × 1 convolution good for?",
+"a": "It mixes channels at each position without looking at neighbours. It is used to reduce or increase the number of channels cheaply, as in bottleneck blocks, and in depthwise separable convolutions, which split spatial filtering from channel mixing."
+},
+{
+"id": "82c600e3",
+"track": "python",
+"part": "deep-learning",
+"lesson": "cnns",
+"level": "A",
+"q": "How do CNNs and vision transformers differ?",
+"a": "CNNs have locality and shared filters built in, which helps with little data. Vision transformers split the picture into patches and relate all of them with attention, so they see the whole picture from the first layer, but they need more data or strong pretraining. Hybrids combine both."
+},
+{
+"id": "7d772b7f",
+"track": "python",
+"part": "deep-learning",
+"lesson": "transformers",
+"level": "B",
+"q": "What is attention?",
+"a": "A mechanism in which each token computes how relevant all other tokens are for it, and then takes a weighted average of their information."
+},
+{
+"id": "380c41b5",
+"track": "python",
+"part": "deep-learning",
+"lesson": "transformers",
+"level": "B",
+"q": "What are query, key and value?",
+"a": "The query says what a token looks for, the key what it offers, and the value what it passes on. All three are computed from the token's vector with learned matrices."
+},
+{
+"id": "6c277713",
+"track": "python",
+"part": "deep-learning",
+"lesson": "transformers",
+"level": "B",
+"q": "Why does a transformer need position information?",
+"a": "Attention treats its input as a set. Without positions, sentences with the same words in another order would look the same."
+},
+{
+"id": "557b30d2",
+"track": "python",
+"part": "deep-learning",
+"lesson": "transformers",
+"level": "I",
+"q": "Why are the scores divided by the square root of the dimension?",
+"a": "The size of dot products grows with the dimension. Large values push softmax to extremes, where gradients become tiny. The division keeps the variance stable."
+},
+{
+"id": "660835ea",
+"track": "python",
+"part": "deep-learning",
+"lesson": "transformers",
+"level": "I",
+"q": "What is the difference between an encoder and a decoder?",
+"a": "An encoder lets each token see all others and produces representations. A decoder uses a causal mask, so each token sees only earlier ones, which suits generating text."
+},
+{
+"id": "cb4a7e3f",
+"track": "python",
+"part": "deep-learning",
+"lesson": "transformers",
+"level": "I",
+"q": "What is a KV cache?",
+"a": "Stored keys and values of earlier tokens, so that generation computes only the new token at each step. It saves time and costs memory that grows with length, layers and users."
+},
+{
+"id": "d41d9e04",
+"track": "python",
+"part": "deep-learning",
+"lesson": "transformers",
+"level": "A",
+"q": "How do multi-query and grouped-query attention save memory?",
+"a": "Several query heads share one set of keys and values, all of them in multi-query and groups of them in grouped-query attention. The KV cache shrinks by that factor with little loss of quality."
+},
+{
+"id": "e368af47",
+"track": "python",
+"part": "deep-learning",
+"lesson": "transformers",
+"level": "A",
+"q": "What does FlashAttention do?",
+"a": "It computes exact attention in blocks that fit into the fast memory of the GPU and never stores the full score matrix. The number of operations stays quadratic, but memory use becomes linear and the reduced data transfer makes it several times faster."
+},
+{
+"id": "658205d3",
+"track": "python",
+"part": "services",
+"lesson": "fastapi",
+"level": "B",
+"q": "What is an API endpoint?",
+"a": "A combination of a method and a path, such as POST /tickets, that a program can call over the network to read data or trigger an action."
+},
+{
+"id": "66ff708d",
+"track": "python",
+"part": "services",
+"lesson": "fastapi",
+"level": "B",
+"q": "What do the status codes 200, 404, 422 and 500 mean?",
+"a": "Success, not found, the input failed validation, and an error inside the server."
+},
+{
+"id": "a3d62bb8",
+"track": "python",
+"part": "services",
+"lesson": "fastapi",
+"level": "B",
+"q": "What does Pydantic do in FastAPI?",
+"a": "It describes the expected data as classes, converts and checks the input, produces clear error messages, and filters the output."
+},
+{
+"id": "8226a639",
+"track": "python",
+"part": "services",
+"lesson": "fastapi",
+"level": "I",
+"q": "When do you use async def and when def?",
+"a": "async def when the function awaits non-blocking calls, such as a model API. def for blocking code, because FastAPI then runs it in a thread. Blocking code in async def stops the whole event loop."
+},
+{
+"id": "7f3de5fc",
+"track": "python",
+"part": "services",
+"lesson": "fastapi",
+"level": "I",
+"q": "What is dependency injection good for?",
+"a": "Shared things such as the user, a database session or a client are declared once and handed to each endpoint that asks for them. In tests they can be replaced."
+},
+{
+"id": "d6094a76",
+"track": "python",
+"part": "services",
+"lesson": "fastapi",
+"level": "I",
+"q": "Why use a separate response model?",
+"a": "It fixes what leaves the server, removes internal fields, documents the answer, and keeps the API stable when the database changes."
+},
+{
+"id": "9336395a",
+"track": "python",
+"part": "services",
+"lesson": "fastapi",
+"level": "A",
+"q": "How do you design an API for jobs that take minutes?",
+"a": "POST accepts the job, stores it, puts it into a queue and returns 202 with an id. Workers process the queue with retries and idempotency. GET on the id returns the state and later the result. Add webhooks or server-sent events for notification, and an expiry for results."
+},
+{
+"id": "d01803c7",
+"track": "python",
+"part": "services",
+"lesson": "fastapi",
+"level": "A",
+"q": "How do you change an API without breaking its users?",
+"a": "Adding optional fields is safe. Removing or changing the meaning of fields is not, so publish a new version beside the old one, for example /v2, measure who still uses the old one, announce a date, and only then switch it off. Contract tests catch accidental changes."
+},
+{
+"id": "8f8ec3d7",
+"track": "python",
+"part": "services",
+"lesson": "async-ai",
+"level": "B",
+"q": "What is the difference between concurrency and parallelism?",
+"a": "Concurrency means dealing with several things by switching between them. Parallelism means doing several things at the same moment, on several cores."
+},
+{
+"id": "4bd14af6",
+"track": "python",
+"part": "services",
+"lesson": "async-ai",
+"level": "B",
+"q": "What does await do?",
+"a": "It pauses the current function until the result is ready and lets the event loop run other tasks meanwhile."
+},
+{
+"id": "9ae3b915",
+"track": "python",
+"part": "services",
+"lesson": "async-ai",
+"level": "B",
+"q": "For which kind of work is asyncio useful?",
+"a": "For work that mostly waits, such as network calls and databases. It does not speed up calculations."
+},
+{
+"id": "00596d9a",
+"track": "python",
+"part": "services",
+"lesson": "async-ai",
+"level": "I",
+"q": "What happens if you call a blocking function in a coroutine?",
+"a": "The event loop stops until it returns, so all other tasks wait. Use an async library or asyncio.to_thread."
+},
+{
+"id": "82608589",
+"track": "python",
+"part": "services",
+"lesson": "async-ai",
+"level": "I",
+"q": "How do you limit the number of simultaneous calls?",
+"a": "With asyncio.Semaphore(n) around the call, or with a fixed number of workers that take jobs from a queue."
+},
+{
+"id": "eb1ec12b",
+"track": "python",
+"part": "services",
+"lesson": "async-ai",
+"level": "I",
+"q": "What does return_exceptions=True do in gather?",
+"a": "Exceptions are returned as results in their positions, so one failure does not lose the others."
+},
+{
+"id": "8a9a9e7e",
+"track": "python",
+"part": "services",
+"lesson": "async-ai",
+"level": "A",
+"q": "What is structured concurrency?",
+"a": "Tasks live inside a block, such as asyncio.TaskGroup, which does not end before all of them have ended. If one fails, the others are cancelled and the errors are collected. No task can be forgotten in the background."
+},
+{
+"id": "e2f9066b",
+"track": "python",
+"part": "services",
+"lesson": "async-ai",
+"level": "A",
+"q": "How do you apply backpressure in an async pipeline?",
+"a": "Put a queue with a maximum size between the steps. A fast producer then waits at put() when the queue is full, so memory stays bounded. Combine it with a fixed number of workers, limits per external service, and a plan for shutting down: stop taking new work, finish the queue, cancel after a deadline."
 },
 {
 "id": "3d84b1dc",

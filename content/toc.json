@@ -9,67 +9,166 @@
           "id": "getting-started",
           "title": "Getting started",
           "level": "Beginner",
-          "mins": 15
+          "mins": 25,
+          "only": "python",
+          "file": "getting-started-py"
         },
         {
           "id": "variables",
           "title": "Variables and constants",
           "level": "Beginner",
-          "mins": 15
+          "mins": 30,
+          "only": "python",
+          "file": "variables-py"
         },
         {
           "id": "data-types",
           "title": "Data types",
           "level": "Beginner",
-          "mins": 20
+          "mins": 30,
+          "only": "python",
+          "file": "data-types-py"
         },
         {
           "id": "type-conversion",
           "title": "Type conversion",
           "level": "Beginner",
-          "mins": 12
+          "mins": 30,
+          "only": "python",
+          "file": "type-conversion-py"
         },
         {
           "id": "operators",
           "title": "Operators and expressions",
           "level": "Beginner",
-          "mins": 15
+          "mins": 30,
+          "only": "python",
+          "file": "operators-py"
         },
         {
           "id": "input-output",
           "title": "Input, output and formatting",
           "level": "Beginner",
-          "mins": 15
+          "mins": 30,
+          "only": "python",
+          "file": "input-output-py"
         },
         {
           "id": "conditionals",
           "title": "Conditions: if, else and switch",
           "level": "Beginner",
-          "mins": 15
+          "mins": 30,
+          "only": "python",
+          "file": "conditionals-py"
         },
         {
           "id": "loops",
           "title": "Loops",
           "level": "Beginner",
-          "mins": 20
+          "mins": 35,
+          "only": "python",
+          "file": "loops-py"
         },
         {
           "id": "functions",
           "title": "Functions",
           "level": "Beginner",
-          "mins": 25
+          "mins": 35,
+          "only": "python",
+          "file": "functions-py"
         },
         {
           "id": "scope-closures",
           "title": "Scope, closures and first-class functions",
           "level": "Intermediate",
-          "mins": 20
+          "mins": 30,
+          "only": "python",
+          "file": "scope-closures-py"
         },
         {
           "id": "errors",
           "title": "Errors and exceptions",
           "level": "Intermediate",
-          "mins": 20
+          "mins": 30,
+          "only": "python",
+          "file": "errors-py"
+        },
+        {
+          "id": "getting-started",
+          "title": "Getting started",
+          "level": "Beginner",
+          "mins": 15,
+          "only": "go"
+        },
+        {
+          "id": "variables",
+          "title": "Variables and constants",
+          "level": "Beginner",
+          "mins": 15,
+          "only": "go"
+        },
+        {
+          "id": "data-types",
+          "title": "Data types",
+          "level": "Beginner",
+          "mins": 20,
+          "only": "go"
+        },
+        {
+          "id": "type-conversion",
+          "title": "Type conversion",
+          "level": "Beginner",
+          "mins": 12,
+          "only": "go"
+        },
+        {
+          "id": "operators",
+          "title": "Operators and expressions",
+          "level": "Beginner",
+          "mins": 15,
+          "only": "go"
+        },
+        {
+          "id": "input-output",
+          "title": "Input, output and formatting",
+          "level": "Beginner",
+          "mins": 15,
+          "only": "go"
+        },
+        {
+          "id": "conditionals",
+          "title": "Conditions: if, else and switch",
+          "level": "Beginner",
+          "mins": 15,
+          "only": "go"
+        },
+        {
+          "id": "loops",
+          "title": "Loops",
+          "level": "Beginner",
+          "mins": 20,
+          "only": "go"
+        },
+        {
+          "id": "functions",
+          "title": "Functions",
+          "level": "Beginner",
+          "mins": 25,
+          "only": "go"
+        },
+        {
+          "id": "scope-closures",
+          "title": "Scope, closures and first-class functions",
+          "level": "Intermediate",
+          "mins": 20,
+          "only": "go"
+        },
+        {
+          "id": "errors",
+          "title": "Errors and exceptions",
+          "level": "Intermediate",
+          "mins": 20,
+          "only": "go"
         }
       ],
       "blurbs": {
@@ -522,6 +621,160 @@
       }
     },
     {
+      "id": "data",
+      "title": "Data and maths",
+      "blurb": "The statistics and linear algebra you really need, and the tools of daily work: NumPy, pandas and SQL.",
+      "lessons": [
+        {
+          "id": "statistics",
+          "title": "Statistics and probability",
+          "level": "Beginner",
+          "mins": 35,
+          "only": "python"
+        },
+        {
+          "id": "linear-algebra",
+          "title": "Linear algebra for AI",
+          "level": "Beginner",
+          "mins": 30,
+          "only": "python"
+        },
+        {
+          "id": "numpy",
+          "title": "NumPy",
+          "level": "Beginner",
+          "mins": 30,
+          "only": "python"
+        },
+        {
+          "id": "pandas",
+          "title": "pandas",
+          "level": "Intermediate",
+          "mins": 35,
+          "only": "python"
+        },
+        {
+          "id": "sql",
+          "title": "SQL",
+          "level": "Beginner",
+          "mins": 40,
+          "only": "python"
+        }
+      ]
+    },
+    {
+      "id": "ml",
+      "title": "Machine learning",
+      "blurb": "From your first model to gradient boosting with scikit-learn, with honest ways to measure if it works.",
+      "lessons": [
+        {
+          "id": "ml-first-model",
+          "title": "Your first model, honestly tested",
+          "level": "Beginner",
+          "mins": 35,
+          "only": "python"
+        },
+        {
+          "id": "linear-models",
+          "title": "Linear models and gradient descent",
+          "level": "Intermediate",
+          "mins": 35,
+          "only": "python"
+        },
+        {
+          "id": "ml-metrics",
+          "title": "Metrics and thresholds",
+          "level": "Intermediate",
+          "mins": 30,
+          "only": "python"
+        },
+        {
+          "id": "trees-ensembles",
+          "title": "Trees, forests and boosting",
+          "level": "Intermediate",
+          "mins": 35,
+          "only": "python"
+        },
+        {
+          "id": "ml-pipelines",
+          "title": "Pipelines and tuning",
+          "level": "Intermediate",
+          "mins": 35,
+          "only": "python"
+        },
+        {
+          "id": "clustering-pca",
+          "title": "Clustering, PCA and anomalies",
+          "level": "Intermediate",
+          "mins": 30,
+          "only": "python"
+        }
+      ]
+    },
+    {
+      "id": "deep-learning",
+      "title": "Deep learning",
+      "blurb": "Build a neural network by hand, then learn PyTorch, training in practice, CNNs, and a small GPT of your own.",
+      "lessons": [
+        {
+          "id": "neural-networks",
+          "title": "Neural networks from scratch",
+          "level": "Intermediate",
+          "mins": 40,
+          "only": "python"
+        },
+        {
+          "id": "pytorch",
+          "title": "PyTorch",
+          "level": "Intermediate",
+          "mins": 40,
+          "only": "python"
+        },
+        {
+          "id": "training-networks",
+          "title": "Training that works",
+          "level": "Advanced",
+          "mins": 35,
+          "only": "python"
+        },
+        {
+          "id": "cnns",
+          "title": "Convolutional networks",
+          "level": "Advanced",
+          "mins": 30,
+          "only": "python"
+        },
+        {
+          "id": "transformers",
+          "title": "Transformers and attention",
+          "level": "Advanced",
+          "mins": 45,
+          "only": "python"
+        }
+      ]
+    },
+    {
+      "id": "services",
+      "title": "Python services for AI",
+      "blurb": "Put a model behind an API with FastAPI, and handle many slow calls at once with asyncio.",
+      "lessons": [
+        {
+          "id": "fastapi",
+          "title": "APIs with FastAPI and Pydantic",
+          "level": "Intermediate",
+          "mins": 35,
+          "only": "python"
+        },
+        {
+          "id": "async-ai",
+          "title": "Async for AI applications",
+          "level": "Intermediate",
+          "mins": 35,
+          "only": "python"
+        }
+      ]
+    },
+    {
       "id": "llm",
       "title": "LLM engineering",
       "blurb": "Call models from Python with confidence: tokens, API calls, prompts, typed output, tools, and what it all costs.",
@@ -734,18 +987,6 @@
     }
   ],
   "soon": [
-    {
-      "id": "data-ml",
-      "only": "python",
-      "title": "Data and machine learning",
-      "blurb": "FastAPI and Pydantic, statistics, NumPy, pandas, SQL, and scikit-learn from regression to boosting."
-    },
-    {
-      "id": "deep-learning",
-      "only": "python",
-      "title": "Deep learning",
-      "blurb": "Neural networks from scratch, PyTorch, CNNs, attention and transformers."
-    },
     {
       "id": "fine-tuning",
       "only": "python",

@@ -1,6 +1,6 @@
 `async` and `await` let one Python thread juggle many tasks that spend most of their time **waiting**: web requests, database queries, timers. While one task waits, the event loop runs another. It does not make number-crunching faster; it makes waiting overlap.
 
-> The Code Lab's in-browser Python cannot run `asyncio.run`. Run the examples in this lesson on your own computer (Python 3.11+).
+> These examples run in the Code Lab, but they cannot be debugged step by step there. On your own computer, use Python 3.11 or later.
 
 ## Concurrency vs parallelism
 

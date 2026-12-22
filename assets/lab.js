@@ -131,6 +131,10 @@ window.Lab = (() => {
       try { await pyodide.loadPackagesFromImports(code); } catch (e) {} // a missing library then shows as a normal ImportError
     }
     status("Running...");
+    if (/^\S.*\basyncio\.run\(|^asyncio\.run\(/m.test(code)) {
+      if (record) throw new Error("ASYNC");
+      return JSON.parse(await pyodide.globals.get("run_async")(code));
+    }
     return JSON.parse(traceFn(code, record, record ? 1500 : 3000000));
   }
   const errLine = msg => { const m = /line (\d+)/.exec(msg || ""); return m ? +m[1] : 0; };
@@ -205,7 +209,7 @@ window.Lab = (() => {
       const r = await pyTrace(code, true);
       if (!r.steps.length) { tab("out"); out("", "reset"); out((r.error || "Nothing ran.") + "\n", "err"); mark(r.eln || errLine(r.error), "ln-err"); status("Fix the error, then press Debug again."); }
       else startDebug(r.steps, {}, r.error);
-    } catch (e) { status("Python could not load in this browser right now (" + e.message + ")."); }
+    } catch (e) { status(e.message === "ASYNC" ? "Programs that use asyncio can be run here, but not debugged step by step. Press Run." : "Python could not load in this browser right now (" + e.message + ")."); }
     $("lab-debug").disabled = false;
   }
   function startDebug(s, n, err) {

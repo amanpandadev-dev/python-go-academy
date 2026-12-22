@@ -130,3 +130,40 @@ def trace_code(src, record=True, max_steps=800):
         last["ev"] = "end"
         steps.append(last)
     return json.dumps({"steps": steps, "error": error})
+
+
+async def run_async(src):
+    """Run a program that calls asyncio.run(...) at the top level. The browser already has an event loop, so await is used instead."""
+    import ast
+    import re
+    out = []
+
+    class Out:
+        def write(self, s):
+            out.append(s)
+            return len(s)
+
+        def flush(self):
+            pass
+
+    fixed = re.sub(r"^([^\s#].*?|)\basyncio\.run\(", r"\1await (", src, flags=re.M)
+    error, old = None, sys.stdout
+    try:
+        code = compile(fixed, "<user>", "exec", flags=ast.PyCF_ALLOW_TOP_LEVEL_AWAIT)
+    except SyntaxError as e:
+        return json.dumps({"out": "", "error": "SyntaxError on line %s: %s" % (e.lineno, e.msg)})
+    sys.stdout = Out()
+    try:
+        result = eval(code, {"__name__": "__main__", "input": lambda prompt="": ""})
+        if result is not None:
+            await result
+    except Exception as e:
+        tb, ln = e.__traceback__, None
+        while tb is not None:
+            if tb.tb_frame.f_code.co_filename == "<user>":
+                ln = tb.tb_lineno
+            tb = tb.tb_next
+        error = "%s on line %s: %s" % (type(e).__name__, ln, e)
+    finally:
+        sys.stdout = old
+    return json.dumps({"out": "".join(out), "error": error})
