@@ -99,7 +99,7 @@ window.Lab = (() => {
   }
 
   // ---------- Python ----------
-  let py = null, traceFn = null;
+  let py = null, traceFn = null, pyodide = null;
   function loadPy() {
     if (py) return py;
     py = new Promise((res, rej) => {
@@ -110,7 +110,7 @@ window.Lab = (() => {
           const p = await loadPyodide({ indexURL: PYODIDE });
           const src = await (await fetch("assets/tracer.py")).text();
           p.runPython(src);
-          traceFn = p.globals.get("trace_code");
+          traceFn = p.globals.get("trace_code"); pyodide = p;
           res();
         } catch (e) { rej(e); }
       };
@@ -122,6 +122,10 @@ window.Lab = (() => {
   }
   async function pyTrace(code, record) {
     if (!traceFn) { status("Downloading Python into your browser (about 10 MB, first time only)..."); await loadPy(); }
+    if (/^\s*(import|from)\s/m.test(code)) {
+      status("Loading the libraries this code imports (the first time takes a moment)...");
+      try { await pyodide.loadPackagesFromImports(code); } catch (e) {} // a missing library then shows as a normal ImportError
+    }
     status("Running...");
     return JSON.parse(traceFn(code, record, record ? 1500 : 3000000));
   }

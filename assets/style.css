@@ -263,3 +263,56 @@ input[type=range]{accent-color:var(--cobalt)}
 
 .foot{border-top:1px solid var(--line);color:var(--dim);font-size:14px}
 .foot p{max-width:1240px;margin:0 auto}
+
+/* labels on examples, interview questions, question bank */
+.env{font:600 12px/1.3 Inter;padding:4px 8px;border-radius:6px;background:var(--pale2);color:var(--ink)}
+.env.docs{background:var(--hi)}
+.cbh{flex-wrap:wrap}
+.lv{flex:none;font:600 12px/1 Inter;padding:5px 8px;border-radius:6px;background:var(--pale2);color:var(--ink)}
+.lv.I{background:var(--hi)}
+.lv.A{background:var(--ink);color:var(--bg)}
+.ivq details,.bq{border-bottom:1px solid var(--line);margin:0!important}
+.ivq summary,.bq summary{display:flex;gap:12px;align-items:baseline;padding:14px 0;min-height:44px;cursor:pointer;font-weight:600;list-style:none}
+.ivq summary::-webkit-details-marker,.bq summary::-webkit-details-marker{display:none}
+.ivq summary::after,.bq summary::after{content:"+";margin-left:auto;font:600 20px/1 "Space Grotesk";color:var(--cobalt-ink)}
+.ivq details[open] summary::after,.bq[open] summary::after{content:"\2212"}
+.ivq details p{margin:0 0 16px;max-width:72ch}
+.roadmap{max-width:1240px;margin:48px auto 0;border-top:2px solid var(--ink);padding-top:20px}
+.roadmap ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:4px 32px}
+.roadmap li{padding:12px 0;border-bottom:1px solid var(--line)}
+.roadmap strong,.roadmap span{display:block}
+.roadmap span,.roadmap p{color:var(--soft)}
+.bank>*{max-width:900px;margin-left:auto;margin-right:auto}
+.bank h1{font-size:clamp(32px,4.5vw,46px)}
+.bankbar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:24px 0 16px}
+.bankbar label,.mocksetup label{display:grid;gap:4px;font-size:14px;color:var(--soft)}
+.bankbar select,.bankbar input{width:100%;color:var(--ink)}
+.bankbar .grow{flex:1 1 180px}
+.bankact{justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:12px}
+.mocksetup{display:flex;flex-wrap:wrap;gap:12px;align-items:end;background:var(--pale);border-radius:10px;padding:16px;margin:12px 0}
+.mocksetup p{flex-basis:100%;margin:0;font-size:14px;color:var(--soft)}
+.ba{padding:0 0 4px}.ba p{max-width:72ch;margin:0 0 12px}
+.bfoot{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:0 0 18px;font-size:14px}
+.bfoot button{min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer}
+.bfoot button[aria-pressed=true]{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+.rate{display:inline-flex;gap:6px}
+.empty{padding:24px 0;color:var(--soft)}
+#bank-more{margin-top:20px}
+.mhead{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-top:28px}
+.mhead b{font:600 24px/1 var(--mono)}.mhead b.late{color:var(--warn)}
+#mock h2{font-size:clamp(24px,3.4vw,34px);line-height:1.2;margin:20px 0 12px;outline:0}
+#mock textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:12px;margin:8px 0 12px;font-size:16px}
+#mock .ba{margin-top:20px;padding:16px;background:var(--pale);border-radius:10px}
+#mock li{margin:0 0 12px}
+/* AI playgrounds */
+.tokrow{display:grid;grid-template-columns:minmax(76px,auto) 1fr 48px;gap:10px;align-items:center;margin:6px 0;font:14px var(--mono)}
+.tokrow i{display:block;height:22px;border-radius:4px;background:var(--cobalt)}
+.tokrow.off{opacity:.35}.tokrow.pick{background:var(--hi);border-radius:6px}
+.aiform{display:grid;gap:12px;margin:0 0 16px}.aiform label{display:grid;gap:4px;font-size:15px}
+.aisent{font-size:20px;min-height:2em;margin:12px 0}
+.aistep{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0;background:var(--bg)}
+.aistep.now{border-color:var(--cobalt);background:var(--hi2)}
+.aistep b{display:block;font-size:13px;color:var(--cobalt-ink)}
+.aistep code{white-space:pre-wrap;overflow-wrap:anywhere}
+.aistep mark{background:var(--hi);color:inherit}
+.bank>.lead{max-width:900px;margin:12px auto 0}

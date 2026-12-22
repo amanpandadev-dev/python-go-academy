@@ -1,0 +1,2576 @@
+[
+{
+"id": "fd4446ab",
+"track": "python",
+"part": "foundations",
+"lesson": "getting-started",
+"level": "B",
+"q": "Is Python compiled or interpreted?",
+"a": "Both. Python first compiles your source into bytecode (`.pyc` files), then the Python virtual machine interprets that bytecode. People call it \"interpreted\" because there is no separate build step."
+},
+{
+"id": "d366c84d",
+"track": "python",
+"part": "foundations",
+"lesson": "getting-started",
+"level": "B",
+"q": "What is the difference between Python 2 and Python 3?",
+"a": "Python 3 (2008) fixed long-standing design problems: `print` became a function, text became Unicode by default, and `/` became true division. Python 2 reached end of life in 2020; use Python 3."
+},
+{
+"id": "3f098d08",
+"track": "go",
+"part": "foundations",
+"lesson": "getting-started",
+"level": "B",
+"q": "Why does Go compile so fast?",
+"a": "Go was designed for it: imports must be used, there are no circular imports, and the grammar is simple, so the compiler does little work per file."
+},
+{
+"id": "458af8ec",
+"track": "go",
+"part": "foundations",
+"lesson": "getting-started",
+"level": "B",
+"q": "What does a Go program file contain after go build?",
+"a": "A single statically linked executable: your code, the Go runtime (garbage collector and scheduler) and all the packages it uses. You can copy it to another machine with the same operating system and run it."
+},
+{
+"id": "69966195",
+"track": "python",
+"part": "foundations",
+"lesson": "variables",
+"level": "B",
+"q": "Is Python strongly or weakly typed?",
+"a": "Strongly and dynamically typed. Types are checked while the program runs (dynamic), and Python will not silently mix them: `\"3\" + 4` raises a `TypeError` (strong)."
+},
+{
+"id": "a4a1427a",
+"track": "python",
+"part": "foundations",
+"lesson": "variables",
+"level": "B",
+"q": "What does a Python variable actually store?",
+"a": "A reference to an object. `a = [1, 2]` creates a list object and makes `a` point to it; `b = a` makes `b` point to the same object. The lists lesson shows why that matters."
+},
+{
+"id": "998edb86",
+"track": "go",
+"part": "foundations",
+"lesson": "variables",
+"level": "B",
+"q": "What is the difference between var and := in Go?",
+"a": "`var` can be used anywhere and can give just a type (the variable gets its zero value). `:=` only works inside functions, always needs a value, and infers the type. Both create a new variable; `=` only changes an existing one."
+},
+{
+"id": "b1c2c1f9",
+"track": "go",
+"part": "foundations",
+"lesson": "variables",
+"level": "B",
+"q": "What are zero values and why are they useful?",
+"a": "Every type has a default: 0, \"\", false or nil. Because variables always start in a valid state, Go avoids a whole class of \"uninitialised variable\" bugs, and many types (such as `sync.Mutex` or `strings.Builder`) are ready to use without a constructor."
+},
+{
+"id": "296b1363",
+"track": "python",
+"part": "foundations",
+"lesson": "data-types",
+"level": "B",
+"q": "Why does 0.1 + 0.2 not equal 0.3?",
+"a": "Floats are stored in binary, and 0.1 has no exact binary form, just as 1/3 has no exact decimal form. The tiny rounding errors add up. Compare with a tolerance, or use `decimal.Decimal` for money."
+},
+{
+"id": "07c2d61e",
+"track": "python",
+"part": "foundations",
+"lesson": "data-types",
+"level": "B",
+"q": "Which built-in types are mutable?",
+"a": "`list`, `dict`, `set` and `bytearray` can change in place. `int`, `float`, `bool`, `str`, `tuple`, `frozenset` and `bytes` cannot; \"changing\" them creates a new object."
+},
+{
+"id": "356b742f",
+"track": "go",
+"part": "foundations",
+"lesson": "data-types",
+"level": "B",
+"q": "What is a rune in Go?",
+"a": "A `rune` is an alias for `int32` that holds one Unicode code point, such as 'A' or '₹'. A Go `string` is a sequence of bytes; ranging over it with `for _, r := range s` yields runes."
+},
+{
+"id": "e89cc714",
+"track": "go",
+"part": "foundations",
+"lesson": "data-types",
+"level": "B",
+"q": "What is the zero value of each basic type?",
+"a": "0 for all numeric types, \"\" for strings, false for bool, and nil for pointers, slices, maps, channels, functions and interfaces. Structs get the zero value of each field."
+},
+{
+"id": "3a084692",
+"track": "python",
+"part": "foundations",
+"lesson": "type-conversion",
+"level": "B",
+"q": "What is the difference between int(x) and round(x)?",
+"a": "`int` cuts off toward zero (`int(-2.7)` is `-2`). `round` goes to the nearest integer, using banker's rounding for halves: `round(2.5)` is `2` and `round(3.5)` is `4`."
+},
+{
+"id": "3a3fa0bf",
+"track": "go",
+"part": "foundations",
+"lesson": "type-conversion",
+"level": "B",
+"q": "Does Go have implicit type conversion?",
+"a": "No. Even `int` and `int64` need an explicit conversion. Only untyped constants, such as the literal `2`, adapt to the type they are used with."
+},
+{
+"id": "a7fbb572",
+"track": "python",
+"part": "foundations",
+"lesson": "operators",
+"level": "B",
+"q": "What is short-circuit evaluation?",
+"a": "In `A and B`, if A is false the result must be false, so B never runs. In `A or B`, if A is true, B is skipped. It avoids errors such as dividing by zero in `d != 0 and n / d > 2`."
+},
+{
+"id": "c6353947",
+"track": "python",
+"part": "foundations",
+"lesson": "operators",
+"level": "B",
+"q": "Why is -7 // 2 equal to -4?",
+"a": "Floor division rounds toward minus infinity, and the remainder takes the sign of the divisor, so that `(a // b) * b + a % b == a` always holds."
+},
+{
+"id": "f846d1ee",
+"track": "go",
+"part": "foundations",
+"lesson": "operators",
+"level": "B",
+"q": "What does &^ do?",
+"a": "AND NOT: `a &^ b` clears in `a` every bit that is set in `b`. It is handy for turning flags off."
+},
+{
+"id": "59e9f2ef",
+"track": "go",
+"part": "foundations",
+"lesson": "operators",
+"level": "B",
+"q": "Why is -7 / 2 equal to -3 in Go?",
+"a": "Go's integer division truncates toward zero, and the remainder takes the sign of the dividend (`-7 % 2` is `-1`), so `(a/b)*b + a%b == a` always holds."
+},
+{
+"id": "31d70d3f",
+"track": "python",
+"part": "foundations",
+"lesson": "input-output",
+"level": "B",
+"q": "Why is print slow in big loops, and how do you speed it up?",
+"a": "Each call writes to the terminal separately. Build the text first (`\"\\n\".join(lines)`) and print once, or write to `sys.stdout` directly."
+},
+{
+"id": "f1562bb4",
+"track": "go",
+"part": "foundations",
+"lesson": "input-output",
+"level": "B",
+"q": "What does %v do?",
+"a": "It prints any value in its default format. `%+v` adds struct field names and `%#v` prints Go syntax that could recreate the value."
+},
+{
+"id": "1b41e4eb",
+"track": "python",
+"part": "foundations",
+"lesson": "conditionals",
+"level": "B",
+"q": "What is the difference between \"is None\" and \"== None\"?",
+"a": "`is` checks that it is the very same object, and there is only one `None`. `==` calls the object's own equality method, which a class could redefine. PEP 8 says to use `is None`."
+},
+{
+"id": "f4eb81fc",
+"track": "python",
+"part": "foundations",
+"lesson": "conditionals",
+"level": "B",
+"q": "Does Python have a switch statement?",
+"a": "Since Python 3.10, `match`/`case` does that job and more: it can match types, sequences, mappings and object attributes. Before that, people used `if/elif` chains or a dictionary of functions."
+},
+{
+"id": "5049dcf6",
+"track": "go",
+"part": "foundations",
+"lesson": "conditionals",
+"level": "B",
+"q": "Does Go's switch fall through like C's?",
+"a": "No. Each case ends automatically. Add `fallthrough` as the last statement of a case to continue into the next one."
+},
+{
+"id": "ddab794e",
+"track": "go",
+"part": "foundations",
+"lesson": "conditionals",
+"level": "B",
+"q": "What is a type switch?",
+"a": "`switch v := x.(type) { case int: ... case string: ... }` branches on the dynamic type stored in an interface value, with `v` already converted to that type inside each case. Part 3 uses it with interfaces."
+},
+{
+"id": "787dc8a7",
+"track": "python",
+"part": "foundations",
+"lesson": "loops",
+"level": "B",
+"q": "What does enumerate do?",
+"a": "It wraps an iterable and yields `(index, item)` pairs, so you get the position without managing a counter. `enumerate(items, start=1)` counts from 1."
+},
+{
+"id": "c11b33ce",
+"track": "go",
+"part": "foundations",
+"lesson": "loops",
+"level": "B",
+"q": "How do you write a while loop in Go?",
+"a": "Use `for condition { }`. Go has no `while` keyword; `for` with only a condition does the same job, and `for { }` loops forever."
+},
+{
+"id": "298c9376",
+"track": "go",
+"part": "foundations",
+"lesson": "loops",
+"level": "B",
+"q": "Why is iterating a Go map in a random order?",
+"a": "Go deliberately randomises map iteration so programs cannot depend on an order the implementation does not promise. Sort the keys to get a stable order."
+},
+{
+"id": "f9c3eddc",
+"track": "python",
+"part": "foundations",
+"lesson": "functions",
+"level": "B",
+"q": "Is Python pass-by-value or pass-by-reference?",
+"a": "Neither, exactly. Python passes references to objects by value (\"pass by assignment\"). A function can change a mutable object you pass, but rebinding the parameter never affects the caller."
+},
+{
+"id": "06165b44",
+"track": "python",
+"part": "foundations",
+"lesson": "functions",
+"level": "B",
+"q": "What are *args and **kwargs?",
+"a": "`*args` gathers extra positional arguments into a tuple and `**kwargs` gathers extra keyword arguments into a dict. They let a function accept any number of arguments, and are common in wrappers and decorators."
+},
+{
+"id": "a1caf113",
+"track": "go",
+"part": "foundations",
+"lesson": "functions",
+"level": "B",
+"q": "When should a Go function take a pointer?",
+"a": "When it must change the caller's value, when the value is large and copying it would be wasteful, or for consistency when other methods on the type use pointer receivers."
+},
+{
+"id": "d51a22ca",
+"track": "go",
+"part": "foundations",
+"lesson": "functions",
+"level": "B",
+"q": "When do deferred calls run, and with which argument values?",
+"a": "When the surrounding function returns, in last-in, first-out order. The arguments of a deferred call are evaluated immediately, when the `defer` line runs, not when the call finally happens."
+},
+{
+"id": "7b8a3679",
+"track": "python",
+"part": "foundations",
+"lesson": "scope-closures",
+"level": "I",
+"q": "Explain the LEGB rule.",
+"a": "Python looks up a name in the Local scope, then any Enclosing function scopes, then the module's Global scope, then Built-ins. Assigning to a name makes it local unless you declare it `global` or `nonlocal`."
+},
+{
+"id": "66157052",
+"track": "python",
+"part": "foundations",
+"lesson": "scope-closures",
+"level": "I",
+"q": "What is a closure?",
+"a": "A function together with the variables it captured from the scope where it was defined. The captured variables stay alive as long as the function does, even after the outer function has returned."
+},
+{
+"id": "c8815538",
+"track": "go",
+"part": "foundations",
+"lesson": "scope-closures",
+"level": "I",
+"q": "What does a Go closure capture?",
+"a": "The variables themselves, not copies of their values. Changes made inside the closure are visible outside and the other way round, and captured variables live as long as the closure does."
+},
+{
+"id": "d6dc323b",
+"track": "go",
+"part": "foundations",
+"lesson": "scope-closures",
+"level": "I",
+"q": "What is variable shadowing?",
+"a": "Declaring a new variable with the same name as one in an outer scope, usually with `:=` inside a block. Code inside the block then uses the new variable, and the outer one is left unchanged. Linters such as `staticcheck` or the `shadow` analyzer can find it."
+},
+{
+"id": "c62fc1b0",
+"track": "python",
+"part": "foundations",
+"lesson": "errors",
+"level": "I",
+"q": "What is the difference between else and finally in a try statement?",
+"a": "`else` runs only when the `try` block raised no exception. `finally` runs in every case: success, a caught exception, an uncaught exception, or a `return`."
+},
+{
+"id": "66128354",
+"track": "python",
+"part": "foundations",
+"lesson": "errors",
+"level": "I",
+"q": "What does raise ... from e do?",
+"a": "It sets the new exception's `__cause__` to the original one, so the traceback shows both: \"The above exception was the direct cause of the following exception\"."
+},
+{
+"id": "8309d74a",
+"track": "go",
+"part": "foundations",
+"lesson": "errors",
+"level": "I",
+"q": "Why does Go not have exceptions?",
+"a": "The Go designers wanted failures to be visible in the code that can cause them. Returning `error` values makes the failure path explicit at each call, rather than jumping to a handler far away."
+},
+{
+"id": "51b1308b",
+"track": "go",
+"part": "foundations",
+"lesson": "errors",
+"level": "I",
+"q": "What is the difference between errors.Is and errors.As?",
+"a": "`errors.Is(err, target)` asks whether a specific error value is in the chain. `errors.As(err, &target)` finds the first error of a given type in the chain and stores it in `target`, so you can read its fields."
+},
+{
+"id": "17f71dcb",
+"track": "python",
+"part": "data-structures",
+"lesson": "strings",
+"level": "B",
+"q": "Why are Python strings immutable?",
+"a": "Immutable strings can be shared safely, used as dictionary keys, and cached (Python \"interns\" many small strings). Their hash never changes, which hash tables rely on."
+},
+{
+"id": "cdb07704",
+"track": "go",
+"part": "data-structures",
+"lesson": "strings",
+"level": "B",
+"q": "What is the difference between a byte and a rune?",
+"a": "A `byte` (`uint8`) is one byte of the UTF-8 encoding. A `rune` (`int32`) is one Unicode character. English letters take one byte each; letters such as `é` or `₹` take two or three bytes but are one rune."
+},
+{
+"id": "8a53f28d",
+"track": "go",
+"part": "data-structures",
+"lesson": "strings",
+"level": "B",
+"q": "Why is taking a substring cheap in Go?",
+"a": "Strings are immutable, so `s[i:j]` can safely point into the same bytes instead of copying them. It is O(1). The catch: a tiny substring keeps the whole original string in memory."
+},
+{
+"id": "8c0a1e79",
+"track": "python",
+"part": "data-structures",
+"lesson": "lists-slices",
+"level": "B",
+"q": "Why is appending to a list O(1) \"amortised\"?",
+"a": "Most appends write into spare capacity in O(1). Occasionally the array is full and everything is copied into a bigger one, which costs O(n). Because capacity grows by a constant factor, those copies are rare enough that the average cost per append stays constant."
+},
+{
+"id": "0b56e536",
+"track": "python",
+"part": "data-structures",
+"lesson": "lists-slices",
+"level": "B",
+"q": "What is the difference between a shallow and a deep copy?",
+"a": "A shallow copy (`a.copy()`) makes a new outer list holding the same inner objects. A deep copy (`copy.deepcopy(a)`) copies the inner objects too, so changing a nested list in the copy leaves the original alone."
+},
+{
+"id": "733f936e",
+"track": "go",
+"part": "data-structures",
+"lesson": "lists-slices",
+"level": "B",
+"q": "What is the difference between an array and a slice?",
+"a": "An array has a fixed length that is part of its type (`[3]int` and `[4]int` are different types) and is copied when assigned. A slice is a view onto an array with a length and capacity; assigning it copies only the header, so both slices share data."
+},
+{
+"id": "ef57fbe6",
+"track": "go",
+"part": "data-structures",
+"lesson": "lists-slices",
+"level": "B",
+"q": "Why is append O(1) \"amortised\"?",
+"a": "Most appends write into spare capacity in O(1). Occasionally the array is full and everything is copied into a bigger one, which costs O(n). Because capacity grows by a constant factor, those copies are rare, so the average stays constant."
+},
+{
+"id": "c56533bd",
+"track": "python",
+"part": "data-structures",
+"lesson": "tuples-structs",
+"level": "B",
+"q": "Why can a tuple be a dictionary key but a list cannot?",
+"a": "Dictionary keys must be hashable, and a hash must never change. Tuples are immutable (as long as their items are), so their hash is stable. Lists can change, so Python refuses to hash them."
+},
+{
+"id": "b688bbec",
+"track": "python",
+"part": "data-structures",
+"lesson": "tuples-structs",
+"level": "B",
+"q": "Tuple or list: when do you use which?",
+"a": "A tuple for a fixed-size record whose positions mean different things (x, y). A list for a variable-length collection of similar items. Tuples are also slightly smaller and faster."
+},
+{
+"id": "7a389fdd",
+"track": "go",
+"part": "data-structures",
+"lesson": "tuples-structs",
+"level": "B",
+"q": "Are Go structs passed by value or by reference?",
+"a": "By value: the function receives a copy of every field. Pass a pointer (`*T`) to share one struct or to avoid copying a large one."
+},
+{
+"id": "f284eee5",
+"track": "go",
+"part": "data-structures",
+"lesson": "tuples-structs",
+"level": "B",
+"q": "What are struct tags?",
+"a": "Strings after a field's type, such as `` `json:\"name\"` ``, that packages read through reflection. `encoding/json` uses them to choose key names and options such as `omitempty`."
+},
+{
+"id": "9f4924e9",
+"track": "python",
+"part": "data-structures",
+"lesson": "dicts-maps",
+"level": "B",
+"q": "Why is a dictionary lookup O(1) on average?",
+"a": "The key's hash is turned into a position in an internal array, so Python jumps straight to the right place instead of searching. Only when many keys land in the same place does it degrade."
+},
+{
+"id": "26e3d261",
+"track": "go",
+"part": "data-structures",
+"lesson": "dicts-maps",
+"level": "B",
+"q": "What happens if you read a missing key from a Go map?",
+"a": "You get the zero value of the value type, with no error. Use `v, ok := m[k]` to tell a missing key apart from a stored zero."
+},
+{
+"id": "06f5b291",
+"track": "go",
+"part": "data-structures",
+"lesson": "dicts-maps",
+"level": "B",
+"q": "Are Go maps safe for concurrent use?",
+"a": "No. Concurrent writes, or a write during a read, crash with \"concurrent map writes\". Protect the map with a `sync.Mutex`/`sync.RWMutex`, or use `sync.Map` for read-heavy caches."
+},
+{
+"id": "32e35946",
+"track": "python",
+"part": "data-structures",
+"lesson": "sets",
+"level": "B",
+"q": "How do you remove duplicates from a list but keep the order?",
+"a": "`list(dict.fromkeys(items))`. Dictionaries keep insertion order and ignore repeated keys. `list(set(items))` also removes duplicates but loses the order."
+},
+{
+"id": "c669f89a",
+"track": "go",
+"part": "data-structures",
+"lesson": "sets",
+"level": "B",
+"q": "How do you make a set in Go?",
+"a": "Use a map with the element type as the key: `map[string]bool` or `map[string]struct{}`. The empty struct uses no memory for values."
+},
+{
+"id": "1ef8b664",
+"track": "python",
+"part": "data-structures",
+"lesson": "stacks-queues",
+"level": "I",
+"q": "Why use deque instead of a list for a queue?",
+"a": "A list is an array, so removing the first item shifts all the others: O(n). A deque is a linked structure of blocks with O(1) appends and pops at both ends."
+},
+{
+"id": "e1d476e5",
+"track": "python",
+"part": "data-structures",
+"lesson": "stacks-queues",
+"level": "I",
+"q": "How would you implement a queue with two stacks?",
+"a": "Push new items onto an \"in\" stack. To dequeue, if the \"out\" stack is empty, pop everything from \"in\" onto \"out\", which reverses the order; then pop from \"out\". Each item moves at most twice, so every operation is O(1) amortised."
+},
+{
+"id": "4555b5ca",
+"track": "go",
+"part": "data-structures",
+"lesson": "stacks-queues",
+"level": "I",
+"q": "How would you implement a queue with two stacks?",
+"a": "Push new items onto an \"in\" stack. To dequeue, if the \"out\" stack is empty, pop everything from \"in\" onto \"out\", which reverses the order; then pop from \"out\". Each item moves at most twice, so every operation is O(1) amortised."
+},
+{
+"id": "6c21d446",
+"track": "go",
+"part": "data-structures",
+"lesson": "stacks-queues",
+"level": "I",
+"q": "What is a ring buffer?",
+"a": "A fixed-size array with head and tail indexes that wrap around with `% size`. Enqueue and dequeue are O(1) with no copying or memory growth, which suits bounded queues."
+},
+{
+"id": "b66032c4",
+"track": "python",
+"part": "data-structures",
+"lesson": "linked-lists",
+"level": "I",
+"q": "When is a linked list better than a Python list?",
+"a": "When you insert and remove often at the front or in the middle at positions you already hold. Python lists win for index access, searching and memory use. `collections.deque` is a ready-made linked structure for queues."
+},
+{
+"id": "db456ec7",
+"track": "python",
+"part": "data-structures",
+"lesson": "linked-lists",
+"level": "I",
+"q": "How does Floyd's cycle detection work?",
+"a": "A slow pointer moves one step and a fast pointer two. If there is no cycle, fast reaches the end. If there is one, fast gains one step per move on slow inside the loop, so they must meet. Time O(n), space O(1)."
+},
+{
+"id": "c492397b",
+"track": "go",
+"part": "data-structures",
+"lesson": "linked-lists",
+"level": "I",
+"q": "When is a linked list better than a slice?",
+"a": "When you insert and remove often at the front or in the middle at positions you already hold. Slices win for index access, searching and memory locality, so they are the right default in Go."
+},
+{
+"id": "e89c9f50",
+"track": "go",
+"part": "data-structures",
+"lesson": "linked-lists",
+"level": "I",
+"q": "How does Floyd's cycle detection work?",
+"a": "A slow pointer moves one step and a fast pointer two. If there is no cycle, fast reaches nil. If there is one, fast gains one step per move on slow inside the loop, so they must meet. Time O(n), space O(1)."
+},
+{
+"id": "1981f267",
+"track": "python",
+"part": "data-structures",
+"lesson": "hash-tables",
+"level": "I",
+"q": "How does a dict achieve O(1) lookups?",
+"a": "It turns the key into an array index with a hash function, so it reads one slot instead of searching. Resizing keeps the table sparse enough that probes are short on average."
+},
+{
+"id": "58c510f1",
+"track": "python",
+"part": "data-structures",
+"lesson": "hash-tables",
+"level": "I",
+"q": "What is the worst-case time for a dict lookup?",
+"a": "O(n), when all keys collide. Randomised string hashing makes this very unlikely in practice."
+},
+{
+"id": "2fec8ae5",
+"track": "go",
+"part": "data-structures",
+"lesson": "hash-tables",
+"level": "I",
+"q": "How does a hash map achieve O(1) lookups?",
+"a": "It turns the key into an array index with a hash function, so it reads one bucket instead of searching. Resizing keeps the load factor low, so each bucket holds only a few entries on average."
+},
+{
+"id": "26b397e1",
+"track": "go",
+"part": "data-structures",
+"lesson": "hash-tables",
+"level": "I",
+"q": "What is the worst-case time for a map lookup?",
+"a": "O(n), when all keys collide into one bucket. Go's per-map random hash seed makes this very unlikely."
+},
+{
+"id": "ef0f5ac5",
+"track": "python",
+"part": "data-structures",
+"lesson": "trees",
+"level": "I",
+"q": "Why does an inorder traversal of a BST come out sorted?",
+"a": "Inorder visits the left subtree (all smaller values), then the node, then the right subtree (all larger values). Applying that rule at every node produces ascending order."
+},
+{
+"id": "1af148b4",
+"track": "python",
+"part": "data-structures",
+"lesson": "trees",
+"level": "I",
+"q": "BFS or DFS for trees: which uses more memory?",
+"a": "DFS keeps one path: O(height). BFS keeps a whole level in its queue: up to about n/2 nodes for the bottom level of a full tree."
+},
+{
+"id": "47215ce4",
+"track": "go",
+"part": "data-structures",
+"lesson": "trees",
+"level": "I",
+"q": "Why does an inorder traversal of a BST come out sorted?",
+"a": "Inorder visits the left subtree (all smaller values), then the node, then the right subtree (all larger values). Applying that rule at every node produces ascending order."
+},
+{
+"id": "5dc20750",
+"track": "go",
+"part": "data-structures",
+"lesson": "trees",
+"level": "I",
+"q": "BFS or DFS for trees: which uses more memory?",
+"a": "DFS keeps one path: O(height). BFS keeps a whole level in its queue: up to about n/2 nodes for the bottom level of a full tree."
+},
+{
+"id": "7fcec075",
+"track": "python",
+"part": "data-structures",
+"lesson": "heaps",
+"level": "I",
+"q": "Why is heapify O(n) rather than O(n log n)?",
+"a": "It sifts down from the last parent backwards. Most nodes are near the bottom and sift only a step or two; only a few near the top travel far. The total work adds up to a constant times n."
+},
+{
+"id": "5ca85c12",
+"track": "go",
+"part": "data-structures",
+"lesson": "heaps",
+"level": "I",
+"q": "Heap or balanced BST for a priority queue?",
+"a": "A heap: O(1) access to the minimum, a simpler array layout, and better memory locality. A BST is better when you also need to search for arbitrary items or walk them in order."
+},
+{
+"id": "3c44737d",
+"track": "python",
+"part": "data-structures",
+"lesson": "graphs",
+"level": "I",
+"q": "When would you use BFS instead of DFS?",
+"a": "BFS for the shortest path in an unweighted graph, or anything \"closest first\". DFS for exploring everything, detecting cycles, topological sort and backtracking; it also uses less memory on wide graphs."
+},
+{
+"id": "495697fe",
+"track": "go",
+"part": "data-structures",
+"lesson": "graphs",
+"level": "I",
+"q": "When would you use BFS instead of DFS?",
+"a": "BFS for the shortest path in an unweighted graph, or anything \"closest first\". DFS for exploring everything, detecting cycles, topological sort and backtracking; it also uses less memory on wide graphs."
+},
+{
+"id": "2c1295b0",
+"track": "python",
+"part": "oop",
+"lesson": "classes",
+"level": "I",
+"q": "What is self?",
+"a": "The object the method was called on. Python passes it automatically as the first argument, so `obj.method(x)` becomes `Class.method(obj, x)`. The name `self` is a convention, not a keyword."
+},
+{
+"id": "42e32ff7",
+"track": "python",
+"part": "oop",
+"lesson": "classes",
+"level": "I",
+"q": "What is the difference between a class attribute and an instance attribute?",
+"a": "A class attribute is defined in the class body and shared by all objects. An instance attribute is set on `self` (usually in `__init__`) and belongs to one object. Assigning through an object creates an instance attribute that hides the class one."
+},
+{
+"id": "bcf7994b",
+"track": "go",
+"part": "oop",
+"lesson": "classes",
+"level": "I",
+"q": "Does Go have classes?",
+"a": "No. Go uses structs for data and methods with receivers for behaviour, plus interfaces for polymorphism and embedding for reuse. It supports the goals of OOP without classes or inheritance."
+},
+{
+"id": "8c90766e",
+"track": "go",
+"part": "oop",
+"lesson": "classes",
+"level": "I",
+"q": "When must a method use a pointer receiver?",
+"a": "When it changes the receiver, when copying the value would be expensive, or when the type contains something that must not be copied, such as a `sync.Mutex`."
+},
+{
+"id": "63db1268",
+"track": "python",
+"part": "oop",
+"lesson": "constructors",
+"level": "I",
+"q": "What is the difference between __new__ and __init__?",
+"a": "`__new__` is a static method that creates and returns the new object; `__init__` initialises an object that already exists and returns nothing. Most classes only need `__init__`."
+},
+{
+"id": "1fe2e99e",
+"track": "go",
+"part": "oop",
+"lesson": "constructors",
+"level": "I",
+"q": "Why does Go prefer useful zero values?",
+"a": "A type that works without setup cannot be used \"uninitialised\" by mistake, needs no constructor call, and can be embedded in other structs freely. `sync.Mutex`, `bytes.Buffer` and `strings.Builder` all work this way."
+},
+{
+"id": "e550d614",
+"track": "python",
+"part": "oop",
+"lesson": "encapsulation",
+"level": "I",
+"q": "Does Python have private attributes?",
+"a": "Not enforced ones. `_name` is a convention for internal use, and `__name` is name-mangled to `_Class__name` to avoid accidental clashes in subclasses. Anyone can still reach either one."
+},
+{
+"id": "b90d7f15",
+"track": "go",
+"part": "oop",
+"lesson": "encapsulation",
+"level": "I",
+"q": "How does Go handle public and private members?",
+"a": "By capitalisation. Names starting with an uppercase letter are exported from their package; lowercase names are visible only inside the package. There are no `public`/`private` keywords and no class-level privacy."
+},
+{
+"id": "dc1009dd",
+"track": "python",
+"part": "oop",
+"lesson": "inheritance-composition",
+"level": "I",
+"q": "What is the MRO?",
+"a": "The method resolution order: the list of classes Python searches, in order, to find an attribute. It uses the C3 linearisation algorithm so that each class appears before its parents and the order of base classes is respected."
+},
+{
+"id": "bc872731",
+"track": "python",
+"part": "oop",
+"lesson": "inheritance-composition",
+"level": "I",
+"q": "Why \"prefer composition over inheritance\"?",
+"a": "Inheritance couples a subclass tightly to its parent's internals, so changes to the parent can break subclasses. Composition connects objects through small interfaces, which keeps them independent and easy to swap or test."
+},
+{
+"id": "870a1f8f",
+"track": "go",
+"part": "oop",
+"lesson": "inheritance-composition",
+"level": "I",
+"q": "Does Go support inheritance?",
+"a": "No. It supports composition through struct embedding, which promotes the inner type's fields and methods, and polymorphism through interfaces. There is no subtype relationship between an outer and an embedded struct."
+},
+{
+"id": "9748ddd2",
+"track": "go",
+"part": "oop",
+"lesson": "inheritance-composition",
+"level": "I",
+"q": "What is a promoted method?",
+"a": "A method of an embedded type that can be called directly on the outer struct, as if it were the outer type's own. The receiver is still the embedded value."
+},
+{
+"id": "f4b3553a",
+"track": "python",
+"part": "oop",
+"lesson": "polymorphism",
+"level": "I",
+"q": "What is duck typing?",
+"a": "Deciding what an object can do by the methods it has, not by its declared type. Python calls the method and only fails, with `AttributeError`, if it is missing."
+},
+{
+"id": "5af0a2d8",
+"track": "python",
+"part": "oop",
+"lesson": "polymorphism",
+"level": "I",
+"q": "ABC or Protocol?",
+"a": "An ABC is nominal: classes must inherit from it, and it is enforced when objects are created. A Protocol is structural: any class with the right methods matches, and it is checked by static type checkers, not at runtime (unless marked `@runtime_checkable`)."
+},
+{
+"id": "610e7efb",
+"track": "go",
+"part": "oop",
+"lesson": "polymorphism",
+"level": "I",
+"q": "How does a Go type implement an interface?",
+"a": "Implicitly: if it has all the interface's methods with matching signatures, it satisfies the interface. No declaration is needed, so types can satisfy interfaces defined later, in other packages."
+},
+{
+"id": "274b4f48",
+"track": "go",
+"part": "oop",
+"lesson": "polymorphism",
+"level": "I",
+"q": "When is an interface value nil?",
+"a": "Only when both its type and its value are nil. An interface holding a nil `*T` has a type, so `err != nil` is true even though the pointer inside is nil."
+},
+{
+"id": "84a95b48",
+"track": "python",
+"part": "oop",
+"lesson": "generics",
+"level": "A",
+"q": "Are Python type hints enforced?",
+"a": "No. The interpreter stores them but does not check them. Static checkers (mypy, pyright) and editors use them, and libraries such as Pydantic can validate data against them at run time."
+},
+{
+"id": "975d50bf",
+"track": "go",
+"part": "oop",
+"lesson": "generics",
+"level": "A",
+"q": "What is the difference between any and comparable?",
+"a": "`any` allows every type but only lets you store and pass values. `comparable` restricts the type parameter to types that support `==` and `!=`, which is required for map keys and equality checks."
+},
+{
+"id": "894637bc",
+"track": "go",
+"part": "oop",
+"lesson": "generics",
+"level": "A",
+"q": "What does the ~ in ~int mean in a constraint?",
+"a": "\"Any type whose underlying type is int\", so named types such as `type UserID int` are allowed too. Without `~`, only `int` itself matches."
+},
+{
+"id": "b3997f4d",
+"track": "python",
+"part": "oop",
+"lesson": "special-methods",
+"level": "I",
+"q": "What is the difference between __str__ and __repr__?",
+"a": "`__str__` gives a readable form for users (`print`). `__repr__` gives an unambiguous form for developers, ideally valid code that recreates the object; it is used in the REPL, in containers and when `__str__` is missing."
+},
+{
+"id": "15fd19a6",
+"track": "go",
+"part": "oop",
+"lesson": "special-methods",
+"level": "I",
+"q": "Does Go support operator overloading?",
+"a": "No. Operators work only on built-in types. Go code uses methods (`a.Add(b)`) and small interfaces such as `fmt.Stringer` instead, which keeps the meaning of an operator obvious."
+},
+{
+"id": "4ae7f4d9",
+"track": "python",
+"part": "algorithms",
+"lesson": "big-o",
+"level": "I",
+"q": "Why do we drop constants in Big-O?",
+"a": "Big-O describes growth as n becomes large. A constant factor changes the speed on a particular machine but not the shape of the growth, so O(2n) and O(n) scale the same way. Constants still matter in practice, which is why you measure too."
+},
+{
+"id": "06e100b1",
+"track": "python",
+"part": "algorithms",
+"lesson": "big-o",
+"level": "I",
+"q": "What is the time complexity of a recursive Fibonacci without memoisation?",
+"a": "About O(2ⁿ): each call makes two more, and the same values are recomputed many times. With memoisation it becomes O(n)."
+},
+{
+"id": "c9308d45",
+"track": "go",
+"part": "algorithms",
+"lesson": "big-o",
+"level": "I",
+"q": "Why do we drop constants in Big-O?",
+"a": "Big-O describes growth as n becomes large. A constant factor changes the speed on a particular machine but not the shape of the growth, so O(2n) and O(n) scale the same way. Constants still matter in practice, which is why you measure too."
+},
+{
+"id": "94e83afa",
+"track": "go",
+"part": "algorithms",
+"lesson": "big-o",
+"level": "I",
+"q": "What is the time complexity of a recursive Fibonacci without memoisation?",
+"a": "About O(2ⁿ): each call makes two more, and the same values are recomputed many times. With memoisation it becomes O(n)."
+},
+{
+"id": "0b34767f",
+"track": "python",
+"part": "algorithms",
+"lesson": "recursion",
+"level": "I",
+"q": "Recursion or iteration?",
+"a": "Recursion is clearer for naturally recursive structures (trees, divide and conquer, backtracking). Iteration avoids call overhead and stack limits. Any recursion can be rewritten with an explicit stack."
+},
+{
+"id": "dcf4f661",
+"track": "python",
+"part": "algorithms",
+"lesson": "recursion",
+"level": "I",
+"q": "What is the space complexity of recursion?",
+"a": "At least O(depth), because every active call keeps a frame on the stack. Recursive factorial uses O(n) space even though it stores no data structure."
+},
+{
+"id": "072160ff",
+"track": "go",
+"part": "algorithms",
+"lesson": "recursion",
+"level": "I",
+"q": "Recursion or iteration?",
+"a": "Recursion is clearer for naturally recursive structures (trees, divide and conquer, backtracking). Iteration avoids call overhead and stack limits. Any recursion can be rewritten with an explicit stack."
+},
+{
+"id": "472194db",
+"track": "go",
+"part": "algorithms",
+"lesson": "recursion",
+"level": "I",
+"q": "What is the space complexity of recursion?",
+"a": "At least O(depth), because every active call keeps a frame on the stack. Recursive factorial uses O(n) space even though it stores no data structure."
+},
+{
+"id": "013ac1f9",
+"track": "python",
+"part": "algorithms",
+"lesson": "searching",
+"level": "I",
+"q": "How do you avoid off-by-one errors in binary search?",
+"a": "Pick one invariant and stick to it, for example \"the answer is always in [lo, hi]\". Then the loop condition (`lo <= hi`) and the updates (`mid + 1`, `mid - 1`) follow from it. Test on arrays of length 0, 1 and 2."
+},
+{
+"id": "94b178be",
+"track": "go",
+"part": "algorithms",
+"lesson": "searching",
+"level": "I",
+"q": "How do you avoid off-by-one errors in binary search?",
+"a": "Pick one invariant and stick to it, for example \"the answer is always in [lo, hi]\". Then the loop condition (`lo <= hi`) and the updates (`mid + 1`, `mid - 1`) follow from it. Test on arrays of length 0, 1 and 2."
+},
+{
+"id": "f5564b58",
+"track": "python",
+"part": "algorithms",
+"lesson": "sorting",
+"level": "I",
+"q": "Merge sort or quick sort?",
+"a": "Merge sort guarantees O(n log n) and is stable but needs O(n) extra space; it suits linked lists and external sorting. Quick sort is in-place and usually faster thanks to cache-friendly access, but has an O(n²) worst case unless the pivot is chosen well."
+},
+{
+"id": "a3d26ec1",
+"track": "python",
+"part": "algorithms",
+"lesson": "sorting",
+"level": "I",
+"q": "Can comparison sorting beat O(n log n)?",
+"a": "No: any comparison-based sort needs Ω(n log n) comparisons in the worst case. Counting sort and radix sort go faster by not comparing, which only works for keys like small integers."
+},
+{
+"id": "b697e51e",
+"track": "go",
+"part": "algorithms",
+"lesson": "sorting",
+"level": "I",
+"q": "Merge sort or quick sort?",
+"a": "Merge sort guarantees O(n log n) and is stable but needs O(n) extra space; it suits linked lists and external sorting. Quick sort is in-place and usually faster thanks to cache-friendly access, but has an O(n²) worst case unless the pivot is chosen well."
+},
+{
+"id": "f6a0b25e",
+"track": "go",
+"part": "algorithms",
+"lesson": "sorting",
+"level": "I",
+"q": "Can comparison sorting beat O(n log n)?",
+"a": "No: any comparison-based sort needs Ω(n log n) comparisons in the worst case. Counting sort and radix sort go faster by not comparing, which only works for keys like small integers."
+},
+{
+"id": "5499354d",
+"track": "python",
+"part": "algorithms",
+"lesson": "two-pointers",
+"level": "I",
+"q": "Why is a sliding window O(n) even with a nested while loop?",
+"a": "The inner loop only moves `left` forward, and `left` can never pass `right` or move back. Across the whole run, `left` moves at most n times in total, so both pointers together do O(n) work."
+},
+{
+"id": "38266f54",
+"track": "go",
+"part": "algorithms",
+"lesson": "two-pointers",
+"level": "I",
+"q": "Why is a sliding window O(n) even with a nested while loop?",
+"a": "The inner loop only moves `left` forward, and `left` can never pass `right` or move back. Across the whole run, `left` moves at most n times in total, so both pointers together do O(n) work."
+},
+{
+"id": "764abe4a",
+"track": "python",
+"part": "algorithms",
+"lesson": "prefix-sums",
+"level": "I",
+"q": "Why does subarray-sum-equals-k need a hash map rather than a sliding window?",
+"a": "With negative numbers, growing the window can decrease the sum, so the window rule \"shrink when too big\" breaks. Prefix sums with a map work for any integers."
+},
+{
+"id": "157addbd",
+"track": "go",
+"part": "algorithms",
+"lesson": "prefix-sums",
+"level": "I",
+"q": "Why does subarray-sum-equals-k need a hash map rather than a sliding window?",
+"a": "With negative numbers, growing the window can decrease the sum, so the window rule \"shrink when too big\" breaks. Prefix sums with a map work for any integers."
+},
+{
+"id": "ef748c9d",
+"track": "python",
+"part": "algorithms",
+"lesson": "graph-algorithms",
+"level": "A",
+"q": "Why does Dijkstra fail with negative weights?",
+"a": "It finalises the closest node first, assuming no later path can be shorter. A negative edge discovered later could make it shorter, breaking that assumption. Bellman-Ford relaxes every edge V - 1 times and handles negatives (and detects negative cycles)."
+},
+{
+"id": "09454f63",
+"track": "python",
+"part": "algorithms",
+"lesson": "graph-algorithms",
+"level": "A",
+"q": "What is the complexity of union-find with both optimisations?",
+"a": "O(α(n)) per operation, where α is the inverse Ackermann function, which is at most 4 for any realistic n: effectively constant."
+},
+{
+"id": "ba860977",
+"track": "go",
+"part": "algorithms",
+"lesson": "graph-algorithms",
+"level": "A",
+"q": "Why does Dijkstra fail with negative weights?",
+"a": "It finalises the closest node first, assuming no later path can be shorter. A negative edge discovered later could make it shorter, breaking that assumption. Bellman-Ford relaxes every edge V - 1 times and handles negatives (and detects negative cycles)."
+},
+{
+"id": "ca5b54d0",
+"track": "go",
+"part": "algorithms",
+"lesson": "graph-algorithms",
+"level": "A",
+"q": "What is the complexity of union-find with both optimisations?",
+"a": "O(α(n)) per operation, where α is the inverse Ackermann function, which is at most 4 for any realistic n: effectively constant."
+},
+{
+"id": "aac0842c",
+"track": "python",
+"part": "algorithms",
+"lesson": "greedy",
+"level": "A",
+"q": "How do you know a greedy algorithm is correct?",
+"a": "Prove two things: the greedy choice is part of some optimal solution (often by an exchange argument), and after making it, what remains is a smaller instance of the same problem. If you cannot, look for a counterexample, and fall back to dynamic programming."
+},
+{
+"id": "4be99716",
+"track": "go",
+"part": "algorithms",
+"lesson": "greedy",
+"level": "A",
+"q": "How do you know a greedy algorithm is correct?",
+"a": "Prove two things: the greedy choice is part of some optimal solution (often by an exchange argument), and after making it, what remains is a smaller instance of the same problem. If you cannot, look for a counterexample, and fall back to dynamic programming."
+},
+{
+"id": "ce75f5c6",
+"track": "python",
+"part": "algorithms",
+"lesson": "backtracking",
+"level": "A",
+"q": "Backtracking or dynamic programming?",
+"a": "Backtracking when you must list every solution, or the search space can be pruned heavily. Dynamic programming when you only need a count or an optimum and the same sub-problems repeat, so their answers can be reused."
+},
+{
+"id": "be022348",
+"track": "go",
+"part": "algorithms",
+"lesson": "backtracking",
+"level": "A",
+"q": "Backtracking or dynamic programming?",
+"a": "Backtracking when you must list every solution, or the search space can be pruned heavily. Dynamic programming when you only need a count or an optimum and the same sub-problems repeat, so their answers can be reused."
+},
+{
+"id": "be515280",
+"track": "python",
+"part": "algorithms",
+"lesson": "dynamic-programming",
+"level": "A",
+"q": "Memoisation or tabulation?",
+"a": "Memoisation (top-down) computes only the states you need and follows the problem's natural recursion. Tabulation (bottom-up) avoids recursion depth limits and makes it easy to keep only the last row or two, cutting memory."
+},
+{
+"id": "6542b261",
+"track": "python",
+"part": "algorithms",
+"lesson": "dynamic-programming",
+"level": "A",
+"q": "How do you work out a DP's complexity?",
+"a": "Number of states × work per state. LCS has (m + 1)(n + 1) states with O(1) work each: O(mn). Coin change has amount + 1 states with O(coins) work each: O(amount × coins)."
+},
+{
+"id": "714f7775",
+"track": "go",
+"part": "algorithms",
+"lesson": "dynamic-programming",
+"level": "A",
+"q": "Memoisation or tabulation?",
+"a": "Memoisation (top-down) computes only the states you need and follows the problem's natural recursion. Tabulation (bottom-up) avoids recursion depth limits and makes it easy to keep only the last row or two, cutting memory."
+},
+{
+"id": "f35b104d",
+"track": "go",
+"part": "algorithms",
+"lesson": "dynamic-programming",
+"level": "A",
+"q": "How do you work out a DP's complexity?",
+"a": "Number of states × work per state. LCS has (m + 1)(n + 1) states with O(1) work each: O(mn). Coin change has amount + 1 states with O(coins) work each: O(amount × coins)."
+},
+{
+"id": "95b0d435",
+"track": "python",
+"part": "advanced",
+"lesson": "decorators",
+"level": "A",
+"q": "What is a decorator?",
+"a": "A callable that takes a function and returns a replacement, usually a wrapper that adds behaviour before or after calling the original. `@d` above `def f` means `f = d(f)`."
+},
+{
+"id": "91acb96e",
+"track": "python",
+"part": "advanced",
+"lesson": "decorators",
+"level": "A",
+"q": "Why use functools.wraps?",
+"a": "It copies the wrapped function's `__name__`, `__doc__`, `__module__` and other attributes onto the wrapper, so introspection, debugging, documentation and other decorators see the original function's details."
+},
+{
+"id": "852e3572",
+"track": "python",
+"part": "advanced",
+"lesson": "iterators-generators",
+"level": "A",
+"q": "What is the difference between an iterable and an iterator?",
+"a": "An iterable can produce an iterator (`__iter__`); an iterator produces values one at a time (`__next__`) and remembers its position. A list is iterable but not an iterator; `iter(list)` is an iterator. Iterators are also iterable (they return themselves)."
+},
+{
+"id": "ca8d3c63",
+"track": "python",
+"part": "advanced",
+"lesson": "iterators-generators",
+"level": "A",
+"q": "Why use a generator instead of returning a list?",
+"a": "A generator produces values lazily, so memory stays constant however many values there are, results can start arriving immediately, and endless sequences become possible."
+},
+{
+"id": "02e6136b",
+"track": "python",
+"part": "advanced",
+"lesson": "context-managers",
+"level": "A",
+"q": "What does the with statement guarantee?",
+"a": "That the context manager's `__exit__` runs when the block ends, whether it ends normally, by `return`, or by an exception. It is a structured replacement for `try`/`finally`."
+},
+{
+"id": "36e8adba",
+"track": "python",
+"part": "advanced",
+"lesson": "context-managers",
+"level": "A",
+"q": "What arguments does __exit__ receive?",
+"a": "The exception type, the exception value and the traceback, or three `None`s if the block finished normally. Returning a true value suppresses the exception."
+},
+{
+"id": "a2ad95cb",
+"track": "python",
+"part": "advanced",
+"lesson": "async-await",
+"level": "A",
+"q": "What is the GIL?",
+"a": "The global interpreter lock in CPython allows only one thread to execute Python bytecode at a time. It makes the interpreter simpler and single-threaded code fast, but limits CPU-bound threading. I/O-bound threads and asyncio still benefit because waiting releases the lock."
+},
+{
+"id": "fdb38225",
+"track": "python",
+"part": "advanced",
+"lesson": "async-await",
+"level": "A",
+"q": "asyncio, threads or processes?",
+"a": "asyncio for many I/O-bound tasks with async libraries; threads for I/O-bound work with blocking libraries; processes for CPU-bound work that must use several cores."
+},
+{
+"id": "3a46ae1b",
+"track": "go",
+"part": "advanced",
+"lesson": "goroutines-channels",
+"level": "A",
+"q": "What is the difference between a goroutine and an OS thread?",
+"a": "A goroutine is managed by the Go runtime, starts with a tiny stack (a few KB) that grows as needed, and is multiplexed onto a few OS threads by Go's scheduler. Creating and switching goroutines is far cheaper than threads, so programs can run hundreds of thousands."
+},
+{
+"id": "63ab4b98",
+"track": "go",
+"part": "advanced",
+"lesson": "goroutines-channels",
+"level": "A",
+"q": "Buffered or unbuffered channel?",
+"a": "Unbuffered channels synchronise sender and receiver: the hand-off happens at the same moment. Buffered channels decouple them up to the capacity, which smooths bursts. Start unbuffered; add a buffer when you have a measured reason."
+},
+{
+"id": "dd63571a",
+"track": "go",
+"part": "advanced",
+"lesson": "select-sync",
+"level": "A",
+"q": "What is a data race and how do you find one?",
+"a": "Two goroutines accessing the same memory concurrently, at least one writing, without synchronisation. The race detector (`go test -race`, `go run -race`) instruments memory accesses and reports races it observes at run time."
+},
+{
+"id": "9081e983",
+"track": "go",
+"part": "advanced",
+"lesson": "select-sync",
+"level": "A",
+"q": "What does select do when several cases are ready?",
+"a": "It picks one of the ready cases at random, which prevents one busy channel from starving the others."
+},
+{
+"id": "b8463fc9",
+"track": "go",
+"part": "advanced",
+"lesson": "context",
+"level": "A",
+"q": "What is context.Context used for?",
+"a": "Propagating cancellation, deadlines and request-scoped values through a call chain and across goroutines, so that work started for a request stops when the request is cancelled or times out."
+},
+{
+"id": "6f7fa434",
+"track": "go",
+"part": "advanced",
+"lesson": "context",
+"level": "A",
+"q": "What does ctx.Err() return?",
+"a": "`nil` while the context is active, `context.Canceled` after `cancel()` was called, and `context.DeadlineExceeded` after a timeout or deadline passed."
+},
+{
+"id": "bf6cd501",
+"track": "python",
+"part": "advanced",
+"lesson": "modules-packages",
+"level": "I",
+"q": "What does if __name__ == \"__main__\" do?",
+"a": "`__name__` is `\"__main__\"` when the file is run directly and the module's name when it is imported. The check lets a file act as both a reusable module and a script."
+},
+{
+"id": "fa96a072",
+"track": "go",
+"part": "advanced",
+"lesson": "modules-packages",
+"level": "I",
+"q": "What is the difference between a package and a module in Go?",
+"a": "A package is one folder of Go files compiled together. A module is a versioned collection of packages defined by a `go.mod` file; dependencies are managed per module."
+},
+{
+"id": "83d2c3dc",
+"track": "python",
+"part": "advanced",
+"lesson": "testing",
+"level": "I",
+"q": "What makes a good unit test?",
+"a": "It is fast, independent of other tests, repeatable (no reliance on time, network or random values unless controlled), tests one behaviour, and has a name and failure message that explain what broke."
+},
+{
+"id": "e2ac7e48",
+"track": "python",
+"part": "advanced",
+"lesson": "testing",
+"level": "I",
+"q": "What is test-driven development (TDD)?",
+"a": "Writing a failing test first, then the simplest code that passes it, then refactoring: \"red, green, refactor\". It keeps code testable and its design driven by real use."
+},
+{
+"id": "589ca300",
+"track": "go",
+"part": "advanced",
+"lesson": "testing",
+"level": "I",
+"q": "What makes a good unit test?",
+"a": "It is fast, independent of other tests, repeatable (no reliance on time, network or random values unless controlled), tests one behaviour, and has a name and failure message that explain what broke."
+},
+{
+"id": "acddee05",
+"track": "go",
+"part": "advanced",
+"lesson": "testing",
+"level": "I",
+"q": "What is test-driven development (TDD)?",
+"a": "Writing a failing test first, then the simplest code that passes it, then refactoring: \"red, green, refactor\". It keeps code testable and its design driven by real use."
+},
+{
+"id": "0cceba94",
+"track": "python",
+"part": "advanced",
+"lesson": "memory",
+"level": "A",
+"q": "How does garbage collection decide what to free?",
+"a": "It starts from the \"roots\" (global variables and every goroutine's or thread's stack), follows all references, and marks what it reaches. Anything not marked is unreachable and its memory can be reused. CPython additionally frees objects immediately when their reference count reaches zero."
+},
+{
+"id": "5748724b",
+"track": "python",
+"part": "advanced",
+"lesson": "memory",
+"level": "A",
+"q": "Can a garbage-collected program leak memory?",
+"a": "Yes: if it keeps references it no longer needs, such as an ever-growing cache, a global list, a sub-slice pinning a huge array, or a goroutine blocked forever, the collector must keep that memory."
+},
+{
+"id": "542fda29",
+"track": "go",
+"part": "advanced",
+"lesson": "memory",
+"level": "A",
+"q": "How does garbage collection decide what to free?",
+"a": "It starts from the \"roots\" (global variables and every goroutine's or thread's stack), follows all references, and marks what it reaches. Anything not marked is unreachable and its memory can be reused. CPython additionally frees objects immediately when their reference count reaches zero."
+},
+{
+"id": "9276a9ca",
+"track": "go",
+"part": "advanced",
+"lesson": "memory",
+"level": "A",
+"q": "Can a garbage-collected program leak memory?",
+"a": "Yes: if it keeps references it no longer needs, such as an ever-growing cache, a global list, a sub-slice pinning a huge array, or a goroutine blocked forever, the collector must keep that memory."
+},
+{
+"id": "3d84b1dc",
+"track": "python",
+"part": "llm",
+"lesson": "llm-fundamentals",
+"level": "B",
+"q": "What is a token?",
+"a": "A chunk of text the model reads and writes as one unit. Frequent words are often one token and rare words are split into several. In English a token averages about four characters. Billing, context limits and reply limits are all counted in tokens."
+},
+{
+"id": "5c1e87ed",
+"track": "python",
+"part": "llm",
+"lesson": "llm-fundamentals",
+"level": "B",
+"q": "What is the context window?",
+"a": "The maximum number of tokens in one request, including instructions, history, documents and the reply. Anything outside it is invisible to the model, and nothing carries over between requests unless you send it again."
+},
+{
+"id": "0495dfd9",
+"track": "python",
+"part": "llm",
+"lesson": "llm-fundamentals",
+"level": "B",
+"q": "What does temperature do?",
+"a": "It divides the logits before softmax. A low value sharpens the distribution so the top token nearly always wins; a high value flattens it and adds variety. Some newer models do not accept the setting at all."
+},
+{
+"id": "3d9b0f54",
+"track": "python",
+"part": "llm",
+"lesson": "llm-fundamentals",
+"level": "I",
+"q": "What is the difference between top-k and top-p?",
+"a": "Top-k keeps a fixed number of tokens. Top-p keeps the smallest set whose probabilities add up to p, so it keeps few tokens when the model is sure and more when it is not. That makes top-p adapt to the situation."
+},
+{
+"id": "2cac635a",
+"track": "python",
+"part": "llm",
+"lesson": "llm-fundamentals",
+"level": "I",
+"q": "Why do LLMs hallucinate, and how do you reduce it?",
+"a": "They are trained to produce likely text, which is not always true text. Reduce it by supplying the facts, allowing \"I don't know\", asking for the source passage, checking citations in code, and using tools for exact work."
+},
+{
+"id": "6109745e",
+"track": "python",
+"part": "llm",
+"lesson": "llm-fundamentals",
+"level": "I",
+"q": "Is output repeatable if temperature is 0?",
+"a": "Mostly, not always. The top token is chosen each time, but hosted models can still vary because of floating-point ordering on GPUs, request batching and model updates. Write tests that check properties of the answer rather than an exact string."
+},
+{
+"id": "4beeef2b",
+"track": "python",
+"part": "llm",
+"lesson": "llm-fundamentals",
+"level": "A",
+"q": "Why does a long conversation get more expensive with every turn, and what can you do?",
+"a": "The API is stateless, so all earlier turns are sent as input again, and total input grows roughly with the square of the number of turns. Options are prompt caching for the stable part, keeping a window of recent turns, summarising older ones, and storing facts outside the prompt to fetch when needed."
+},
+{
+"id": "4be46377",
+"track": "python",
+"part": "llm",
+"lesson": "llm-fundamentals",
+"level": "A",
+"q": "If a model has a million-token window, why use retrieval at all?",
+"a": "Cost and latency grow with input, models can miss details in very long inputs, most company data is larger than any window, and retrieval lets you enforce per-user access and cite sources. Long context is still useful for a few whole documents that must be read together."
+},
+{
+"id": "4ea86d5d",
+"track": "python",
+"part": "llm",
+"lesson": "llm-api-calls",
+"level": "B",
+"q": "What are the roles in a chat request?",
+"a": "A system instruction sets behaviour for the whole conversation, user messages carry the person's input, and assistant messages carry earlier model replies. Some APIs pass the system text as a separate parameter."
+},
+{
+"id": "a717639d",
+"track": "python",
+"part": "llm",
+"lesson": "llm-api-calls",
+"level": "B",
+"q": "What does \"the API is stateless\" mean for your code?",
+"a": "The provider keeps nothing between plain calls. You store the conversation and send the relevant part every time. Some providers offer optional server-side conversation storage, but your app still decides what to keep."
+},
+{
+"id": "8efa7767",
+"track": "python",
+"part": "llm",
+"lesson": "llm-api-calls",
+"level": "B",
+"q": "Why use streaming?",
+"a": "Users see the first words quickly, so the app feels faster although total time is similar. It suits chat. It does not suit output that another program must parse as a whole."
+},
+{
+"id": "d6fd7402",
+"track": "python",
+"part": "llm",
+"lesson": "llm-api-calls",
+"level": "I",
+"q": "Which API errors should you retry?",
+"a": "Rate limits (429), server errors (500 and overload) and timeouts, with exponential backoff, jitter and a limit on attempts. Never retry 400 or 401, because the same request will fail the same way."
+},
+{
+"id": "dcea9c54",
+"track": "python",
+"part": "llm",
+"lesson": "llm-api-calls",
+"level": "I",
+"q": "Why add jitter to backoff?",
+"a": "Without it, clients that failed together retry together and overload the service again. A random wait spreads them out. This is known as avoiding a thundering herd."
+},
+{
+"id": "844bebb1",
+"track": "python",
+"part": "llm",
+"lesson": "llm-api-calls",
+"level": "I",
+"q": "What does a stop reason of max_tokens tell you?",
+"a": "The reply was cut at your limit, so it may be incomplete and any JSON is probably invalid. Raise the limit, ask for a shorter answer, or continue the generation. On models that think first, thinking counts towards the same limit."
+},
+{
+"id": "fd0af39b",
+"track": "python",
+"part": "llm",
+"lesson": "llm-api-calls",
+"level": "A",
+"q": "How would you process 100,000 documents overnight?",
+"a": "Use the batch API if latency does not matter, since it is cheaper and avoids rate-limit handling. Give each item an id, save results as they arrive so a restart can skip finished ones, retry only failures, and sample the output for quality before running everything."
+},
+{
+"id": "184c0b43",
+"track": "python",
+"part": "llm",
+"lesson": "llm-api-calls",
+"level": "A",
+"q": "A user double-clicks and your endpoint calls the model twice. How do you prevent a double charge or a double action?",
+"a": "Send an idempotency key from the client, store it with the result, and return the stored result for a repeat. For actions such as payments, enforce the key at the system that performs the action, because the model call is not the only thing that can be repeated."
+},
+{
+"id": "b2c8039c",
+"track": "python",
+"part": "llm",
+"lesson": "prompting",
+"level": "B",
+"q": "What is the difference between zero-shot and few-shot prompting?",
+"a": "Zero-shot gives only instructions. Few-shot adds solved examples. Examples help when a format or a boundary is easier to show than to describe, and they cost extra tokens on every call."
+},
+{
+"id": "5ea81fb3",
+"track": "python",
+"part": "llm",
+"lesson": "prompting",
+"level": "B",
+"q": "What belongs in the system prompt and what in the user message?",
+"a": "Stable things go in the system prompt: role, rules, tone, output format. What changes per request goes in the user message: the question and the data. Keeping the stable part first also makes caching possible."
+},
+{
+"id": "c4e20586",
+"track": "python",
+"part": "llm",
+"lesson": "prompting",
+"level": "B",
+"q": "Why wrap data in tags or other markers?",
+"a": "So the model can tell instructions from content, and so templates stay readable. It reduces accidents but does not stop a deliberate prompt injection."
+},
+{
+"id": "56e631b4",
+"track": "python",
+"part": "llm",
+"lesson": "prompting",
+"level": "I",
+"q": "What is chain-of-thought prompting, and is it still needed?",
+"a": "Asking the model to reason through steps before answering, which improves multi-step problems. Models with built-in thinking already do this, so with them you state the goal and adjust the effort setting rather than scripting the steps."
+},
+{
+"id": "0e889076",
+"track": "python",
+"part": "llm",
+"lesson": "prompting",
+"level": "I",
+"q": "When would you split one prompt into a chain?",
+"a": "When the steps have different goals, when you need a check or a branch between them, or when you cannot tell which part fails. The cost is extra latency and more places where an error can carry forward."
+},
+{
+"id": "8886be6c",
+"track": "python",
+"part": "llm",
+"lesson": "prompting",
+"level": "I",
+"q": "How do you choose few-shot examples?",
+"a": "Cover the confusing boundaries, vary the length and style, keep labels balanced, match real inputs, and keep the examples out of your test set. For large sets you can retrieve the most similar examples for each input."
+},
+{
+"id": "88bdc82b",
+"track": "python",
+"part": "llm",
+"lesson": "prompting",
+"level": "A",
+"q": "A prompt change fixes a reported bug. How do you decide whether to ship it?",
+"a": "Run the full evaluation set on the old and new versions, compare pass rates by category, read every case that changed from pass to fail, and check cost and latency. Then release to a small share of traffic, watch the metrics, and keep the old version ready to restore."
+},
+{
+"id": "9ee0c783",
+"track": "python",
+"part": "llm",
+"lesson": "prompting",
+"level": "A",
+"q": "A prompt works on one model and gets worse on a newer one. Why, and what do you do?",
+"a": "Prompts carry fixes for the old model's habits, such as strong emphasis or step scripts, and a newer model may follow them too literally. Start from a simpler version, run your evaluation set, and add rules back only where a failure shows they are needed."
+},
+{
+"id": "c5045e86",
+"track": "python",
+"part": "llm",
+"lesson": "structured-output",
+"level": "B",
+"q": "What is structured output?",
+"a": "Making a model return data that follows a schema you define, such as an object with typed fields, so that a program can use it without parsing free text."
+},
+{
+"id": "688e7d43",
+"track": "python",
+"part": "llm",
+"lesson": "structured-output",
+"level": "B",
+"q": "What is the difference between JSON mode and schema-constrained output?",
+"a": "JSON mode guarantees valid JSON syntax only. Schema-constrained output also guarantees the field names, the types and the allowed values, because tokens that break the schema are ruled out during generation."
+},
+{
+"id": "90cdfcd6",
+"track": "python",
+"part": "llm",
+"lesson": "structured-output",
+"level": "B",
+"q": "What does Pydantic add?",
+"a": "You describe the data as a Python class. It produces the JSON schema for the model, validates and converts the reply, and gives clear errors that you can log or send back for a repair."
+},
+{
+"id": "2ab31730",
+"track": "python",
+"part": "llm",
+"lesson": "structured-output",
+"level": "I",
+"q": "The JSON is valid but the values are wrong. What do you do?",
+"a": "Add checks on meaning: totals that must add up, ranges, dates, known ids, and quotes that must appear in the source. Repair once with the error message, then send remaining failures to a person."
+},
+{
+"id": "e0f21b9e",
+"track": "python",
+"part": "llm",
+"lesson": "structured-output",
+"level": "I",
+"q": "Why should a schema allow \"unknown\" or null?",
+"a": "A required field forces the model to write something, so it invents a value when the source has none. An allowed empty value makes missing data visible."
+},
+{
+"id": "6f99d6d4",
+"track": "python",
+"part": "llm",
+"lesson": "structured-output",
+"level": "I",
+"q": "Why place a reasoning field before the verdict field?",
+"a": "Fields are generated in order. If the verdict comes first, the reasoning only justifies it. With evidence first, the verdict can use it."
+},
+{
+"id": "b56f1a63",
+"track": "python",
+"part": "llm",
+"lesson": "structured-output",
+"level": "A",
+"q": "How does constrained decoding work?",
+"a": "The schema is compiled into a grammar or state machine. At every step, the decoder works out which tokens could still lead to a valid result and masks the logits of all others before sampling. The first use of a schema can be slower because it must be compiled, and the result is often cached."
+},
+{
+"id": "f1a3008f",
+"track": "python",
+"part": "llm",
+"lesson": "structured-output",
+"level": "A",
+"q": "How would you measure an extraction pipeline?",
+"a": "Label a sample by hand and score each field separately with precision and recall, treating \"wrong value\" and \"missing value\" as different errors. Also track the validation failure rate, the repair rate and the share sent to people. Weight fields by the cost of an error, since a wrong amount matters more than a wrong title."
+},
+{
+"id": "1b97797e",
+"track": "python",
+"part": "llm",
+"lesson": "tool-calling",
+"level": "B",
+"q": "What is tool calling?",
+"a": "The model returns a structured request with a function name and arguments. Your code runs the function and sends the result back, and the model uses it to continue. The model itself never executes anything."
+},
+{
+"id": "6c3d1d04",
+"track": "python",
+"part": "llm",
+"lesson": "tool-calling",
+"level": "B",
+"q": "What does a tool definition contain?",
+"a": "A name, a description that says what the tool does and when to use it, and a JSON schema for the inputs. The description matters most, because the model chooses from it."
+},
+{
+"id": "77b5630d",
+"track": "python",
+"part": "llm",
+"lesson": "tool-calling",
+"level": "B",
+"q": "What should happen when a tool fails?",
+"a": "Return the error to the model as the tool result, with enough detail to recover. It can correct its arguments, try another way or tell the user."
+},
+{
+"id": "8a0514d2",
+"track": "python",
+"part": "llm",
+"lesson": "tool-calling",
+"level": "I",
+"q": "How do you stop a tool loop from running for ever?",
+"a": "Set a maximum number of steps, detect repeated identical calls, and set limits on time and cost. When a limit is hit, return a clear message or hand over to a person."
+},
+{
+"id": "9597f683",
+"track": "python",
+"part": "llm",
+"lesson": "tool-calling",
+"level": "I",
+"q": "When should you not use a tool?",
+"a": "When you always need the data, since fetching it first saves a round trip, and when you only need typed output, where structured output is simpler."
+},
+{
+"id": "f563f429",
+"track": "python",
+"part": "llm",
+"lesson": "tool-calling",
+"level": "I",
+"q": "How do you handle several tool requests in one reply?",
+"a": "Run independent read-only calls in parallel, keep each request id with its result, and return all results in the next message. Run calls that change data in order."
+},
+{
+"id": "7163f8d4",
+"track": "python",
+"part": "llm",
+"lesson": "tool-calling",
+"level": "A",
+"q": "A user asks the agent for another customer's order. How do you prevent a leak?",
+"a": "Enforce access in the tool, using the identity from the authenticated session rather than any value the model supplies. The tool returns the same \"no such order\" for missing and forbidden ids so that it does not confirm they exist. Prompt rules are only a second layer."
+},
+{
+"id": "68b08457",
+"track": "python",
+"part": "llm",
+"lesson": "tool-calling",
+"level": "A",
+"q": "An agent has 60 tools and picks the wrong one. What do you do?",
+"a": "Merge overlapping tools and sharpen descriptions, including when not to use each. Then load only relevant tools per request, by routing or by searching tool descriptions, or split them among specialised agents. Measure tool-choice accuracy on a labelled set so you can see whether each change helped."
+},
+{
+"id": "5c032464",
+"track": "python",
+"part": "llm",
+"lesson": "llm-cost-latency",
+"level": "B",
+"q": "Which usually costs more, input or output tokens?",
+"a": "Output tokens, commonly several times more per token. Total cost can still be dominated by input, because prompts, documents and history are long and sent on every call."
+},
+{
+"id": "11f6a669",
+"track": "python",
+"part": "llm",
+"lesson": "llm-cost-latency",
+"level": "B",
+"q": "What is time to first token?",
+"a": "The delay between sending a request and receiving the first piece of the reply. It depends on input length, caching and queueing, and it is what makes streaming feel fast."
+},
+{
+"id": "939c94dd",
+"track": "python",
+"part": "llm",
+"lesson": "llm-cost-latency",
+"level": "B",
+"q": "Name three ways to cut LLM cost.",
+"a": "Send fewer tokens, cache the stable prefix, and use a smaller model where tests show it is good enough. Batching offline work and storing repeated answers also help."
+},
+{
+"id": "c50dd48e",
+"track": "python",
+"part": "llm",
+"lesson": "llm-cost-latency",
+"level": "I",
+"q": "How does prompt caching work, and what breaks it?",
+"a": "The provider keeps the processed state of a prompt prefix and reuses it for a request that starts with exactly the same tokens. Any change before the cached point breaks it, such as a timestamp, a reordered tool list or a different model. Entries also expire."
+},
+{
+"id": "ca34d447",
+"track": "python",
+"part": "llm",
+"lesson": "llm-cost-latency",
+"level": "I",
+"q": "Why use p95 latency instead of the average?",
+"a": "An average hides slow requests. p95 is the time that 95% of requests beat, so it shows what the unlucky users feel, and multi-step agents hit that slow tail more often."
+},
+{
+"id": "7e40dc82",
+"track": "python",
+"part": "llm",
+"lesson": "llm-cost-latency",
+"level": "I",
+"q": "What is the risk of semantic caching?",
+"a": "Two questions can be similar in wording and need different answers, for example \"within\" and \"after\" 24 hours. It can also leak private answers between users. Use a strict threshold, limit it to public questions and test false hits."
+},
+{
+"id": "988ca8dc",
+"track": "python",
+"part": "llm",
+"lesson": "llm-cost-latency",
+"level": "A",
+"q": "Your LLM feature costs three times the plan. Walk through your approach.",
+"a": "Break the cost down by feature, model and token type from logs. Check for waste such as long history, retries, loops and an uncached prefix. Fix those first since they do not change quality. Then test smaller models or lower effort against the evaluation set, add routing, and set budgets and alerts. Track cost per successful task throughout."
+},
+{
+"id": "c86aa710",
+"track": "python",
+"part": "llm",
+"lesson": "llm-cost-latency",
+"level": "A",
+"q": "When does a model cascade cost more than using the large model directly?",
+"a": "When the small model's answers are often rejected. The expected cost is small plus check plus escalation rate times large, so it wins only if the escalation rate is below 1 minus (small plus check) divided by large. It also adds latency to every escalated request."
+},
+{
+"id": "76d4bc19",
+"track": "python",
+"part": "rag",
+"lesson": "embeddings",
+"level": "B",
+"q": "What is an embedding?",
+"a": "A vector of numbers that represents the meaning of a text, image or other item, produced by a trained model so that similar items lie close together."
+},
+{
+"id": "8c8e5e40",
+"track": "python",
+"part": "rag",
+"lesson": "embeddings",
+"level": "B",
+"q": "What is cosine similarity?",
+"a": "The dot product of two vectors divided by the product of their lengths. It measures the angle between them and ignores their length. For vectors of length 1 it equals the dot product."
+},
+{
+"id": "eca05e94",
+"track": "python",
+"part": "rag",
+"lesson": "embeddings",
+"level": "B",
+"q": "How does semantic search differ from keyword search?",
+"a": "Keyword search matches words. Semantic search compares meaning through embeddings, so it finds \"money back\" for \"refund\", but it is weaker on exact codes, names and rare terms."
+},
+{
+"id": "8756cc9a",
+"track": "python",
+"part": "rag",
+"lesson": "embeddings",
+"level": "I",
+"q": "Why must documents and queries use the same embedding model?",
+"a": "Each model learns its own space, so positions and distances from different models cannot be compared. Changing the model requires embedding all documents again."
+},
+{
+"id": "d2f8d726",
+"track": "python",
+"part": "rag",
+"lesson": "embeddings",
+"level": "I",
+"q": "How would you choose an embedding model?",
+"a": "Check language support, input limit, vector size, cost, speed and data rules. Then compare two or three candidates on your own questions with known correct documents, using recall@k or MRR."
+},
+{
+"id": "ca327e97",
+"track": "python",
+"part": "rag",
+"lesson": "embeddings",
+"level": "I",
+"q": "How do you set a similarity threshold?",
+"a": "Label pairs from your own data, look at the score distribution for matches and non-matches, and choose the point that gives the precision and recall you need. A threshold does not transfer between models."
+},
+{
+"id": "dbd512bb",
+"track": "python",
+"part": "rag",
+"lesson": "embeddings",
+"level": "A",
+"q": "How are modern text embedding models trained?",
+"a": "Usually with contrastive learning on a transformer: pairs that belong together, such as a question and its answer, are pulled closer while other items in the batch are pushed away. Hard negatives, which look similar but are wrong, make the model learn finer distinctions."
+},
+{
+"id": "2f42d447",
+"track": "python",
+"part": "rag",
+"lesson": "embeddings",
+"level": "A",
+"q": "You must move 50 million vectors to a new embedding model with no downtime. How?",
+"a": "Build a second index beside the first. Write new and changed documents to both, and backfill the old ones in batches with checkpoints. Compare quality offline and on shadow traffic, then switch reads behind a flag and keep the old index until you are sure. Never mix vectors of both models in one index."
+},
+{
+"id": "3563f393",
+"track": "python",
+"part": "rag",
+"lesson": "vector-databases",
+"level": "B",
+"q": "What is chunking and why is it needed?",
+"a": "Splitting documents into smaller pieces before embedding. One vector for a long document mixes many topics and matches nothing well, and smaller pieces mean the model receives only relevant text."
+},
+{
+"id": "3ffcc724",
+"track": "python",
+"part": "rag",
+"lesson": "vector-databases",
+"level": "B",
+"q": "What is chunk overlap for?",
+"a": "It repeats some text between neighbouring chunks so that a sentence or idea on the boundary is complete in at least one of them. Too much overlap wastes storage and returns near duplicates."
+},
+{
+"id": "04fb8a96",
+"track": "python",
+"part": "rag",
+"lesson": "vector-databases",
+"level": "B",
+"q": "What does a vector database add over a vector index?",
+"a": "Storage on disk, updates and deletes, metadata filters, access control, concurrent use, replication and backups. An index only finds neighbours."
+},
+{
+"id": "97b738a4",
+"track": "python",
+"part": "rag",
+"lesson": "vector-databases",
+"level": "I",
+"q": "What is the trade-off in approximate nearest neighbour search?",
+"a": "It gives up a little recall for a large gain in speed. Settings such as nprobe or ef_search move the balance. You measure it by comparing with exact search on sample queries."
+},
+{
+"id": "93f97b48",
+"track": "python",
+"part": "rag",
+"lesson": "vector-databases",
+"level": "I",
+"q": "How does HNSW work?",
+"a": "It builds a layered graph in which each vector links to near neighbours. A search enters at the sparse top layer, moves greedily towards the query, and drops to denser layers to refine. It is fast with high recall but uses more memory, and deletes are awkward."
+},
+{
+"id": "d057a645",
+"track": "python",
+"part": "rag",
+"lesson": "vector-databases",
+"level": "I",
+"q": "How do you choose chunk size?",
+"a": "Begin with 300 to 600 tokens split along the document's structure, then compare a few sizes on real questions by recall@k and answer quality. Short factual questions favour smaller chunks, and questions about explanations favour larger ones."
+},
+{
+"id": "8b462739",
+"track": "python",
+"part": "rag",
+"lesson": "vector-databases",
+"level": "A",
+"q": "How would you enforce document permissions in vector search?",
+"a": "Store the allowed groups with every chunk and filter inside the query, using the identity from the login. Update the metadata when permissions change, separate tenants by partition or collection where the risk is high, and test with a user who should see nothing. Never rely on the prompt."
+},
+{
+"id": "6ffd8ab1",
+"track": "python",
+"part": "rag",
+"lesson": "vector-databases",
+"level": "A",
+"q": "Recall is fine without filters and poor with a strict filter. Why?",
+"a": "In a graph index, most neighbours visited fail the filter, so the search runs out of candidates before finding enough valid ones. Options are a filter-aware index, a higher ef_search or iterative scan, partitions for common filters, or exact search when the filter leaves only a small set."
+},
+{
+"id": "af2975f3",
+"track": "python",
+"part": "rag",
+"lesson": "hybrid-search",
+"level": "B",
+"q": "What is hybrid search?",
+"a": "Running keyword search and vector search for the same question and merging the results. Keywords catch exact terms and vectors catch different wording."
+},
+{
+"id": "548a9ff7",
+"track": "python",
+"part": "rag",
+"lesson": "hybrid-search",
+"level": "B",
+"q": "What does BM25 take into account?",
+"a": "How rare each query word is, how often it appears in the document with diminishing returns, and the document's length compared with the average."
+},
+{
+"id": "3110c51b",
+"track": "python",
+"part": "rag",
+"lesson": "hybrid-search",
+"level": "B",
+"q": "What is a reranker?",
+"a": "A more accurate and slower model that reorders a short list of candidates. It usually reads the question and each document together."
+},
+{
+"id": "b8d79059",
+"track": "python",
+"part": "rag",
+"lesson": "hybrid-search",
+"level": "I",
+"q": "Why use reciprocal rank fusion rather than adding scores?",
+"a": "Scores from different methods have different scales and distributions. RRF uses only ranks, so it needs no scaling or training and rewards documents that several methods rank well."
+},
+{
+"id": "1c895366",
+"track": "python",
+"part": "rag",
+"lesson": "hybrid-search",
+"level": "I",
+"q": "What is the difference between a bi-encoder and a cross-encoder?",
+"a": "A bi-encoder embeds each text separately, so document vectors can be stored and searched quickly. A cross-encoder processes the pair together, which is more accurate but must run at query time for each candidate."
+},
+{
+"id": "4cbe215f",
+"track": "python",
+"part": "rag",
+"lesson": "hybrid-search",
+"level": "I",
+"q": "What is HyDE?",
+"a": "Hypothetical document embeddings. The model writes a pretend answer, which is embedded and used for the search because it resembles real documents more than a short question does. It helps vague questions and can mislead when the model invents wrong terms."
+},
+{
+"id": "87bcfb56",
+"track": "python",
+"part": "rag",
+"lesson": "hybrid-search",
+"level": "A",
+"q": "Retrieval quality is poor. How do you find the cause?",
+"a": "Build a labelled set of questions with the correct chunks. Check whether the answer exists in the source, then in a chunk, then in the top 50, then in the top 5. The first step where it disappears is the one to fix: ingestion, chunking, retrieval or ranking. Read failures by type, such as codes, follow-ups and multi-part questions."
+},
+{
+"id": "b453366a",
+"track": "python",
+"part": "rag",
+"lesson": "hybrid-search",
+"level": "A",
+"q": "Design search for 20 million documents with a 300 ms limit.",
+"a": "Run BM25 and ANN search in parallel with permission filters inside each, about 50 ms. Merge with RRF, rerank the top 50 with a small cross-encoder on a GPU in one batch, about 100 ms, and return 5 to 10. Shard the indexes, cache frequent queries per permission group, set a timeout that skips the reranker under load, and track recall and p95 per stage."
+},
+{
+"id": "ad5fd71d",
+"track": "python",
+"part": "rag",
+"lesson": "rag-pipeline",
+"level": "B",
+"q": "What is RAG and why use it?",
+"a": "Retrieval-augmented generation finds relevant documents and puts them into the prompt, so the model answers from them. It gives access to private and current information, allows citations, and updates by changing documents instead of retraining."
+},
+{
+"id": "08e5d13b",
+"track": "python",
+"part": "rag",
+"lesson": "rag-pipeline",
+"level": "B",
+"q": "What are the steps of a RAG pipeline?",
+"a": "Indexing: load, clean, chunk, embed, store. Answering: rewrite the question, retrieve, rerank, build the prompt, generate, check and return the answer with sources."
+},
+{
+"id": "76442b92",
+"track": "python",
+"part": "rag",
+"lesson": "rag-pipeline",
+"level": "B",
+"q": "What should the system do when nothing relevant is found?",
+"a": "Say so, without calling the model or with a prompt that clearly allows it. Offer a next step such as rephrasing or contacting a person."
+},
+{
+"id": "752d0024",
+"track": "python",
+"part": "rag",
+"lesson": "rag-pipeline",
+"level": "I",
+"q": "Explain recall@k and precision@k for retrieval.",
+"a": "Recall@k is the share of all relevant chunks that appear in the top k. Precision@k is the share of the top k that is relevant. In RAG, recall usually matters more, because a missing chunk cannot be repaired later."
+},
+{
+"id": "d2e717f1",
+"track": "python",
+"part": "rag",
+"lesson": "rag-pipeline",
+"level": "I",
+"q": "What is the RAG triad?",
+"a": "Context relevance (is the retrieved text about the question), faithfulness or groundedness (is the answer supported by it) and answer relevance (does it address the question). Together they show which part of the system fails."
+},
+{
+"id": "6e50a1e6",
+"track": "python",
+"part": "rag",
+"lesson": "rag-pipeline",
+"level": "I",
+"q": "When would you choose long context over RAG?",
+"a": "When the material is small and stable enough to send whole, when questions need the full document, and when caching makes it affordable. RAG suits large, changing or permission-controlled collections."
+},
+{
+"id": "6ef4725a",
+"track": "python",
+"part": "rag",
+"lesson": "rag-pipeline",
+"level": "A",
+"q": "Users say the bot is wrong. How do you investigate?",
+"a": "Collect the traces and label each failure: missing document, bad extraction, not retrieved, ranked too low, retrieved but misread, or outdated source. Count them and fix the biggest group. Add those cases to the test set, then compare retrieval and generation scores before release."
+},
+{
+"id": "a4657f88",
+"track": "python",
+"part": "rag",
+"lesson": "rag-pipeline",
+"level": "A",
+"q": "How do you handle documents that contradict each other?",
+"a": "Prefer to fix it at indexing: keep the version, the effective date and the owner as metadata, and remove or down-rank superseded text. At answer time, filter to current versions, tell the model to use the latest and mention the conflict, and show the date in the citation. Include such cases in the evaluation set."
+},
+{
+"id": "8eece02a",
+"track": "python",
+"part": "agents",
+"lesson": "langchain",
+"level": "B",
+"q": "What is LangChain?",
+"a": "A Python and JavaScript library with one interface for many model providers, ready-made agents, middleware and connectors. Its agents run on LangGraph."
+},
+{
+"id": "b4487bd6",
+"track": "python",
+"part": "agents",
+"lesson": "langchain",
+"level": "B",
+"q": "What does the @tool decorator do?",
+"a": "It turns a function into a tool. The name comes from the function, the description from the docstring and the input schema from the type hints."
+},
+{
+"id": "c184ebb2",
+"track": "python",
+"part": "agents",
+"lesson": "langchain",
+"level": "B",
+"q": "What messages does an agent run contain?",
+"a": "A human message, an AI message with tool calls, tool messages with the results, and finally an AI message without tool calls, which is the answer. The middle pair can repeat."
+},
+{
+"id": "20384fc1",
+"track": "python",
+"part": "agents",
+"lesson": "langchain",
+"level": "I",
+"q": "What is the difference between an agent and a workflow?",
+"a": "In a workflow the developer fixes the steps. In an agent the model picks the next step. Workflows are cheaper and more predictable, and agents suit tasks whose path cannot be known in advance."
+},
+{
+"id": "75365970",
+"track": "python",
+"part": "agents",
+"lesson": "langchain",
+"level": "I",
+"q": "What is middleware in LangChain agents?",
+"a": "Code that runs around model or tool calls in the loop, for limits, approvals, summaries, redaction or logging. It changes behaviour without rewriting the loop."
+},
+{
+"id": "682bc1aa",
+"track": "python",
+"part": "agents",
+"lesson": "langchain",
+"level": "I",
+"q": "How do you test an agent without paying for model calls?",
+"a": "Use a fake chat model that returns scripted messages, including tool calls, and check which tools ran with which arguments. Run a smaller set against the real model on a schedule."
+},
+{
+"id": "05d885dc",
+"track": "python",
+"part": "agents",
+"lesson": "langchain",
+"level": "A",
+"q": "What are the main arguments against a framework such as LangChain?",
+"a": "Extra abstraction hides the prompts and requests, which makes debugging harder. Versions change quickly, and new provider features can arrive late. For simple uses the SDK is clearer. The benefit appears with several providers, shared middleware, or saved and resumable runs."
+},
+{
+"id": "95f30b0c",
+"track": "python",
+"part": "agents",
+"lesson": "langchain",
+"level": "A",
+"q": "An agent's cost grew five times after one extra tool was added. What could explain it?",
+"a": "A vague description may cause more steps, the tool may return large results that are sent again on each turn, errors may trigger retries, or a changed tool list may break the prompt cache. Compare traces before and after by steps, tokens per step and cached tokens, then trim results, sharpen the description and set limits."
+},
+{
+"id": "ff0b3981",
+"track": "python",
+"part": "agents",
+"lesson": "langgraph",
+"level": "B",
+"q": "What are the three building blocks of LangGraph?",
+"a": "State, a typed dictionary shared by all steps. Nodes, functions that return updates to it. Edges, which decide what runs next and can be conditional."
+},
+{
+"id": "67bb6271",
+"track": "python",
+"part": "agents",
+"lesson": "langgraph",
+"level": "B",
+"q": "How does LangGraph relate to LangChain?",
+"a": "LangGraph is the lower-level engine for stateful graphs. LangChain's create_agent builds a graph on top of it. You can use LangGraph without the rest of LangChain."
+},
+{
+"id": "a465abd1",
+"track": "python",
+"part": "agents",
+"lesson": "langgraph",
+"level": "B",
+"q": "What should a node return?",
+"a": "A dictionary with only the keys that changed. The library merges it into the state."
+},
+{
+"id": "0b9e9d09",
+"track": "python",
+"part": "agents",
+"lesson": "langgraph",
+"level": "I",
+"q": "What is a reducer?",
+"a": "A function that combines the current value of a state key with an update. The default replaces the value. For messages or parallel results you use one that adds."
+},
+{
+"id": "fee356cf",
+"track": "python",
+"part": "agents",
+"lesson": "langgraph",
+"level": "I",
+"q": "How do you prevent an endless loop in a graph?",
+"a": "Keep a counter in the state and end the loop in the conditional edge. The recursion limit is a last safety net that raises an error."
+},
+{
+"id": "0f60f55e",
+"track": "python",
+"part": "agents",
+"lesson": "langgraph",
+"level": "I",
+"q": "What does Send do?",
+"a": "It starts a node with its own input, and you can return many at once. That gives a dynamic number of parallel tasks whose results are joined by a reducer."
+},
+{
+"id": "6e5eaed3",
+"track": "python",
+"part": "agents",
+"lesson": "langgraph",
+"level": "A",
+"q": "Explain supersteps and why they matter.",
+"a": "Execution proceeds in rounds. All ready nodes run, then their updates are applied together through reducers, then the next nodes are chosen. So parallel nodes cannot see each other's writes, shared keys need reducers, and a checkpoint is saved at each round's end, which defines where a run can resume."
+},
+{
+"id": "7d68abd1",
+"track": "python",
+"part": "agents",
+"lesson": "langgraph",
+"level": "A",
+"q": "When would you choose LangGraph over plain Python or a workflow engine such as Temporal?",
+"a": "Plain Python is enough for short, straight flows. LangGraph fits LLM applications with loops, chat state, streaming and human pauses. Temporal or similar engines are stronger for long business processes across services, with strict retry guarantees. They can also be combined, with the graph running as one activity."
+},
+{
+"id": "f5e76091",
+"track": "python",
+"part": "agents",
+"lesson": "langgraph-memory",
+"level": "B",
+"q": "What is a checkpointer?",
+"a": "The component that saves the graph's state after each step, for example to PostgreSQL. It gives conversation memory, recovery after a crash, pauses for a person and access to earlier states."
+},
+{
+"id": "ce66eb73",
+"track": "python",
+"part": "agents",
+"lesson": "langgraph-memory",
+"level": "B",
+"q": "What is a thread id?",
+"a": "The key under which a conversation's checkpoints are stored. The same id continues the conversation and a new one starts fresh. The application must check that the user owns it."
+},
+{
+"id": "0f5018a7",
+"track": "python",
+"part": "agents",
+"lesson": "langgraph-memory",
+"level": "B",
+"q": "What is the difference between short-term and long-term memory?",
+"a": "Short-term memory is the state of one thread. Long-term memory is stored outside threads, such as facts about a user, and can be used in every conversation."
+},
+{
+"id": "f4f8387c",
+"track": "python",
+"part": "agents",
+"lesson": "langgraph-memory",
+"level": "I",
+"q": "How does human-in-the-loop work in LangGraph?",
+"a": "A node calls interrupt with a question. The graph saves and stops. The application shows the question, and later resumes with Command(resume=answer), which becomes the return value of interrupt."
+},
+{
+"id": "d56af0f0",
+"track": "python",
+"part": "agents",
+"lesson": "langgraph-memory",
+"level": "I",
+"q": "Why can code before interrupt run twice?",
+"a": "On resume, the node starts again from its first line, and interrupt returns the answer this time. Side effects should come after it or live in another node, and should be idempotent."
+},
+{
+"id": "5fe7f123",
+"track": "python",
+"part": "agents",
+"lesson": "langgraph-memory",
+"level": "I",
+"q": "How do you handle a history that no longer fits?",
+"a": "Trim to recent messages without splitting tool requests from results, summarise the older part, or extract facts into a store and fetch them when needed. Often these are combined."
+},
+{
+"id": "3fc1a6a1",
+"track": "python",
+"part": "agents",
+"lesson": "langgraph-memory",
+"level": "A",
+"q": "Does checkpointing give exactly-once execution?",
+"a": "No. A step can run again if the process fails after a side effect and before the checkpoint is saved. You get at-least-once execution, so external actions need idempotency keys or a check of whether they already happened."
+},
+{
+"id": "07b2256f",
+"track": "python",
+"part": "agents",
+"lesson": "langgraph-memory",
+"level": "A",
+"q": "Design memory for an assistant with a million users.",
+"a": "Keep threads in PostgreSQL, partitioned, with a time limit. Keep user facts in a separate store keyed by user, with source, date and a way to view and delete them. Extract facts in a background job, update instead of adding, and retrieve only the relevant few per request. Encrypt, enforce ownership in code, and never save instructions found in outside content."
+},
+{
+"id": "c7090c6d",
+"track": "python",
+"part": "agents",
+"lesson": "multi-agent-mcp",
+"level": "B",
+"q": "What is a multi-agent system?",
+"a": "Several agents with their own instructions, tools and context that work on one task, for example a supervisor with specialists."
+},
+{
+"id": "44b6e8e8",
+"track": "python",
+"part": "agents",
+"lesson": "multi-agent-mcp",
+"level": "B",
+"q": "What is MCP?",
+"a": "The Model Context Protocol, an open standard for connecting AI applications to tools and data. A service offers one server, and any application with a client can use it."
+},
+{
+"id": "9f5f0e38",
+"track": "python",
+"part": "agents",
+"lesson": "multi-agent-mcp",
+"level": "B",
+"q": "What can an MCP server offer?",
+"a": "Tools that the model can call, resources that the application can read, and prompts that a user can choose."
+},
+{
+"id": "c0f47ddb",
+"track": "python",
+"part": "agents",
+"lesson": "multi-agent-mcp",
+"level": "I",
+"q": "When is a multi-agent design worth it?",
+"a": "When parts are independent and can run in parallel, when a worker reads much and returns little, or when permissions must be separated. Otherwise one agent or a fixed workflow is cheaper and easier to debug."
+},
+{
+"id": "c7e4a313",
+"track": "python",
+"part": "agents",
+"lesson": "multi-agent-mcp",
+"level": "I",
+"q": "What is the difference between a supervisor and a handoff?",
+"a": "A supervisor keeps control, delegates tasks and combines the results. In a handoff, the next agent takes over the conversation and speaks to the user."
+},
+{
+"id": "dc9a6804",
+"track": "python",
+"part": "agents",
+"lesson": "multi-agent-mcp",
+"level": "I",
+"q": "What is the difference between function calling and MCP?",
+"a": "Function calling is how a model asks for a tool in a request. MCP is how an application discovers and runs tools that live in separate servers. They work together: MCP tools are given to the model through function calling."
+},
+{
+"id": "5edead14",
+"track": "python",
+"part": "agents",
+"lesson": "multi-agent-mcp",
+"level": "A",
+"q": "What security risks does MCP bring?",
+"a": "Server code runs with your access, tool descriptions and results can contain injected instructions, a server can change its tools after approval, and wide tokens can be misused. Use trusted and pinned servers, least privilege, per-user authorisation, approval for actions, isolation of servers and logging of calls."
+},
+{
+"id": "fa3b328a",
+"track": "python",
+"part": "agents",
+"lesson": "multi-agent-mcp",
+"level": "A",
+"q": "Workers in your system produce overlapping and conflicting results. What do you change?",
+"a": "Give each task clear boundaries and a common output format, include what others are covering, and let the lead agree on shared decisions before the work is split. Avoid parallel writing on parts that depend on each other. Add a merge step that resolves conflicts by source quality, and measure duplicates in the traces."
+},
+{
+"id": "675ad293",
+"track": "python",
+"part": "llm-quality",
+"lesson": "llm-evaluation",
+"level": "B",
+"q": "Why is testing LLM applications different from testing normal software?",
+"a": "Outputs vary, many wordings can be right, and wrong answers can look convincing. So you score properties over a set of cases instead of comparing one exact value."
+},
+{
+"id": "d9fe95bb",
+"track": "python",
+"part": "llm-quality",
+"lesson": "llm-evaluation",
+"level": "B",
+"q": "What is a golden or evaluation dataset?",
+"a": "A set of inputs with expected answers, facts or rules, chosen to represent real use including hard cases and refusals. You run every new version against it."
+},
+{
+"id": "f47bbcb1",
+"track": "python",
+"part": "llm-quality",
+"lesson": "llm-evaluation",
+"level": "B",
+"q": "What is an LLM judge?",
+"a": "A model that scores another model's output against written criteria. It suits meaning and tone, where code cannot decide, and must be checked against human labels."
+},
+{
+"id": "b1675f68",
+"track": "python",
+"part": "llm-quality",
+"lesson": "llm-evaluation",
+"level": "I",
+"q": "How do you make an LLM judge reliable?",
+"a": "Ask one narrow question, use pass or fail, ask for evidence before the verdict, include borderline examples, and measure agreement with experts, especially the share of real failures it catches. In comparisons, swap the order."
+},
+{
+"id": "c57c01ca",
+"track": "python",
+"part": "llm-quality",
+"lesson": "llm-evaluation",
+"level": "I",
+"q": "Why can high agreement be misleading?",
+"a": "If most answers are good, a judge that always says \"pass\" agrees most of the time and catches nothing. Look at recall on failures and at Cohen's kappa."
+},
+{
+"id": "d3ed1999",
+"track": "python",
+"part": "llm-quality",
+"lesson": "llm-evaluation",
+"level": "I",
+"q": "How do you evaluate an agent?",
+"a": "Check the final state, such as the record in the database, and then the path: allowed tools, correct arguments, number of steps and cost. Run each case several times, because results vary."
+},
+{
+"id": "a0930af7",
+"track": "python",
+"part": "llm-quality",
+"lesson": "llm-evaluation",
+"level": "A",
+"q": "Version B scores 3 points higher on 100 cases. Do you ship it?",
+"a": "Not on that alone. Estimate the uncertainty with a paired bootstrap or McNemar's test, inspect the cases that changed, split by category, and check cost, latency and safety. If it is unclear, add cases or run a small online test with a rollback plan."
+},
+{
+"id": "c13de5c8",
+"track": "python",
+"part": "llm-quality",
+"lesson": "llm-evaluation",
+"level": "A",
+"q": "How do you stop an evaluation set from going stale?",
+"a": "Add new failures from production regularly, compare its topic mix with real traffic, keep a holdout, retire cases that every version passes, and version the set so that scores stay comparable. Check reference answers again when policies change."
+},
+{
+"id": "a95b4d01",
+"track": "python",
+"part": "llm-quality",
+"lesson": "llm-observability",
+"level": "B",
+"q": "What is a trace, and what is a span?",
+"a": "A trace is the full record of one request. A span is one step inside it, with input, output and timing. Spans can be nested."
+},
+{
+"id": "6b2056a2",
+"track": "python",
+"part": "llm-quality",
+"lesson": "llm-observability",
+"level": "B",
+"q": "Why do LLM applications need more than normal logs?",
+"a": "They can fail with a successful status and fluent text. You need the retrieved documents, the full prompt, tool calls, versions, tokens and scores to see why an answer was wrong."
+},
+{
+"id": "7cdb79f0",
+"track": "python",
+"part": "llm-quality",
+"lesson": "llm-observability",
+"level": "B",
+"q": "What are Langfuse and Opik?",
+"a": "Open-source platforms for LLM applications that record traces, manage prompts and datasets, and run evaluations. Both can be self-hosted."
+},
+{
+"id": "0a65e389",
+"track": "python",
+"part": "llm-quality",
+"lesson": "llm-observability",
+"level": "I",
+"q": "What would you put on a dashboard for an LLM product?",
+"a": "Quality from sampled judges and user signals, cost per solved task, p50 and p95 latency with time to first token, tool error rate, steps per run and cut-off replies, each split by version."
+},
+{
+"id": "93e7c446",
+"track": "python",
+"part": "llm-quality",
+"lesson": "llm-observability",
+"level": "I",
+"q": "How do you trace without slowing down requests?",
+"a": "Send data in the background in batches, set short timeouts, drop data instead of blocking when the server is down, and sample heavy traffic while keeping all errors. Flush before a short-lived process ends."
+},
+{
+"id": "9bef9848",
+"track": "python",
+"part": "llm-quality",
+"lesson": "llm-observability",
+"level": "I",
+"q": "How do traces improve quality?",
+"a": "They show the first step that failed. Those cases go into a dataset, and changes are tested against it before release. The traces then confirm the effect by version."
+},
+{
+"id": "42172346",
+"track": "python",
+"part": "llm-quality",
+"lesson": "llm-observability",
+"level": "A",
+"q": "Quality dropped last Tuesday although nobody deployed. How do you investigate?",
+"a": "Compare traces before and after by model version, topic, language, retrieval scores and tool errors. Check for provider changes, edited documents, new user groups or an expired key that causes a fallback. Rerun the fixed evaluation set: if its score fell, the system or model changed, and if not, the traffic did."
+},
+{
+"id": "ecb867c7",
+"track": "python",
+"part": "llm-quality",
+"lesson": "llm-observability",
+"level": "A",
+"q": "How would you design tracing for a company with strict data rules?",
+"a": "Self-host in the approved region, mask before export and test the masking, encrypt, restrict access by role, log who reads traces, and set short retention with deletion on request. Keep metadata such as tokens and timing longer than content. Agree on all of this with the privacy team before collecting data."
+},
+{
+"id": "743d30bc",
+"track": "python",
+"part": "llm-quality",
+"lesson": "llm-guardrails",
+"level": "B",
+"q": "What is prompt injection?",
+"a": "Text that makes a model follow an attacker's instructions instead of the developer's. It works because instructions and data reach the model in the same form."
+},
+{
+"id": "2b829c35",
+"track": "python",
+"part": "llm-quality",
+"lesson": "llm-guardrails",
+"level": "B",
+"q": "What is the difference between direct and indirect injection?",
+"a": "In direct injection the user types the attack. In indirect injection it is hidden in content the system reads, such as a web page or email, so an innocent user can be harmed."
+},
+{
+"id": "6e08fa94",
+"track": "python",
+"part": "llm-quality",
+"lesson": "llm-guardrails",
+"level": "B",
+"q": "What are guardrails?",
+"a": "Checks around a model on inputs, actions and outputs, such as permission checks, validation, content filters, approvals and limits. The strongest ones are enforced in code."
+},
+{
+"id": "615e3426",
+"track": "python",
+"part": "llm-quality",
+"lesson": "llm-guardrails",
+"level": "I",
+"q": "Can a good system prompt prevent prompt injection?",
+"a": "It lowers the success rate and cannot guarantee anything. Assume the model can be fooled, and limit what it can do through permissions, checks in code and approval."
+},
+{
+"id": "1b6dd9c0",
+"track": "python",
+"part": "llm-quality",
+"lesson": "llm-guardrails",
+"level": "I",
+"q": "What is the lethal trifecta?",
+"a": "Access to private data, exposure to untrusted content and a way to send data out, all in one agent. Together they allow data theft through injection. Removing one of them breaks the attack."
+},
+{
+"id": "0133e962",
+"track": "python",
+"part": "llm-quality",
+"lesson": "llm-guardrails",
+"level": "I",
+"q": "How can an image in a chat reply leak data?",
+"a": "An injected instruction makes the model write an image link with secret text in the address. The browser loads the image at once and sends the secret to the attacker. Block external images or allow only trusted hosts."
+},
+{
+"id": "f0bb8f95",
+"track": "python",
+"part": "llm-quality",
+"lesson": "llm-guardrails",
+"level": "A",
+"q": "Design security for an agent that browses the web and can read a company's documents.",
+"a": "Separate the parts: a browsing component without document access returns limited structured data, and a component with document access has no open network. Enforce the user's own permissions, allow only listed hosts, require approval for sending, mark external text, log every call, and run a regular attack suite. Treat a fooled model as the normal case in the design."
+},
+{
+"id": "63534173",
+"track": "python",
+"part": "llm-quality",
+"lesson": "llm-guardrails",
+"level": "A",
+"q": "How do you measure guardrails?",
+"a": "Keep a labelled set of attacks, including indirect and adaptive ones, and a set of honest questions that look similar. Report attack success rate, judged by actions taken and not by wording, the false block rate, added latency and cost. Test the whole system, add each new incident, and repeat after every model or prompt change."
+}
+]

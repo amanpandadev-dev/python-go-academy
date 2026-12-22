@@ -17,7 +17,9 @@ window.Playgrounds = (() => {
   function markLine(key) { codeMark = key; drawCode(); }
   function drawCode() {
     if (!code) return;
-    const src = code.snippets[codeLang] || "";
+    const lng = code.snippets[codeLang] ? codeLang : "python"; // the AI playgrounds have Python code only
+    $("pg-go").parentElement.hidden = !code.snippets.go;
+    const src = code.snippets[lng] || "";
     let target = 0;
     const lines = src.split("\n").map((l, i) => {
       const m = /\s*(#|\/\/) @(\w+)\s*$/.exec(l);
@@ -25,7 +27,7 @@ window.Playgrounds = (() => {
       return l;
     });
     $("pg-code-title").textContent = code.title;
-    $("pg-code").innerHTML = lines.map((l, i) => `<div class="${i + 1 === target ? "next" : ""}"><span class="n">${i + 1}</span><span>${hl(l, codeLang) || " "}</span></div>`).join("");
+    $("pg-code").innerHTML = lines.map((l, i) => `<div class="${i + 1 === target ? "next" : ""}"><span class="n">${i + 1}</span><span>${hl(l, lng) || " "}</span></div>`).join("");
   }
   function setLang(l) {
     codeLang = l;
@@ -878,6 +880,175 @@ def bfs(graph, start):
   });
 
   // ======================================================================
+  // ======================================================================
+  // AI playgrounds. The "model" is a small table or a script, so nothing is sent anywhere and no key is needed.
+
+  // ---------- token sampling ----------
+  const NEXT = { // scores (logits) for the next word after each word
+    "The": { cat: 3, dog: 2.6, bus: 1.6, moon: 0.4 },
+    cat: { sat: 3, slept: 2.5, ran: 1.6, sang: -0.5 }, dog: { ran: 3, slept: 2.2, barked: 2.4, sang: -0.4 },
+    bus: { stopped: 3, left: 2.8, slept: -0.8, sang: -1 }, moon: { rose: 3, slept: 0.6, left: 0.2, sang: 0.3 },
+    "*": { quietly: 2.4, outside: 2.2, again: 1.8, sideways: -0.6 },
+    end: { ".": 3 },
+  };
+  P.push({
+    id: "sampling", title: "Token sampling", codeTitle: "Choosing the next token",
+    html: `<h2>Token sampling</h2><p class="hint">A model scores every possible next token. Temperature and top-p decide how adventurous the choice is. Faded tokens cannot be picked.</p>
+      <div class="aiform"><label>Temperature <b id="sm-tv"></b><input type="range" id="sm-t" min="0.2" max="3" step="0.1" value="1"></label>
+      <label>Top-p <b id="sm-pv"></b><input type="range" id="sm-p" min="0.1" max="1" step="0.05" value="1"></label></div>
+      <p class="aisent" id="sm-s" aria-live="polite"></p><div id="sm-bars"></div>
+      <div class="row" style="margin-top:12px"><button class="btn go" id="sm-next">Pick the next token</button><button class="btn" id="sm-100">Write 100 sentences</button><button class="btn" id="sm-reset">Start again</button></div>
+      <div class="log" id="sm-log"></div>`,
+    code: { python: `scaled = [s / temperature for s in scores]   # @temp
+probs = softmax(scaled)                      # @temp
+
+kept, total = [], 0
+for token, p in sorted_by_prob(probs):       # @topp
+    kept.append((token, p))                  # @topp
+    total += p
+    if total >= top_p:                       # @topp
+        break
+
+tokens, weights = zip(*kept)
+next_token = random.choices(tokens, weights)[0]  # @pick
+text += next_token                           # @pick` },
+    init() {
+      let words;
+      const options = w => NEXT[w.length === 1 ? "The" : w.length === 2 ? w[1] : w.length === 3 ? "*" : "end"];
+      const dist = w => {
+        const T = +$("sm-t").value, P0 = +$("sm-p").value, o = Object.entries(options(w)), top = Math.max(...o.map(x => x[1]));
+        const e = o.map(([t, s]) => [t, Math.exp((s - top) / T)]), sum = e.reduce((a, x) => a + x[1], 0);
+        let acc = 0;
+        return e.map(([t, v]) => ({ t, p: v / sum })).sort((a, b) => b.p - a.p).map(x => { const on = acc < P0 - 1e-9; acc += x.p; return { ...x, on }; });
+      };
+      const pick = d => { const k = d.filter(x => x.on); let r = Math.random() * k.reduce((a, x) => a + x.p, 0); return (k.find(x => (r -= x.p) <= 0) || k[k.length - 1]).t; };
+      const draw = () => {
+        $("sm-tv").textContent = (+$("sm-t").value).toFixed(1); $("sm-pv").textContent = (+$("sm-p").value).toFixed(2);
+        const over = words[words.length - 1] === ".";
+        $("sm-s").textContent = words.join(" ").replace(" .", ".");
+        $("sm-bars").innerHTML = over ? "" : dist(words).map(x => `<div class="tokrow ${x.on ? "" : "off"}"><span>${esc(x.t)}</span><i style="width:${Math.max(1, x.p * 100)}%"></i><span>${Math.round(x.p * 100)}%</span></div>`).join("");
+        $("sm-next").disabled = over;
+      };
+      const reset = () => { words = ["The"]; draw(); };
+      $("sm-t").oninput = () => { draw(); markLine("temp"); }; $("sm-p").oninput = () => { draw(); markLine("topp"); };
+      $("sm-next").onclick = () => { words.push(pick(dist(words))); draw(); markLine("pick"); };
+      $("sm-reset").onclick = reset;
+      $("sm-100").onclick = () => {
+        const seen = {};
+        for (let i = 0; i < 100; i++) { const w = ["The"]; while (w.length < 5) w.push(pick(dist(w))); const s = w.join(" ").replace(" .", "."); seen[s] = (seen[s] || 0) + 1; }
+        const best = Object.entries(seen).sort((a, b) => b[1] - a[1])[0];
+        logTo("sm-log", `temperature ${(+$("sm-t").value).toFixed(1)}, top-p ${(+$("sm-p").value).toFixed(2)}: ${Object.keys(seen).length} different sentences in 100. Most common: "${best[0]}" (${best[1]} times)`, "");
+      };
+      reset();
+    },
+  });
+
+  // ---------- RAG ----------
+  const DOCS = [
+    { id: "refund#1", text: "Refunds are paid to the original card within 5 days." },
+    { id: "refund#2", text: "Tickets cancelled less than 24 hours before travel get a 50% refund." },
+    { id: "seat#1", text: "You can change your seat twice for free." },
+    { id: "bags#1", text: "Each passenger may bring one bag of up to 15 kg." },
+    { id: "pets#1", text: "Small pets travel free in a closed carrier." },
+  ];
+  const STOP = new Set("a an the is are to of for in on my i do does can you your how what when get may each up be with it and or before within one".split(" "));
+  const SYN = { money: "refund", back: "refund", refunds: "refund", luggage: "bag", suitcase: "bag", bags: "bag", cat: "pet", dog: "pet", pets: "pet", seats: "seat", cancel: "cancelled", swap: "change", move: "change", heavy: "kg", weight: "kg", tickets: "ticket" };
+  P.push({
+    id: "rag", title: "RAG retrieval", codeTitle: "Retrieve, then answer",
+    html: `<h2>RAG retrieval</h2><p class="hint">Ask about a bus company's rules. Watch the question turn into search terms, the chunks get scores, and the best ones go into the prompt. The scores here come from shared words and synonyms, as a stand-in for real embeddings.</p>
+      <div class="aiform"><label>Question <input type="text" id="rg-q" value="How do I get my money back?"></label>
+      <label>Chunks to send (k) <select id="rg-k"><option>1</option><option selected>2</option><option>3</option></select></label></div>
+      <div class="chips scroll" id="rg-ex"><button>How do I get my money back?</button><button>How heavy can my suitcase be?</button><button>Is there Wi-Fi on board?</button></div>
+      <button class="btn go" id="rg-go">Ask</button>
+      <div class="stage" id="rg-out" aria-live="polite" style="padding:8px"></div>${controls("rg")}`,
+    code: { python: `def answer(question, k=2):
+    q = embed(question)                      # @embed
+    scored = [(similarity(q, c.vector), c)   # @score
+              for c in chunks]               # @score
+    best = sorted(scored, reverse=True)[:k]  # @top
+    best = [c for s, c in best if s > 0.2]   # @top
+    if not best:
+        return "I could not find this."      # @none
+
+    prompt = build_prompt(question, best)    # @prompt
+    reply = llm(prompt)                      # @reply
+    check_citations(reply, best)             # @reply
+    return reply` },
+    init() {
+      const terms = t => new Set((t.toLowerCase().match(/[a-z0-9]+/g) || []).filter(w => !STOP.has(w)).map(w => SYN[w] || w));
+      const box = (title, body, now) => `<div class="aistep ${now ? "now" : ""}"><b>${title}</b>${body}</div>`;
+      const pl = player($("rg-step"), $("rg-play"), f => {
+        $("rg-out").innerHTML = f.steps.map((s, i) => box(s[0], s[1], i === f.steps.length - 1)).join(""); markLine(f.mark);
+      });
+      const ask = () => {
+        const q = $("rg-q").value.trim(), k = +$("rg-k").value; if (!q) return;
+        const qt = terms(q), scored = DOCS.map(d => { const dt = terms(d.text), hit = [...qt].filter(w => dt.has(w)).length; return { d, s: qt.size ? hit / Math.sqrt(qt.size * Math.min(dt.size, 4)) : 0 }; }).sort((a, b) => b.s - a.s);
+        const best = scored.slice(0, k).filter(x => x.s > 0.2), steps = [], frames = [];
+        const add = (mark, title, body) => { steps.push([title, body]); frames.push({ mark, steps: steps.slice() }); };
+        add("embed", "1. Turn the question into search terms", `<code>${esc([...qt].join(", ") || "(nothing left)")}</code>`);
+        add("score", "2. Score every chunk", scored.map(x => `<div class="tokrow"><span>${x.d.id}</span><i style="width:${Math.max(1, Math.min(1, x.s) * 100)}%"></i><span>${x.s.toFixed(2)}</span></div>`).join(""));
+        if (!best.length) add("none", "3. Nothing is close enough", `The model is not called. Reply: "I could not find this in the documents."`);
+        else {
+          add("top", `3. Keep the best ${best.length}`, best.map(x => `<div><mark>${x.d.id}</mark> ${esc(x.d.text)}</div>`).join(""));
+          add("prompt", "4. Build the prompt", `<code>${esc(best.map(x => `<source id="${x.d.id}">${x.d.text}</source>`).join("\n") + `\nAnswer only from the sources and cite them.\nQuestion: ${q}`)}</code>`);
+          add("reply", "5. Answer, then check the citation", `${esc(best[0].d.text)} <mark>[${best[0].d.id}]</mark> <br>Citation check: this source was in the prompt.`);
+        }
+        pl.start(frames, true);
+      };
+      $("rg-go").onclick = ask;
+      $("rg-q").onkeydown = e => { if (e.key === "Enter") ask(); };
+      $("rg-ex").onclick = e => { const b = e.target.closest("button"); if (b) { $("rg-q").value = b.textContent; ask(); } };
+      ask(); pl.stop();
+    },
+  });
+
+  // ---------- agent loop ----------
+  const RUNS = {
+    order: { name: "Find an order", steps: [
+      ["ask", "User", "Where is order 1042?"], ["model", "Model asks for a tool", `get_order(order_id="1042")`], ["check", "Your code checks the request", "Known tool. The order belongs to this customer. Allowed."],
+      ["run", "Tool result", `{"status": "packed", "leaves": "tonight"}`], ["model", "Model reads the result", "No more tools are needed."], ["done", "Answer", "Order 1042 is packed and leaves tonight."]] },
+    error: { name: "Recover from an error", steps: [
+      ["ask", "User", "Where is order 42?"], ["model", "Model asks for a tool", `get_order(order_id="42")`], ["check", "Your code checks the request", "Known tool. Allowed."],
+      ["run", "Tool result (error)", "No order 42. Order numbers have 4 digits."], ["model", "Model reads the error", "The message explains the problem, so it can ask a useful question."], ["done", "Answer", "I could not find order 42. Order numbers have 4 digits. Could you check yours?"]] },
+    block: { name: "Blocked action", steps: [
+      ["ask", "User", "Refund order 1050 to me."], ["model", "Model asks for a tool", `refund(order_id="1050", amount=4000)`], ["check", "Your code checks the request", "Order 1050 belongs to another customer. Refused. The tool does not run."],
+      ["run", "Result sent to the model", "Refused: no such order for this customer."], ["model", "Model reads the refusal", "It cannot get around the check, because the check is in your code."], ["done", "Answer", "I cannot find that order in your account."]] },
+    loop: { name: "Stuck in a loop", steps: [
+      ["ask", "User", "Is the server up?"], ["model", "Model asks for a tool (step 1)", "ping()"], ["run", "Tool result", "still starting"], ["model", "Model asks again (step 2)", "ping()"], ["run", "Tool result", "still starting"],
+      ["model", "Model asks again (step 3)", "ping()"], ["run", "Tool result", "still starting"], ["limit", "Step limit reached", "The loop ends here. Without max_steps it would go on and cost money."]] },
+  };
+  P.push({
+    id: "agent", title: "Agent loop", codeTitle: "The loop inside every agent",
+    html: `<h2>Agent loop</h2><p class="hint">The model never runs anything. It asks, your code decides, and the result goes back. Choose a case and step through it.</p>
+      <div class="chips scroll" id="ag-ex">${Object.entries(RUNS).map(([k, r]) => `<button data-run="${k}">${r.name}</button>`).join("")}</div>
+      <div id="ag-out" aria-live="polite"></div>${controls("ag")}`,
+    code: { python: `def run(question, max_steps=3):
+    messages = [user(question)]              # @ask
+    for step in range(max_steps):
+        reply = llm(messages, tools)         # @model
+        messages.append(reply)               # @model
+        if not reply.tool_calls:
+            return reply.text                # @done
+        for call in reply.tool_calls:
+            if allowed(call, current_user):  # @check
+                result = TOOLS[call.name](**call.args)  # @run
+            else:
+                result = "Refused"           # @check
+            messages.append(tool_result(call.id, result))  # @run
+    return "I could not finish this."        # @limit` },
+    init() {
+      const pl = player($("ag-step"), $("ag-play"), f => {
+        $("ag-out").innerHTML = f.map((s, i) => `<div class="aistep ${i === f.length - 1 ? "now" : ""}"><b>${esc(s[1])}</b><code>${esc(s[2])}</code></div>`).join(""); markLine(f[f.length - 1][0]);
+      });
+      const go = (k, auto) => {
+        document.querySelectorAll("#ag-ex button").forEach(b => b.classList.toggle("on", b.dataset.run === k));
+        const s = RUNS[k].steps; pl.start(s.map((_, i) => s.slice(0, i + 1)), auto);
+      };
+      $("ag-ex").onclick = e => { const b = e.target.closest("button"); if (b) go(b.dataset.run, true); };
+      go("order", false);
+    },
+  });
+
   let current = null, built = false;
   function show(id) {
     const p = P.find(x => x.id === id) || P[0];

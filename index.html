@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Python and Go Academy</title>
-<meta name="claude:search" content="A free learning site with two separate courses, Python and Go, from variables and data types to data structures, OOP, algorithms, advanced features and interview prep. Each lesson has exercises, interview questions and a quiz. A Code Lab runs and step-debugs code in the browser, and playgrounds animate stacks, queues, linked lists, trees, heaps, graphs and sorting. Styled like an engineering datasheet with a cobalt header.">
-<meta name="description" content="Two free courses, Python and Go, from beginner to advanced, with an in-browser Code Lab and data-structure visualizations.">
+<meta name="claude:search" content="A free learning site with two career tracks: Applied AI Engineer (Python: foundations, algorithms, LLM API calls, prompting, tool calling, RAG, LangChain, LangGraph, MCP, evaluation, Langfuse, Opik, guardrails) and Backend Engineer (Go). Has a question bank with a timed mock interview, a Code Lab that runs and debugs code in the browser, and playgrounds for data structures, token sampling, RAG retrieval and the agent loop. Styled like an engineering datasheet with a cobalt header.">
+<meta name="description" content="Prepare for applied AI engineering with Python or backend engineering with Go: lessons from zero, a question bank with mock interviews, and code that runs in your browser.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -17,8 +17,9 @@
   <div class="topin">
     <a class="brand" href="#home">Python <span>and</span> Go Academy</a>
     <nav class="mainnav" aria-label="Main">
-      <a href="#python" data-nav="python">Python course</a>
-      <a href="#go" data-nav="go">Go course</a>
+      <a href="#python" data-nav="python">Python for AI</a>
+      <a href="#go" data-nav="go">Go backend</a>
+      <a href="#questions" data-nav="questions">Question bank</a>
       <a href="#lab" data-nav="lab">Code Lab</a>
       <a href="#playgrounds" data-nav="playgrounds">Playgrounds</a>
     </nav>
@@ -34,21 +35,21 @@
   <section class="view" data-view="home">
     <div class="hero band">
       <div class="homein">
-        <h1>Learn Python. Learn Go.</h1>
-        <p class="lead">Two complete courses, from your first variable to data structures, OOP, algorithms and interview prep. Every example runs in your browser.</p>
+        <h1>Get ready for the job, not only the language.</h1>
+        <p class="lead">Two tracks that start from zero. Python leads to applied AI engineering. Go leads to backend engineering.</p>
         <div class="courses">
           <a class="course" href="#python">
-            <span class="ctag">Python course</span>
-            <strong>Fast to write, everywhere in AI and data</strong>
-            <pre><code class="language-python">nums = [4, 7, 1]
-total = sum(nums)
-print("Sum:", total)</code></pre>
+            <span class="ctag">Applied AI Engineer</span>
+            <strong>Python, LLM apps, RAG and agents</strong>
+            <pre><code class="language-python">docs = search("refund policy", k=5)
+reply = llm(question, docs)
+check_sources(reply, docs)</code></pre>
             <span class="cprog"><i><b id="prog-python"></b></i><em id="progt-python"></em></span>
-            <span class="btn go" id="cta-python">Start the Python course</span>
+            <span class="btn go" id="cta-python">Start the Python track</span>
           </a>
           <a class="course" href="#go">
-            <span class="ctag">Go course</span>
-            <strong>Fast to run, built for servers and the cloud</strong>
+            <span class="ctag">Backend Engineer</span>
+            <strong>Go from the first line to concurrent programs</strong>
             <pre><code class="language-go">nums := []int{4, 7, 1}
 total := 0
 for _, n := range nums {
@@ -56,10 +57,10 @@ for _, n := range nums {
 }
 fmt.Println("Sum:", total)</code></pre>
             <span class="cprog"><i><b id="prog-go"></b></i><em id="progt-go"></em></span>
-            <span class="btn go" id="cta-go">Start the Go course</span>
+            <span class="btn go" id="cta-go">Start the Go track</span>
           </a>
         </div>
-        <p class="lead small">Already know one language? Take the other course: each lesson has a collapsed box comparing the two.</p>
+        <p class="lead small">Interview soon? Open the <a href="#questions">question bank</a> and run a timed mock interview.</p>
       </div>
     </div>
   </section>
@@ -80,6 +81,11 @@ fmt.Println("Sum:", total)</code></pre>
     </div>
     <div class="band">
       <div id="curriculum" class="parts"></div>
+      <section class="roadmap" id="roadmap" hidden>
+        <h2>Being written next</h2>
+        <p>These parts are planned and not available yet.</p>
+        <ul id="roadmap-list"></ul>
+      </section>
     </div>
   </section>
 
@@ -158,11 +164,40 @@ fmt.Println("Sum:", total)</code></pre>
     </div>
   </section>
 
+  <!-- QUESTION BANK -->
+  <section class="view" data-view="questions">
+    <div class="band bank">
+      <h1>Question bank</h1>
+      <p class="lead">Say your answer aloud, then open the card to compare. Mark the ones you want to see again.</p>
+      <div id="bank-list">
+        <div class="bankbar">
+          <div class="seg" role="group" aria-label="Track">
+            <button data-track="python">Python for AI</button><button data-track="go">Go backend</button>
+          </div>
+          <label>Topic <select id="bank-part"></select></label>
+          <label>Level <select id="bank-level"><option value="">All levels</option><option value="B">Basic</option><option value="I">Intermediate</option><option value="A">Advanced</option></select></label>
+          <label>Show <select id="bank-show"><option value="">All</option><option value="mark">Marked</option><option value="weak">Missed or partly right</option></select></label>
+          <label class="grow">Find <input id="bank-find" type="search" placeholder="For example: chunk" autocomplete="off"></label>
+        </div>
+        <div class="row bankact"><span id="bank-count" role="status"></span><button class="btn go" id="mock-open">Start a mock interview</button></div>
+        <div id="bank-setup" class="mocksetup" hidden>
+          <label>Questions <select id="mock-n"><option>5</option><option selected>10</option><option>20</option></select></label>
+          <label>Time for each <select id="mock-t"><option value="60">1 minute</option><option value="120" selected>2 minutes</option><option value="240">4 minutes</option></select></label>
+          <button class="btn go" id="mock-start">Begin</button>
+          <p>Questions are drawn at random from the filters above.</p>
+        </div>
+        <div id="bank-items"></div>
+        <button class="btn" id="bank-more" hidden>Show more</button>
+      </div>
+      <div id="mock" hidden></div>
+    </div>
+  </section>
+
   <!-- PLAYGROUNDS -->
   <section class="view" data-view="playgrounds">
     <div class="band">
       <h1 class="pgh">Playgrounds</h1>
-      <p class="lead">Press the buttons and watch each data structure change. The code panel shows what the same operation looks like in Python and in Go.</p>
+      <p class="lead">Press the buttons and watch what changes. The code panel shows the lines that do the work. The AI playgrounds use a small scripted model, so they need no key and cost nothing.</p>
       <div class="chips scroll" id="pg-chips"></div>
       <div class="pggrid">
         <div class="pgmain" id="pg-main"></div>
@@ -191,6 +226,7 @@ fmt.Println("Sum:", total)</code></pre>
 <script src="assets/viz.js"></script>
 <script src="assets/lab.js"></script>
 <script src="assets/playgrounds.js"></script>
+<script src="assets/bank.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>

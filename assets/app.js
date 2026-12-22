@@ -8,8 +8,8 @@
   const $ = id => document.getElementById(id);
   const esc = Viz.esc;
   const TRACKS = {
-    python: { name: "Python", pre: "py", lead: "A complete Python course: syntax, data structures, object-oriented programming, algorithms, advanced features and interview prep. Every example runs in your browser and can be debugged line by line.", other: "Go" },
-    go: { name: "Go", pre: "go", lead: "A complete Go course: syntax, slices and maps, structs and interfaces, algorithms, goroutines and channels, and interview prep. Every example compiles on the official Go Playground.", other: "Python" },
+    python: { name: "Python", pre: "py", job: "Applied AI Engineer", lead: "Learn Python, then build with AI: LLM calls, search and RAG, agents with LangChain and LangGraph, evaluation and safety, plus algorithms and interview prep. A label on each AI example says where it runs and how it was checked.", other: "Go" },
+    go: { name: "Go", pre: "go", job: "Backend Engineer", lead: "Learn Go for backend work: syntax, structs and interfaces, goroutines, channels, context, testing and interview prep. The backend parts on APIs, databases and distributed systems are being written next.", other: "Python" },
   };
   let TOC = null, view = "home", track = "python", cache = {};
   try { track = localStorage.getItem("pga-track") === "go" ? "go" : "python"; } catch (e) {}
@@ -17,7 +17,7 @@
   // ---------- lessons per course ----------
   const title = (l, t) => (l.titles && l.titles[t]) || l.title;
   const inTrack = (l, t) => !l.only || l.only === t;
-  const partsFor = t => TOC.parts.map(p => ({ ...p, lessons: p.lessons.filter(l => inTrack(l, t)) })).filter(p => p.lessons.length);
+  const partsFor = t => TOC.parts.map(p => ({ ...p, lessons: p.lessons.filter(l => inTrack(l, t)) })).filter(p => p.lessons.length).map((p, i) => ({ ...p, title: `Part ${i + 1}: ${p.title}` }));
   const listFor = t => partsFor(t).flatMap(p => p.lessons.map(l => ({ ...l, part: p.title, t: title(l, t) })));
   const hashOf = (t, id) => `#${TRACKS[t].pre}-${id}`;
 
@@ -35,7 +35,7 @@
   function route() {
     const h = decodeURIComponent(location.hash.slice(1)) || "home";
     const m = /^(py|go)-(.+)$/.exec(h);
-    if (h === "home" || h === "lab" || h === "playgrounds") show(h);
+    if (h === "home" || h === "lab" || h === "playgrounds" || h === "questions") show(h);
     else if (h === "python" || h === "go") { setTrack(h); show("track"); }
     else if (m && TOC) {
       const t = m[1] === "py" ? "python" : "go", l = listFor(t).find(x => x.id === m[2]);
@@ -59,8 +59,14 @@
     if (v === "track") drawTrack();
     if (v === "lab") Lab.shown();
     if (v === "playgrounds") Playgrounds.init();
-    document.title = { home: "Python and Go Academy", lab: "Code Lab | Python and Go Academy", playgrounds: "Playgrounds | Python and Go Academy", track: `${TRACKS[track].name} course | Python and Go Academy` }[v] || document.title;
+    if (v === "questions") Bank.shown(track, lessonInfo); else Bank.left();
+    document.title = { home: "Python and Go Academy", lab: "Code Lab | Python and Go Academy", playgrounds: "Playgrounds | Python and Go Academy", questions: "Question bank | Python and Go Academy", track: `${TRACKS[track].name} course | Python and Go Academy` }[v] || document.title;
   }
+  // Used by the question bank to name a question's part and link to its lesson.
+  const lessonInfo = {
+    parts: t => TOC ? partsFor(t).map(p => ({ id: p.id, title: p.title })) : [],
+    lesson: (t, id) => { const l = TOC && listFor(t).find(x => x.id === id); return l ? { title: l.t, href: hashOf(t, id) } : null; },
+  };
   addEventListener("hashchange", route);
 
   // ---------- home and course pages ----------
@@ -74,14 +80,14 @@
       const p = progress(t);
       $("prog-" + t).style.width = (p.n / p.list.length * 100) + "%";
       $("progt-" + t).textContent = `${p.n} of ${p.list.length} lessons`;
-      $("cta-" + t).textContent = p.n === 0 ? `Start the ${TRACKS[t].name} course` : p.next ? `Continue: ${p.next.t}` : "Review the course";
+      $("cta-" + t).textContent = p.n === 0 ? `Start the ${TRACKS[t].name} track` : p.next ? `Continue: ${p.next.t}` : "Review the course";
     }
   }
   function drawTrack() {
     if (!TOC) return;
     const T = TRACKS[track], p = progress(track);
-    $("track-crumb").textContent = "Course";
-    $("track-title").textContent = `The ${T.name} course`;
+    $("track-crumb").textContent = `${T.name} track`;
+    $("track-title").textContent = T.job;
     $("track-lead").textContent = T.lead;
     $("track-bar").style.width = (p.n / p.list.length * 100) + "%";
     $("track-prog").textContent = `${p.n} of ${p.list.length} lessons finished`;
@@ -90,11 +96,14 @@
     $("track-continue").href = hashOf(track, nx.id);
     $("curriculum").innerHTML = partsFor(track).map(pt => `<div class="part"><h3>${esc(pt.title)}</h3><p>${esc((pt.blurbs && pt.blurbs[track]) || pt.blurb)}</p><ol>${pt.lessons.map(l =>
       `<li><a href="${hashOf(track, l.id)}"><i class="${done.has(key(track, l.id)) ? "ok" : ""}"></i><span>${esc(title(l, track))}</span></a></li>`).join("")}</ol></div>`).join("");
+    const soon = (TOC.soon || []).filter(p => p.only === track);
+    $("roadmap").hidden = !soon.length;
+    $("roadmap-list").innerHTML = soon.map(p => `<li><strong>${esc(p.title)}</strong><span>${esc(p.blurb)}</span></li>`).join("");
   }
 
   // ---------- lesson pages ----------
   function drawToc(t, id) {
-    $("toc").innerHTML = `<h4><a href="#${t}" style="padding:0;color:var(--cobalt-ink)">${TRACKS[t].name} course</a></h4>` + partsFor(t).map(p => `<h4>${esc(p.title)}</h4>` + p.lessons.map(l =>
+    $("toc").innerHTML = `<h4><a href="#${t}" style="padding:0;color:var(--cobalt-ink)">${TRACKS[t].job}</a></h4>` + partsFor(t).map(p => `<h4>${esc(p.title)}</h4>` + p.lessons.map(l =>
       `<a href="${hashOf(t, l.id)}" ${l.id === id ? 'aria-current="page"' : ""}><i class="${done.has(key(t, l.id)) ? "ok" : ""}"></i>${esc(title(l, t))}</a>`).join("")).join("");
   }
   const getFile = id => cache[id] || (cache[id] = fetch(`content/lessons/${id}.md`).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }));
@@ -140,16 +149,26 @@
     }
   }
 
+  // Labels for examples that do not run in the browser (first line "# env: ..." in the lesson file).
+  const ENV = {
+    local: ["Run on your computer · tested", "This example was run before publishing. It needs libraries that do not work in the browser."],
+    api: ["Needs an API key · tested without a real model", "The code was run against a local stand-in for the API, so the calls are checked, but a real model's replies will differ."],
+    docs: ["Run on your computer · not tested", "This example was written from the library's documentation and was not run."],
+  };
+
   function enhance(root) {
     root.querySelectorAll("table").forEach(t => { const w = document.createElement("div"); w.className = "tablewrap"; t.replaceWith(w); w.appendChild(t); });
     root.querySelectorAll("pre > code").forEach(code => {
       const pre = code.parentElement, m = /language-([\w-]+)/.exec(code.className || ""), lang = m ? m[1] : "";
       if (lang === "quiz") return quiz(pre, code.textContent);
+      if (lang === "questions") return questions(pre, code.textContent);
+      const env = /^# env: (\w+)\n/.exec(code.textContent);           // where this example runs and how it was checked
+      if (env) code.textContent = code.textContent.slice(env[0].length);
       const box = document.createElement("div");
       box.className = "cb"; box.dataset.lang = lang;
       const label = { python: "Python", go: "Go", text: "Output", bash: "Terminal", sh: "Terminal" }[lang] || "";
-      const runnable = (lang === "python" || lang === "go") && !/^(\/\/|#) file:/.test(code.textContent); // multi-file snippets cannot run alone
-      box.innerHTML = `<div class="cbh"><b>${label}</b><button data-act="copy">Copy</button>${runnable ? `<button data-act="lab">Open in Code Lab</button>` : ""}</div>`;
+      const runnable = !env && (lang === "python" || lang === "go") && !/^(\/\/|#) file:/.test(code.textContent); // multi-file snippets cannot run alone
+      box.innerHTML = `<div class="cbh"><b>${label}</b>${env && ENV[env[1]] ? `<span class="env ${env[1]}" title="${esc(ENV[env[1]][1])}">${ENV[env[1]][0]}</span>` : ""}<button data-act="copy">Copy</button>${runnable ? `<button data-act="lab">Open in Code Lab</button>` : ""}</div>`;
       pre.replaceWith(box); box.appendChild(pre);
       if (lang && hljs.getLanguage(lang)) hljs.highlightElement(code);
     });
@@ -159,6 +178,17 @@
       if (b.dataset.act === "copy") navigator.clipboard?.writeText(src).then(() => { b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy", 1500); }, () => {});
       if (b.dataset.act === "lab") { const l = box.dataset.lang; Lab.open(l, l === "go" ? goProgram(src) : src); location.hash = "lab"; }
     };
+  }
+
+  // ---------- interview questions: "[B] question" lines followed by the answer ----------
+  function questions(pre, text) {
+    const box = document.createElement("div"); box.className = "ivq";
+    const items = text.split(/^(?=\[[BIA]\] )/m).filter(x => x.trim()).map(x => {
+      const m = /^\[([BIA])\] ([^\n]+)\n([\s\S]*)$/.exec(x);
+      return `<details><summary><span class="lv ${m[1]}">${Bank.LEVELS[m[1]]}</span><span>${esc(m[2])}</span></summary>${marked.parse(m[3])}</details>`;
+    });
+    box.innerHTML = `<h2>Interview questions</h2><p>Answer aloud before you open each one. All of them are also in the <a href="#questions">question bank</a>.</p>` + items.join("");
+    pre.replaceWith(box);
   }
 
   // Make a Go fragment into a complete program the Go Playground can run.

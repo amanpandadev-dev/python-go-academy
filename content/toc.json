@@ -2,7 +2,7 @@
   "parts": [
     {
       "id": "foundations",
-      "title": "Part 1: Foundations",
+      "title": "Foundations",
       "blurb": "Install both languages and learn the building blocks every program uses.",
       "lessons": [
         {
@@ -79,7 +79,7 @@
     },
     {
       "id": "data-structures",
-      "title": "Part 2: Data structures",
+      "title": "Data structures",
       "blurb": "Store and organise data, know what each operation costs, and build the classic structures yourself.",
       "lessons": [
         {
@@ -156,7 +156,7 @@
     },
     {
       "id": "oop",
-      "title": "Part 3: OOP and design",
+      "title": "OOP and design",
       "blurb": "Model real problems with objects: classes in Python, structs, methods and interfaces in Go.",
       "lessons": [
         {
@@ -227,7 +227,7 @@
     },
     {
       "id": "algorithms",
-      "title": "Part 4: Algorithms",
+      "title": "Algorithms",
       "blurb": "Measure code with Big-O and learn the patterns behind most coding interview questions.",
       "lessons": [
         {
@@ -298,7 +298,7 @@
     },
     {
       "id": "advanced",
-      "title": "Part 5: Advanced",
+      "title": "Advanced",
       "blurb": "The features that make each language powerful in real projects.",
       "lessons": [
         {
@@ -384,8 +384,155 @@
       }
     },
     {
+      "id": "llm",
+      "title": "LLM engineering",
+      "blurb": "Call models from Python with confidence: tokens, API calls, prompts, typed output, tools, and what it all costs.",
+      "lessons": [
+        {
+          "id": "llm-fundamentals",
+          "title": "How LLMs work",
+          "level": "Beginner",
+          "mins": 25,
+          "only": "python"
+        },
+        {
+          "id": "llm-api-calls",
+          "title": "Calling an LLM from Python",
+          "level": "Beginner",
+          "mins": 30,
+          "only": "python"
+        },
+        {
+          "id": "prompting",
+          "title": "Prompt engineering",
+          "level": "Beginner",
+          "mins": 25,
+          "only": "python"
+        },
+        {
+          "id": "structured-output",
+          "title": "Structured output",
+          "level": "Intermediate",
+          "mins": 25,
+          "only": "python"
+        },
+        {
+          "id": "tool-calling",
+          "title": "Tool calling",
+          "level": "Intermediate",
+          "mins": 30,
+          "only": "python"
+        },
+        {
+          "id": "llm-cost-latency",
+          "title": "Cost, caching and latency",
+          "level": "Intermediate",
+          "mins": 25,
+          "only": "python"
+        }
+      ]
+    },
+    {
+      "id": "rag",
+      "title": "Search and RAG",
+      "blurb": "Find the right text and answer from it: embeddings, chunking, vector databases, hybrid search, reranking and evaluation.",
+      "lessons": [
+        {
+          "id": "embeddings",
+          "title": "Embeddings and semantic search",
+          "level": "Intermediate",
+          "mins": 25,
+          "only": "python"
+        },
+        {
+          "id": "vector-databases",
+          "title": "Chunking and vector databases",
+          "level": "Intermediate",
+          "mins": 30,
+          "only": "python"
+        },
+        {
+          "id": "hybrid-search",
+          "title": "Hybrid search and reranking",
+          "level": "Intermediate",
+          "mins": 30,
+          "only": "python"
+        },
+        {
+          "id": "rag-pipeline",
+          "title": "The RAG pipeline and how to test it",
+          "level": "Intermediate",
+          "mins": 30,
+          "only": "python"
+        }
+      ]
+    },
+    {
+      "id": "agents",
+      "title": "LangChain, LangGraph and agents",
+      "blurb": "Build agents with the current libraries: tools, graphs, memory, human approval, several agents and MCP.",
+      "lessons": [
+        {
+          "id": "langchain",
+          "title": "LangChain agents and how they run",
+          "level": "Intermediate",
+          "mins": 30,
+          "only": "python"
+        },
+        {
+          "id": "langgraph",
+          "title": "LangGraph: state, nodes and edges",
+          "level": "Intermediate",
+          "mins": 30,
+          "only": "python"
+        },
+        {
+          "id": "langgraph-memory",
+          "title": "Memory and human approval",
+          "level": "Advanced",
+          "mins": 30,
+          "only": "python"
+        },
+        {
+          "id": "multi-agent-mcp",
+          "title": "Multi-agent systems and MCP",
+          "level": "Advanced",
+          "mins": 30,
+          "only": "python"
+        }
+      ]
+    },
+    {
+      "id": "llm-quality",
+      "title": "Evaluation and safety",
+      "blurb": "Prove that it works and keep it safe: test sets, judges, tracing with Langfuse and Opik, guardrails and prompt injection.",
+      "lessons": [
+        {
+          "id": "llm-evaluation",
+          "title": "Evaluating LLM applications",
+          "level": "Intermediate",
+          "mins": 30,
+          "only": "python"
+        },
+        {
+          "id": "llm-observability",
+          "title": "Tracing with Langfuse and Opik",
+          "level": "Intermediate",
+          "mins": 30,
+          "only": "python"
+        },
+        {
+          "id": "llm-guardrails",
+          "title": "Guardrails and prompt injection",
+          "level": "Advanced",
+          "mins": 30,
+          "only": "python"
+        }
+      ]
+    },
+    {
       "id": "interview",
-      "title": "Part 6: Interview prep",
+      "title": "Interview prep",
       "blurb": "Cheat sheets, a complexity reference and 50 classic problems with full solutions.",
       "lessons": [
         {
@@ -441,6 +588,80 @@
         "python": "A Python cheat sheet, a complexity reference and 50 classic problems with Python solutions.",
         "go": "A Go cheat sheet, a complexity reference and 50 classic problems with Go solutions."
       }
+    }
+  ],
+  "soon": [
+    {
+      "id": "dsa-patterns",
+      "only": "python",
+      "title": "DSA by pattern",
+      "blurb": "16 patterns with how to spot them, a full greedy chapter, and 100 problems with solutions."
+    },
+    {
+      "id": "data-ml",
+      "only": "python",
+      "title": "Data and machine learning",
+      "blurb": "FastAPI and Pydantic, statistics, NumPy, pandas, SQL, and scikit-learn from regression to boosting."
+    },
+    {
+      "id": "deep-learning",
+      "only": "python",
+      "title": "Deep learning",
+      "blurb": "Neural networks from scratch, PyTorch, CNNs, attention and transformers."
+    },
+    {
+      "id": "fine-tuning",
+      "only": "python",
+      "title": "Fine-tuning",
+      "blurb": "When to fine-tune, preparing data, LoRA, QLoRA, DPO, quantisation and serving."
+    },
+    {
+      "id": "mlops",
+      "only": "python",
+      "title": "MLOps and cloud",
+      "blurb": "Docker, Kubernetes, CI/CD, MLflow, monitoring, drift and Databricks."
+    },
+    {
+      "id": "ai-design",
+      "only": "python",
+      "title": "AI system design and projects",
+      "blurb": "Design interviews and four portfolio projects."
+    },
+    {
+      "id": "go-apis",
+      "only": "go",
+      "title": "APIs in Go",
+      "blurb": "net/http, routing, middleware, validation, JWT and gRPC."
+    },
+    {
+      "id": "go-data",
+      "only": "go",
+      "title": "Data and storage",
+      "blurb": "PostgreSQL, transactions, indexes, migrations and Redis."
+    },
+    {
+      "id": "go-prod",
+      "only": "go",
+      "title": "Concurrency in production",
+      "blurb": "Worker pools, rate limiting, graceful shutdown and profiling."
+    },
+    {
+      "id": "go-dist",
+      "only": "go",
+      "title": "Distributed systems",
+      "blurb": "Kafka, retries, idempotency, circuit breakers and the outbox pattern."
+    },
+    {
+      "id": "go-ship",
+      "only": "go",
+      "title": "Shipping services",
+      "blurb": "Testing, Docker, Kubernetes, CI/CD, logs, metrics and tracing."
+    },
+    {
+      "id": "go-design",
+      "only": "go",
+      "title": "System design and projects",
+      "blurb": "Backend design interviews and three projects."
     }
   ]
 }

@@ -1,10 +1,12 @@
 # Python and Go Academy
 
-A free, static learning site with **two separate courses, Python and Go**, from the first variable to data structures, OOP, algorithms, advanced features and interview prep:
+A free, static learning site with **two career tracks**, both starting from zero:
 
-- **Two courses, 58 lessons**: Foundations, Data structures, OOP and design, Algorithms, Advanced, and Interview prep (with 50 classic problems solved in both languages). Each lesson teaches one language at a time, with common mistakes, costs (Big-O), practice tasks, interview questions and a quiz, plus a folded "How the other language does it" box.
+- **Applied AI Engineer (Python), 72 lessons**: foundations, data structures, OOP, algorithms, advanced Python, LLM engineering, search and RAG, LangChain and LangGraph, evaluation and safety, interview prep.
+- **Backend Engineer (Go), 54 lessons**: foundations, data structures, structs and interfaces, algorithms, concurrency and testing, interview prep. The backend parts (APIs, databases, distributed systems) are planned and listed on the track page.
+- **Question bank**: every interview question from the lessons, with full answers. Filter by topic and level, mark questions, rate yourself, and run a timed mock interview.
 - **Code Lab**: run Python and Go in the browser. Python can be debugged step by step (breakpoints, variables, objects, call stack).
-- **Playgrounds**: animated stack, queue, linked list, hash table, binary search tree, heap, graph BFS/DFS, sorting and binary search, each with matching Python and Go code.
+- **Playgrounds**: animated stack, queue, linked list, hash table, binary search tree, heap, graph BFS/DFS, sorting and binary search with matching Python and Go code, plus token sampling, RAG retrieval and the agent loop. The AI playgrounds use a scripted model, so the site never needs an API key.
 
 It is plain HTML, CSS and JavaScript with **no build step**, so it runs on GitHub Pages as is.
 
@@ -31,10 +33,23 @@ python3 -m http.server 8000
 
 | Language | Where it runs | Notes |
 | --- | --- | --- |
-| Python | In the browser, with [Pyodide](https://pyodide.org) (CPython compiled to WebAssembly) | The first run downloads about 10 MB, then it is cached. `input()` returns an empty string. Programs stop after 3 million lines (an endless-loop guard). |
+| Python | In the browser, with [Pyodide](https://pyodide.org) (CPython compiled to WebAssembly) | The first run downloads about 10 MB, then it is cached. NumPy, pandas, scikit-learn and Pydantic are downloaded when a program imports them. `input()` returns an empty string. Programs stop after 3 million lines (an endless-loop guard). |
 | Go | The official [Go Playground](https://go.dev/play/) compiles and runs the code | Needs an internet connection. The Playground allows requests from other websites, so this works from GitHub Pages. Programs get the Playground's limits (no network, short run time). |
 
 **Step-by-step debugging.** Python code is traced line by line with `sys.settrace` (see `assets/tracer.py`). Browsers cannot pause compiled Go, so Go step-through uses hand-written traces for the examples marked *(step-through)* in the Code Lab.
+
+## Labels on the AI examples
+
+The first line of an example can say where it runs. The page removes the line and shows a label.
+
+| First line | Label | Meaning |
+| --- | --- | --- |
+| none | (Open in Code Lab button) | Runs in the browser; tested there |
+| `# env: local` | Run on your computer · tested | Was run with the library versions below |
+| `# env: api` | Needs an API key · tested without a real model | Was run against a local stand-in for the API; real replies differ |
+| `# env: docs` | Run on your computer · not tested | Written from the documentation |
+
+Versions used in December 2026: anthropic 2.24, openai 3.73, langchain 1.7, langgraph 1.3, mcp 1.30, langfuse 5.3, opik 2.5, pydantic 2.14, scikit-learn 1.10.
 
 ## Project layout
 
@@ -45,9 +60,11 @@ assets/app.js              routing, the two courses, lessons, search, progress, 
 assets/lab.js              Code Lab: editor, Python debugger, Go runner
 assets/viz.js              draws frames, objects and arrows for the debugger
 assets/playgrounds.js      the data-structure playgrounds
+assets/bank.js             question bank and mock interview
 assets/tracer.py           Python tracer used by the debugger (runs in Pyodide)
 content/toc.json           the list of parts and lessons
 content/lessons/*.md       one Markdown file per topic, with Python and Go sections
+content/questions.json     all interview questions (built by tools/build_questions.py)
 content/lab-examples.json  Code Lab examples (built by tools/build_lab_examples.py)
 tools/                     scripts that generate content
 ```
@@ -66,7 +83,10 @@ tools/                     scripts that generate content
    - Every Python and Go block gets **Copy** and **Open in Code Lab** buttons (except snippets that start with a `# file:` or `// file:` comment, which belong to a multi-file example). Go fragments without `package main` are wrapped into a full program automatically, and imports such as `fmt` and `strings` are added when used. Go refuses unused variables, so print what you declare.
    - A ` ```quiz ` block holds a JSON list of questions: `{"q": "...", "options": ["...", "..."], "answer": 0, "why": "..."}` (`answer` counts from 0).
    - `<details><summary>Question</summary> answer </details>` makes a fold-out answer.
-4. Lesson ids become links: `#py-variables` in the Python course and `#go-variables` in the Go course, so use lowercase letters, digits and hyphens.
+   - A ` ```questions ` block holds interview questions: a line `[B] Question?`, `[I] ...` or `[A] ...` (basic, intermediate, advanced), then the answer.
+4. Run `python3 tools/build_questions.py` to update the question bank.
+5. Planned parts are listed under `"soon"` in `toc.json`. Remove an entry when its lessons are ready.
+6. Lesson ids become links: `#py-variables` in the Python course and `#go-variables` in the Go course, so use lowercase letters, digits and hyphens.
 
 ## Changing Code Lab examples
 
