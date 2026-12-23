@@ -192,7 +192,7 @@
           "id": "strings",
           "title": "Strings in depth",
           "level": "Beginner",
-          "mins": 20,
+          "mins": 40,
           "only": "python",
           "file": "strings-py"
         },
@@ -207,7 +207,7 @@
           "id": "lists-slices",
           "title": "Lists, arrays and slices",
           "level": "Beginner",
-          "mins": 25,
+          "mins": 45,
           "only": "python",
           "file": "lists-slices-py"
         },
@@ -222,7 +222,7 @@
           "id": "tuples-structs",
           "title": "Tuples, structs and records",
           "level": "Beginner",
-          "mins": 15,
+          "mins": 35,
           "only": "python",
           "file": "tuples-structs-py"
         },
@@ -237,7 +237,7 @@
           "id": "dicts-maps",
           "title": "Dictionaries and maps",
           "level": "Beginner",
-          "mins": 20,
+          "mins": 40,
           "only": "python",
           "file": "dicts-maps-py"
         },
@@ -252,7 +252,7 @@
           "id": "sets",
           "title": "Sets",
           "level": "Beginner",
-          "mins": 12,
+          "mins": 30,
           "only": "python",
           "file": "sets-py"
         },
@@ -260,43 +260,49 @@
           "id": "stacks-queues",
           "title": "Stacks and queues",
           "level": "Intermediate",
-          "mins": 20,
-          "only": "python"
+          "mins": 40,
+          "only": "python",
+          "file": "stacks-queues-py"
         },
         {
           "id": "linked-lists",
           "title": "Linked lists",
           "level": "Intermediate",
-          "mins": 25,
-          "only": "python"
+          "mins": 40,
+          "only": "python",
+          "file": "linked-lists-py"
         },
         {
           "id": "hash-tables",
           "title": "How hash tables work",
           "level": "Intermediate",
-          "mins": 20,
-          "only": "python"
+          "mins": 40,
+          "only": "python",
+          "file": "hash-tables-py"
         },
         {
           "id": "trees",
           "title": "Trees and binary search trees",
           "level": "Intermediate",
-          "mins": 30,
-          "only": "python"
+          "mins": 45,
+          "only": "python",
+          "file": "trees-py"
         },
         {
           "id": "heaps",
           "title": "Heaps and priority queues",
           "level": "Intermediate",
-          "mins": 20,
-          "only": "python"
+          "mins": 40,
+          "only": "python",
+          "file": "heaps-py"
         },
         {
           "id": "graphs",
           "title": "Graphs",
           "level": "Intermediate",
-          "mins": 30,
-          "only": "python"
+          "mins": 45,
+          "only": "python",
+          "file": "graphs-py"
         }
       ],
       "blurbs": {
@@ -323,7 +329,7 @@
           "id": "classes",
           "title": "Classes and objects",
           "level": "Intermediate",
-          "mins": 25,
+          "mins": 40,
           "only": "python",
           "file": "classes-py"
         },
@@ -338,7 +344,7 @@
           "id": "constructors",
           "title": "Constructors and initialisation",
           "level": "Intermediate",
-          "mins": 15,
+          "mins": 35,
           "only": "python",
           "file": "constructors-py"
         },
@@ -353,7 +359,7 @@
           "id": "encapsulation",
           "title": "Encapsulation",
           "level": "Intermediate",
-          "mins": 15,
+          "mins": 30,
           "only": "python",
           "file": "encapsulation-py"
         },
@@ -368,7 +374,7 @@
           "id": "inheritance-composition",
           "title": "Inheritance and composition",
           "level": "Intermediate",
-          "mins": 25,
+          "mins": 40,
           "only": "python",
           "file": "inheritance-composition-py"
         },
@@ -383,7 +389,7 @@
           "id": "polymorphism",
           "title": "Polymorphism and duck typing",
           "level": "Intermediate",
-          "mins": 25,
+          "mins": 40,
           "only": "python",
           "file": "polymorphism-py"
         },
@@ -398,7 +404,7 @@
           "id": "generics",
           "title": "Type hints and generics",
           "level": "Advanced",
-          "mins": 20,
+          "mins": 35,
           "only": "python",
           "file": "generics-py"
         },
@@ -413,7 +419,7 @@
           "id": "special-methods",
           "title": "Special (dunder) methods",
           "level": "Intermediate",
-          "mins": 20,
+          "mins": 35,
           "only": "python",
           "file": "special-methods-py"
         }
@@ -435,29 +441,33 @@
           "id": "big-o",
           "title": "Big-O: measuring algorithms",
           "level": "Intermediate",
-          "mins": 20,
-          "only": "python"
+          "mins": 35,
+          "only": "python",
+          "file": "big-o-py"
         },
         {
           "id": "recursion",
           "title": "Recursion",
           "level": "Intermediate",
-          "mins": 20,
-          "only": "python"
+          "mins": 35,
+          "only": "python",
+          "file": "recursion-py"
         },
         {
           "id": "searching",
           "title": "Searching and binary search",
           "level": "Intermediate",
-          "mins": 20,
-          "only": "python"
+          "mins": 35,
+          "only": "python",
+          "file": "searching-py"
         },
         {
           "id": "sorting",
           "title": "Sorting algorithms",
           "level": "Intermediate",
-          "mins": 30,
-          "only": "python"
+          "mins": 40,
+          "only": "python",
+          "file": "sorting-py"
         }
       ]
     },
@@ -602,29 +612,33 @@
           "id": "decorators",
           "title": "Decorators",
           "level": "Advanced",
-          "mins": 20,
-          "only": "python"
+          "mins": 35,
+          "only": "python",
+          "file": "decorators-py"
         },
         {
           "id": "iterators-generators",
           "title": "Iterators and generators",
           "level": "Advanced",
-          "mins": 20,
-          "only": "python"
+          "mins": 40,
+          "only": "python",
+          "file": "iterators-generators-py"
         },
         {
           "id": "context-managers",
           "title": "Context managers",
           "level": "Advanced",
-          "mins": 15,
-          "only": "python"
+          "mins": 30,
+          "only": "python",
+          "file": "context-managers-py"
         },
         {
           "id": "async-await",
           "title": "Async and await",
           "level": "Advanced",
-          "mins": 25,
-          "only": "python"
+          "mins": 40,
+          "only": "python",
+          "file": "async-await-py"
         },
         {
           "id": "goroutines-channels",
@@ -658,7 +672,7 @@
           "id": "modules-packages",
           "title": "Modules and packages",
           "level": "Intermediate",
-          "mins": 20,
+          "mins": 35,
           "only": "python",
           "file": "modules-packages-py"
         },
@@ -673,7 +687,7 @@
           "id": "testing",
           "title": "Testing",
           "level": "Intermediate",
-          "mins": 25,
+          "mins": 40,
           "only": "python",
           "file": "testing-py"
         },
@@ -688,7 +702,7 @@
           "id": "files-io",
           "title": "Files and I/O",
           "level": "Intermediate",
-          "mins": 20,
+          "mins": 35,
           "only": "python",
           "file": "files-io-py"
         },
@@ -703,7 +717,7 @@
           "id": "memory",
           "title": "Memory and garbage collection",
           "level": "Advanced",
-          "mins": 20,
+          "mins": 35,
           "only": "python",
           "file": "memory-py"
         }

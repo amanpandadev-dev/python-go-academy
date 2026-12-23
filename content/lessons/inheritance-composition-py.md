@@ -1,6 +1,11 @@
 Reusing code between types can be done in two ways. **Inheritance** says "a Dog *is an* Animal" and passes behaviour down from a parent class. **Composition** says "a Car *has an* Engine" and builds a type out of other types. Most modern advice is to prefer composition, and Go supports only composition.
 
-::: python
+## The problem it solves
+
+Email, SMS and app message: all three have a receiver, and all three write a line into the log. Only the sending is different. Copying the common part three times is no solution. Python offers two ways out, and the more famous one is not always the better one.
+
+**An analogy.** **Inheritance** is like a family. A child gets everything from its parents, the good and the bad, and cannot choose. **Composition** is like a toolbox. You take out what you need, and can exchange a tool tomorrow. Before you use inheritance, say this sentence aloud: "A ... *is a* ...". A dog is an animal: good. A car is an engine: no, a car *has* an engine.
+
 ## Inheritance
 
 A subclass gets every attribute and method of its parent and can **override** any of them. `super()` calls the parent's version.
@@ -91,165 +96,294 @@ print(Car("Racer", Engine(400)).start())
 - Use **composition** for "has a" relationships and whenever you want to swap behaviour at runtime.
 - If you are only inheriting to reuse one helper method, compose instead.
 
+## What a child gets, and what it changes
+
+```python
+class Message:
+    def __init__(self, to):
+        self.to = to
+
+    def send(self, text):                      # the common procedure
+        if not text:
+            return "nothing to send"
+        self._deliver(text)
+        return f"sent to {self.to}"
+
+    def _deliver(self, text):                  # the gap that children fill in
+        raise NotImplementedError
+
+class Sms(Message):
+    def _deliver(self, text):
+        print(f"  sms: {text[:20]}")
+
+class Mail(Message):
+    def __init__(self, to, subject):
+        super().__init__(to)                   # let the parent do its part
+        self.subject = subject
+
+    def _deliver(self, text):
+        print(f"  mail [{self.subject}]: {text}")
+
+for m in [Sms("98765"), Mail("asha@example.com", "Order")]:
+    print(m.send("Your order has been shipped"))
+print(Sms("1").send(""))
+```
+
+```text
+  sms: Your order has been
+sent to 98765
+  mail [Order]: Your order has been shipped
+sent to asha@example.com
+nothing to send
+```
+
+The parent class fixes the *order of events*, and the children fill in the gaps. This pattern is called **template method**, and it is one of the best reasons for inheritance. If a child has its own `__init__` and forgets `super().__init__`, `self.to` is missing later, with an error in a completely different place.
+
+## When the family tree breaks
+
+Requirements never stay in a tree. Here is a class for each combination:
+
+```text
+Report
+  PdfReport            ExcelReport
+  EncryptedPdfReport   EncryptedExcelReport
+  MailedEncryptedPdfReport  ...
+```
+
+With 3 formats, 2 kinds of encryption and 3 ways of sending, that is 18 classes. With composition, there are 3 + 2 + 3 parts that can be combined freely:
+
+```python
+class Report:
+    def __init__(self, render, protect, send):
+        self.render, self.protect, self.send = render, protect, send
+
+    def run(self, data):
+        return self.send(self.protect(self.render(data)))
+
+as_text = lambda rows: "\n".join(map(str, rows))
+as_csv = lambda rows: "\n".join(",".join(map(str, r)) for r in rows)
+plain = lambda text: text
+locked = lambda text: f"<encrypted {len(text)} characters>"
+to_screen = lambda text: f"[screen] {text!r}"
+
+rows = [(1, "tea"), (2, "rice")]
+print(Report(as_csv, plain, to_screen).run(rows))
+print(Report(as_text, locked, to_screen).run(rows))
+```
+
+```text
+[screen] '1,tea\n2,rice'
+[screen] '<encrypted 22 characters>'
+```
+
+A new format is a new function, and nothing else changes. The parts here are functions. If they need a memory of their own, take objects.
+
+## A child must be able to stand in for its parent
+
+This rule has the difficult name **Liskov substitution principle**, and a simple content: wherever the parent works, the child must work too.
+
+```python
+class Bird:
+    def fly(self): return "up in the air"
+
+class Penguin(Bird):
+    def fly(self): raise RuntimeError("I cannot fly")
+
+def start(birds):
+    return [b.fly() for b in birds]
+
+try:
+    start([Bird(), Penguin()])
+except RuntimeError as e:
+    print("crash:", e)
+```
+
+```text
+crash: I cannot fly
+```
+
+If a child has to switch something *off*, the family tree is wrong. The same happens if you derive `Stack` from `list`. Then your stack also has `insert(0, x)`, and anybody can put a plate at the bottom.
+
+## Several parents
+
+Python allows more than one parent. The order in which it searches is the **MRO**, and you can print it. The useful case is a **mixin**: a small class that adds exactly one ability and has no state of its own.
+
+```python
+import json
+
+class JsonMixin:
+    def to_json(self):
+        return json.dumps(vars(self), sort_keys=True)
+
+class Point:
+    def __init__(self, x, y):
+        self.x, self.y = x, y
+
+class SavedPoint(JsonMixin, Point):
+    pass
+
+print(SavedPoint(1, 2).to_json())
+print([c.__name__ for c in SavedPoint.__mro__])
+```
+
+```text
+{"x": 1, "y": 2}
+['SavedPoint', 'JsonMixin', 'Point', 'object']
+```
+
+## Real-world use: extend something by a layer
+
+You want to count how often a model is called, without touching its class. A **wrapper** *has* the original, does its own work, and passes everything else on:
+
+```python
+class Model:
+    def ask(self, q): return q.upper()
+
+class Counting:
+    def __init__(self, inner):
+        self.inner, self.calls = inner, 0
+
+    def ask(self, q):
+        self.calls += 1
+        return self.inner.ask(q)
+
+class Cached:
+    def __init__(self, inner):
+        self.inner, self._answers = inner, {}
+
+    def ask(self, q):
+        if q not in self._answers:
+            self._answers[q] = self.inner.ask(q)
+        return self._answers[q]
+
+counter = Counting(Model())
+model = Cached(counter)
+print(model.ask("hi"), model.ask("hi"), model.ask("bye"), "| real calls:", counter.calls)
+```
+
+```text
+HI HI BYE | real calls: 2
+```
+
+The layers can be combined in any order. If you exchange them, you count the questions instead of the real calls. In a family tree, you would need a new class for each of these variants.
+
 ## Common mistakes
 
 - Forgetting `super().__init__(...)`, so parent attributes are missing.
 - Deep hierarchies (five levels of subclasses) that nobody can follow.
 - Inheriting from built-ins such as `dict` and expecting every method to call your overrides; `collections.UserDict` is designed for that.
 
-## Practice
+## Exercises
 
 1. Build `Shape` with subclasses `Circle` and `Square` that override `area()`.
 2. Make an `Employee` class and a `Manager` subclass that adds a list of reports.
 3. Rewrite a `Logger` that inherits from `File` as a `Logger` that *has* a file.
 
-## Interview questions
+<details><summary>Solution to exercise 1</summary>
 
-<details><summary>What is the MRO?</summary>
+```python
+import math
 
+class Shape:
+    def area(self):
+        raise NotImplementedError
+
+class Circle(Shape):
+    def __init__(self, r): self.r = r
+    def area(self): return math.pi * self.r ** 2
+
+class Square(Shape):
+    def __init__(self, s): self.s = s
+    def area(self): return self.s ** 2
+
+for s in [Circle(1), Square(3)]:
+    print(type(s).__name__, round(s.area(), 2))
+```
+
+```text
+Circle 3.14
+Square 9
+```
+
+</details>
+
+<details><summary>Solution to exercise 2</summary>
+
+```python
+class Employee:
+    def __init__(self, name):
+        self.name = name
+
+class Manager(Employee):
+    def __init__(self, name, reports=()):
+        super().__init__(name)
+        self.reports = list(reports)
+
+    def team(self):
+        return f"{self.name} leads " + ", ".join(e.name for e in self.reports)
+
+print(Manager("Asha", [Employee("Ravi"), Employee("Sam")]).team())
+```
+
+```text
+Asha leads Ravi, Sam
+```
+
+</details>
+
+<details><summary>Solution to exercise 3</summary>
+
+```python
+import io
+
+class Logger:
+    def __init__(self, file):
+        self._file = file                    # has a file, is not a file
+
+    def info(self, text):
+        self._file.write(f"INFO {text}\n")
+
+out = io.StringIO()                          # behaves like a file, but lives in memory
+Logger(out).info("started")
+print(repr(out.getvalue()))
+```
+
+```text
+'INFO started\n'
+```
+
+Now the logger works with anything that has a `write`, and offers only `info`. Nobody can call `logger.truncate()` by accident.
+
+</details>
+
+```questions
+[B] What does super() do?
+It gives access to the methods of the parent class, most often to run its `__init__` as well.
+[B] What is overriding?
+A child class defines a method with the same name as its parent, and so replaces it for its own objects.
+[I] What is the difference between "is a" and "has a"?
+"Is a" describes inheritance, a dog is an animal. "Has a" describes composition, a car has an engine.
+[I] What is the Liskov substitution principle?
+An object of a child class must work everywhere where the parent class is expected, without surprises.
+[I] What is a mixin?
+A small class without a state of its own that adds one ability to others by multiple inheritance.
+[I] What happens if a child class does not call super().__init__()?
+The initialisation of the parent does not run, and its attributes are missing. The error appears later, when a method uses them.
+[I] What is the MRO?
 The method resolution order: the list of classes Python searches, in order, to find an attribute. It uses the C3 linearisation algorithm so that each class appears before its parents and the order of base classes is respected.
-</details>
-
-<details><summary>Why "prefer composition over inheritance"?</summary>
-
+[I] Why "prefer composition over inheritance"?
 Inheritance couples a subclass tightly to its parent's internals, so changes to the parent can break subclasses. Composition connects objects through small interfaces, which keeps them independent and easy to swap or test.
-</details>
+[A] How does Python decide which method to call with several parents?
+It follows the method resolution order, calculated with the C3 algorithm. Children come before parents, and the order in which the parents are listed is kept. `super()` means the next class in this order, not always the direct parent.
+```
 
-```quiz-python
+```quiz
 [
   {"q": "What does super().__init__(name) do in a subclass?", "options": ["Creates a new parent object", "Runs the parent's __init__ on this object", "Deletes the parent"], "answer": 1, "why": "It lets the parent initialise its part of the object."},
   {"q": "class Duck(Flyer, Swimmer): both parents define move(). Which runs?", "options": ["Flyer's", "Swimmer's", "An error"], "answer": 0, "why": "The MRO searches Flyer before Swimmer."},
   {"q": "Car has an Engine attribute. That is...", "options": ["Inheritance", "Composition", "Polymorphism"], "answer": 1, "why": "A has-a relationship built from parts is composition."}
 ]
 ```
-:::
-
-::: go
-## No inheritance, by design
-
-Go has no `extends` and no class hierarchies. You reuse code by **composition**: putting one struct inside another. Interfaces (next lesson) give you polymorphism.
-
-## Embedding
-
-Writing a type inside a struct **without a field name** embeds it. The outer struct gets the inner type's fields and methods "promoted", so you can call them directly.
-
-```go
-package main
-
-import "fmt"
-
-type Animal struct {
-    Name string
-}
-
-func (a Animal) Describe() string { return "I am " + a.Name }
-
-type Dog struct {
-    Animal // embedded: Dog gets Name and Describe
-    Breed  string
-}
-
-func (d Dog) Speak() string { return "Woof" }
-
-func main() {
-    d := Dog{Animal: Animal{Name: "Max"}, Breed: "Lab"}
-    fmt.Println(d.Name, d.Describe(), d.Speak())
-    fmt.Println(d.Animal.Name) // the embedded value is still there by its type name
-}
-```
-
-Embedding is **not** inheritance. `Describe` still runs on the inner `Animal`, knows nothing about `Dog`, and cannot call a `Dog` method. A `Dog` is not an `Animal` either: you cannot pass a `Dog` where an `Animal` is expected.
-
-## "Overriding" by shadowing
-
-If the outer type defines a method with the same name, it wins for calls on the outer type. Call the inner one explicitly if you need it.
-
-```go
-package main
-
-import "fmt"
-
-type Logger struct{}
-
-func (Logger) Log(msg string) { fmt.Println("LOG:", msg) }
-
-type Service struct {
-    Logger
-    Name string
-}
-
-func (s Service) Log(msg string) { // shadows Logger.Log
-    s.Logger.Log("[" + s.Name + "] " + msg)
-}
-
-func main() {
-    s := Service{Name: "auth"}
-    s.Log("started")
-}
-```
-
-## Plain composition with named fields
-
-Often a named field is clearer than embedding, because the outer type's API stays explicit:
-
-```go
-package main
-
-import "fmt"
-
-type Engine struct{ HP int }
-
-func (e Engine) Start() string { return fmt.Sprintf("%dhp engine started", e.HP) }
-
-type Car struct {
-    Model  string
-    engine Engine // Car HAS AN Engine; callers do not see it
-}
-
-func (c Car) Start() string { return c.Model + ": " + c.engine.Start() }
-
-func main() {
-    fmt.Println(Car{"Swift", Engine{90}}.Start())
-}
-```
-
-## When to embed
-
-- Embed to reuse a type's methods as part of your own API (for example embedding `sync.Mutex` to get `Lock`/`Unlock`, or embedding an interface to wrap it).
-- Use a named field when the inner type is an implementation detail.
-
-## Common mistakes
-
-- Expecting embedding to behave like inheritance: promoted methods cannot see the outer type's methods.
-- Embedding a pointer type that is nil, then calling its methods: a nil-pointer panic.
-- Two embedded types with the same method name: calling it on the outer type is a compile error ("ambiguous selector").
-
-## Practice
-
-1. Embed a `Timestamps` struct (`Created`, `Updated`) in `User` and `Post`.
-2. Write a `CountingWriter` that embeds `io.Writer` and counts bytes written.
-3. Rebuild the Python `Animal`/`Dog`/`Cat` example with an interface and two structs.
-
-## Interview questions
-
-<details><summary>Does Go support inheritance?</summary>
-
-No. It supports composition through struct embedding, which promotes the inner type's fields and methods, and polymorphism through interfaces. There is no subtype relationship between an outer and an embedded struct.
-</details>
-
-<details><summary>What is a promoted method?</summary>
-
-A method of an embedded type that can be called directly on the outer struct, as if it were the outer type's own. The receiver is still the embedded value.
-</details>
-
-```quiz-go
-[
-  {"q": "How do you embed Animal in Dog?", "options": ["type Dog struct { Animal }", "type Dog extends Animal", "type Dog struct { animal: Animal }"], "answer": 0, "why": "A type name without a field name embeds it."},
-  {"q": "Can you pass a Dog where a function expects an Animal struct?", "options": ["Yes, Dog embeds Animal", "No, embedding is not subtyping", "Only with a pointer"], "answer": 1, "why": "Pass d.Animal, or use an interface."},
-  {"q": "Two embedded types both have Close(). What happens when you call outer.Close()?", "options": ["The first one runs", "A compile error: ambiguous selector", "Both run"], "answer": 1, "why": "Go refuses to guess."}
-]
-```
-:::
 
 ::: compare
 | | Python | Go |

@@ -1638,6 +1638,33 @@
 "a": "The substring points into the same memory, so the whole text stays alive. Use `strings.Clone` to keep only the small part."
 },
 {
+"id": "d23e296c",
+"track": "python",
+"part": "data-structures",
+"lesson": "strings",
+"level": "B",
+"q": "Why does s.upper() not change s?",
+"a": "Strings cannot be changed. The method returns a new string, which you have to store: `s = s.upper()`."
+},
+{
+"id": "c93601fe",
+"track": "python",
+"part": "data-structures",
+"lesson": "strings",
+"level": "B",
+"q": "What is the difference between find and index?",
+"a": "Both search for a text. If it is missing, `find` returns -1 and `index` raises a `ValueError`. If you only want to know whether it is there, write `\"x\" in s`."
+},
+{
+"id": "a2f3832e",
+"track": "python",
+"part": "data-structures",
+"lesson": "strings",
+"level": "B",
+"q": "How do you reverse a string?",
+"a": "`s[::-1]`. The slice goes through the text with a step of -1."
+},
+{
 "id": "17f71dcb",
 "track": "python",
 "part": "data-structures",
@@ -1645,6 +1672,42 @@
 "level": "B",
 "q": "Why are Python strings immutable?",
 "a": "Immutable strings can be shared safely, used as dictionary keys, and cached (Python \"interns\" many small strings). Their hash never changes, which hash tables rely on."
+},
+{
+"id": "4bb90545",
+"track": "python",
+"part": "data-structures",
+"lesson": "strings",
+"level": "I",
+"q": "Why is \"\".join(parts) better than += in a loop?",
+"a": "Each `+=` may copy everything so far, so the work can grow with the square of the length. `join` calculates the size once and copies every part once."
+},
+{
+"id": "55ec99c9",
+"track": "python",
+"part": "data-structures",
+"lesson": "strings",
+"level": "I",
+"q": "What is the difference between str and bytes?",
+"a": "`str` holds characters, `bytes` holds raw numbers from 0 to 255. `encode` turns text into bytes and `decode` turns bytes into text. Files and networks carry bytes."
+},
+{
+"id": "3cdff436",
+"track": "python",
+"part": "data-structures",
+"lesson": "strings",
+"level": "I",
+"q": "What does an r in front of a string do?",
+"a": "It makes a raw string: backslashes are ordinary characters. That is useful for regular expressions and Windows paths."
+},
+{
+"id": "27b903d3",
+"track": "python",
+"part": "data-structures",
+"lesson": "strings",
+"level": "A",
+"q": "Why can two strings look the same and still be different?",
+"a": "The same letter can be stored as one character or as a letter plus an accent, and there are invisible characters. Normalise with `unicodedata.normalize`."
 },
 {
 "id": "99f27a09",
@@ -1719,6 +1782,33 @@
 "a": "It sets the capacity to `c-a`. The next append beyond `b` has to copy, so it can never overwrite elements of the original."
 },
 {
+"id": "d50d996f",
+"track": "python",
+"part": "data-structures",
+"lesson": "lists-slices",
+"level": "B",
+"q": "What does nums[-1] return?",
+"a": "The last element. Negative numbers count from the end."
+},
+{
+"id": "71a5a954",
+"track": "python",
+"part": "data-structures",
+"lesson": "lists-slices",
+"level": "B",
+"q": "What is the difference between append and extend?",
+"a": "`append(x)` adds one element, even if x is a list. `extend(xs)` adds each element of xs."
+},
+{
+"id": "28d9fb23",
+"track": "python",
+"part": "data-structures",
+"lesson": "lists-slices",
+"level": "B",
+"q": "What is the difference between sort and sorted?",
+"a": "`sort` changes the list and returns None. `sorted` returns a new list and works with everything you can loop over."
+},
+{
 "id": "8c0a1e79",
 "track": "python",
 "part": "data-structures",
@@ -1735,6 +1825,33 @@
 "level": "B",
 "q": "What is the difference between a shallow and a deep copy?",
 "a": "A shallow copy (`a.copy()`) makes a new outer list holding the same inner objects. A deep copy (`copy.deepcopy(a)`) copies the inner objects too, so changing a nested list in the copy leaves the original alone."
+},
+{
+"id": "132d4f8b",
+"track": "python",
+"part": "data-structures",
+"lesson": "lists-slices",
+"level": "I",
+"q": "What does [[0] * 3] * 2 do wrong?",
+"a": "It contains the same inner list twice. Changing one row changes both. Use a comprehension to create separate rows."
+},
+{
+"id": "cf301318",
+"track": "python",
+"part": "data-structures",
+"lesson": "lists-slices",
+"level": "I",
+"q": "Why is insert(0, x) slow?",
+"a": "All elements have to move by one place, so it is O(n). `collections.deque` has a fast `appendleft`."
+},
+{
+"id": "52164615",
+"track": "python",
+"part": "data-structures",
+"lesson": "lists-slices",
+"level": "I",
+"q": "What does a slice such as nums[1:3] cost?",
+"a": "It copies the elements, so time and memory grow with the length of the slice. The new list is independent, but the elements themselves are shared."
 },
 {
 "id": "b8c65047",
@@ -1809,6 +1926,24 @@
 "a": "It is a type that needs no memory. It is used as the value in sets, `map[string]struct{}`, and as a pure signal in channels."
 },
 {
+"id": "2ec0e164",
+"track": "python",
+"part": "data-structures",
+"lesson": "tuples-structs",
+"level": "B",
+"q": "How do you write a tuple with one element?",
+"a": "With a comma: `(5,)`. Without it, `(5)` is just the number 5."
+},
+{
+"id": "a8c4f5cf",
+"track": "python",
+"part": "data-structures",
+"lesson": "tuples-structs",
+"level": "B",
+"q": "What is unpacking?",
+"a": "Assigning the parts of a tuple or list to several names in one line: `x, y = point`. It also works in loops: `for name, age in people`."
+},
+{
 "id": "c56533bd",
 "track": "python",
 "part": "data-structures",
@@ -1825,6 +1960,42 @@
 "level": "B",
 "q": "Tuple or list: when do you use which?",
 "a": "A tuple for a fixed-size record whose positions mean different things (x, y). A list for a variable-length collection of similar items. Tuples are also slightly smaller and faster."
+},
+{
+"id": "9c104207",
+"track": "python",
+"part": "data-structures",
+"lesson": "tuples-structs",
+"level": "I",
+"q": "What does @dataclass generate?",
+"a": "`__init__`, `__repr__` and `__eq__` from the listed fields. With options you also get ordering, immutability and slots."
+},
+{
+"id": "7df050df",
+"track": "python",
+"part": "data-structures",
+"lesson": "tuples-structs",
+"level": "I",
+"q": "Why does a dataclass need field(default_factory=list)?",
+"a": "A normal default would be created once and shared by all objects. The factory creates a new list for each one."
+},
+{
+"id": "f7382111",
+"track": "python",
+"part": "data-structures",
+"lesson": "tuples-structs",
+"level": "I",
+"q": "What does frozen=True change?",
+"a": "Fields cannot be assigned after creation, and the object can be used as a dictionary key, as long as its fields are hashable."
+},
+{
+"id": "3d58998e",
+"track": "python",
+"part": "data-structures",
+"lesson": "tuples-structs",
+"level": "A",
+"q": "What is the difference between a dataclass and a Pydantic model?",
+"a": "A dataclass only stores and does not check types at runtime. Pydantic validates and converts the input, and gives detailed errors, which costs some time per object."
 },
 {
 "id": "b889d89b",
@@ -1899,6 +2070,33 @@
 "a": "The entries are gone, but the memory that the map has already taken is mostly kept for later. If a map was once huge and must shrink, copy the rest into a new one."
 },
 {
+"id": "ccb7eacf",
+"track": "python",
+"part": "data-structures",
+"lesson": "dicts-maps",
+"level": "B",
+"q": "What is the difference between d[\"x\"] and d.get(\"x\")?",
+"a": "If the key is missing, the first raises a `KeyError`, and the second returns None or a default that you give."
+},
+{
+"id": "9d43b491",
+"track": "python",
+"part": "data-structures",
+"lesson": "dicts-maps",
+"level": "B",
+"q": "Does a dictionary keep its order?",
+"a": "Yes, the order in which the keys were added. This has been guaranteed since Python 3.7."
+},
+{
+"id": "fb9ed1ee",
+"track": "python",
+"part": "data-structures",
+"lesson": "dicts-maps",
+"level": "B",
+"q": "What do keys(), values() and items() return?",
+"a": "Live views of the keys, the values and the pairs. They show later changes, and they are not copies."
+},
+{
 "id": "9f4924e9",
 "track": "python",
 "part": "data-structures",
@@ -1906,6 +2104,42 @@
 "level": "B",
 "q": "Why is a dictionary lookup O(1) on average?",
 "a": "The key's hash is turned into a position in an internal array, so Python jumps straight to the right place instead of searching. Only when many keys land in the same place does it degrade."
+},
+{
+"id": "79d438ac",
+"track": "python",
+"part": "data-structures",
+"lesson": "dicts-maps",
+"level": "I",
+"q": "Why can a list not be a key?",
+"a": "Keys must be hashable, which means their value never changes. A list can change, and then it could no longer be found."
+},
+{
+"id": "669687c9",
+"track": "python",
+"part": "data-structures",
+"lesson": "dicts-maps",
+"level": "I",
+"q": "What does Counter offer that a normal dictionary does not?",
+"a": "Missing keys count as 0, `most_common` returns the top entries, and counters can be added to and subtracted from each other."
+},
+{
+"id": "ad23152c",
+"track": "python",
+"part": "data-structures",
+"lesson": "dicts-maps",
+"level": "I",
+"q": "What is the risk of defaultdict?",
+"a": "Reading a missing key creates it. So the dictionary grows by mere asking, and `len` is wrong. Use `in` or `get` for looking."
+},
+{
+"id": "4b4bdd0b",
+"track": "python",
+"part": "data-structures",
+"lesson": "dicts-maps",
+"level": "A",
+"q": "What makes dictionary lookups slow in the worst case?",
+"a": "Many keys with the same position in the table. Then Python has to compare one after the other, up to O(n). For text, Python uses a random starting value per process, so that attackers cannot provoke this easily."
 },
 {
 "id": "bd51032f",
@@ -1971,6 +2205,33 @@
 "a": "If a small error is acceptable, use a Bloom filter: it needs a few bits per element and answers \"surely not\" or \"probably yes\". Otherwise sort and compare on disk, or let a database do it."
 },
 {
+"id": "a7a4696b",
+"track": "python",
+"part": "data-structures",
+"lesson": "sets",
+"level": "B",
+"q": "How do you create an empty set?",
+"a": "With `set()`. `{}` creates an empty dictionary."
+},
+{
+"id": "7396c831",
+"track": "python",
+"part": "data-structures",
+"lesson": "sets",
+"level": "B",
+"q": "What is the difference between remove and discard?",
+"a": "`remove` raises a `KeyError` if the element is missing. `discard` does nothing in this case."
+},
+{
+"id": "c0891a2e",
+"track": "python",
+"part": "data-structures",
+"lesson": "sets",
+"level": "B",
+"q": "What do &, | and - mean for sets?",
+"a": "Common elements, all elements together, and the elements of the first without those of the second."
+},
+{
 "id": "32e35946",
 "track": "python",
 "part": "data-structures",
@@ -1978,6 +2239,87 @@
 "level": "B",
 "q": "How do you remove duplicates from a list but keep the order?",
 "a": "`list(dict.fromkeys(items))`. Dictionaries keep insertion order and ignore repeated keys. `list(set(items))` also removes duplicates but loses the order."
+},
+{
+"id": "de9da513",
+"track": "python",
+"part": "data-structures",
+"lesson": "sets",
+"level": "I",
+"q": "Why is x in a_set faster than x in a_list?",
+"a": "The set calculates the place from the hash value and looks there. The list compares one element after the other."
+},
+{
+"id": "ae2c5e9b",
+"track": "python",
+"part": "data-structures",
+"lesson": "sets",
+"level": "I",
+"q": "What is a frozenset?",
+"a": "A set that cannot be changed. It is hashable, so it can be a key of a dictionary or an element of another set."
+},
+{
+"id": "993bcbac",
+"track": "python",
+"part": "data-structures",
+"lesson": "sets",
+"level": "I",
+"q": "Why must elements be hashable?",
+"a": "Their place is calculated from the value. If the value changed later, the element would be in the wrong place and could not be found."
+},
+{
+"id": "2c31f229",
+"track": "python",
+"part": "data-structures",
+"lesson": "sets",
+"level": "A",
+"q": "What would you use if a set of a billion ids does not fit into memory?",
+"a": "A Bloom filter if a small error rate is acceptable, or a database with an index. Splitting the data by hash and working on one part after the other is a third way."
+},
+{
+"id": "b3519ea8",
+"track": "python",
+"part": "data-structures",
+"lesson": "stacks-queues",
+"level": "B",
+"q": "What do LIFO and FIFO mean?",
+"a": "Last in, first out: the stack. First in, first out: the queue."
+},
+{
+"id": "5bb9e746",
+"track": "python",
+"part": "data-structures",
+"lesson": "stacks-queues",
+"level": "B",
+"q": "Which Python type do you use for a stack?",
+"a": "A list with `append` and `pop`. Both work at the end and are O(1)."
+},
+{
+"id": "454b9187",
+"track": "python",
+"part": "data-structures",
+"lesson": "stacks-queues",
+"level": "I",
+"q": "What is the difference between collections.deque and queue.Queue?",
+"a": "`deque` is a fast container for one thread. `queue.Queue` is for passing work between threads: its `get` and `put` can wait, and it can have a limit."
+},
+{
+"id": "8f8163e4",
+"track": "python",
+"part": "data-structures",
+"lesson": "stacks-queues",
+"level": "I",
+"q": "What is the call stack?",
+"a": "The pile of functions that are not finished yet. Each call puts a frame on it with local variables and the place to return to."
+},
+{
+"id": "182d7a97",
+"track": "python",
+"part": "data-structures",
+"lesson": "stacks-queues",
+"level": "I",
+"q": "Where are stacks used in practice?",
+"a": "Undo functions, checking brackets, evaluating expressions, depth-first search, and the back button of a browser."
 },
 {
 "id": "1ef8b664",
@@ -1998,6 +2340,60 @@
 "a": "Push new items onto an \"in\" stack. To dequeue, if the \"out\" stack is empty, pop everything from \"in\" onto \"out\", which reverses the order; then pop from \"out\". Each item moves at most twice, so every operation is O(1) amortised."
 },
 {
+"id": "72a60836",
+"track": "python",
+"part": "data-structures",
+"lesson": "stacks-queues",
+"level": "A",
+"q": "Why should a queue between producer and consumer have a limit?",
+"a": "Without it, a fast producer fills the memory when the consumer is slow. With a limit, the producer has to wait, which is called backpressure."
+},
+{
+"id": "a7fb31de",
+"track": "python",
+"part": "data-structures",
+"lesson": "linked-lists",
+"level": "B",
+"q": "What is a node?",
+"a": "An object with a value and a reference to the next node. The last one points to None."
+},
+{
+"id": "23443b8b",
+"track": "python",
+"part": "data-structures",
+"lesson": "linked-lists",
+"level": "B",
+"q": "What does access by position cost in a linked list?",
+"a": "O(n), because you have to walk from the beginning. A Python list needs O(1)."
+},
+{
+"id": "42e3e06c",
+"track": "python",
+"part": "data-structures",
+"lesson": "linked-lists",
+"level": "I",
+"q": "What is a dummy node good for?",
+"a": "It is an invented node in front of the first one. So the first element is no longer a special case when you insert or delete."
+},
+{
+"id": "a10093ce",
+"track": "python",
+"part": "data-structures",
+"lesson": "linked-lists",
+"level": "I",
+"q": "What is the difference between a singly and a doubly linked list?",
+"a": "In a doubly linked list, each node also knows its predecessor. You can delete a node directly and walk backwards, in exchange for more memory and more arrows to maintain."
+},
+{
+"id": "5ad437df",
+"track": "python",
+"part": "data-structures",
+"lesson": "linked-lists",
+"level": "I",
+"q": "How do you find the middle in one pass?",
+"a": "With two pointers, one of which moves twice as fast. When it reaches the end, the other one is in the middle."
+},
+{
 "id": "b66032c4",
 "track": "python",
 "part": "data-structures",
@@ -2014,6 +2410,60 @@
 "level": "I",
 "q": "How does Floyd's cycle detection work?",
 "a": "A slow pointer moves one step and a fast pointer two. If there is no cycle, fast reaches the end. If there is one, fast gains one step per move on slow inside the loop, so they must meet. Time O(n), space O(1)."
+},
+{
+"id": "35776d58",
+"track": "python",
+"part": "data-structures",
+"lesson": "linked-lists",
+"level": "A",
+"q": "Why is an array often faster than a linked list even when inserting?",
+"a": "Neighbouring elements are loaded into the processor cache together. In a linked list, every step can mean a slow access to memory. Finding the place usually costs more than moving the elements."
+},
+{
+"id": "b1a20f0d",
+"track": "python",
+"part": "data-structures",
+"lesson": "hash-tables",
+"level": "B",
+"q": "What is a hash function?",
+"a": "A rule that turns a key into a number. The same key always gives the same number, and different keys are spread as evenly as possible."
+},
+{
+"id": "9c1ea3d9",
+"track": "python",
+"part": "data-structures",
+"lesson": "hash-tables",
+"level": "B",
+"q": "What is a collision?",
+"a": "Two different keys get the same place. The table then keeps both, and compares the keys to find the right one."
+},
+{
+"id": "57a239c0",
+"track": "python",
+"part": "data-structures",
+"lesson": "hash-tables",
+"level": "I",
+"q": "What is the load factor?",
+"a": "The number of entries divided by the number of places. If it becomes too large, the table grows and all entries are sorted in anew."
+},
+{
+"id": "fad0e75d",
+"track": "python",
+"part": "data-structures",
+"lesson": "hash-tables",
+"level": "I",
+"q": "What does the contract between __eq__ and __hash__ say?",
+"a": "Objects that are equal must have the same hash. Otherwise a set or dictionary looks in the wrong place and does not find them."
+},
+{
+"id": "783cee76",
+"track": "python",
+"part": "data-structures",
+"lesson": "hash-tables",
+"level": "I",
+"q": "What is the difference between chaining and open addressing?",
+"a": "With chaining, each place holds a small list. With open addressing, the next free place is searched for by a rule. Python's dictionary uses the second."
 },
 {
 "id": "1981f267",
@@ -2034,6 +2484,60 @@
 "a": "O(n), when all keys collide. Randomised string hashing makes this very unlikely in practice."
 },
 {
+"id": "2a089d69",
+"track": "python",
+"part": "data-structures",
+"lesson": "hash-tables",
+"level": "A",
+"q": "Why is hash(\"tea\") different in every run of Python?",
+"a": "A random starting value protects web servers from attackers who send thousands of keys with the same place. For stable fingerprints use `hashlib`."
+},
+{
+"id": "908ec369",
+"track": "python",
+"part": "data-structures",
+"lesson": "trees",
+"level": "B",
+"q": "What are root, leaf and height?",
+"a": "The root is the node without a parent. A leaf has no children. The height is the number of levels on the longest way from the root to a leaf."
+},
+{
+"id": "0ef6d960",
+"track": "python",
+"part": "data-structures",
+"lesson": "trees",
+"level": "B",
+"q": "What is the rule of a binary search tree?",
+"a": "For every node, all values in the left part are smaller and all values in the right part are larger."
+},
+{
+"id": "de64e8d1",
+"track": "python",
+"part": "data-structures",
+"lesson": "trees",
+"level": "I",
+"q": "What are preorder, inorder and postorder?",
+"a": "The node comes before, between or after its children. Inorder gives sorted values in a search tree. Postorder fits when you need the results of the children first, such as the size of a folder."
+},
+{
+"id": "e14644d0",
+"track": "python",
+"part": "data-structures",
+"lesson": "trees",
+"level": "I",
+"q": "Why is it not enough to compare a node with its children to validate a search tree?",
+"a": "A value deeper down can break the limit of a node further up. Pass the lower and upper limit down through the tree."
+},
+{
+"id": "ff5987ef",
+"track": "python",
+"part": "data-structures",
+"lesson": "trees",
+"level": "I",
+"q": "What happens if you insert sorted values into a simple search tree?",
+"a": "Each value becomes the right child of the previous one. The tree is as deep as a list, and searching is O(n)."
+},
+{
 "id": "ef0f5ac5",
 "track": "python",
 "part": "data-structures",
@@ -2052,6 +2556,69 @@
 "a": "DFS keeps one path: O(height). BFS keeps a whole level in its queue: up to about n/2 nodes for the bottom level of a full tree."
 },
 {
+"id": "54273eee",
+"track": "python",
+"part": "data-structures",
+"lesson": "trees",
+"level": "A",
+"q": "Why do databases use B-trees instead of binary trees?",
+"a": "Every step can mean a slow access to the disk. A node of a B-tree holds hundreds of keys, so three or four levels are enough for many millions of rows."
+},
+{
+"id": "7206ac44",
+"track": "python",
+"part": "data-structures",
+"lesson": "heaps",
+"level": "B",
+"q": "What is always true in a min-heap?",
+"a": "Every element is smaller than or equal to its children. So the smallest one is at the top."
+},
+{
+"id": "bfbaee2b",
+"track": "python",
+"part": "data-structures",
+"lesson": "heaps",
+"level": "B",
+"q": "What do push and pop cost?",
+"a": "O(log n) each, because the element moves at most through one path of the tree. Looking at the smallest is O(1)."
+},
+{
+"id": "ecacc329",
+"track": "python",
+"part": "data-structures",
+"lesson": "heaps",
+"level": "B",
+"q": "Is a heap sorted?",
+"a": "No. Only the first element is certain. To get a sorted order, you have to pop one after the other."
+},
+{
+"id": "fe6264e0",
+"track": "python",
+"part": "data-structures",
+"lesson": "heaps",
+"level": "I",
+"q": "How do you get a max-heap in Python?",
+"a": "Store negated numbers, or tuples with a negated priority. Python 3.14 and later also offer functions such as `heappush_max`."
+},
+{
+"id": "722940f0",
+"track": "python",
+"part": "data-structures",
+"lesson": "heaps",
+"level": "I",
+"q": "Why do heap entries often contain a counter?",
+"a": "It decides between entries of the same priority, keeps the order of arrival, and prevents Python from comparing the payload."
+},
+{
+"id": "6d8ed589",
+"track": "python",
+"part": "data-structures",
+"lesson": "heaps",
+"level": "I",
+"q": "How do you find the k largest elements of a stream?",
+"a": "Keep a min-heap of size k. Replace its top whenever a larger value comes. This needs O(n log k) time and O(k) memory."
+},
+{
 "id": "7fcec075",
 "track": "python",
 "part": "data-structures",
@@ -2061,6 +2628,69 @@
 "a": "It sifts down from the last parent backwards. Most nodes are near the bottom and sift only a step or two; only a few near the top travel far. The total work adds up to a constant times n."
 },
 {
+"id": "3fcb22ef",
+"track": "python",
+"part": "data-structures",
+"lesson": "heaps",
+"level": "A",
+"q": "How do you change the priority of an entry in heapq?",
+"a": "There is no direct way. Usually you push a new entry and mark the old one as invalid, so that it is skipped when it is popped."
+},
+{
+"id": "d2bbea71",
+"track": "python",
+"part": "data-structures",
+"lesson": "graphs",
+"level": "B",
+"q": "What are nodes and edges?",
+"a": "Nodes are the things, edges are the connections between them. For example, cities and roads."
+},
+{
+"id": "aaf0b22a",
+"track": "python",
+"part": "data-structures",
+"lesson": "graphs",
+"level": "B",
+"q": "What is the difference between a directed and an undirected graph?",
+"a": "In a directed one, an edge goes only one way, such as following somebody. In an undirected one, it holds in both directions, such as a friendship."
+},
+{
+"id": "124b61c7",
+"track": "python",
+"part": "data-structures",
+"lesson": "graphs",
+"level": "I",
+"q": "Why does BFS find the shortest way in steps?",
+"a": "It visits all nodes at distance 1 first, then those at distance 2, and so on. So the first time it reaches a node is on a shortest way."
+},
+{
+"id": "81d0110f",
+"track": "python",
+"part": "data-structures",
+"lesson": "graphs",
+"level": "I",
+"q": "Why do you mark a node when adding it to the queue and not when taking it out?",
+"a": "Otherwise several neighbours can add the same node before it is visited, and it is processed more than once."
+},
+{
+"id": "8d98c114",
+"track": "python",
+"part": "data-structures",
+"lesson": "graphs",
+"level": "I",
+"q": "Adjacency list or matrix?",
+"a": "The list needs memory only for existing edges and is right for most graphs. The matrix answers \"is there an edge?\" at once, and suits small or very dense graphs."
+},
+{
+"id": "11151762",
+"track": "python",
+"part": "data-structures",
+"lesson": "graphs",
+"level": "I",
+"q": "What is a topological order?",
+"a": "An order of the nodes in which every edge points forward, for example tasks after everything they depend on. It exists only if there is no circle."
+},
+{
 "id": "3c44737d",
 "track": "python",
 "part": "data-structures",
@@ -2068,6 +2698,15 @@
 "level": "I",
 "q": "When would you use BFS instead of DFS?",
 "a": "BFS for the shortest path in an unweighted graph, or anything \"closest first\". DFS for exploring everything, detecting cycles, topological sort and backtracking; it also uses less memory on wide graphs."
+},
+{
+"id": "07327f21",
+"track": "python",
+"part": "data-structures",
+"lesson": "graphs",
+"level": "A",
+"q": "What are the time and memory costs of BFS and DFS?",
+"a": "Both take O(V + E) time, since each node and each edge is looked at once. In memory, BFS holds the widest level and DFS the deepest path."
 },
 {
 "id": "250d697b",
@@ -2140,6 +2779,60 @@
 "level": "A",
 "q": "Why should you not mix value and pointer receivers in one type?",
 "a": "Only the pointer type then has all methods, so a value may surprisingly not satisfy an interface. Mixed receivers also make it unclear whether a copy is safe."
+},
+{
+"id": "e6bfa894",
+"track": "python",
+"part": "oop",
+"lesson": "classes",
+"level": "B",
+"q": "What is the difference between a class and an object?",
+"a": "The class is the plan, the object is a thing built from it. Each object has its own data, and all share the methods."
+},
+{
+"id": "8755ebce",
+"track": "python",
+"part": "oop",
+"lesson": "classes",
+"level": "B",
+"q": "What does __init__ do?",
+"a": "It runs right after an object was created and sets its first values. It must not return anything."
+},
+{
+"id": "46ab6458",
+"track": "python",
+"part": "oop",
+"lesson": "classes",
+"level": "B",
+"q": "What does an underscore at the beginning of a name mean?",
+"a": "\"Internal, please do not use from outside.\" It is a convention, and Python does not enforce it."
+},
+{
+"id": "873a0a68",
+"track": "python",
+"part": "oop",
+"lesson": "classes",
+"level": "I",
+"q": "Why is a list as a class attribute dangerous?",
+"a": "It exists only once and is shared by all objects. Changing it through one object changes it for all."
+},
+{
+"id": "bf85e9ca",
+"track": "python",
+"part": "oop",
+"lesson": "classes",
+"level": "I",
+"q": "What happens in obj.x when both the object and the class have an x?",
+"a": "Python looks in the object first and then in the class and its parents. So the attribute of the object hides that of the class."
+},
+{
+"id": "fa9f0614",
+"track": "python",
+"part": "oop",
+"lesson": "classes",
+"level": "I",
+"q": "What is the difference between an instance method, a class method and a static method?",
+"a": "An instance method gets the object, a class method gets the class, and a static method gets neither of the two. Class methods are often used as alternative constructors."
 },
 {
 "id": "2c1295b0",
@@ -2223,6 +2916,60 @@
 "a": "It runs on import, cannot return an error, and cannot be controlled by a test. Explicit construction in `main` is easier to follow."
 },
 {
+"id": "eb4bdb2f",
+"track": "python",
+"part": "oop",
+"lesson": "constructors",
+"level": "B",
+"q": "What may __init__ return?",
+"a": "Nothing, or None. Returning another value raises a `TypeError`."
+},
+{
+"id": "43b3fbdc",
+"track": "python",
+"part": "oop",
+"lesson": "constructors",
+"level": "B",
+"q": "How do you give a class several constructors?",
+"a": "With class methods such as `from_json` or `from_text`, which prepare the input and call `cls(...)`."
+},
+{
+"id": "c8628581",
+"track": "python",
+"part": "oop",
+"lesson": "constructors",
+"level": "I",
+"q": "Why is def __init__(self, items=[]) a bug?",
+"a": "The default list is created once and shared by all objects that use it. Take None as default and create the list inside."
+},
+{
+"id": "be1838d5",
+"track": "python",
+"part": "oop",
+"lesson": "constructors",
+"level": "I",
+"q": "What does the * in def __init__(self, host, *, debug=False) do?",
+"a": "Everything behind it must be passed by name. That makes calls readable and lets you add parameters later without breaking old calls."
+},
+{
+"id": "b279083e",
+"track": "python",
+"part": "oop",
+"lesson": "constructors",
+"level": "I",
+"q": "Why use cls and not the name of the class in a class method?",
+"a": "So that subclasses create objects of their own type when they inherit the method."
+},
+{
+"id": "e3abeb88",
+"track": "python",
+"part": "oop",
+"lesson": "constructors",
+"level": "I",
+"q": "What does \"fail fast\" mean for constructors?",
+"a": "Check the input immediately and raise an error, instead of creating an invalid object that causes trouble later."
+},
+{
 "id": "63db1268",
 "track": "python",
 "part": "oop",
@@ -2230,6 +2977,15 @@
 "level": "I",
 "q": "What is the difference between __new__ and __init__?",
 "a": "`__new__` is a static method that creates and returns the new object; `__init__` initialises an object that already exists and returns nothing. Most classes only need `__init__`."
+},
+{
+"id": "eb62b982",
+"track": "python",
+"part": "oop",
+"lesson": "constructors",
+"level": "A",
+"q": "When do you need __new__?",
+"a": "When an object has to be influenced *before* it exists: for subclasses of unchangeable types such as `str` or `tuple`, or when an existing object should be returned instead of a new one."
 },
 {
 "id": "a9b7e00a",
@@ -2295,6 +3051,60 @@
 "a": "`encoding/json` ignores them. Use a separate struct for the outside, or implement `MarshalJSON`. A separate struct also keeps the interface stable when the inside changes."
 },
 {
+"id": "c05c0a13",
+"track": "python",
+"part": "oop",
+"lesson": "encapsulation",
+"level": "B",
+"q": "What does @property do?",
+"a": "It turns a method into something that is read like an attribute, without brackets."
+},
+{
+"id": "d78d8a10",
+"track": "python",
+"part": "oop",
+"lesson": "encapsulation",
+"level": "B",
+"q": "What is the difference between _x and __x?",
+"a": "One underscore is a sign for \"internal\". Two make Python change the name internally, so that subclasses do not overwrite it by accident."
+},
+{
+"id": "19fd3d5f",
+"track": "python",
+"part": "oop",
+"lesson": "encapsulation",
+"level": "I",
+"q": "Why does Python not need getters and setters from the beginning?",
+"a": "A normal attribute can be turned into a property later, without changing the code that uses it."
+},
+{
+"id": "c94593c6",
+"track": "python",
+"part": "oop",
+"lesson": "encapsulation",
+"level": "I",
+"q": "What happens if a setter assigns to self.price inside price.setter?",
+"a": "It calls itself endlessly and ends in a `RecursionError`. Store the value under another name, usually `_price`."
+},
+{
+"id": "0bbd8984",
+"track": "python",
+"part": "oop",
+"lesson": "encapsulation",
+"level": "I",
+"q": "When should something be a method and not a property?",
+"a": "When it takes long, can fail, changes something or needs arguments. A property should behave like a simple attribute."
+},
+{
+"id": "8ca61b1c",
+"track": "python",
+"part": "oop",
+"lesson": "encapsulation",
+"level": "I",
+"q": "Why return a copy of an internal list?",
+"a": "Otherwise the caller holds the original and can change it, past all the rules of the class."
+},
+{
 "id": "e550d614",
 "track": "python",
 "part": "oop",
@@ -2302,6 +3112,15 @@
 "level": "I",
 "q": "Does Python have private attributes?",
 "a": "Not enforced ones. `_name` is a convention for internal use, and `__name` is name-mangled to `_Class__name` to avoid accidental clashes in subclasses. Anyone can still reach either one."
+},
+{
+"id": "ccb18a6a",
+"track": "python",
+"part": "oop",
+"lesson": "encapsulation",
+"level": "A",
+"q": "What does __slots__ do?",
+"a": "It fixes the allowed attributes and removes the dictionary of each object. This saves memory with millions of objects, and typing mistakes in names raise an error."
 },
 {
 "id": "13914005",
@@ -2376,6 +3195,60 @@
 "a": "A type that wraps an interface and adds behaviour. Embed the interface in a struct and implement only the methods that you want to change."
 },
 {
+"id": "bb45800c",
+"track": "python",
+"part": "oop",
+"lesson": "inheritance-composition",
+"level": "B",
+"q": "What does super() do?",
+"a": "It gives access to the methods of the parent class, most often to run its `__init__` as well."
+},
+{
+"id": "e30c55b3",
+"track": "python",
+"part": "oop",
+"lesson": "inheritance-composition",
+"level": "B",
+"q": "What is overriding?",
+"a": "A child class defines a method with the same name as its parent, and so replaces it for its own objects."
+},
+{
+"id": "ac46ba4e",
+"track": "python",
+"part": "oop",
+"lesson": "inheritance-composition",
+"level": "I",
+"q": "What is the difference between \"is a\" and \"has a\"?",
+"a": "\"Is a\" describes inheritance, a dog is an animal. \"Has a\" describes composition, a car has an engine."
+},
+{
+"id": "c6a7b3ed",
+"track": "python",
+"part": "oop",
+"lesson": "inheritance-composition",
+"level": "I",
+"q": "What is the Liskov substitution principle?",
+"a": "An object of a child class must work everywhere where the parent class is expected, without surprises."
+},
+{
+"id": "14408253",
+"track": "python",
+"part": "oop",
+"lesson": "inheritance-composition",
+"level": "I",
+"q": "What is a mixin?",
+"a": "A small class without a state of its own that adds one ability to others by multiple inheritance."
+},
+{
+"id": "aeb99ed9",
+"track": "python",
+"part": "oop",
+"lesson": "inheritance-composition",
+"level": "I",
+"q": "What happens if a child class does not call super().__init__()?",
+"a": "The initialisation of the parent does not run, and its attributes are missing. The error appears later, when a method uses them."
+},
+{
 "id": "dc1009dd",
 "track": "python",
 "part": "oop",
@@ -2392,6 +3265,15 @@
 "level": "I",
 "q": "Why \"prefer composition over inheritance\"?",
 "a": "Inheritance couples a subclass tightly to its parent's internals, so changes to the parent can break subclasses. Composition connects objects through small interfaces, which keeps them independent and easy to swap or test."
+},
+{
+"id": "d8c727bb",
+"track": "python",
+"part": "oop",
+"lesson": "inheritance-composition",
+"level": "A",
+"q": "How does Python decide which method to call with several parents?",
+"a": "It follows the method resolution order, calculated with the C3 algorithm. Children come before parents, and the order in which the parents are listed is kept. `super()` means the next class in this order, not always the direct parent."
 },
 {
 "id": "0ae7804d",
@@ -2466,6 +3348,51 @@
 "a": "One lookup in a table and an indirect call, a few nanoseconds. The compiler can often not inline it, and the value may move to the heap. It matters only in very hot loops."
 },
 {
+"id": "94c71ed6",
+"track": "python",
+"part": "oop",
+"lesson": "polymorphism",
+"level": "B",
+"q": "What does polymorphism mean?",
+"a": "Different objects react to the same call, each in its own way. The caller does not need to know which one it has."
+},
+{
+"id": "48ee57d2",
+"track": "python",
+"part": "oop",
+"lesson": "polymorphism",
+"level": "B",
+"q": "What is an abstract method?",
+"a": "A method without a body that every child class has to write. As long as one is missing, no object can be created."
+},
+{
+"id": "5557243c",
+"track": "python",
+"part": "oop",
+"lesson": "polymorphism",
+"level": "I",
+"q": "Why is a chain of isinstance checks a warning sign?",
+"a": "Every new type means changing all of these places. Usually a method on the objects themselves is the better solution."
+},
+{
+"id": "4361aef2",
+"track": "python",
+"part": "oop",
+"lesson": "polymorphism",
+"level": "I",
+"q": "What does @runtime_checkable change?",
+"a": "It allows `isinstance` with a Protocol. The check only looks at whether the methods exist, not at their parameters or types."
+},
+{
+"id": "498a6a40",
+"track": "python",
+"part": "oop",
+"lesson": "polymorphism",
+"level": "I",
+"q": "Does Python support method overloading?",
+"a": "Not as in Java: the last definition wins. Use default values, or `functools.singledispatch` for different types."
+},
+{
 "id": "f4b3553a",
 "track": "python",
 "part": "oop",
@@ -2482,6 +3409,15 @@
 "level": "I",
 "q": "ABC or Protocol?",
 "a": "An ABC is nominal: classes must inherit from it, and it is enforced when objects are created. A Protocol is structural: any class with the right methods matches, and it is checked by static type checkers, not at runtime (unless marked `@runtime_checkable`)."
+},
+{
+"id": "46a288bf",
+"track": "python",
+"part": "oop",
+"lesson": "polymorphism",
+"level": "A",
+"q": "What is the open-closed principle?",
+"a": "Code should be open for extension and closed for change: a new kind is added by writing a new class, not by editing the existing ones."
 },
 {
 "id": "8873fd07",
@@ -2556,13 +3492,76 @@
 "a": "It creates versions for groups of types with the same memory layout, and passes a small dictionary with type information. This keeps programs small, but calls of methods on a T can be a little slower than with concrete types."
 },
 {
+"id": "b0ba4bb9",
+"track": "python",
+"part": "oop",
+"lesson": "generics",
+"level": "B",
+"q": "What does -> str | None mean?",
+"a": "The function returns a text or None. The caller has to deal with both cases."
+},
+{
+"id": "3f46c834",
+"track": "python",
+"part": "oop",
+"lesson": "generics",
+"level": "B",
+"q": "What is the difference between list and list[int]?",
+"a": "`list` says nothing about the content. `list[int]` says that all elements are whole numbers, so a checker can find wrong uses."
+},
+{
+"id": "ffe42125",
+"track": "python",
+"part": "oop",
+"lesson": "generics",
+"level": "I",
+"q": "What is the difference between Any and object?",
+"a": "`Any` switches the checks off: everything is allowed. `object` also accepts every value, but you may do nothing special with it until you have checked the type."
+},
+{
+"id": "61f2246d",
+"track": "python",
+"part": "oop",
+"lesson": "generics",
+"level": "I",
+"q": "What is a type parameter?",
+"a": "A placeholder for a type that is only fixed when the function or class is used. It connects input and output: what goes in as T comes out as T."
+},
+{
+"id": "a7d8a02d",
+"track": "python",
+"part": "oop",
+"lesson": "generics",
+"level": "I",
+"q": "What is the difference between a TypedDict and a dataclass?",
+"a": "A TypedDict describes an ordinary dictionary and exists only for the checker. A dataclass creates real objects with attributes."
+},
+{
+"id": "358c4c18",
+"track": "python",
+"part": "oop",
+"lesson": "generics",
+"level": "I",
+"q": "What do Literal types help with?",
+"a": "They limit a value to a few allowed ones, such as \"asc\" and \"desc\". Typing mistakes are found before the program runs."
+},
+{
 "id": "84a95b48",
 "track": "python",
 "part": "oop",
 "lesson": "generics",
-"level": "A",
+"level": "I",
 "q": "Are Python type hints enforced?",
 "a": "No. The interpreter stores them but does not check them. Static checkers (mypy, pyright) and editors use them, and libraries such as Pydantic can validate data against them at run time."
+},
+{
+"id": "aaee4d41",
+"track": "python",
+"part": "oop",
+"lesson": "generics",
+"level": "A",
+"q": "Why is list[int] not accepted where list[float] is expected?",
+"a": "Lists can be changed: the function could add a float to your list of ints. This is called invariance. `Sequence[float]` cannot be changed through its interface, so it accepts both."
 },
 {
 "id": "ce0d80bd",
@@ -2628,6 +3627,60 @@
 "a": "A `+` should always be cheap and clear. With overloading, a harmless line could do arbitrary work. Go prefers a method whose name you can look up."
 },
 {
+"id": "87fc561b",
+"track": "python",
+"part": "oop",
+"lesson": "special-methods",
+"level": "B",
+"q": "What does \"dunder\" mean?",
+"a": "Double underscore: names such as `__len__` that Python calls itself for built-in operations."
+},
+{
+"id": "4d7c1465",
+"track": "python",
+"part": "oop",
+"lesson": "special-methods",
+"level": "B",
+"q": "Which method decides what len(x) returns?",
+"a": "`__len__`. It must return a whole number that is not negative."
+},
+{
+"id": "10255757",
+"track": "python",
+"part": "oop",
+"lesson": "special-methods",
+"level": "I",
+"q": "Why return NotImplemented instead of raising an error?",
+"a": "Python then tries the other operand, for example with `__radd__`. Only if both give up does it raise a `TypeError`."
+},
+{
+"id": "001134e2",
+"track": "python",
+"part": "oop",
+"lesson": "special-methods",
+"level": "I",
+"q": "What happens to __hash__ if a class only defines __eq__?",
+"a": "Python sets it to None, and objects of the class can no longer be keys or elements of a set."
+},
+{
+"id": "851ec308",
+"track": "python",
+"part": "oop",
+"lesson": "special-methods",
+"level": "I",
+"q": "Why does if my_object: sometimes surprise you?",
+"a": "Without `__bool__`, Python uses `__len__`. An object that exists but is empty counts as False."
+},
+{
+"id": "c34a653e",
+"track": "python",
+"part": "oop",
+"lesson": "special-methods",
+"level": "I",
+"q": "What does __getitem__ alone already allow?",
+"a": "Access by index, and also loops and `in`, since Python tries 0, 1, 2 and so on until an `IndexError` comes."
+},
+{
 "id": "b3997f4d",
 "track": "python",
 "part": "oop",
@@ -2635,6 +3688,69 @@
 "level": "I",
 "q": "What is the difference between __str__ and __repr__?",
 "a": "`__str__` gives a readable form for users (`print`). `__repr__` gives an unambiguous form for developers, ideally valid code that recreates the object; it is used in the REPL, in containers and when `__str__` is missing."
+},
+{
+"id": "bd4f8d60",
+"track": "python",
+"part": "oop",
+"lesson": "special-methods",
+"level": "A",
+"q": "What is the difference between __getattr__ and __getattribute__?",
+"a": "`__getattr__` is only called when an attribute was not found in the normal way. `__getattribute__` is called for every access, and mistakes in it easily lead to endless recursion."
+},
+{
+"id": "fde523dc",
+"track": "python",
+"part": "algorithms",
+"lesson": "big-o",
+"level": "B",
+"q": "What does O(1) mean?",
+"a": "The effort does not depend on the amount of data. It does not mean \"fast\", only \"always about the same\"."
+},
+{
+"id": "9163b152",
+"track": "python",
+"part": "algorithms",
+"lesson": "big-o",
+"level": "B",
+"q": "What is the Big-O of two loops, one after the other, over the same list?",
+"a": "O(n). 2n steps grow just like n, and constants are dropped."
+},
+{
+"id": "f5d5aa40",
+"track": "python",
+"part": "algorithms",
+"lesson": "big-o",
+"level": "B",
+"q": "Why is searching in a sorted list O(log n)?",
+"a": "Each comparison removes half of what is left. A million elements need about 20 steps."
+},
+{
+"id": "bec11d80",
+"track": "python",
+"part": "algorithms",
+"lesson": "big-o",
+"level": "I",
+"q": "What is the difference between the worst case and the average case?",
+"a": "The worst case is the largest possible effort for an input of size n, the average is what you can expect with typical data. A dictionary lookup is O(1) on average and O(n) at worst."
+},
+{
+"id": "b6d485c6",
+"track": "python",
+"part": "algorithms",
+"lesson": "big-o",
+"level": "I",
+"q": "What is space complexity?",
+"a": "How much *additional* memory an algorithm needs as the input grows. Many improvements trade memory for time, such as a set for faster lookups."
+},
+{
+"id": "e2d9dec3",
+"track": "python",
+"part": "algorithms",
+"lesson": "big-o",
+"level": "I",
+"q": "Can an O(n²) algorithm be the right choice?",
+"a": "Yes, if n is small and stays small. It is often simpler and has small constants."
 },
 {
 "id": "4ae7f4d9",
@@ -2655,6 +3771,69 @@
 "a": "About O(2ⁿ): each call makes two more, and the same values are recomputed many times. With memoisation it becomes O(n)."
 },
 {
+"id": "8ce3609b",
+"track": "python",
+"part": "algorithms",
+"lesson": "big-o",
+"level": "A",
+"q": "What does amortised O(1) mean for list.append?",
+"a": "A single append can cost O(n) when the list has to move. But the capacity grows by a factor, so this happens so rarely that n appends together cost O(n)."
+},
+{
+"id": "ad0ca8d9",
+"track": "python",
+"part": "algorithms",
+"lesson": "recursion",
+"level": "B",
+"q": "What is the base case?",
+"a": "The case that a recursive function answers without calling itself. Without it, the recursion never ends."
+},
+{
+"id": "749a4904",
+"track": "python",
+"part": "algorithms",
+"lesson": "recursion",
+"level": "B",
+"q": "What happens if a recursion is too deep in Python?",
+"a": "A `RecursionError`, by default at about 1,000 levels."
+},
+{
+"id": "77f575a4",
+"track": "python",
+"part": "algorithms",
+"lesson": "recursion",
+"level": "I",
+"q": "How do you convince yourself that a recursive function is right?",
+"a": "Check the base case. Then assume that the call for the smaller input is right, and check only that your step is correct and that the input really becomes smaller."
+},
+{
+"id": "76034cc2",
+"track": "python",
+"part": "algorithms",
+"lesson": "recursion",
+"level": "I",
+"q": "What does @functools.cache do?",
+"a": "It remembers the result for each argument. Repeated calls are answered from memory. The arguments must be hashable."
+},
+{
+"id": "c2172b59",
+"track": "python",
+"part": "algorithms",
+"lesson": "recursion",
+"level": "I",
+"q": "What is backtracking?",
+"a": "A search that tries a choice, explores everything that follows, and takes the choice back before it tries the next one."
+},
+{
+"id": "b610762e",
+"track": "python",
+"part": "algorithms",
+"lesson": "recursion",
+"level": "I",
+"q": "Can every recursion be written as a loop?",
+"a": "Yes, with your own stack for the open tasks. For nested data, the recursive form is usually easier to read."
+},
+{
 "id": "0b34767f",
 "track": "python",
 "part": "algorithms",
@@ -2673,6 +3852,60 @@
 "a": "At least O(depth), because every active call keeps a frame on the stack. Recursive factorial uses O(n) space even though it stores no data structure."
 },
 {
+"id": "9d44f533",
+"track": "python",
+"part": "algorithms",
+"lesson": "recursion",
+"level": "A",
+"q": "What is tail recursion, and does Python optimise it?",
+"a": "The recursive call is the very last action, so its frame would no longer be needed. Some languages reuse it. Python does not, on purpose, to keep complete error messages."
+},
+{
+"id": "ce3305cf",
+"track": "python",
+"part": "algorithms",
+"lesson": "searching",
+"level": "B",
+"q": "What does binary search require?",
+"a": "The data must be sorted, or more generally, the question must have an answer that changes only once."
+},
+{
+"id": "344b6fab",
+"track": "python",
+"part": "algorithms",
+"lesson": "searching",
+"level": "B",
+"q": "How many steps does it need for a million elements?",
+"a": "At most about 20, because 2 to the power of 20 is a little more than a million."
+},
+{
+"id": "d58151a6",
+"track": "python",
+"part": "algorithms",
+"lesson": "searching",
+"level": "I",
+"q": "What is the difference between bisect_left and bisect_right?",
+"a": "For equal elements, `bisect_left` returns the position before the first one, and `bisect_right` the position behind the last one."
+},
+{
+"id": "0621d5a5",
+"track": "python",
+"part": "algorithms",
+"lesson": "searching",
+"level": "I",
+"q": "When is a set better than binary search?",
+"a": "For the plain question \"is it in there?\". Binary search is better for ranges, neighbours and counting smaller values."
+},
+{
+"id": "333df28b",
+"track": "python",
+"part": "algorithms",
+"lesson": "searching",
+"level": "I",
+"q": "What does \"binary search on the answer\" mean?",
+"a": "You search through the possible answers instead of a list, and test each with a function that says whether it is enough. It works if larger values never turn a yes back into a no."
+},
+{
 "id": "013ac1f9",
 "track": "python",
 "part": "algorithms",
@@ -2680,6 +3913,69 @@
 "level": "I",
 "q": "How do you avoid off-by-one errors in binary search?",
 "a": "Pick one invariant and stick to it, for example \"the answer is always in [lo, hi]\". Then the loop condition (`lo <= hi`) and the updates (`mid + 1`, `mid - 1`) follow from it. Test on arrays of length 0, 1 and 2."
+},
+{
+"id": "af846a2e",
+"track": "python",
+"part": "algorithms",
+"lesson": "searching",
+"level": "A",
+"q": "Why did many old implementations contain a bug in (low + high) / 2?",
+"a": "With fixed-size integers, the sum can overflow for very large lists. `low + (high - low) / 2` avoids it. In Python, integers have no limit, so it cannot happen."
+},
+{
+"id": "85269fcd",
+"track": "python",
+"part": "algorithms",
+"lesson": "sorting",
+"level": "B",
+"q": "What is the difference between list.sort and sorted?",
+"a": "`sort` changes the list itself and returns None. `sorted` returns a new list and accepts everything you can loop over."
+},
+{
+"id": "24a99ca8",
+"track": "python",
+"part": "algorithms",
+"lesson": "sorting",
+"level": "B",
+"q": "What does the key parameter do?",
+"a": "It is a function that is called once per element. The results are compared instead of the elements."
+},
+{
+"id": "a342b977",
+"track": "python",
+"part": "algorithms",
+"lesson": "sorting",
+"level": "I",
+"q": "What does stable sorting mean, and why does it help?",
+"a": "Equal elements keep their order. So you can sort by several criteria one after the other, beginning with the least important."
+},
+{
+"id": "266ff829",
+"track": "python",
+"part": "algorithms",
+"lesson": "sorting",
+"level": "I",
+"q": "How do you sort by one field downwards and by another one upwards?",
+"a": "With a tuple and a minus sign for numbers, `key=lambda x: (-x.age, x.name)`. For texts, sort twice and use the stability."
+},
+{
+"id": "b704c027",
+"track": "python",
+"part": "algorithms",
+"lesson": "sorting",
+"level": "I",
+"q": "What is the worst case of quick sort, and how do you avoid it?",
+"a": "O(n²), if the pivot is always the smallest or largest, for example the first element of a sorted list. Choose it at random."
+},
+{
+"id": "04bb729f",
+"track": "python",
+"part": "algorithms",
+"lesson": "sorting",
+"level": "I",
+"q": "When is counting sort better than a comparison sort?",
+"a": "With whole numbers in a small known range. It needs O(n + range) time."
 },
 {
 "id": "f5564b58",
@@ -2698,6 +3994,15 @@
 "level": "I",
 "q": "Can comparison sorting beat O(n log n)?",
 "a": "No: any comparison-based sort needs Ω(n log n) comparisons in the worst case. Counting sort and radix sort go faster by not comparing, which only works for keys like small integers."
+},
+{
+"id": "fd2554f6",
+"track": "python",
+"part": "algorithms",
+"lesson": "sorting",
+"level": "A",
+"q": "What is Timsort?",
+"a": "Python's sorting algorithm. It finds parts that are already sorted, extends short ones with insertion sort, and merges them. Nearly sorted data takes almost linear time."
 },
 {
 "id": "41d0241c",
@@ -3924,11 +5229,56 @@
 "a": "Hirschberg's algorithm. Compute the last row for the first half forwards and for the second half backwards with linear memory, find the best splitting point, and solve both halves recursively. O(n × m) time and O(min(n, m)) memory."
 },
 {
+"id": "524609d7",
+"track": "python",
+"part": "advanced",
+"lesson": "decorators",
+"level": "B",
+"q": "What is @timer above a function short for?",
+"a": "`func = timer(func)`. The name now refers to what the decorator returned."
+},
+{
+"id": "e0cd2c17",
+"track": "python",
+"part": "advanced",
+"lesson": "decorators",
+"level": "B",
+"q": "Why does the wrapper take *args and **kwargs?",
+"a": "So that it can accept any arguments and pass them on. Then the decorator fits every function."
+},
+{
+"id": "4fb1616a",
+"track": "python",
+"part": "advanced",
+"lesson": "decorators",
+"level": "I",
+"q": "When does the code of a decorator run?",
+"a": "The outer part runs once when the function is defined, usually at import. The wrapper runs at every call."
+},
+{
+"id": "667df721",
+"track": "python",
+"part": "advanced",
+"lesson": "decorators",
+"level": "I",
+"q": "Why does a decorator with arguments need three levels?",
+"a": "The outermost function takes the arguments and returns the real decorator. This takes the function and returns the wrapper."
+},
+{
+"id": "75d0a789",
+"track": "python",
+"part": "advanced",
+"lesson": "decorators",
+"level": "I",
+"q": "In which order do several decorators work?",
+"a": "The one closest to the function wraps first. When calling, the outermost runs first."
+},
+{
 "id": "95b0d435",
 "track": "python",
 "part": "advanced",
 "lesson": "decorators",
-"level": "A",
+"level": "I",
 "q": "What is a decorator?",
 "a": "A callable that takes a function and returns a replacement, usually a wrapper that adds behaviour before or after calling the original. `@d` above `def f` means `f = d(f)`."
 },
@@ -3937,16 +5287,79 @@
 "track": "python",
 "part": "advanced",
 "lesson": "decorators",
-"level": "A",
+"level": "I",
 "q": "Why use functools.wraps?",
 "a": "It copies the wrapped function's `__name__`, `__doc__`, `__module__` and other attributes onto the wrapper, so introspection, debugging, documentation and other decorators see the original function's details."
+},
+{
+"id": "83325651",
+"track": "python",
+"part": "advanced",
+"lesson": "decorators",
+"level": "A",
+"q": "What must you watch out for when decorating an async function?",
+"a": "The wrapper must be async and await the call. A normal wrapper would return before the work has begun."
+},
+{
+"id": "b7f0d30e",
+"track": "python",
+"part": "advanced",
+"lesson": "iterators-generators",
+"level": "B",
+"q": "What does yield do?",
+"a": "It hands a value to the caller and pauses the function. At the next request, the function continues after the `yield`."
+},
+{
+"id": "aa6cf7f0",
+"track": "python",
+"part": "advanced",
+"lesson": "iterators-generators",
+"level": "B",
+"q": "How often can you loop over a generator?",
+"a": "Once. After that it is empty, and further loops give nothing, without an error."
+},
+{
+"id": "fe78ba59",
+"track": "python",
+"part": "advanced",
+"lesson": "iterators-generators",
+"level": "I",
+"q": "What is the difference between [x for x in xs] and (x for x in xs)?",
+"a": "The first builds the whole list at once. The second creates a generator that calculates one value at a time."
+},
+{
+"id": "c985b620",
+"track": "python",
+"part": "advanced",
+"lesson": "iterators-generators",
+"level": "I",
+"q": "How does a for loop work internally?",
+"a": "It calls `iter()` on the object, then `next()` again and again, and stops when `StopIteration` is raised."
+},
+{
+"id": "cbe1ce79",
+"track": "python",
+"part": "advanced",
+"lesson": "iterators-generators",
+"level": "I",
+"q": "What does yield from do?",
+"a": "It passes on all values of another iterable. It is shorter than a loop with `yield`, and also passes on return values."
+},
+{
+"id": "7dda8091",
+"track": "python",
+"part": "advanced",
+"lesson": "iterators-generators",
+"level": "I",
+"q": "When is a list better than a generator?",
+"a": "When you need the values several times, need their number or an index, or when there are only a few."
 },
 {
 "id": "852e3572",
 "track": "python",
 "part": "advanced",
 "lesson": "iterators-generators",
-"level": "A",
+"level": "I",
 "q": "What is the difference between an iterable and an iterator?",
 "a": "An iterable can produce an iterator (`__iter__`); an iterator produces values one at a time (`__next__`) and remembers its position. A list is iterable but not an iterator; `iter(list)` is an iterator. Iterators are also iterable (they return themselves)."
 },
@@ -3955,16 +5368,79 @@
 "track": "python",
 "part": "advanced",
 "lesson": "iterators-generators",
-"level": "A",
+"level": "I",
 "q": "Why use a generator instead of returning a list?",
 "a": "A generator produces values lazily, so memory stays constant however many values there are, results can start arriving immediately, and endless sequences become possible."
+},
+{
+"id": "9170b9d6",
+"track": "python",
+"part": "advanced",
+"lesson": "iterators-generators",
+"level": "A",
+"q": "What is the difference between a generator and a coroutine?",
+"a": "Both can pause. A generator produces values for a loop. A coroutine pauses with `await` while it waits for something, and the event loop decides when it continues."
+},
+{
+"id": "018bf562",
+"track": "python",
+"part": "advanced",
+"lesson": "context-managers",
+"level": "B",
+"q": "Why use with open(...) instead of open and close?",
+"a": "The file is closed in every case, also when an error occurs or the function returns early."
+},
+{
+"id": "02f86301",
+"track": "python",
+"part": "advanced",
+"lesson": "context-managers",
+"level": "B",
+"q": "Which two methods does a context manager need?",
+"a": "`__enter__`, which runs at the beginning, and `__exit__`, which always runs at the end."
+},
+{
+"id": "72d80f1e",
+"track": "python",
+"part": "advanced",
+"lesson": "context-managers",
+"level": "I",
+"q": "What happens if __exit__ returns True?",
+"a": "The error from the block is swallowed, and the program continues after the `with`. This is rarely what you want."
+},
+{
+"id": "82696ec1",
+"track": "python",
+"part": "advanced",
+"lesson": "context-managers",
+"level": "I",
+"q": "Why does the yield in a @contextmanager stand in a try/finally?",
+"a": "An error in the block is raised at the `yield`. Without `finally`, the code after it would not run."
+},
+{
+"id": "f9c6d06e",
+"track": "python",
+"part": "advanced",
+"lesson": "context-managers",
+"level": "I",
+"q": "In which order are several context managers closed?",
+"a": "In reverse order: the one opened last is closed first."
+},
+{
+"id": "edb67bc1",
+"track": "python",
+"part": "advanced",
+"lesson": "context-managers",
+"level": "I",
+"q": "What is async with for?",
+"a": "For resources whose opening or closing has to wait, such as network connections. It calls `__aenter__` and `__aexit__`."
 },
 {
 "id": "02e6136b",
 "track": "python",
 "part": "advanced",
 "lesson": "context-managers",
-"level": "A",
+"level": "I",
 "q": "What does the with statement guarantee?",
 "a": "That the context manager's `__exit__` runs when the block ends, whether it ends normally, by `return`, or by an exception. It is a structured replacement for `try`/`finally`."
 },
@@ -3973,16 +5449,79 @@
 "track": "python",
 "part": "advanced",
 "lesson": "context-managers",
-"level": "A",
+"level": "I",
 "q": "What arguments does __exit__ receive?",
 "a": "The exception type, the exception value and the traceback, or three `None`s if the block finished normally. Returning a true value suppresses the exception."
+},
+{
+"id": "afcce169",
+"track": "python",
+"part": "advanced",
+"lesson": "context-managers",
+"level": "A",
+"q": "Can a @contextmanager object be used twice?",
+"a": "No, the generator inside is used up after one block. Call the function again to get a new one, or write a class."
+},
+{
+"id": "597b28f7",
+"track": "python",
+"part": "advanced",
+"lesson": "async-await",
+"level": "B",
+"q": "What does async def create?",
+"a": "A coroutine function. Calling it only creates a coroutine, which runs when it is awaited or started as a task."
+},
+{
+"id": "016030ef",
+"track": "python",
+"part": "advanced",
+"lesson": "async-await",
+"level": "B",
+"q": "What does await do?",
+"a": "It waits for a result, and lets other tasks run in the meantime."
+},
+{
+"id": "3306956f",
+"track": "python",
+"part": "advanced",
+"lesson": "async-await",
+"level": "B",
+"q": "For which kind of work does asyncio help?",
+"a": "For work that mostly waits: network, databases, files over the network. Not for heavy calculations."
+},
+{
+"id": "6a160093",
+"track": "python",
+"part": "advanced",
+"lesson": "async-await",
+"level": "I",
+"q": "What is the difference between await f() and asyncio.create_task(f())?",
+"a": "`await f()` runs it and waits for the end. `create_task` starts it in the background, and the current code continues."
+},
+{
+"id": "15a3514f",
+"track": "python",
+"part": "advanced",
+"lesson": "async-await",
+"level": "I",
+"q": "What happens if you call time.sleep in a coroutine?",
+"a": "The whole event loop stands still, and no other task makes any progress. Use `await asyncio.sleep`."
+},
+{
+"id": "67e148c4",
+"track": "python",
+"part": "advanced",
+"lesson": "async-await",
+"level": "I",
+"q": "What does a semaphore do?",
+"a": "It limits how many tasks may be in a certain section at the same time, for example to respect the limit of a service."
 },
 {
 "id": "a2ad95cb",
 "track": "python",
 "part": "advanced",
 "lesson": "async-await",
-"level": "A",
+"level": "I",
 "q": "What is the GIL?",
 "a": "The global interpreter lock in CPython allows only one thread to execute Python bytecode at a time. It makes the interpreter simpler and single-threaded code fast, but limits CPU-bound threading. I/O-bound threads and asyncio still benefit because waiting releases the lock."
 },
@@ -3991,9 +5530,18 @@
 "track": "python",
 "part": "advanced",
 "lesson": "async-await",
-"level": "A",
+"level": "I",
 "q": "asyncio, threads or processes?",
 "a": "asyncio for many I/O-bound tasks with async libraries; threads for I/O-bound work with blocking libraries; processes for CPU-bound work that must use several cores."
+},
+{
+"id": "be95cbcc",
+"track": "python",
+"part": "advanced",
+"lesson": "async-await",
+"level": "A",
+"q": "Why should you keep a reference to a task from create_task?",
+"a": "The event loop holds tasks only weakly. A task that nobody refers to can be removed before it is finished. A `TaskGroup` avoids this problem."
 },
 {
 "id": "e5afc70a",
@@ -4275,6 +5823,60 @@
 "a": "A new major version may break things. With its own path it is treated as a different module, so both versions can be used in one program while you migrate."
 },
 {
+"id": "90b365b3",
+"track": "python",
+"part": "advanced",
+"lesson": "modules-packages",
+"level": "B",
+"q": "What is the difference between a module and a package?",
+"a": "A module is one `.py` file. A package is a folder with modules that can be imported together."
+},
+{
+"id": "7dc6da41",
+"track": "python",
+"part": "advanced",
+"lesson": "modules-packages",
+"level": "B",
+"q": "Why use a virtual environment?",
+"a": "Every project gets its own packages in its own versions. Projects do not disturb each other or the system."
+},
+{
+"id": "587927f0",
+"track": "python",
+"part": "advanced",
+"lesson": "modules-packages",
+"level": "I",
+"q": "How often does the code of a module run when three files import it?",
+"a": "Once. Python stores the finished module in `sys.modules`, and the others get the same object."
+},
+{
+"id": "822a949a",
+"track": "python",
+"part": "advanced",
+"lesson": "modules-packages",
+"level": "I",
+"q": "What causes a circular import, and how do you solve it?",
+"a": "Two modules import each other, so one is not finished yet when the other needs it. Move the shared part to a third module, or merge the two."
+},
+{
+"id": "09305574",
+"track": "python",
+"part": "advanced",
+"lesson": "modules-packages",
+"level": "I",
+"q": "What is a lock file good for?",
+"a": "It records the exact versions of all packages, including the indirect ones. So everybody gets the same environment."
+},
+{
+"id": "724181bc",
+"track": "python",
+"part": "advanced",
+"lesson": "modules-packages",
+"level": "I",
+"q": "What is the danger of from x import *?",
+"a": "All names land in your file. You cannot see where something comes from, and existing names can be overwritten without notice."
+},
+{
 "id": "bf6cd501",
 "track": "python",
 "part": "advanced",
@@ -4282,6 +5884,15 @@
 "level": "I",
 "q": "What does if __name__ == \"__main__\" do?",
 "a": "`__name__` is `\"__main__\"` when the file is run directly and the module's name when it is imported. The check lets a file act as both a reusable module and a script."
+},
+{
+"id": "39a5e073",
+"track": "python",
+"part": "advanced",
+"lesson": "modules-packages",
+"level": "A",
+"q": "What is the advantage of the src layout?",
+"a": "Tests can only import the installed package, not accidentally the folder next to them. So mistakes in the packaging are noticed before your users find them."
 },
 {
 "id": "2fa854fd",
@@ -4356,6 +5967,60 @@
 "a": "A fake for the logic of your own code, because it is fast. The real database for everything that depends on SQL, transactions and constraints, because a fake would only confirm your assumptions."
 },
 {
+"id": "d2f66fd8",
+"track": "python",
+"part": "advanced",
+"lesson": "testing",
+"level": "B",
+"q": "What does assert do?",
+"a": "It checks a condition and raises an `AssertionError` if it is false. pytest builds readable messages from it."
+},
+{
+"id": "2a8e1465",
+"track": "python",
+"part": "advanced",
+"lesson": "testing",
+"level": "B",
+"q": "How does pytest find tests?",
+"a": "It collects files named `test_*.py` or `*_test.py`, and in them functions that begin with `test`."
+},
+{
+"id": "639ab671",
+"track": "python",
+"part": "advanced",
+"lesson": "testing",
+"level": "I",
+"q": "What is a fixture?",
+"a": "A function that prepares something for tests, and tidies up afterwards. Tests ask for it by using its name as a parameter."
+},
+{
+"id": "25888ff7",
+"track": "python",
+"part": "advanced",
+"lesson": "testing",
+"level": "I",
+"q": "What is the difference between a unit test and an integration test?",
+"a": "A unit test checks one small part alone and is fast. An integration test checks whether several parts work together, for example code and database."
+},
+{
+"id": "b6aaf421",
+"track": "python",
+"part": "advanced",
+"lesson": "testing",
+"level": "I",
+"q": "What is the rule for the target of patch?",
+"a": "Patch the name in the module that uses it, since an import with `from` creates a copy of the name there."
+},
+{
+"id": "34221004",
+"track": "python",
+"part": "advanced",
+"lesson": "testing",
+"level": "I",
+"q": "What makes a test flaky, and what helps?",
+"a": "Real time, randomness, shared state, order and network. Hand in the clock, set a seed, use fresh data for each test and replace the network."
+},
+{
 "id": "83d2c3dc",
 "track": "python",
 "part": "advanced",
@@ -4372,6 +6037,15 @@
 "level": "I",
 "q": "What is test-driven development (TDD)?",
 "a": "Writing a failing test first, then the simplest code that passes it, then refactoring: \"red, green, refactor\". It keeps code testable and its design driven by real use."
+},
+{
+"id": "bf3b6aea",
+"track": "python",
+"part": "advanced",
+"lesson": "testing",
+"level": "A",
+"q": "What does 100 percent coverage prove?",
+"a": "That every line was executed, not that its result was checked. Changing the code on purpose and looking whether a test fails, called mutation testing, tells you more."
 },
 {
 "id": "4ce4a7fb",
@@ -4446,6 +6120,69 @@
 "a": "It writes the rest of the buffer to its destination. Without it, the last part is missing in the file."
 },
 {
+"id": "56f3769a",
+"track": "python",
+"part": "advanced",
+"lesson": "files-io",
+"level": "B",
+"q": "What do the modes r, w and a mean?",
+"a": "Read, write and append. `w` empties an existing file immediately, `a` adds at the end."
+},
+{
+"id": "322a3be5",
+"track": "python",
+"part": "advanced",
+"lesson": "files-io",
+"level": "B",
+"q": "Why should you always give an encoding?",
+"a": "Bytes can be read in several ways. With `encoding=\"utf-8\"`, your program works the same on every computer."
+},
+{
+"id": "4b69d18d",
+"track": "python",
+"part": "advanced",
+"lesson": "files-io",
+"level": "B",
+"q": "How do you read a very large file?",
+"a": "With a loop over the open file. It gives one line after the other, and only this one is in memory."
+},
+{
+"id": "e4e9e1a6",
+"track": "python",
+"part": "advanced",
+"lesson": "files-io",
+"level": "I",
+"q": "What is the difference between json.load and json.loads?",
+"a": "`load` reads from an open file, `loads` from a string. `dump` and `dumps` write in the same way."
+},
+{
+"id": "af8e8308",
+"track": "python",
+"part": "advanced",
+"lesson": "files-io",
+"level": "I",
+"q": "What is JSON Lines, and when do you use it?",
+"a": "One JSON object per line. It can be appended to and read piece by piece, which suits logs, data sets and streams."
+},
+{
+"id": "0647fe51",
+"track": "python",
+"part": "advanced",
+"lesson": "files-io",
+"level": "I",
+"q": "How do you replace a file without the risk of losing it?",
+"a": "Write a temporary file in the same folder, then call `os.replace`. Readers see either the old or the new version."
+},
+{
+"id": "4963e4e5",
+"track": "python",
+"part": "advanced",
+"lesson": "files-io",
+"level": "A",
+"q": "Why is loading a pickle file from strangers dangerous?",
+"a": "Pickle can contain instructions that run code while loading. Use JSON, Parquet or, for model weights, safetensors."
+},
+{
 "id": "4128d6ac",
 "track": "go",
 "part": "advanced",
@@ -4518,11 +6255,65 @@
 "a": "`GOGC` sets how much the heap may grow before the next collection, 100 percent by default. `GOMEMLIMIT` is a soft upper limit, near which the collector runs more often."
 },
 {
+"id": "77e8ba78",
+"track": "python",
+"part": "advanced",
+"lesson": "memory",
+"level": "B",
+"q": "What does del x do?",
+"a": "It removes the name x, not necessarily the object. The object disappears when no reference to it is left."
+},
+{
+"id": "021ee5f4",
+"track": "python",
+"part": "advanced",
+"lesson": "memory",
+"level": "B",
+"q": "What is the difference between is and ==?",
+"a": "`==` compares the content, `is` checks whether both names refer to the same object. Use `is` for `None`."
+},
+{
+"id": "1cab890c",
+"track": "python",
+"part": "advanced",
+"lesson": "memory",
+"level": "B",
+"q": "Does Python copy an object when you pass it to a function?",
+"a": "No, it passes a reference. If the function changes a list, the caller sees the change."
+},
+{
+"id": "80c67fa8",
+"track": "python",
+"part": "advanced",
+"lesson": "memory",
+"level": "I",
+"q": "How does Python free memory?",
+"a": "By counting references: at zero, the object is freed immediately. A garbage collector additionally finds groups that only refer to each other."
+},
+{
+"id": "3e9c1fbc",
+"track": "python",
+"part": "advanced",
+"lesson": "memory",
+"level": "I",
+"q": "What does __slots__ change?",
+"a": "Objects have fixed fields instead of a dictionary. They need less memory, and unknown attributes raise an error."
+},
+{
+"id": "8eb394a5",
+"track": "python",
+"part": "advanced",
+"lesson": "memory",
+"level": "I",
+"q": "How do you find a memory leak in Python?",
+"a": "Take two snapshots with `tracemalloc`, before and after some work, and compare which lines have grown."
+},
+{
 "id": "0cceba94",
 "track": "python",
 "part": "advanced",
 "lesson": "memory",
-"level": "A",
+"level": "I",
 "q": "How does garbage collection decide what to free?",
 "a": "It starts from the \"roots\" (global variables and every goroutine's or thread's stack), follows all references, and marks what it reaches. Anything not marked is unreachable and its memory can be reused. CPython additionally frees objects immediately when their reference count reaches zero."
 },
@@ -4531,9 +6322,18 @@
 "track": "python",
 "part": "advanced",
 "lesson": "memory",
-"level": "A",
+"level": "I",
 "q": "Can a garbage-collected program leak memory?",
 "a": "Yes: if it keeps references it no longer needs, such as an ever-growing cache, a global list, a sub-slice pinning a huge array, or a goroutine blocked forever, the collector must keep that memory."
+},
+{
+"id": "e8d8a2a6",
+"track": "python",
+"part": "advanced",
+"lesson": "memory",
+"level": "A",
+"q": "Why does the memory of a Python process often not shrink after you delete objects?",
+"a": "Python keeps freed blocks for later objects, and can only return whole areas to the system. One remaining small object can hold an area. For very large jobs, a separate process that ends is the reliable way."
 },
 {
 "id": "c396cf98",
