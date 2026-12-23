@@ -108,9 +108,6 @@
     $("track-continue").href = hashOf(track, nx.id);
     $("curriculum").innerHTML = partsFor(track).map(pt => `<div class="part"><h3>${esc(pt.title)}</h3><p>${esc((pt.blurbs && pt.blurbs[track]) || pt.blurb)}</p><button class="linkbtn" data-part="${pt.id}">Add this part to my queue</button><ol>${pt.lessons.map(l =>
       `<li><a href="${hashOf(track, l.id)}"><i class="${Store.lesson(track, l.id) ? "ok" : ""}"></i><span>${esc(title(l, track))}</span></a></li>`).join("")}</ol></div>`).join("");
-    const soon = (TOC.soon || []).filter(p => p.only === track);
-    $("roadmap").hidden = !soon.length;
-    $("roadmap-list").innerHTML = soon.map(p => `<li><strong>${esc(p.title)}</strong><span>${esc(p.blurb)}</span></li>`).join("");
   }
 
   $("curriculum").addEventListener("click", e => { const b = e.target.closest("[data-part]"); if (b) Queue.addPart(track, b.dataset.part); });
@@ -122,7 +119,7 @@
     const box = $("toc"), cur = box.querySelector("[aria-current]");          // bring the current lesson into view
     if (cur && (cur.offsetTop < box.scrollTop || cur.offsetTop > box.scrollTop + box.clientHeight - 60)) box.scrollTop = cur.offsetTop - box.clientHeight / 3;
   }
-  const getFile = id => cache[id] || (cache[id] = fetch(`content/lessons/${id}.md`).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }));
+  const getFile = id => cache[id] || (cache[id] = fetch(`content/lessons/${id}.md`, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }));
 
   // Keep only what belongs to course t.
   function forTrack(md, t) {
@@ -286,6 +283,6 @@
   // ---------- start ----------
   setTrack(track);
   document.querySelectorAll(".course code").forEach(c => hljs.highlightElement(c));
-  fetch("content/toc.json").then(r => r.json()).then(t => { TOC = t; route(); })
+  fetch("content/toc.json", { cache: "no-cache" }).then(r => r.json()).then(t => { TOC = t; route(); })
     .catch(() => { document.querySelector('[data-view="home"] .lead').textContent = "The lesson list could not load. If you opened index.html straight from your disk, serve the folder instead (see README)."; route(); });
 }

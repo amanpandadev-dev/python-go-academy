@@ -155,7 +155,7 @@ tools/                     scripts that generate content
 4. Run `python3 tools/build_questions.py` to update the question bank.
    - A ` ```problems ` block with a lesson id lists that lesson's problems.
    - If the Python and Go courses need completely different texts for one lesson, list it twice in `toc.json` with `"only"`, and give one of them a `"file"` name.
-5. Planned parts are listed under `"soon"` in `toc.json`. Remove an entry when its lessons are ready.
+5. After changing a file in `assets/`, change the `?v=...` number in `index.html`, so that browsers load the new version.
 6. Lesson ids become links: `#py-variables` in the Python course and `#go-variables` in the Go course, so use lowercase letters, digits and hyphens.
 
 ## Changing or adding a problem

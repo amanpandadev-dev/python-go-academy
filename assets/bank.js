@@ -119,7 +119,7 @@ window.Bank = (() => {
     }
     if (all) return;
     try {
-      const r = await fetch("content/questions.json"); if (!r.ok) throw new Error(r.status);
+      const r = await fetch("content/questions.json", { cache: "no-cache" }); if (!r.ok) throw new Error(r.status);
       all = await r.json(); setTrack(t);
     } catch (e) { $("bank-items").innerHTML = `<p class="empty">The questions could not load. Check your connection and reload the page.</p>`; wired = true; }
   }

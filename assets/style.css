@@ -277,11 +277,6 @@ input[type=range]{accent-color:var(--cobalt)}
 .ivq summary::after,.bq summary::after{content:"+";margin-left:auto;font:600 20px/1 "Space Grotesk";color:var(--cobalt-ink)}
 .ivq details[open] summary::after,.bq[open] summary::after{content:"\2212"}
 .ivq details p{margin:0 0 16px;max-width:72ch}
-.roadmap{max-width:1240px;margin:48px auto 0;border-top:2px solid var(--ink);padding-top:20px}
-.roadmap ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:4px 32px}
-.roadmap li{padding:12px 0;border-bottom:1px solid var(--line)}
-.roadmap strong,.roadmap span{display:block}
-.roadmap span,.roadmap p{color:var(--soft)}
 .bank>*{max-width:900px;margin-left:auto;margin-right:auto}
 .bank h1{font-size:clamp(32px,4.5vw,46px)}
 .bankbar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:24px 0 16px}

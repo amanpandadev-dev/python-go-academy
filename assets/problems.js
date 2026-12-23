@@ -10,7 +10,7 @@ window.Problems = (() => {
   const drafts = store("pga-probcode", {});
 
   function load() {
-    return loading || (loading = fetch("content/problems.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    return loading || (loading = fetch("content/problems.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(p => { all = p; return p; }).catch(e => { loading = null; throw e; }));
   }
   const start = p => p.setup + p.starter + p.tests;
