@@ -1446,112 +1446,112 @@
           "id": "stacks-queues",
           "title": "Stacks and queues",
           "level": "Intermediate",
-          "mins": 20,
+          "mins": 35,
           "only": "go"
         },
         {
           "id": "linked-lists",
           "title": "Linked lists",
           "level": "Intermediate",
-          "mins": 25,
+          "mins": 40,
           "only": "go"
         },
         {
           "id": "hash-tables",
           "title": "How hash tables work",
           "level": "Intermediate",
-          "mins": 20,
+          "mins": 40,
           "only": "go"
         },
         {
           "id": "trees",
           "title": "Trees and binary search trees",
           "level": "Intermediate",
-          "mins": 30,
+          "mins": 45,
           "only": "go"
         },
         {
           "id": "heaps",
           "title": "Heaps and priority queues",
           "level": "Intermediate",
-          "mins": 20,
+          "mins": 40,
           "only": "go"
         },
         {
           "id": "graphs",
           "title": "Graphs",
           "level": "Intermediate",
-          "mins": 30,
+          "mins": 45,
           "only": "go"
         },
         {
           "id": "big-o",
           "title": "Big-O: measuring algorithms",
           "level": "Intermediate",
-          "mins": 20,
+          "mins": 35,
           "only": "go"
         },
         {
           "id": "recursion",
           "title": "Recursion",
           "level": "Intermediate",
-          "mins": 20,
+          "mins": 35,
           "only": "go"
         },
         {
           "id": "searching",
           "title": "Searching and binary search",
           "level": "Intermediate",
-          "mins": 20,
+          "mins": 35,
           "only": "go"
         },
         {
           "id": "sorting",
           "title": "Sorting algorithms",
           "level": "Intermediate",
-          "mins": 30,
+          "mins": 40,
           "only": "go"
         },
         {
           "id": "two-pointers",
           "title": "Two pointers and sliding window",
           "level": "Intermediate",
-          "mins": 25,
+          "mins": 35,
           "only": "go"
         },
         {
           "id": "prefix-sums",
           "title": "Prefix sums",
           "level": "Intermediate",
-          "mins": 15,
+          "mins": 30,
           "only": "go"
         },
         {
           "id": "graph-algorithms",
           "title": "Shortest paths and union-find",
           "level": "Advanced",
-          "mins": 30,
+          "mins": 45,
           "only": "go"
         },
         {
           "id": "greedy",
           "title": "Greedy algorithms",
           "level": "Advanced",
-          "mins": 20,
+          "mins": 35,
           "only": "go"
         },
         {
           "id": "backtracking",
           "title": "Backtracking",
           "level": "Advanced",
-          "mins": 25,
+          "mins": 35,
           "only": "go"
         },
         {
           "id": "dynamic-programming",
           "title": "Dynamic programming",
           "level": "Advanced",
-          "mins": 35,
+          "mins": 45,
           "only": "go"
         }
       ]

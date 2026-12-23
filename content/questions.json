@@ -11844,6 +11844,51 @@
 "a": "Usually the outbox table and the single database under very high writing load: larger batches, more relays, partitioned tables, change data capture instead of polling, and finally dividing the orders by customer over several databases."
 },
 {
+"id": "3677ff5b",
+"track": "go",
+"part": "go-appendix",
+"lesson": "stacks-queues",
+"level": "B",
+"q": "What do LIFO and FIFO mean?",
+"a": "Last in, first out: a stack. First in, first out: a queue."
+},
+{
+"id": "97c6bf31",
+"track": "go",
+"part": "go-appendix",
+"lesson": "stacks-queues",
+"level": "B",
+"q": "How do you implement a stack in Go?",
+"a": "With a slice: `append` to push, and `s = s[:len(s)-1]` to pop, after you have read the last element."
+},
+{
+"id": "19760466",
+"track": "go",
+"part": "go-appendix",
+"lesson": "stacks-queues",
+"level": "I",
+"q": "What is wrong with q = q[1:] for a queue that lives long?",
+"a": "The removed elements stay in the array until it is replaced, and pointers in them keep objects alive. Clear them, or use a ring buffer."
+},
+{
+"id": "a3cc2935",
+"track": "go",
+"part": "go-appendix",
+"lesson": "stacks-queues",
+"level": "I",
+"q": "When do you use a channel instead of a slice as a queue?",
+"a": "When several goroutines are involved. A channel has the locking built in and can block or refuse when it is full."
+},
+{
+"id": "51ba65d4",
+"track": "go",
+"part": "go-appendix",
+"lesson": "stacks-queues",
+"level": "I",
+"q": "Where is a stack used in the Go runtime?",
+"a": "Every goroutine has a call stack. It starts with a few kilobytes and grows as needed."
+},
+{
 "id": "4555b5ca",
 "track": "go",
 "part": "go-appendix",
@@ -11860,6 +11905,60 @@
 "level": "I",
 "q": "What is a ring buffer?",
 "a": "A fixed-size array with head and tail indexes that wrap around with `% size`. Enqueue and dequeue are O(1) with no copying or memory growth, which suits bounded queues."
+},
+{
+"id": "e4691f01",
+"track": "go",
+"part": "go-appendix",
+"lesson": "stacks-queues",
+"level": "A",
+"q": "Why must every queue in a service have a limit?",
+"a": "Without one, a temporary overload fills the memory and brings the service down. With a limit, you can refuse, slow down the producer, or drop the oldest entries on purpose."
+},
+{
+"id": "b50c9c61",
+"track": "go",
+"part": "go-appendix",
+"lesson": "linked-lists",
+"level": "B",
+"q": "What does a node of a linked list contain?",
+"a": "A value and a pointer to the next node. The last pointer is nil."
+},
+{
+"id": "4f3238f3",
+"track": "go",
+"part": "go-appendix",
+"lesson": "linked-lists",
+"level": "B",
+"q": "What does access by position cost?",
+"a": "O(n), because you have to walk from the beginning. A slice needs O(1)."
+},
+{
+"id": "8b2d513c",
+"track": "go",
+"part": "go-appendix",
+"lesson": "linked-lists",
+"level": "I",
+"q": "What is a dummy node good for?",
+"a": "It stands in front of the first node, so that inserting and deleting at the beginning is no special case."
+},
+{
+"id": "c4b41642",
+"track": "go",
+"part": "go-appendix",
+"lesson": "linked-lists",
+"level": "I",
+"q": "Why does an LRU cache need a map and a list?",
+"a": "The map finds an entry in O(1). The doubly linked list moves it to the front and removes the oldest in O(1)."
+},
+{
+"id": "8b4700f7",
+"track": "go",
+"part": "go-appendix",
+"lesson": "linked-lists",
+"level": "I",
+"q": "What is container/list, and when do you use it?",
+"a": "A doubly linked list in the standard library. Use it when you must move or delete elements from the middle and hold pointers to them."
 },
 {
 "id": "c492397b",
@@ -11880,6 +11979,60 @@
 "a": "A slow pointer moves one step and a fast pointer two. If there is no cycle, fast reaches nil. If there is one, fast gains one step per move on slow inside the loop, so they must meet. Time O(n), space O(1)."
 },
 {
+"id": "46c7caef",
+"track": "go",
+"part": "go-appendix",
+"lesson": "linked-lists",
+"level": "A",
+"q": "Why is a slice often faster even when inserting in the middle?",
+"a": "Its elements lie together and are loaded into the processor cache in blocks. Following pointers causes many slow memory accesses, and finding the place costs more than moving the elements."
+},
+{
+"id": "c7b87121",
+"track": "go",
+"part": "go-appendix",
+"lesson": "hash-tables",
+"level": "B",
+"q": "What is a hash function?",
+"a": "A rule that turns a key into a number. The same key always gives the same number, and different keys are spread evenly."
+},
+{
+"id": "d2bd6c9d",
+"track": "go",
+"part": "go-appendix",
+"lesson": "hash-tables",
+"level": "B",
+"q": "What is a collision?",
+"a": "Two different keys get the same place. The table compares the keys to find the right one."
+},
+{
+"id": "de3b5cb3",
+"track": "go",
+"part": "go-appendix",
+"lesson": "hash-tables",
+"level": "I",
+"q": "What is the load factor?",
+"a": "Entries divided by places. If it becomes too large, the table grows and the entries are placed again."
+},
+{
+"id": "4e40145c",
+"track": "go",
+"part": "go-appendix",
+"lesson": "hash-tables",
+"level": "I",
+"q": "Why should you give make(map...) a size?",
+"a": "The map then does not have to grow step by step, which saves allocations and copying."
+},
+{
+"id": "43680d88",
+"track": "go",
+"part": "go-appendix",
+"lesson": "hash-tables",
+"level": "I",
+"q": "Why must passwords not be stored with SHA-256?",
+"a": "It is made to be fast, so attackers can try billions of passwords per second. Use bcrypt or argon2, which are slow on purpose and use a salt."
+},
+{
 "id": "2fec8ae5",
 "track": "go",
 "part": "go-appendix",
@@ -11896,6 +12049,60 @@
 "level": "I",
 "q": "What is the worst-case time for a map lookup?",
 "a": "O(n), when all keys collide into one bucket. Go's per-map random hash seed makes this very unlikely."
+},
+{
+"id": "9fe9c345",
+"track": "go",
+"part": "go-appendix",
+"lesson": "hash-tables",
+"level": "A",
+"q": "What is the problem with hash(key) % n for distributing over servers?",
+"a": "When n changes, nearly all keys get a different server. Consistent or rendezvous hashing moves only about 1/n of them."
+},
+{
+"id": "41465163",
+"track": "go",
+"part": "go-appendix",
+"lesson": "trees",
+"level": "B",
+"q": "What are root and leaf?",
+"a": "The root is the node without a parent. A leaf is a node without children."
+},
+{
+"id": "48e0cde8",
+"track": "go",
+"part": "go-appendix",
+"lesson": "trees",
+"level": "B",
+"q": "What is the rule of a binary search tree?",
+"a": "All values in the left part are smaller than the node, and all values in the right part are larger."
+},
+{
+"id": "00f3575c",
+"track": "go",
+"part": "go-appendix",
+"lesson": "trees",
+"level": "I",
+"q": "What happens if you insert sorted values into a simple search tree?",
+"a": "It becomes as deep as a list, and searching costs O(n). Balanced trees avoid this."
+},
+{
+"id": "f57ba6b9",
+"track": "go",
+"part": "go-appendix",
+"lesson": "trees",
+"level": "I",
+"q": "How do you build a tree from rows with a parent id?",
+"a": "Store all items in a map by id first, and then hang each one onto its parent in a second pass. That is O(n)."
+},
+{
+"id": "8931448a",
+"track": "go",
+"part": "go-appendix",
+"lesson": "trees",
+"level": "I",
+"q": "What is the difference between a tree and a graph?",
+"a": "A tree has no circles, and exactly one way between any two nodes. Every tree is a graph, but not the other way round."
 },
 {
 "id": "47215ce4",
@@ -11916,6 +12123,69 @@
 "a": "DFS keeps one path: O(height). BFS keeps a whole level in its queue: up to about n/2 nodes for the bottom level of a full tree."
 },
 {
+"id": "1aad0ff6",
+"track": "go",
+"part": "go-appendix",
+"lesson": "trees",
+"level": "A",
+"q": "Why do databases use B-trees and not binary trees?",
+"a": "Each step can mean a slow access to the disk. A node with hundreds of keys makes the tree very flat, and connected leaves make ranges fast."
+},
+{
+"id": "d53f4510",
+"track": "go",
+"part": "go-appendix",
+"lesson": "heaps",
+"level": "B",
+"q": "What is always true in a min-heap?",
+"a": "Every element is smaller than or equal to its children, so the smallest is at the top."
+},
+{
+"id": "a4e59fcf",
+"track": "go",
+"part": "go-appendix",
+"lesson": "heaps",
+"level": "B",
+"q": "What do push and pop cost?",
+"a": "O(log n) each. Looking at the first element is O(1)."
+},
+{
+"id": "fa0a38c1",
+"track": "go",
+"part": "go-appendix",
+"lesson": "heaps",
+"level": "I",
+"q": "What is the difference between h.Push(x) and heap.Push(h, x)?",
+"a": "The method only appends to the slice. The function calls it and then restores the order of the heap."
+},
+{
+"id": "1e853d5a",
+"track": "go",
+"part": "go-appendix",
+"lesson": "heaps",
+"level": "I",
+"q": "How do you find the k largest elements of a stream?",
+"a": "Keep a min-heap of size k and replace its top whenever a larger value comes. It needs O(n log k) time and O(k) memory."
+},
+{
+"id": "a9ab51c7",
+"track": "go",
+"part": "go-appendix",
+"lesson": "heaps",
+"level": "I",
+"q": "What does heap.Fix do?",
+"a": "It restores the order after you changed one element in place. That is cheaper than removing and adding it."
+},
+{
+"id": "65d8ceb9",
+"track": "go",
+"part": "go-appendix",
+"lesson": "heaps",
+"level": "I",
+"q": "What does heap.Init cost?",
+"a": "O(n), which is less than pushing n elements one by one."
+},
+{
 "id": "5ca85c12",
 "track": "go",
 "part": "go-appendix",
@@ -11925,6 +12195,69 @@
 "a": "A heap: O(1) access to the minimum, a simpler array layout, and better memory locality. A BST is better when you also need to search for arbitrary items or walk them in order."
 },
 {
+"id": "2bf54dfb",
+"track": "go",
+"part": "go-appendix",
+"lesson": "heaps",
+"level": "A",
+"q": "How do you change the priority of an element deep in the heap?",
+"a": "Keep its current index in the element, update it in `Swap`, and call `heap.Fix` or `heap.Remove` with this index."
+},
+{
+"id": "c4ade88b",
+"track": "go",
+"part": "go-appendix",
+"lesson": "graphs",
+"level": "B",
+"q": "What are nodes and edges?",
+"a": "Nodes are the things, edges are the connections between them."
+},
+{
+"id": "fc8e0764",
+"track": "go",
+"part": "go-appendix",
+"lesson": "graphs",
+"level": "B",
+"q": "What is a directed graph?",
+"a": "One in which the edges have a direction, such as one-way streets or \"depends on\"."
+},
+{
+"id": "3836f9b2",
+"track": "go",
+"part": "go-appendix",
+"lesson": "graphs",
+"level": "I",
+"q": "Why does BFS find the way with the fewest steps?",
+"a": "It visits all nodes at distance 1 first, then those at distance 2, and so on. The first arrival is always on a shortest way."
+},
+{
+"id": "5fef572d",
+"track": "go",
+"part": "go-appendix",
+"lesson": "graphs",
+"level": "I",
+"q": "Why do you need three states to find a circle in a directed graph?",
+"a": "A node that is finished may be met again on another way without a circle. Only a node on the current path shows one."
+},
+{
+"id": "91d64f72",
+"track": "go",
+"part": "go-appendix",
+"lesson": "graphs",
+"level": "I",
+"q": "How do you store a graph in Go?",
+"a": "Usually as `map[K][]K` or, if the nodes are numbered, as `[][]int`. A matrix only pays off for small or very dense graphs."
+},
+{
+"id": "2f66b0fb",
+"track": "go",
+"part": "go-appendix",
+"lesson": "graphs",
+"level": "I",
+"q": "What is a topological order used for?",
+"a": "To put tasks in an order in which everything needed comes first: builds, migrations, starting services."
+},
+{
 "id": "495697fe",
 "track": "go",
 "part": "go-appendix",
@@ -11932,6 +12265,69 @@
 "level": "I",
 "q": "When would you use BFS instead of DFS?",
 "a": "BFS for the shortest path in an unweighted graph, or anything \"closest first\". DFS for exploring everything, detecting cycles, topological sort and backtracking; it also uses less memory on wide graphs."
+},
+{
+"id": "d39d8d56",
+"track": "go",
+"part": "go-appendix",
+"lesson": "graphs",
+"level": "A",
+"q": "What are the costs of BFS and DFS?",
+"a": "Both need O(V + E) time. In memory, BFS holds the widest level, and DFS the deepest path."
+},
+{
+"id": "156e87e2",
+"track": "go",
+"part": "go-appendix",
+"lesson": "big-o",
+"level": "B",
+"q": "What does O(1) mean?",
+"a": "The effort does not depend on the amount of data. It does not necessarily mean fast."
+},
+{
+"id": "bb4f7d61",
+"track": "go",
+"part": "go-appendix",
+"lesson": "big-o",
+"level": "B",
+"q": "What is the Big-O of two loops, one after the other?",
+"a": "O(n). Constants are dropped."
+},
+{
+"id": "5ae10818",
+"track": "go",
+"part": "go-appendix",
+"lesson": "big-o",
+"level": "B",
+"q": "Which is better for a million entries, O(n log n) or O(n²)?",
+"a": "O(n log n): about 20 million steps against a million million."
+},
+{
+"id": "3898dcc0",
+"track": "go",
+"part": "go-appendix",
+"lesson": "big-o",
+"level": "I",
+"q": "What is the N+1 problem?",
+"a": "One query loads a list, and then one more query runs for each row. Load the related data with a join or with `WHERE id = ANY(...)`."
+},
+{
+"id": "5721bc64",
+"track": "go",
+"part": "go-appendix",
+"lesson": "big-o",
+"level": "I",
+"q": "What does amortised O(1) mean for append?",
+"a": "A single append can be O(n) when the array has to grow. This happens so rarely that n appends together cost O(n)."
+},
+{
+"id": "ce4b5dfe",
+"track": "go",
+"part": "go-appendix",
+"lesson": "big-o",
+"level": "I",
+"q": "When is O(n²) acceptable?",
+"a": "When n is small and is guaranteed to stay small. Write the limit down in the code."
 },
 {
 "id": "c9308d45",
@@ -11952,6 +12348,60 @@
 "a": "About O(2ⁿ): each call makes two more, and the same values are recomputed many times. With memoisation it becomes O(n)."
 },
 {
+"id": "0713dff6",
+"track": "go",
+"part": "go-appendix",
+"lesson": "big-o",
+"level": "A",
+"q": "Why can a linear search be faster than a map lookup?",
+"a": "For few elements, the slice lies in one block of memory and needs no hash. Big-O only describes growth, not the starting cost."
+},
+{
+"id": "980b93d6",
+"track": "go",
+"part": "go-appendix",
+"lesson": "recursion",
+"level": "B",
+"q": "What is the base case?",
+"a": "The case that a recursive function answers without calling itself. Without it, the recursion never ends."
+},
+{
+"id": "eca78002",
+"track": "go",
+"part": "go-appendix",
+"lesson": "recursion",
+"level": "B",
+"q": "Why must an anonymous recursive function in Go be declared first?",
+"a": "It has to know its own name. Write `var f func(int) int` and then assign the function."
+},
+{
+"id": "aab03e0d",
+"track": "go",
+"part": "go-appendix",
+"lesson": "recursion",
+"level": "I",
+"q": "What happens when a recursion in Go never ends?",
+"a": "The stack grows up to its limit, 1 GB on 64-bit systems, and the program ends with a fatal error that cannot be recovered."
+},
+{
+"id": "a41471ff",
+"track": "go",
+"part": "go-appendix",
+"lesson": "recursion",
+"level": "I",
+"q": "What is memoisation?",
+"a": "Storing the results of a function by its arguments, so that the same task is solved only once."
+},
+{
+"id": "dba215d5",
+"track": "go",
+"part": "go-appendix",
+"lesson": "recursion",
+"level": "I",
+"q": "Why limit the depth for data from outside?",
+"a": "An attacker can send extremely nested input and bring the program down. A limit turns this into a normal error."
+},
+{
 "id": "072160ff",
 "track": "go",
 "part": "go-appendix",
@@ -11970,6 +12420,69 @@
 "a": "At least O(depth), because every active call keeps a frame on the stack. Recursive factorial uses O(n) space even though it stores no data structure."
 },
 {
+"id": "0acb46f8",
+"track": "go",
+"part": "go-appendix",
+"lesson": "recursion",
+"level": "A",
+"q": "Does Go optimise tail calls?",
+"a": "No. Each call gets its own frame, so for very deep recursions a loop with a stack of your own is the better choice."
+},
+{
+"id": "893a9503",
+"track": "go",
+"part": "go-appendix",
+"lesson": "searching",
+"level": "B",
+"q": "What does binary search require?",
+"a": "Sorted data, or more generally a question whose answer changes only once from no to yes."
+},
+{
+"id": "1df4ba9b",
+"track": "go",
+"part": "go-appendix",
+"lesson": "searching",
+"level": "B",
+"q": "What does slices.BinarySearch return?",
+"a": "The position, and whether the element was found. If not, the position is the place where it would belong."
+},
+{
+"id": "ed1d6daf",
+"track": "go",
+"part": "go-appendix",
+"lesson": "searching",
+"level": "I",
+"q": "Why lo + (hi-lo)/2 instead of (lo+hi)/2?",
+"a": "The sum of two large integers can overflow. The first form cannot."
+},
+{
+"id": "a22ed76a",
+"track": "go",
+"part": "go-appendix",
+"lesson": "searching",
+"level": "I",
+"q": "When is a map better than binary search?",
+"a": "For the plain question whether a key exists. Binary search is better for ranges, neighbours and counting smaller values, and it needs no additional memory."
+},
+{
+"id": "d8e7cdec",
+"track": "go",
+"part": "go-appendix",
+"lesson": "searching",
+"level": "I",
+"q": "What does sort.Search do?",
+"a": "It finds the smallest index for which a condition is true, provided the condition stays true from there on."
+},
+{
+"id": "e8aba9bc",
+"track": "go",
+"part": "go-appendix",
+"lesson": "searching",
+"level": "I",
+"q": "What happens with binary search on unsorted data?",
+"a": "It returns a wrong answer without any error. Nothing checks the order for you."
+},
+{
 "id": "94b178be",
 "track": "go",
 "part": "go-appendix",
@@ -11977,6 +12490,69 @@
 "level": "I",
 "q": "How do you avoid off-by-one errors in binary search?",
 "a": "Pick one invariant and stick to it, for example \"the answer is always in [lo, hi]\". Then the loop condition (`lo <= hi`) and the updates (`mid + 1`, `mid - 1`) follow from it. Test on arrays of length 0, 1 and 2."
+},
+{
+"id": "442a227c",
+"track": "go",
+"part": "go-appendix",
+"lesson": "searching",
+"level": "A",
+"q": "How does git bisect find a faulty commit among 1,000?",
+"a": "It tests the middle, drops the half that cannot contain the first faulty one, and repeats this. About ten tests are enough."
+},
+{
+"id": "6d71b82e",
+"track": "go",
+"part": "go-appendix",
+"lesson": "sorting",
+"level": "B",
+"q": "How do you sort a slice of numbers in Go?",
+"a": "With `slices.Sort(nums)`. It changes the slice itself."
+},
+{
+"id": "20de85b1",
+"track": "go",
+"part": "go-appendix",
+"lesson": "sorting",
+"level": "B",
+"q": "How do you sort a slice of structs?",
+"a": "With `slices.SortFunc` and a function that compares two elements and returns a negative number, zero or a positive number."
+},
+{
+"id": "9938e3c3",
+"track": "go",
+"part": "go-appendix",
+"lesson": "sorting",
+"level": "I",
+"q": "What does stable mean?",
+"a": "Equal elements keep their order. In Go, `SortStableFunc` guarantees it, `SortFunc` does not."
+},
+{
+"id": "13694f3f",
+"track": "go",
+"part": "go-appendix",
+"lesson": "sorting",
+"level": "I",
+"q": "Why not write return a - b as a comparison?",
+"a": "The subtraction can overflow and then gives the wrong sign. Use `cmp.Compare`."
+},
+{
+"id": "afa54c5e",
+"track": "go",
+"part": "go-appendix",
+"lesson": "sorting",
+"level": "I",
+"q": "What is external sorting?",
+"a": "Sorting data that does not fit into memory: sort pieces, store them on the disk, and merge them."
+},
+{
+"id": "6644795b",
+"track": "go",
+"part": "go-appendix",
+"lesson": "sorting",
+"level": "I",
+"q": "Why does a list with pages need a unique last sort column?",
+"a": "Otherwise rows with equal values have no fixed order, and can appear on two pages or on none."
 },
 {
 "id": "b697e51e",
@@ -11997,6 +12573,69 @@
 "a": "No: any comparison-based sort needs Ω(n log n) comparisons in the worst case. Counting sort and radix sort go faster by not comparing, which only works for keys like small integers."
 },
 {
+"id": "66550a06",
+"track": "go",
+"part": "go-appendix",
+"lesson": "sorting",
+"level": "A",
+"q": "Which algorithm does slices.Sort use?",
+"a": "Pattern-defeating quicksort: quick sort that recognises patterns such as sorted input, uses insertion sort for small parts, and switches to heap sort in bad cases, so that O(n log n) is guaranteed."
+},
+{
+"id": "6fc23661",
+"track": "go",
+"part": "go-appendix",
+"lesson": "two-pointers",
+"level": "B",
+"q": "What does the two-pointer method for a pair sum need?",
+"a": "A sorted slice. Only then does a sum that is too small prove that the left number can be dropped."
+},
+{
+"id": "956b1afc",
+"track": "go",
+"part": "go-appendix",
+"lesson": "two-pointers",
+"level": "B",
+"q": "What is a sliding window?",
+"a": "A section with a start and an end that moves along the data. New elements are added and old ones are removed, instead of calculating everything anew."
+},
+{
+"id": "2ce721c0",
+"track": "go",
+"part": "go-appendix",
+"lesson": "two-pointers",
+"level": "I",
+"q": "When does a sliding window not work?",
+"a": "When making the window longer does not change the result in only one direction, for example sums with negative numbers."
+},
+{
+"id": "684832b8",
+"track": "go",
+"part": "go-appendix",
+"lesson": "two-pointers",
+"level": "I",
+"q": "What is the difference between a fixed and a flexible window?",
+"a": "A fixed one always has the same length. A flexible one grows, and shrinks as long as a condition is violated."
+},
+{
+"id": "09a55e9f",
+"track": "go",
+"part": "go-appendix",
+"lesson": "two-pointers",
+"level": "I",
+"q": "What is the weakness of a rate limit per calendar minute?",
+"a": "At the change of the minute, twice the allowed number can get through in a short time. A sliding window avoids it."
+},
+{
+"id": "674c5d99",
+"track": "go",
+"part": "go-appendix",
+"lesson": "two-pointers",
+"level": "I",
+"q": "How much memory do these methods need?",
+"a": "Two pointers need O(1). A window needs as much as it has to count, for example one entry per different letter."
+},
+{
 "id": "38266f54",
 "track": "go",
 "part": "go-appendix",
@@ -12004,6 +12643,69 @@
 "level": "I",
 "q": "Why is a sliding window O(n) even with a nested while loop?",
 "a": "The inner loop only moves `left` forward, and `left` can never pass `right` or move back. Across the whole run, `left` moves at most n times in total, so both pointers together do O(n) work."
+},
+{
+"id": "4ab9f3b6",
+"track": "go",
+"part": "go-appendix",
+"lesson": "two-pointers",
+"level": "A",
+"q": "How do you count windows with exactly k different elements?",
+"a": "Count those with at most k, and subtract those with at most k-1. \"Exactly\" alone does not move in one direction, but \"at most\" does."
+},
+{
+"id": "05989b40",
+"track": "go",
+"part": "go-appendix",
+"lesson": "prefix-sums",
+"level": "B",
+"q": "What is a prefix sum?",
+"a": "The running total up to a certain place. With all of them stored, the sum of any range is one subtraction."
+},
+{
+"id": "b6f29fb7",
+"track": "go",
+"part": "go-appendix",
+"lesson": "prefix-sums",
+"level": "B",
+"q": "What do preparation and questions cost?",
+"a": "The preparation is O(n) once. After that, each question is O(1)."
+},
+{
+"id": "1c5a9bae",
+"track": "go",
+"part": "go-appendix",
+"lesson": "prefix-sums",
+"level": "B",
+"q": "Why does the array have one element more?",
+"a": "The first entry is 0, the sum of nothing. So ranges that start at the beginning are no special case."
+},
+{
+"id": "4bb02710",
+"track": "go",
+"part": "go-appendix",
+"lesson": "prefix-sums",
+"level": "I",
+"q": "What is a difference array?",
+"a": "The reverse idea: note a change only at the beginning and behind the end of a range, and calculate the values with one running total afterwards."
+},
+{
+"id": "f04e3751",
+"track": "go",
+"part": "go-appendix",
+"lesson": "prefix-sums",
+"level": "I",
+"q": "What is the disadvantage of prefix sums?",
+"a": "If one value changes, all later sums are wrong. For data that changes often, use a Fenwick tree or a segment tree."
+},
+{
+"id": "0b64451b",
+"track": "go",
+"part": "go-appendix",
+"lesson": "prefix-sums",
+"level": "I",
+"q": "What does the map in \"count ranges with sum k\" store?",
+"a": "How often each running total has occurred so far. A range with the sum k ends here for each earlier total of sum - k."
 },
 {
 "id": "157addbd",
@@ -12015,11 +12717,74 @@
 "a": "With negative numbers, growing the window can decrease the sum, so the window rule \"shrink when too big\" breaks. Prefix sums with a map work for any integers."
 },
 {
+"id": "84d959e2",
+"track": "go",
+"part": "go-appendix",
+"lesson": "prefix-sums",
+"level": "A",
+"q": "How do you support both changes and range questions quickly?",
+"a": "With a Fenwick tree. Both operations cost O(log n), because every entry covers a section whose length is a power of two."
+},
+{
+"id": "037ec4c2",
+"track": "go",
+"part": "go-appendix",
+"lesson": "graph-algorithms",
+"level": "B",
+"q": "What is a weighted graph?",
+"a": "One in which each edge has a cost, for example a distance, a time or a price."
+},
+{
+"id": "bf9a3ac2",
+"track": "go",
+"part": "go-appendix",
+"lesson": "graph-algorithms",
+"level": "B",
+"q": "What does Dijkstra's algorithm calculate?",
+"a": "The cheapest way from one node to all others, provided that no cost is negative."
+},
+{
+"id": "96a0d4ab",
+"track": "go",
+"part": "go-appendix",
+"lesson": "graph-algorithms",
+"level": "I",
+"q": "Why does Dijkstra use a priority queue?",
+"a": "It always needs the unfinished node with the smallest distance. A heap provides it in O(log n)."
+},
+{
+"id": "e15d4b49",
+"track": "go",
+"part": "go-appendix",
+"lesson": "graph-algorithms",
+"level": "I",
+"q": "What do find and union do?",
+"a": "`find` returns the representative of a group, `union` joins two groups. Two elements belong together if they have the same representative."
+},
+{
+"id": "cdbb3485",
+"track": "go",
+"part": "go-appendix",
+"lesson": "graph-algorithms",
+"level": "I",
+"q": "How does union-find detect a circle in an undirected graph?",
+"a": "If an edge connects two nodes that already have the same representative, it closes a circle."
+},
+{
+"id": "5f1f4d21",
+"track": "go",
+"part": "go-appendix",
+"lesson": "graph-algorithms",
+"level": "I",
+"q": "What is a minimum spanning tree?",
+"a": "The cheapest set of edges that connects all nodes. It has n-1 edges and no circle."
+},
+{
 "id": "ba860977",
 "track": "go",
 "part": "go-appendix",
 "lesson": "graph-algorithms",
-"level": "A",
+"level": "I",
 "q": "Why does Dijkstra fail with negative weights?",
 "a": "It finalises the closest node first, assuming no later path can be shorter. A negative edge discovered later could make it shorter, breaking that assumption. Bellman-Ford relaxes every edge V - 1 times and handles negatives (and detects negative cycles)."
 },
@@ -12028,34 +12793,223 @@
 "track": "go",
 "part": "go-appendix",
 "lesson": "graph-algorithms",
-"level": "A",
+"level": "I",
 "q": "What is the complexity of union-find with both optimisations?",
 "a": "O(α(n)) per operation, where α is the inverse Ackermann function, which is at most 4 for any realistic n: effectively constant."
+},
+{
+"id": "e396aa96",
+"track": "go",
+"part": "go-appendix",
+"lesson": "graph-algorithms",
+"level": "A",
+"q": "What does A* do better than Dijkstra?",
+"a": "It adds an estimate of the remaining distance and so searches in the direction of the goal. The result stays correct if the estimate is never too high."
+},
+{
+"id": "1c581f70",
+"track": "go",
+"part": "go-appendix",
+"lesson": "greedy",
+"level": "B",
+"q": "What is a greedy algorithm?",
+"a": "One that takes the choice that looks best at each step and never takes it back."
+},
+{
+"id": "01ceb65c",
+"track": "go",
+"part": "go-appendix",
+"lesson": "greedy",
+"level": "B",
+"q": "Does the greedy method always give the best result?",
+"a": "No. It has to be proven for each problem. For coins of 1, 3 and 4, it fails with the amount 6."
+},
+{
+"id": "da741ada",
+"track": "go",
+"part": "go-appendix",
+"lesson": "greedy",
+"level": "I",
+"q": "Which rule fits the most meetings into one room?",
+"a": "Always take the meeting that ends first among those that still fit. It leaves the most time for the others."
+},
+{
+"id": "ba6e9816",
+"track": "go",
+"part": "go-appendix",
+"lesson": "greedy",
+"level": "I",
+"q": "What is an exchange argument?",
+"a": "A proof that shows: any optimal solution can be changed step by step into the greedy one without getting worse."
+},
+{
+"id": "6cef41df",
+"track": "go",
+"part": "go-appendix",
+"lesson": "greedy",
+"level": "I",
+"q": "How do you find out quickly whether a greedy rule is wrong?",
+"a": "Compare it with a program that tries everything on many small random inputs. One difference is enough."
+},
+{
+"id": "9339e860",
+"track": "go",
+"part": "go-appendix",
+"lesson": "greedy",
+"level": "I",
+"q": "What is the difference between greedy and dynamic programming?",
+"a": "Greedy decides once and moves on. Dynamic programming compares all choices by using stored answers of smaller problems."
 },
 {
 "id": "4be99716",
 "track": "go",
 "part": "go-appendix",
 "lesson": "greedy",
-"level": "A",
+"level": "I",
 "q": "How do you know a greedy algorithm is correct?",
 "a": "Prove two things: the greedy choice is part of some optimal solution (often by an exchange argument), and after making it, what remains is a smaller instance of the same problem. If you cannot, look for a counterexample, and fall back to dynamic programming."
+},
+{
+"id": "67c4f1e4",
+"track": "go",
+"part": "go-appendix",
+"lesson": "greedy",
+"level": "A",
+"q": "When do you use greedy although it is not optimal?",
+"a": "When the perfect solution is too expensive and a bound on the error is known or the result is good enough, for example when distributing jobs over servers."
+},
+{
+"id": "5ba85787",
+"track": "go",
+"part": "go-appendix",
+"lesson": "backtracking",
+"level": "B",
+"q": "What is backtracking?",
+"a": "Building a solution step by step, and taking the last step back as soon as it leads nowhere."
+},
+{
+"id": "29284e9e",
+"track": "go",
+"part": "go-appendix",
+"lesson": "backtracking",
+"level": "B",
+"q": "What are the three steps in the loop?",
+"a": "Choose, explore, undo. After the undo, the state is exactly as it was before the choice."
+},
+{
+"id": "a36c083e",
+"track": "go",
+"part": "go-appendix",
+"lesson": "backtracking",
+"level": "I",
+"q": "Why do you store slices.Clone(path) and not path?",
+"a": "All results would share the same array, and later choices would overwrite the ones already stored."
+},
+{
+"id": "f320431f",
+"track": "go",
+"part": "go-appendix",
+"lesson": "backtracking",
+"level": "I",
+"q": "What is pruning?",
+"a": "Leaving out branches that cannot lead to a solution, for example because a limit is already exceeded."
+},
+{
+"id": "b5de0d8d",
+"track": "go",
+"part": "go-appendix",
+"lesson": "backtracking",
+"level": "I",
+"q": "How do you stop as soon as one solution is found?",
+"a": "Return a bool from the recursive function, and return true immediately at every level."
+},
+{
+"id": "0706475f",
+"track": "go",
+"part": "go-appendix",
+"lesson": "backtracking",
+"level": "I",
+"q": "How many subsets and permutations of n elements are there?",
+"a": "2 to the power of n subsets and n! permutations. For 20 elements, that is about a million and about 2.4 billion billion."
 },
 {
 "id": "be022348",
 "track": "go",
 "part": "go-appendix",
 "lesson": "backtracking",
-"level": "A",
+"level": "I",
 "q": "Backtracking or dynamic programming?",
 "a": "Backtracking when you must list every solution, or the search space can be pruned heavily. Dynamic programming when you only need a count or an optimum and the same sub-problems repeat, so their answers can be reused."
+},
+{
+"id": "c2aad99f",
+"track": "go",
+"part": "go-appendix",
+"lesson": "backtracking",
+"level": "A",
+"q": "What is ReDoS, and why is Go's regexp package safe from it?",
+"a": "An input that makes a backtracking regular expression engine run for an exponential time. Go uses an automaton whose time grows linearly with the length of the text."
+},
+{
+"id": "debe1666",
+"track": "go",
+"part": "go-appendix",
+"lesson": "dynamic-programming",
+"level": "B",
+"q": "What is the basic idea of dynamic programming?",
+"a": "Break a problem into smaller ones that overlap, solve each only once, and store the answers."
+},
+{
+"id": "5babca63",
+"track": "go",
+"part": "go-appendix",
+"lesson": "dynamic-programming",
+"level": "B",
+"q": "What is a state?",
+"a": "The information that you need to decide about the rest, for example the remaining amount, or the positions in two texts."
+},
+{
+"id": "db45e667",
+"track": "go",
+"part": "go-appendix",
+"lesson": "dynamic-programming",
+"level": "I",
+"q": "What is the difference between top-down and bottom-up?",
+"a": "Top-down is a recursion with a memory, and calculates only what is needed. Bottom-up fills a table from the smallest case on, without recursion."
+},
+{
+"id": "467dee8f",
+"track": "go",
+"part": "go-appendix",
+"lesson": "dynamic-programming",
+"level": "I",
+"q": "Why does the loop over the weight run backwards in the 0/1 knapsack?",
+"a": "So that the values from the round before are used. Forwards, the same article could be taken several times."
+},
+{
+"id": "d3781591",
+"track": "go",
+"part": "go-appendix",
+"lesson": "dynamic-programming",
+"level": "I",
+"q": "How do you find the solution itself and not only its value?",
+"a": "Store for each state which choice was the best, and follow these notes back from the end."
+},
+{
+"id": "f18914e6",
+"track": "go",
+"part": "go-appendix",
+"lesson": "dynamic-programming",
+"level": "I",
+"q": "When is greedy enough instead of dynamic programming?",
+"a": "When it can be proven that the best local choice is part of an optimal solution, as with the usual coins."
 },
 {
 "id": "714f7775",
 "track": "go",
 "part": "go-appendix",
 "lesson": "dynamic-programming",
-"level": "A",
+"level": "I",
 "q": "Memoisation or tabulation?",
 "a": "Memoisation (top-down) computes only the states you need and follows the problem's natural recursion. Tabulation (bottom-up) avoids recursion depth limits and makes it easy to keep only the last row or two, cutting memory."
 },
@@ -12064,8 +13018,17 @@
 "track": "go",
 "part": "go-appendix",
 "lesson": "dynamic-programming",
-"level": "A",
+"level": "I",
 "q": "How do you work out a DP's complexity?",
 "a": "Number of states × work per state. LCS has (m + 1)(n + 1) states with O(1) work each: O(mn). Coin change has amount + 1 states with O(coins) work each: O(amount × coins)."
+},
+{
+"id": "017baadd",
+"track": "go",
+"part": "go-appendix",
+"lesson": "dynamic-programming",
+"level": "A",
+"q": "Why is the knapsack solution called pseudo-polynomial?",
+"a": "Its effort is O(n · W) and depends on the size of the number W, not on its number of digits. If W becomes huge, the table does too."
 }
 ]

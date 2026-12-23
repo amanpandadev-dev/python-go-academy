@@ -1,162 +1,13 @@
 A linked list is a chain of **nodes**. Each node holds a value and a link to the next node. The items are not side by side in memory, so inserting at the front is O(1), but reaching the 100th item means walking past 99 others. Watch the pointers move in **Playgrounds → Linked list**.
 
-::: python
-## The node
+## The problem it solves
 
-Every Python object is reached through a reference, so `next` simply refers to another `Node`, and `None` marks the end.
+In a slice, all the elements lie next to each other. That is why you can jump to place 500 at once, and why inserting at the front is slow: everything has to move. A **linked list** gives up the neighbourhood. Each element only knows where the next one is.
 
-```python
-class Node:
-    def __init__(self, val, next=None):
-        self.val = val
-        self.next = next          # None marks the end
+**An analogy.** Think of a treasure hunt. The first note says "the next clue is under the bench", and there you find the next note. To get to clue 7, you have to visit the first six. But if you want to add a clue between 3 and 4, you only change *one* note.
 
-head = Node(1, Node(2, Node(3)))  # 1 -> 2 -> 3
-cur = head
-while cur:
-    print(cur.val, end=" -> ")
-    cur = cur.next
-print("None")
-```
+Honestly: in Go, you will nearly always use a slice. You learn linked lists because they teach you to handle **pointers** safely, and because they are part of the cache at the end of this lesson.
 
-## A linked list class
-
-A **dummy** node in front of the head removes the special case of deleting the first node. `__iter__` with `yield` lets you loop over the list with `for`.
-
-```python
-class Node:
-    def __init__(self, val, next=None):
-        self.val, self.next = val, next
-
-class LinkedList:
-    def __init__(self):
-        self.head = None
-        self.size = 0
-
-    def push_front(self, val):           # O(1)
-        self.head = Node(val, self.head)
-        self.size += 1
-
-    def append(self, val):               # O(n): walk to the end
-        node = Node(val)
-        if not self.head:
-            self.head = node
-        else:
-            cur = self.head
-            while cur.next:
-                cur = cur.next
-            cur.next = node
-        self.size += 1
-
-    def delete(self, val):               # O(n)
-        dummy = Node(0, self.head)       # a dummy node removes the "is it the head?" special case
-        prev = dummy
-        while prev.next:
-            if prev.next.val == val:
-                prev.next = prev.next.next
-                self.size -= 1
-                break
-            prev = prev.next
-        self.head = dummy.next
-
-    def __iter__(self):
-        cur = self.head
-        while cur:
-            yield cur.val
-            cur = cur.next
-
-ll = LinkedList()
-for v in [3, 2, 1]:
-    ll.push_front(v)
-ll.append(4)
-ll.delete(2)
-print(list(ll), ll.size)        # [1, 3, 4] 3
-```
-
-## Reverse a list
-
-The most asked linked-list question. Walk the list once, turning each arrow around with three references: `prev`, `cur` and `nxt`. O(n) time, O(1) extra space. Step through it in the Code Lab example "Linked list: build and reverse".
-
-```python
-class Node:
-    def __init__(self, val, next=None):
-        self.val, self.next = val, next
-
-def reverse(head):
-    prev, cur = None, head
-    while cur:
-        nxt = cur.next      # 1. remember the rest
-        cur.next = prev     # 2. flip the arrow
-        prev = cur          # 3. move prev forward
-        cur = nxt           # 4. move cur forward
-    return prev             # prev is the new head
-
-head = reverse(Node(1, Node(2, Node(3))))
-print(head.val, head.next.val, head.next.next.val)   # 3 2 1
-```
-
-## Fast and slow pointers
-
-Move one reference one step and another two steps at a time. When the fast one reaches the end, the slow one is in the middle. If the list has a loop, the two eventually meet (Floyd's algorithm).
-
-```python
-class Node:
-    def __init__(self, val, next=None):
-        self.val, self.next = val, next
-
-def middle(head):
-    slow = fast = head
-    while fast and fast.next:
-        slow, fast = slow.next, fast.next.next
-    return slow.val
-
-def has_cycle(head):
-    slow = fast = head
-    while fast and fast.next:
-        slow, fast = slow.next, fast.next.next
-        if slow is fast:          # the same node object
-            return True
-    return False
-
-nodes = Node(1, Node(2, Node(3, Node(4, Node(5)))))
-print(middle(nodes), has_cycle(nodes))   # 3 False
-```
-
-## Common mistakes
-
-- Losing the rest of the list by changing `cur.next` before saving it.
-- Forgetting the empty-list and one-node cases. A dummy head node often removes them.
-- Comparing nodes with `==` when you mean "the same node". Use `is`.
-
-## Practice
-
-1. Merge two sorted linked lists into one sorted list.
-2. Remove the n-th node from the end in one pass.
-3. Check whether a linked list is a palindrome in O(1) extra space.
-4. Reverse a linked list recursively.
-
-## Interview questions
-
-<details><summary>When is a linked list better than a Python list?</summary>
-
-When you insert and remove often at the front or in the middle at positions you already hold. Python lists win for index access, searching and memory use. `collections.deque` is a ready-made linked structure for queues.
-</details>
-
-<details><summary>How does Floyd's cycle detection work?</summary>
-
-A slow pointer moves one step and a fast pointer two. If there is no cycle, fast reaches the end. If there is one, fast gains one step per move on slow inside the loop, so they must meet. Time O(n), space O(1).
-</details>
-
-```quiz-python
-[
-  {"q": "What is the cost of inserting at the front of a singly linked list?", "options": ["O(1)", "O(n)", "O(log n)"], "answer": 0, "why": "Make a new node that points to the old head; nothing else moves."},
-  {"q": "When reversing a linked list, what must you do before changing cur.next?", "options": ["Free the node", "Save cur.next in another variable", "Count the nodes"], "answer": 1, "why": "Otherwise you lose the only link to the rest of the list."},
-  {"q": "How do you check that two variables refer to the same node?", "options": ["a == b", "a is b", "a.val == b.val"], "answer": 1, "why": "is compares identity."}
-]
-```
-:::
-
-::: go
 ## The node
 
 A node's `Next` field is a **pointer** to another node, `*Node`; `nil` marks the end. A struct cannot contain itself directly, but it can hold a pointer to its own type. Go has no pointer arithmetic, so pointers are safe to use.
@@ -325,39 +176,401 @@ func main() {
 
 `container/list` in the standard library is a ready-made doubly linked list.
 
+## First connect, then cut
+
+Changing a linked list means bending pointers, and the *order* matters:
+
+```go
+package main
+
+import (
+    "fmt"
+    "strconv"
+    "strings"
+)
+
+type Node struct {
+    Val  int
+    Next *Node
+}
+
+func (n *Node) String() string {
+    var parts []string
+    for ; n != nil; n = n.Next {
+        parts = append(parts, strconv.Itoa(n.Val))
+    }
+    return "[" + strings.Join(parts, " ") + "]"
+}
+
+func main() {
+    a := &Node{1, &Node{3, nil}}
+    fmt.Println(a)
+    b := &Node{Val: 2}
+    b.Next = a.Next // 1. the new one points to the rest
+    a.Next = b      // 2. only now cut the old connection
+    fmt.Println(a)
+}
+```
+
+```text
+[1 3]
+[1 2 3]
+```
+
+If you swapped the two lines, `b.Next` would point to `b` itself. The rest would be lost, and `String` would run forever. Note that `String` works with a nil receiver too: an empty list prints as `[]`.
+
+## Reversing, step by step
+
+```go
+package main
+
+import "fmt"
+
+type Node struct {
+    Val  int
+    Next *Node
+}
+
+func show(n *Node) (out []int) {
+    for ; n != nil; n = n.Next {
+        out = append(out, n.Val)
+    }
+    return out
+}
+
+func main() {
+    todo := &Node{1, &Node{2, &Node{3, nil}}}
+    var done *Node
+    for todo != nil {
+        todo.Next, done, todo = done, todo, todo.Next
+        fmt.Println("done", show(done), "todo", show(todo))
+    }
+}
+```
+
+```text
+done [1] todo [2 3]
+done [2 1] todo [3]
+done [3 2 1] todo []
+```
+
+After each round, both parts are complete lists: one is already turned around, the other still waits. If you can say such a sentence about your loop, you no longer have to memorise the code. The assignment in one line works, because Go reads the whole right side before it writes.
+
+## The dummy node
+
+Deleting the *first* element is a special case, because no node points to it. Put an invented node in front, and the special case disappears:
+
+```go
+package main
+
+import "fmt"
+
+type Node struct {
+    Val  int
+    Next *Node
+}
+
+func removeAll(head *Node, x int) *Node {
+    dummy := Node{Next: head}
+    prev := &dummy
+    for prev.Next != nil {
+        if prev.Next.Val == x {
+            prev.Next = prev.Next.Next // skip it
+        } else {
+            prev = prev.Next
+        }
+    }
+    return dummy.Next
+}
+
+func main() {
+    h := removeAll(&Node{7, &Node{7, &Node{1, &Node{7, nil}}}}, 7)
+    fmt.Println(h.Val, h.Next == nil)
+}
+```
+
+```text
+1 true
+```
+
+After a deletion, `prev` must *not* move on, since the next one could have to go too.
+
+## Is it really faster?
+
+Theory says: inserting in the middle is O(1) for a list and O(n) for a slice. But you first have to *get* there. And the nodes are scattered in memory, so nearly every step means a slow access. Slices profit from the cache of the processor. For small and medium amounts, `slices.Insert` therefore usually wins. Measure before you take a list for speed.
+
+## Real-world use: a cache with a limit
+
+An **LRU cache** throws out what was not used for the longest time. You need to find an entry quickly (map), and move it to the front quickly (list in both directions). The standard library has both:
+
+```go
+package main
+
+import (
+    "container/list"
+    "fmt"
+)
+
+type entry struct {
+    key string
+    val int
+}
+
+type LRU struct {
+    max   int
+    order *list.List // newest in front
+    items map[string]*list.Element
+}
+
+func NewLRU(max int) *LRU {
+    return &LRU{max, list.New(), map[string]*list.Element{}}
+}
+
+func (c *LRU) Get(k string) (int, bool) {
+    e, ok := c.items[k]
+    if !ok {
+        return 0, false
+    }
+    c.order.MoveToFront(e)
+    return e.Value.(*entry).val, true
+}
+
+func (c *LRU) Put(k string, v int) {
+    if e, ok := c.items[k]; ok {
+        e.Value.(*entry).val = v
+        c.order.MoveToFront(e)
+        return
+    }
+    c.items[k] = c.order.PushFront(&entry{k, v})
+    if c.order.Len() > c.max {
+        old := c.order.Remove(c.order.Back()).(*entry)
+        delete(c.items, old.key)
+    }
+}
+
+func main() {
+    c := NewLRU(2)
+    c.Put("a", 1)
+    c.Put("b", 2)
+    c.Get("a")
+    c.Put("c", 3)
+    _, hasB := c.Get("b")
+    _, hasA := c.Get("a")
+    fmt.Println("a:", hasA, "b:", hasB)
+}
+```
+
+```text
+a: true b: false
+```
+
+The entry has to know its own key. Otherwise you could not delete it from the map when it falls out at the back. For several goroutines, put a mutex around it, also in `Get`, because `Get` changes the order.
+
 ## Common mistakes
 
 - Losing the rest of the list by changing `cur.Next` before saving it.
 - Reading a field of a nil `*Node` panics. Check for `nil` first.
 - Methods with a value receiver (`func (l LinkedList)`) change a copy, so the caller sees nothing.
 
-## Practice
+## Exercises
 
 1. Merge two sorted linked lists into one sorted list.
 2. Remove the n-th node from the end in one pass.
 3. Find the node where two linked lists join.
 4. Reverse a linked list recursively.
 
-## Interview questions
+<details><summary>Solution to exercise 1</summary>
 
-<details><summary>When is a linked list better than a slice?</summary>
+```go
+package main
 
+import "fmt"
+
+type Node struct {
+    Val  int
+    Next *Node
+}
+
+func merge(a, b *Node) *Node {
+    var dummy Node
+    tail := &dummy
+    for a != nil && b != nil {
+        if a.Val <= b.Val {
+            tail.Next, a = a, a.Next
+        } else {
+            tail.Next, b = b, b.Next
+        }
+        tail = tail.Next
+    }
+    if a == nil {
+        a = b
+    }
+    tail.Next = a
+    return dummy.Next
+}
+
+func main() {
+    for n := merge(&Node{1, &Node{4, nil}}, &Node{2, &Node{3, nil}}); n != nil; n = n.Next {
+        fmt.Print(n.Val, " ")
+    }
+    fmt.Println()
+}
+```
+
+```text
+1 2 3 4
+```
+
+</details>
+
+<details><summary>Solution to exercise 2</summary>
+
+```go
+package main
+
+import "fmt"
+
+type Node struct {
+    Val  int
+    Next *Node
+}
+
+func removeFromEnd(head *Node, n int) *Node {
+    dummy := &Node{Next: head}
+    front, back := dummy, dummy
+    for range n + 1 {
+        front = front.Next
+    }
+    for front != nil { // keep the distance
+        front, back = front.Next, back.Next
+    }
+    back.Next = back.Next.Next
+    return dummy.Next
+}
+
+func main() {
+    for n := removeFromEnd(&Node{1, &Node{2, &Node{3, nil}}}, 2); n != nil; n = n.Next {
+        fmt.Print(n.Val, " ")
+    }
+    fmt.Println()
+}
+```
+
+```text
+1 3
+```
+
+This assumes that the list has at least n nodes.
+
+</details>
+
+<details><summary>Solution to exercise 3</summary>
+
+```go
+package main
+
+import "fmt"
+
+type Node struct {
+    Val  int
+    Next *Node
+}
+
+func join(a, b *Node) *Node {
+    p, q := a, b
+    for p != q {
+        if p == nil {
+            p = b
+        } else {
+            p = p.Next
+        }
+        if q == nil {
+            q = a
+        } else {
+            q = q.Next
+        }
+    }
+    return p
+}
+
+func main() {
+    common := &Node{8, &Node{9, nil}}
+    fmt.Println(join(&Node{1, &Node{2, common}}, &Node{5, common}).Val)
+    fmt.Println(join(&Node{Val: 1}, &Node{Val: 2}) == nil)
+}
+```
+
+```text
+8
+true
+```
+
+Both walk through their own list and then through the other one. So both cover the same distance, and meet exactly at the junction. If there is none, both are nil at the end.
+
+</details>
+
+<details><summary>Solution to exercise 4</summary>
+
+```go
+package main
+
+import "fmt"
+
+type Node struct {
+    Val  int
+    Next *Node
+}
+
+func reverse(n *Node) *Node {
+    if n == nil || n.Next == nil {
+        return n
+    }
+    head := reverse(n.Next) // the rest is already turned around
+    n.Next.Next = n
+    n.Next = nil
+    return head
+}
+
+func main() {
+    for n := reverse(&Node{1, &Node{2, &Node{3, nil}}}); n != nil; n = n.Next {
+        fmt.Print(n.Val, " ")
+    }
+    fmt.Println()
+}
+```
+
+```text
+3 2 1
+```
+
+</details>
+
+```questions
+[B] What does a node of a linked list contain?
+A value and a pointer to the next node. The last pointer is nil.
+[B] What does access by position cost?
+O(n), because you have to walk from the beginning. A slice needs O(1).
+[I] What is a dummy node good for?
+It stands in front of the first node, so that inserting and deleting at the beginning is no special case.
+[I] Why does an LRU cache need a map and a list?
+The map finds an entry in O(1). The doubly linked list moves it to the front and removes the oldest in O(1).
+[I] What is container/list, and when do you use it?
+A doubly linked list in the standard library. Use it when you must move or delete elements from the middle and hold pointers to them.
+[I] When is a linked list better than a slice?
 When you insert and remove often at the front or in the middle at positions you already hold. Slices win for index access, searching and memory locality, so they are the right default in Go.
-</details>
-
-<details><summary>How does Floyd's cycle detection work?</summary>
-
+[I] How does Floyd's cycle detection work?
 A slow pointer moves one step and a fast pointer two. If there is no cycle, fast reaches nil. If there is one, fast gains one step per move on slow inside the loop, so they must meet. Time O(n), space O(1).
-</details>
+[A] Why is a slice often faster even when inserting in the middle?
+Its elements lie together and are loaded into the processor cache in blocks. Following pointers causes many slow memory accesses, and finding the place costs more than moving the elements.
+```
 
-```quiz-go
+```quiz
 [
   {"q": "What is the cost of inserting at the front of a singly linked list?", "options": ["O(1)", "O(n)", "O(log n)"], "answer": 0, "why": "Make a new node that points to the old head; nothing else moves."},
   {"q": "In Go, what type does the Next field have in a linked-list node?", "options": ["Node", "*Node", "[]Node"], "answer": 1, "why": "A struct cannot contain itself directly; it holds a pointer to the next node."},
   {"q": "Why do the LinkedList methods use a pointer receiver?", "options": ["Style only", "So changes affect the caller's list", "Pointers are faster to type"], "answer": 1, "why": "A value receiver works on a copy."}
 ]
 ```
-:::
 
 ::: compare
 | | Python | Go |
