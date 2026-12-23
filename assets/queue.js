@@ -3,6 +3,7 @@ window.Queue = (() => {
   const $ = id => document.getElementById(id);
   const esc = Viz.esc;
   let info = null, titles = null, here = null, button = null;
+  const NAME = { python: "Python", go: "Go", interview: "Interview" };
   const LEVEL = { E: "Easy", M: "Medium", H: "Hard" };
 
   const same = (a, b) => Store.keyOf(a) === Store.keyOf(b);
@@ -10,7 +11,7 @@ window.Queue = (() => {
   const href = x => x.kind === "lesson" ? info.href(x.track, x.id) : "#problem-" + x.id;
   // Title and type of an item, or null if the site no longer has it.
   function look(x) {
-    if (x.kind === "lesson") { const l = info.lesson(x.track, x.id); return l ? { title: l.t, type: `${x.track === "go" ? "Go" : "Python"} lesson · ${l.mins} minutes` } : null; }
+    if (x.kind === "lesson") { const l = info.lesson(x.track, x.id); return l ? { title: l.t, type: `${NAME[x.track]} lesson · ${l.mins} minutes` } : null; }
     const p = titles && titles.get(x.id); return p ? { title: p.title, type: `Problem · ${LEVEL[p.level]}` } : null;
   }
   async function ready() { if (!titles) try { titles = new Map((await Problems.load()).map(p => [p.id, p])); } catch (e) {} }
@@ -69,8 +70,8 @@ window.Queue = (() => {
     const box = $("queue-page"); if (!info || !box) return;
     const q = Store.queue(), rows = q.map((x, i) => ({ x, i, d: look(x), ok: Store.finished(x) })), left = rows.filter(r => !r.ok && r.d), fin = rows.length - rows.filter(r => !r.ok).length;
     if (!q.length) {
-      const starts = ["python", "go"].map(t => [t, info.next(t).slice(0, 5)]).filter(s => s[1].length);
-      box.innerHTML = `<p class="empty">Your queue is empty. Open a lesson or a problem and press "Add to my queue", or begin with one of these:</p><div class="row">${starts.map(([t, l]) => `<button class="btn" data-start="${t}">Next ${l.length} ${t === "go" ? "Go" : "Python"} lessons</button>`).join("")}</div>`;
+      const starts = ["python", "go", "interview"].map(t => [t, info.next(t).slice(0, 5)]).filter(s => s[1].length);
+      box.innerHTML = `<p class="empty">Your queue is empty. Open a lesson or a problem and press "Add to my queue", or begin with one of these:</p><div class="row">${starts.map(([t, l]) => `<button class="btn" data-start="${t}">Next ${l.length} ${NAME[t]} lessons</button>`).join("")}</div>`;
     } else {
       box.innerHTML = `<div class="row bankact"><span role="status">${left.length} to do · ${fin} finished</span>${left.length ? `<a class="btn go" href="${href(left[0].x)}">${fin ? "Continue" : "Start"}: ${esc(left[0].d.title)}</a>` : ""}</div>
         <ol class="qlist">${rows.map(({ x, i, d, ok }) => { const t = d ? esc(d.title) : titles || x.kind === "lesson" ? "No longer on this site" : "Loading..."; return `<li><i class="${ok ? "ok" : ""}"></i><div>${d ? `<a href="${href(x)}">${t}</a>` : `<span>${t}</span>`}<small>${d ? d.type : ""}${ok ? " · finished" : ""}</small></div>

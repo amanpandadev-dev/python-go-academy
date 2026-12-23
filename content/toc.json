@@ -1555,6 +1555,75 @@
           "only": "go"
         }
       ]
+    },
+    {
+      "id": "iv-start",
+      "title": "Before you start",
+      "blurb": "Which rounds are common, what each one tests, and how to plan your weeks.",
+      "lessons": [
+        {
+          "id": "interview-map",
+          "title": "The interview map",
+          "level": "Beginner",
+          "mins": 45,
+          "only": "interview",
+          "for": "both"
+        }
+      ]
+    },
+    {
+      "id": "iv-design",
+      "title": "AI system design",
+      "blurb": "Whole designs from the first question to the scoring sheet. Send traffic through them and switch parts off.",
+      "lessons": [
+        {
+          "id": "llm-gateway",
+          "title": "Design: an LLM gateway",
+          "level": "Advanced",
+          "mins": 80,
+          "only": "interview",
+          "for": "switch"
+        },
+        {
+          "id": "support-agent",
+          "title": "Design: a customer support agent",
+          "level": "Intermediate",
+          "mins": 85,
+          "only": "interview",
+          "for": "both"
+        }
+      ]
+    },
+    {
+      "id": "iv-net",
+      "title": "Computer networks",
+      "blurb": "The questions that come in nearly every basics round, with pictures that you can break and repair.",
+      "lessons": [
+        {
+          "id": "url-journey",
+          "title": "What happens when you type a URL",
+          "level": "Beginner",
+          "mins": 55,
+          "only": "interview",
+          "for": "both"
+        },
+        {
+          "id": "layers",
+          "title": "Layers and packets",
+          "level": "Beginner",
+          "mins": 55,
+          "only": "interview",
+          "for": "both"
+        },
+        {
+          "id": "tcp-connect",
+          "title": "TCP: connect, send, close",
+          "level": "Intermediate",
+          "mins": 65,
+          "only": "interview",
+          "for": "both"
+        }
+      ]
     }
   ]
 }

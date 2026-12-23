@@ -6,13 +6,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://play.golang.org https://lfnsvhvjacxoqupcqsgj.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Python and Go Academy</title>
-<meta name="claude:search" content="A free learning site with two career tracks: Applied AI Engineer (Python: foundations, algorithms, statistics, NumPy, pandas, SQL, scikit-learn, PyTorch, transformers, FastAPI, LLM API calls, prompting, tool calling, RAG, LangChain, LangGraph, MCP, evaluation, Langfuse, Opik, guardrails) and Backend Engineer (Go: HTTP APIs, PostgreSQL, Redis, pub/sub, outbox, Docker, Kubernetes, Terraform, system design). Has a question bank with a timed mock interview, a Code Lab that runs and debugs code in the browser, and playgrounds for data structures, token sampling, RAG retrieval and the agent loop. Styled like an engineering datasheet with a cobalt header.">
+<meta name="claude:search" content="A free learning site with two career tracks: Applied AI Engineer (Python: foundations, algorithms, statistics, NumPy, pandas, SQL, scikit-learn, PyTorch, transformers, FastAPI, LLM API calls, prompting, tool calling, RAG, LangChain, LangGraph, MCP, evaluation, Langfuse, Opik, guardrails) and Backend Engineer (Go: HTTP APIs, PostgreSQL, Redis, pub/sub, outbox, Docker, Kubernetes, Terraform, system design). Also an interview track on system design and computer networks with interactive pictures (URL journey, packet envelopes, TCP simulator, system lab). Has a question bank with a timed mock interview, a Code Lab that runs and debugs code in the browser, and playgrounds for data structures, token sampling, RAG retrieval and the agent loop. Styled like an engineering datasheet with a cobalt header.">
 <meta name="description" content="Prepare for applied AI engineering with Python or backend engineering with Go: lessons from zero, a question bank with mock interviews, and code that runs in your browser.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/vendor/codemirror.css">
-<link rel="stylesheet" href="assets/style.css?v=20261223b">
+<link rel="stylesheet" href="assets/style.css?v=20261224a">
 </head>
 <body>
 <header class="top">
@@ -21,6 +21,7 @@
     <nav class="mainnav" aria-label="Main">
       <a href="#python" data-nav="python">Python</a>
       <a href="#go" data-nav="go">Go</a>
+      <a href="#interview" data-nav="interview">Interview</a>
       <a href="#problems" data-nav="problems">Problems</a>
       <a href="#questions" data-nav="questions">Questions</a>
       <a href="#lab" data-nav="lab">Code Lab</a>
@@ -41,7 +42,7 @@
     <div class="hero band">
       <div class="homein">
         <h1>Get ready for the job, not only the language.</h1>
-        <p class="lead">Two tracks that start from zero. Python leads to applied AI engineering. Go leads to backend engineering.</p>
+        <p class="lead">Two career tracks that start from zero, and one track for the interview itself.</p>
         <div class="courses">
           <a class="course" href="#python">
             <span class="ctag">Applied AI Engineer</span>
@@ -62,6 +63,12 @@ if err != nil {
 fmt.Println("stored:", order.ID)</code></pre>
             <span class="cprog"><i><b id="prog-go"></b></i><em id="progt-go"></em></span>
             <span class="btn go" id="cta-go">Start the Go track</span>
+          </a>
+          <a class="course wide" href="#interview">
+            <span class="ctag">Crack the Interview <span class="tag">New: first six lessons</span></span>
+            <strong>System design and computer networks, with pictures you can play with</strong>
+            <span class="cprog"><i><b id="prog-interview"></b></i><em id="progt-interview"></em></span>
+            <span class="btn go" id="cta-interview">Start the Interview track</span>
           </a>
         </div>
         <p class="lead small">Interview soon? Solve the <a href="#problems">100 coding problems</a> in your browser, and use the <a href="#questions">question bank</a> for a timed mock interview.</p>
@@ -101,9 +108,20 @@ fmt.Println("stored:", order.ID)</code></pre>
         <div class="done-row row">
           <label class="check"><input type="checkbox" id="done"> I have finished this lesson</label>
           <button class="btn" id="lesson-queue"></button>
+          <a class="report" id="report" target="_blank" rel="noopener">Report a mistake</a>
         </div>
         <nav class="pager" id="pager"></nav>
       </article>
+    </div>
+  </section>
+
+  <!-- ONE INTERACTIVE PICTURE -->
+  <section class="view" data-view="visual">
+    <div class="band vizpage">
+      <div id="visual-one"></div>
+      <p id="visual-lesson"></p>
+      <h2>More pictures</h2>
+      <div class="row" id="visual-list"></div>
     </div>
   </section>
 
@@ -173,7 +191,7 @@ fmt.Println("stored:", order.ID)</code></pre>
       <div id="bank-list">
         <div class="bankbar">
           <div class="seg" role="group" aria-label="Track">
-            <button data-track="python">Python for AI</button><button data-track="go">Go backend</button>
+            <button data-track="python">Python for AI</button><button data-track="go">Go backend</button><button data-track="interview">Interview</button>
           </div>
           <label>Topic <select id="bank-part"></select></label>
           <label>Level <select id="bank-level"><option value="">All levels</option><option value="B">Basic</option><option value="I">Intermediate</option><option value="A">Advanced</option></select></label>
@@ -262,15 +280,16 @@ fmt.Println("stored:", order.ID)</code></pre>
 <script src="assets/vendor/codemirror.js"></script>
 <script src="assets/vendor/codemirror-python.js"></script>
 <script src="assets/vendor/codemirror-go.js"></script>
-<script src="assets/config.js?v=20261223b"></script>
-<script src="assets/store.js?v=20261223b"></script>
-<script src="assets/viz.js?v=20261223b"></script>
-<script src="assets/lab.js?v=20261223b"></script>
-<script src="assets/playgrounds.js?v=20261223b"></script>
-<script src="assets/bank.js?v=20261223b"></script>
-<script src="assets/problems.js?v=20261223b"></script>
-<script src="assets/queue.js?v=20261223b"></script>
-<script src="assets/account.js?v=20261223b"></script>
-<script src="assets/app.js?v=20261223b"></script>
+<script src="assets/config.js?v=20261224a"></script>
+<script src="assets/store.js?v=20261224a"></script>
+<script src="assets/viz.js?v=20261224a"></script>
+<script src="assets/visuals.js?v=20261224a"></script>
+<script src="assets/lab.js?v=20261224a"></script>
+<script src="assets/playgrounds.js?v=20261224a"></script>
+<script src="assets/bank.js?v=20261224a"></script>
+<script src="assets/problems.js?v=20261224a"></script>
+<script src="assets/queue.js?v=20261224a"></script>
+<script src="assets/account.js?v=20261224a"></script>
+<script src="assets/app.js?v=20261224a"></script>
 </body>
 </html>

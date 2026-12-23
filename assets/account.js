@@ -71,11 +71,19 @@ window.Account = (() => {
       if (kind === "question") s.rate.has(id) || s.marks.has(id) ? rate.push({ question_id: id, rating: s.rate.get(id) || null, marked: s.marks.has(id) }) : unrate.push(id);
       else if (kind !== "queue") Store.finished({ kind, track, id }) ? add.push({ kind, track, item_id: id }) : (drop[`${kind}:${track}`] ||= []).push(id);
     }
-    for (const g of groups(add)) must(await db.from("progress").upsert(g, { onConflict: "user_id,kind,track,item_id", ignoreDuplicates: true }));
+    const held = [], old = r => r.error && r.error.code === "23514";          // the database is older than the site and does not know the newest course yet
+    const isNew = x => x.track === "interview", put = g => db.from("progress").upsert(g, { onConflict: "user_id,kind,track,item_id", ignoreDuplicates: true });
+    for (const g of groups(add.filter(x => !isNew(x)))) must(await put(g));
+    for (const g of groups(add.filter(isNew))) { const r = await put(g); old(r) ? held.push(...g.map(x => `${x.kind}:${x.track}:${x.item_id}`)) : must(r); }
     for (const [k, ids] of Object.entries(drop)) { const [kind, track] = k.split(":"); for (const g of groups(ids, 100)) must(await db.from("progress").delete().eq("kind", kind).eq("track", track).in("item_id", g)); }
     for (const g of groups(rate)) must(await db.from("question_state").upsert(g, { onConflict: "user_id,question_id" }));
     for (const g of groups(unrate, 100)) must(await db.from("question_state").delete().in("question_id", g));
-    if (sent["queue::"]) must(await db.rpc("save_queue", { items: s.queue }));
+    if (sent["queue::"]) {
+      let r = await db.rpc("save_queue", { items: s.queue });
+      if (old(r) && s.queue.some(isNew)) { held.push("queue::"); r = await db.rpc("save_queue", { items: s.queue.filter(x => !isNew(x)) }); }
+      must(r);
+    }
+    return held;                                                                // these stay in this browser and are tried again later
   }
   const refusedByRules = e => /^(22|23)/.test(e && e.code || ""); // the database says the data itself is not allowed
 
@@ -92,7 +100,7 @@ window.Account = (() => {
           Store.reload(); overlay(remote, Store.unsaved()); lastPull = Date.now();
         }
         const sent = Store.unsaved();
-        if (Object.keys(sent).length) { setSync("saving"); await writeChanges(sent); if (mine !== epoch) return false; Store.saved(sent); }
+        if (Object.keys(sent).length) { setSync("saving"); const held = await writeChanges(sent); if (mine !== epoch) return false; for (const k of held) delete sent[k]; Store.saved(sent); }
         wait = 0; setSync("idle"); return true;
       } catch (e) {
         if (mine !== epoch) return false;

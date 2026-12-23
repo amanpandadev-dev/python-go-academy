@@ -13030,5 +13030,527 @@
 "level": "A",
 "q": "Why is the knapsack solution called pseudo-polynomial?",
 "a": "Its effort is O(n · W) and depends on the size of the number W, not on its number of digits. If W becomes huge, the table does too."
+},
+{
+"id": "aa606178",
+"track": "interview",
+"part": "iv-start",
+"lesson": "interview-map",
+"level": "B",
+"q": "Tell me about yourself.",
+"a": "Three parts in about 90 seconds: what you do now, one or two things you did that fit this job, and why you are here. Not the whole CV, no family story. End with something that the interviewer can ask about."
+},
+{
+"id": "d32be2bd",
+"track": "interview",
+"part": "iv-start",
+"lesson": "interview-map",
+"level": "B",
+"q": "What do you do if you do not know the answer?",
+"a": "Say so, say what you do know, and think aloud from there. \"I have not used it. From the name I expect ... I would check it like this.\" Guessing with confidence is worse than a clear limit."
+},
+{
+"id": "e874b3ee",
+"track": "interview",
+"part": "iv-start",
+"lesson": "interview-map",
+"level": "B",
+"q": "What does STAR stand for?",
+"a": "Situation, task, action, result. It keeps answers about experience short. Most of the time belongs to the action, told with \"I\"."
+},
+{
+"id": "5a3d94d8",
+"track": "interview",
+"part": "iv-start",
+"lesson": "interview-map",
+"level": "I",
+"q": "How do you explain a project well?",
+"a": "The problem first, without technology. Then the parts in the order of the data, one decision with its alternative, a number that shows that it works, and what you would do differently."
+},
+{
+"id": "6d64b90f",
+"track": "interview",
+"part": "iv-start",
+"lesson": "interview-map",
+"level": "I",
+"q": "You are stuck in a coding round. What do you do?",
+"a": "Say where you are stuck, try a small example by hand, write the simple slow solution, and ask whether your direction makes sense. A working simple solution is worth more than half of a clever one."
+},
+{
+"id": "d231c0df",
+"track": "interview",
+"part": "iv-start",
+"lesson": "interview-map",
+"level": "I",
+"q": "Why do you want to leave your company?",
+"a": "Name something that you are looking for, not something that you are running from, and connect it with this position. Stay polite about the old employer and do not invent anything."
+},
+{
+"id": "8ee53a29",
+"track": "interview",
+"part": "iv-start",
+"lesson": "interview-map",
+"level": "A",
+"q": "How do you answer \"Why should we hire you for a senior role?\"",
+"a": "With evidence of effect beyond your own code: a decision that others followed, a problem that you prevented, people who got better through you. One example in depth is stronger than five claims."
+},
+{
+"id": "613fc975",
+"track": "interview",
+"part": "iv-start",
+"lesson": "interview-map",
+"level": "A",
+"q": "The interviewer says that your design is wrong. How do you react?",
+"a": "Ask for the case where it fails, think it through aloud, and change the design if they are right. If you still disagree, explain the condition under which your choice is better. The round tests how you handle disagreement as much as the design."
+},
+{
+"id": "2092c2fe",
+"track": "interview",
+"part": "iv-design",
+"lesson": "llm-gateway",
+"level": "B",
+"q": "What is an LLM gateway?",
+"a": "One service between applications and model providers. It checks keys, limits usage, caches answers, repeats or switches when a provider fails, and records cost and time."
+},
+{
+"id": "3d434e71",
+"track": "interview",
+"part": "iv-design",
+"lesson": "llm-gateway",
+"level": "B",
+"q": "Why should applications not hold the provider's key?",
+"a": "If one application leaks it, everybody is affected, and nobody knows who used it. With own keys per team you can limit, count and block each one separately."
+},
+{
+"id": "d296d350",
+"track": "interview",
+"part": "iv-design",
+"lesson": "llm-gateway",
+"level": "B",
+"q": "How does a token bucket work?",
+"a": "Coins fall into a bucket at a fixed rate up to a maximum. Each request takes coins. If there are not enough, the caller waits. So bursts are possible, but the average is limited."
+},
+{
+"id": "a9adab8f",
+"track": "interview",
+"part": "iv-design",
+"lesson": "llm-gateway",
+"level": "I",
+"q": "Why are requests per minute not enough as a limit for language models?",
+"a": "The work and the cost depend on tokens. One request can be a thousand times larger than another, so tokens and money need their own limits."
+},
+{
+"id": "772a9bbe",
+"track": "interview",
+"part": "iv-design",
+"lesson": "llm-gateway",
+"level": "I",
+"q": "What belongs in the key of an exact cache?",
+"a": "Everything that changes the answer: model, all messages with the system prompt, settings such as temperature, tools, and the team or user group whose data may be in the answer."
+},
+{
+"id": "d4a24761",
+"track": "interview",
+"part": "iv-design",
+"lesson": "llm-gateway",
+"level": "I",
+"q": "Which errors should be repeated, and which not?",
+"a": "Repeat timeouts, broken connections and 5xx, once, with a random wait. Follow Retry-After for 429. Never repeat 400 or 401, because the result will be the same."
+},
+{
+"id": "47be0943",
+"track": "interview",
+"part": "iv-design",
+"lesson": "llm-gateway",
+"level": "I",
+"q": "What does a circuit breaker do that retries do not?",
+"a": "It remembers. After several failures it stops asking a broken provider for some time, so requests do not lose seconds and the provider can recover. Then it lets single requests test whether it works again."
+},
+{
+"id": "b6b7cddf",
+"track": "interview",
+"part": "iv-design",
+"lesson": "llm-gateway",
+"level": "A",
+"q": "How do you do a fallback while streaming?",
+"a": "Only before the first token was sent. So wait for the first token with a short timeout, then start sending. If the stream breaks later, end with a clear error, because another model would continue differently."
+},
+{
+"id": "674fd386",
+"track": "interview",
+"part": "iv-design",
+"lesson": "llm-gateway",
+"level": "A",
+"q": "How do you enforce limits with five copies of the gateway?",
+"a": "Keep the counters in shared storage such as Redis and update them in one atomic step, for example a Lua script. To save calls, each copy can reserve small portions. Decide in advance whether requests pass or stop when Redis is down."
+},
+{
+"id": "3339ecf1",
+"track": "interview",
+"part": "iv-design",
+"lesson": "llm-gateway",
+"level": "A",
+"q": "When is a semantic cache dangerous?",
+"a": "When small differences in wording mean different answers, when answers are personal, or when facts change. It needs a high threshold, a separation by user group, an expiry time, and regular checks of a sample of hits."
+},
+{
+"id": "ccf314d2",
+"track": "interview",
+"part": "iv-design",
+"lesson": "support-agent",
+"level": "B",
+"q": "What is the difference between a chatbot and an agent?",
+"a": "A chatbot only answers with text. An agent can also use tools, look at the result and decide about the next step, in a loop until the task is done."
+},
+{
+"id": "51851d2d",
+"track": "interview",
+"part": "iv-design",
+"lesson": "support-agent",
+"level": "B",
+"q": "Why does an agent need a maximum number of steps?",
+"a": "A confused model can call tools again and again. The limit stops endless loops and costs, and then a person takes over."
+},
+{
+"id": "9ed089ee",
+"track": "interview",
+"part": "iv-design",
+"lesson": "support-agent",
+"level": "B",
+"q": "Why must the customer's identity not come from the model?",
+"a": "The model repeats what the chat says, and anybody can write \"I am Ravi\". The login is the only source that was really checked."
+},
+{
+"id": "500218e2",
+"track": "interview",
+"part": "iv-design",
+"lesson": "support-agent",
+"level": "I",
+"q": "What is prompt injection, and what is the best protection?",
+"a": "Text from a user or a document that tries to give the model new instructions. No prompt stops it completely. The best protection is that tools check rights in code, so that a tricked model cannot do more than the user may do."
+},
+{
+"id": "6eba7593",
+"track": "interview",
+"part": "iv-design",
+"lesson": "support-agent",
+"level": "I",
+"q": "How do you design human approval so that it survives a restart?",
+"a": "Store the wanted action and the state of the conversation in a database and end the run. When a person decides, a new run loads the state, checks the rules again and continues. The decision counts only once."
+},
+{
+"id": "5867abdd",
+"track": "interview",
+"part": "iv-design",
+"lesson": "support-agent",
+"level": "I",
+"q": "A refund call ends with a timeout. What do you do?",
+"a": "Repeat it with the same idempotency key, so that the money moves at most once. If it still cannot be confirmed, tell the customer honestly that it is being checked, and create a task for a person."
+},
+{
+"id": "44ac3fbe",
+"track": "interview",
+"part": "iv-design",
+"lesson": "support-agent",
+"level": "I",
+"q": "Which actions may an agent do without a person?",
+"a": "Those that are cheap, can be undone, and concern only the customer's own data. Everything expensive, final or legally important needs approval. The borders are set by the business, not by the developer alone."
+},
+{
+"id": "8d6f86b9",
+"track": "interview",
+"part": "iv-design",
+"lesson": "support-agent",
+"level": "A",
+"q": "How do you test an agent?",
+"a": "With fixed conversations and stand-in tools. Check the actions first: right tool, right values, forbidden calls refused. Then the final state of the systems, then the text. Run each case several times because models vary, add attacks, and add each real failure as a new case."
+},
+{
+"id": "1db2e9e4",
+"track": "interview",
+"part": "iv-design",
+"lesson": "support-agent",
+"level": "A",
+"q": "How would you roll out such an agent safely?",
+"a": "First it suggests answers to human agents. Then it answers read-only questions for a small share of customers. Then it makes small changes with limits. At each step compare solved cases, repeated contacts and complaints with the old way, and keep a switch that turns off changing tools."
+},
+{
+"id": "ce6d8b8b",
+"track": "interview",
+"part": "iv-design",
+"lesson": "support-agent",
+"level": "A",
+"q": "When are several agents better than one?",
+"a": "When tasks need different tools, rights or instructions that disturb each other in one prompt, and you can measure an improvement. The price is more model calls, more delay and harder debugging. A simple router with a few separate loops is often enough."
+},
+{
+"id": "e44c57f3",
+"track": "interview",
+"part": "iv-net",
+"lesson": "url-journey",
+"level": "B",
+"q": "What does DNS do?",
+"a": "It translates a host name such as `shop.example` into an IP address. Answers are cached for the time that the owner sets, the TTL."
+},
+{
+"id": "24d43363",
+"track": "interview",
+"part": "iv-net",
+"lesson": "url-journey",
+"level": "B",
+"q": "In which order do DNS, TLS, HTTP and TCP happen?",
+"a": "DNS, TCP, TLS, HTTP. You need the address before you can connect, the connection before you can secure it, and the secure channel before you ask."
+},
+{
+"id": "fcccadd7",
+"track": "interview",
+"part": "iv-net",
+"lesson": "url-journey",
+"level": "B",
+"q": "What do the status codes 200, 301, 404 and 500 mean?",
+"a": "200: it worked. 301: moved for good, here is the new address. 404: the page does not exist. 500: the server had an internal error."
+},
+{
+"id": "541f7b8f",
+"track": "interview",
+"part": "iv-net",
+"lesson": "url-journey",
+"level": "B",
+"q": "What is the difference between http and https?",
+"a": "https is HTTP inside TLS. The content is encrypted, changes on the way are noticed, and the certificate shows that you talk to the real server. The usual port is 443 instead of 80."
+},
+{
+"id": "fe725ec8",
+"track": "interview",
+"part": "iv-net",
+"lesson": "url-journey",
+"level": "I",
+"q": "Why is the second page of the same website faster?",
+"a": "DNS, TCP and TLS are already done and the connection is still open, so only the request itself costs a round trip. Styles, scripts and images are often in the cache."
+},
+{
+"id": "29b018c4",
+"track": "interview",
+"part": "iv-net",
+"lesson": "url-journey",
+"level": "I",
+"q": "Can somebody on the same Wi-Fi see which page you read over https?",
+"a": "Not the path or the content. They see the IP address and usually the host name, because the first TLS message normally names it in plain text. Encrypted Client Hello hides the name where both sides support it."
+},
+{
+"id": "db546d42",
+"track": "interview",
+"part": "iv-net",
+"lesson": "url-journey",
+"level": "I",
+"q": "What does a certificate prove, and who checks it?",
+"a": "That the holder of a certain key controls the host name. The browser checks the name, the dates and the chain of signatures up to an organization that it trusts."
+},
+{
+"id": "7efc5574",
+"track": "interview",
+"part": "iv-net",
+"lesson": "url-journey",
+"level": "I",
+"q": "Why does a CDN make a page faster, even if the server is quick?",
+"a": "Connecting and asking cost several round trips. A CDN answers from a place close to the user, so each round trip is short, and many files need not be fetched from the origin at all."
+},
+{
+"id": "23ded775",
+"track": "interview",
+"part": "iv-net",
+"lesson": "url-journey",
+"level": "A",
+"q": "Your page takes 900 ms from Australia and 100 ms from Mumbai, where the server is. What do you do first?",
+"a": "Measure the steps, for example with curl or the browser's network tab. If DNS, TCP and TLS take most of the time, the problem is distance: use a CDN or a second region, TLS 1.3, HTTP/3, and keep connections open. If the first byte is slow in Mumbai as well, look at the server and its database."
+},
+{
+"id": "fd2ea785",
+"track": "interview",
+"part": "iv-net",
+"lesson": "url-journey",
+"level": "A",
+"q": "How does HTTP/3 save time compared with HTTP/2?",
+"a": "It runs on QUIC over UDP. The transport and the encryption handshake happen together, which saves one round trip on new connections. A lost packet also holds up only the stream that it belongs to, not all of them."
+},
+{
+"id": "2869004a",
+"track": "interview",
+"part": "iv-net",
+"lesson": "layers",
+"level": "B",
+"q": "Why are networks built in layers?",
+"a": "Each layer has one job and hides its details. You can replace one, for example cable by Wi-Fi, without changing the others, and problems can be searched layer by layer."
+},
+{
+"id": "354bbd73",
+"track": "interview",
+"part": "iv-net",
+"lesson": "layers",
+"level": "B",
+"q": "What are the four layers of the TCP/IP model?",
+"a": "Application (HTTP, DNS), transport (TCP, UDP), network or internet (IP), and link (Ethernet, Wi-Fi)."
+},
+{
+"id": "1276e8f8",
+"track": "interview",
+"part": "iv-net",
+"lesson": "layers",
+"level": "B",
+"q": "What is a port?",
+"a": "A number from 0 to 65535 that selects a program on a computer. A server listens on a known port, such as 443. The client gets a temporary one from its operating system."
+},
+{
+"id": "d738a4c7",
+"track": "interview",
+"part": "iv-net",
+"lesson": "layers",
+"level": "B",
+"q": "What is the difference between a switch and a router?",
+"a": "A switch connects devices inside one network and looks at MAC addresses. A router connects different networks and looks at IP addresses."
+},
+{
+"id": "3fb6462d",
+"track": "interview",
+"part": "iv-net",
+"lesson": "layers",
+"level": "I",
+"q": "What happens to the headers when a packet passes a router?",
+"a": "The old frame is removed. The router lowers the TTL, updates the IP checksum in IPv4, chooses the next hop from its table and puts the packet into a new frame with new MAC addresses. The IP addresses stay, unless NAT is used."
+},
+{
+"id": "2d6dd2a7",
+"track": "interview",
+"part": "iv-net",
+"lesson": "layers",
+"level": "I",
+"q": "What is ARP?",
+"a": "A way to find the MAC address that belongs to an IP address in the local network. The computer asks everybody, the owner answers, and the answer is cached. IPv6 uses Neighbor Discovery instead."
+},
+{
+"id": "18194910",
+"track": "interview",
+"part": "iv-net",
+"lesson": "layers",
+"level": "I",
+"q": "What does NAT do, and why does it exist?",
+"a": "It replaces private addresses by a public one and remembers which inner device and port belongs to each connection. It exists mainly because there are too few IPv4 addresses."
+},
+{
+"id": "f72c5dec",
+"track": "interview",
+"part": "iv-net",
+"lesson": "layers",
+"level": "I",
+"q": "What is the difference between a layer 4 and a layer 7 load balancer?",
+"a": "Layer 4 decides by address and port, is fast and does not read the content. Layer 7 reads the HTTP request, so it can choose by path or cookie, repeat requests and end TLS, but it does more work."
+},
+{
+"id": "615da730",
+"track": "interview",
+"part": "iv-net",
+"lesson": "layers",
+"level": "A",
+"q": "What happens if a packet is larger than the MTU of a link on the way?",
+"a": "With IPv4 it may be split, if splitting is allowed. Normally it is forbidden, so the packet is thrown away and the sender gets a message with the right size: Path MTU Discovery. IPv6 routers never split. If a firewall blocks these messages, small requests work and large ones hang, which is a classic bug in VPNs."
+},
+{
+"id": "6b48a0b5",
+"track": "interview",
+"part": "iv-net",
+"lesson": "layers",
+"level": "A",
+"q": "How does longest prefix match work?",
+"a": "Several entries of a routing table can contain the target address. The router takes the one with the longest prefix, because it is the most exact. The default route `0.0.0.0/0` fits everything and wins only if nothing else fits."
+},
+{
+"id": "2a91e3f4",
+"track": "interview",
+"part": "iv-net",
+"lesson": "tcp-connect",
+"level": "B",
+"q": "Describe the three-way handshake.",
+"a": "The client sends SYN with its starting number. The server answers SYN-ACK: it confirms this number and sends its own. The client confirms with ACK. After that, both know that the other side can send and receive."
+},
+{
+"id": "29cce1ef",
+"track": "interview",
+"part": "iv-net",
+"lesson": "tcp-connect",
+"level": "B",
+"q": "What is the difference between TCP and UDP?",
+"a": "TCP has a connection, delivers bytes in order and without gaps, and controls its speed. UDP sends single packets without any of that, so it is simpler and has less delay. TCP suits files and web pages, UDP suits calls, games and DNS."
+},
+{
+"id": "0d9dd906",
+"track": "interview",
+"part": "iv-net",
+"lesson": "tcp-connect",
+"level": "B",
+"q": "What is an ACK number?",
+"a": "The number of the next byte that the receiver expects. It confirms everything before it."
+},
+{
+"id": "b865100c",
+"track": "interview",
+"part": "iv-net",
+"lesson": "tcp-connect",
+"level": "B",
+"q": "Which side is in TIME-WAIT?",
+"a": "The side that closed first."
+},
+{
+"id": "148ca664",
+"track": "interview",
+"part": "iv-net",
+"lesson": "tcp-connect",
+"level": "I",
+"q": "Why does the handshake need three messages, not two?",
+"a": "Both sides must know that the other one received their starting number. With two messages the server could not know this, and an old, delayed SYN could open a connection that nobody wants."
+},
+{
+"id": "62656a48",
+"track": "interview",
+"part": "iv-net",
+"lesson": "tcp-connect",
+"level": "I",
+"q": "How does TCP notice a lost packet?",
+"a": "Through three repeated ACKs, which lead to an immediate repeat, or through a timer that depends on the measured round trip time and doubles after each failure."
+},
+{
+"id": "99cd8565",
+"track": "interview",
+"part": "iv-net",
+"lesson": "tcp-connect",
+"level": "I",
+"q": "Why does TIME-WAIT exist?",
+"a": "So that the last ACK can be repeated if it gets lost, and so that old packets of this connection cannot appear in a new one with the same addresses and ports."
+},
+{
+"id": "0bd5b009",
+"track": "interview",
+"part": "iv-net",
+"lesson": "tcp-connect",
+"level": "I",
+"q": "What is the difference between flow control and congestion control?",
+"a": "Flow control protects the receiver: it announces how much it can take. Congestion control protects the network: the sender guesses from losses and delays how much fits. The smaller window counts."
+},
+{
+"id": "0a80b7b2",
+"track": "interview",
+"part": "iv-net",
+"lesson": "tcp-connect",
+"level": "A",
+"q": "A server has thousands of sockets in CLOSE-WAIT. What is wrong?",
+"a": "The other sides have closed, but the server's own program never calls close. Usually a code path, often the error path, forgets it. Fix the code. Changing kernel settings does not help."
+},
+{
+"id": "988a8d77",
+"track": "interview",
+"part": "iv-net",
+"lesson": "tcp-connect",
+"level": "A",
+"q": "What is head-of-line blocking in TCP, and how does HTTP/3 avoid it?",
+"a": "TCP hands over bytes only in order. If one packet is lost, all later data waits, even when it belongs to a different request on the same HTTP/2 connection. QUIC numbers each stream on its own, so a loss stops only the stream that it belongs to."
 }
 ]

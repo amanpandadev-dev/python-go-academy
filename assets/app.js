@@ -10,35 +10,37 @@
   const TRACKS = {
     python: { name: "Python", pre: "py", job: "Applied AI Engineer", lead: "Learn Python from zero, then data, machine learning and deep learning, then build with AI: LLM calls, RAG, agents with LangChain and LangGraph, evaluation and safety, plus algorithms and interview prep. A label on examples that cannot run in the browser says where it runs and how it was checked.", other: "Go" },
     go: { name: "Go", pre: "go", job: "Backend Engineer", lead: "Learn Go from zero, then build one order system through the whole track: an API with PostgreSQL and Redis, events with pub/sub, Docker and Kubernetes, and the cloud described in Terraform. Every part goes from the first steps to what production needs. A label on examples that cannot run in the browser says where they run and how they were checked.", other: "Python" },
+    interview: { name: "Interview", pre: "iv", job: "Crack the Interview", lead: "For your first job and for switching: system design and computer networks, with pictures you can play with. Every lesson has a sentence to say aloud, a worked example, a task against the clock with a scoring sheet, and questions with answers. Examples are in Python, some also in Go. These are the first six lessons of a longer plan." },
   };
   let TOC = null, view = "home", track = "python", cache = {};
-  try { track = localStorage.getItem("pga-track") === "go" ? "go" : "python"; } catch (e) {}
+  try { const t = localStorage.getItem("pga-track"); if (TRACKS[t]) track = t; } catch (e) {}
 
   // ---------- lessons per course ----------
   const title = (l, t) => (l.titles && l.titles[t]) || l.title;
-  const inTrack = (l, t) => !l.only || l.only === t;
+  const inTrack = (l, t) => l.only ? l.only === t : t !== "interview";
   const partsFor = t => TOC.parts.map(p => ({ ...p, lessons: p.lessons.filter(l => inTrack(l, t)) })).filter(p => p.lessons.length).map((p, i) => ({ ...p, title: /^Appendix/.test(p.title) ? p.title : `Part ${i + 1}: ${(p.titles && p.titles[t]) || p.title}` }));
   const listFor = t => partsFor(t).flatMap(p => p.lessons.map(l => ({ ...l, part: p.title, t: title(l, t) })));
   const hashOf = (t, id) => `#${TRACKS[t].pre}-${id}`;
 
   // ---------- progress ----------
-  const setTrack = t => { track = t; try { localStorage.setItem("pga-track", t); } catch (e) {} $("search").placeholder = `Search the ${TRACKS[t].name} course`; };
+  const setTrack = t => { track = t; try { localStorage.setItem("pga-track", t); } catch (e) {} $("search").placeholder = `Search ${TRACKS[t].name} lessons`; };
 
   // ---------- routing ----------
   function route() {
     Queue.show(null);
     const h = decodeURIComponent(location.hash.slice(1)) || "home";
-    const m = /^(py|go)-(.+)$/.exec(h);
+    const m = /^(py|go|iv)-(.+)$/.exec(h);
     if (h === "home" || h === "lab" || h === "playgrounds" || h === "questions" || h === "problems" || h === "queue" || (h === "account" && Account.on)) show(h);
     else if (h.startsWith("problem-")) { show("problems"); Problems.open(h.slice(8)); }
+    else if (h.startsWith("visual-") && Visuals.has(h.slice(7))) { show("visual"); openVisual(h.slice(7)); }
     else if (h.startsWith("py-problems-")) { location.replace("#problems"); return; } // these pages became the problem set
     else if (/^go-(problems-|cheat-sheet$|complexity$|interview-tips$)/.test(h)) { location.replace("#go"); return; } // the Go track has no interview part any more
-    else if (h === "python" || h === "go") { setTrack(h); show("track"); }
+    else if (TRACKS[h]) { setTrack(h); show("track"); }
     else if (m && TOC) {
-      const t = m[1] === "py" ? "python" : "go", l = listFor(t).find(x => x.id === m[2]);
-      const o = t === "python" ? "go" : "python";
+      const t = Object.keys(TRACKS).find(k => TRACKS[k].pre === m[1]), l = listFor(t).find(x => x.id === m[2]);
+      const o = Object.keys(TRACKS).find(k => k !== t && listFor(k).some(x => x.id === m[2]));
       if (l) { setTrack(t); show("lesson"); openLesson(t, l); }
-      else if (listFor(o).find(x => x.id === m[2])) { location.replace(hashOf(o, m[2])); return; } // lesson exists only in the other course
+      else if (o) { location.replace(hashOf(o, m[2])); return; } // lesson exists only in the other course
       else show("home");
     } else if (TOC && listFor(track).find(x => x.id === h)) { location.replace(hashOf(track, h)); return; } // old links
     else show("home");
@@ -78,7 +80,7 @@
     if (!TOC) return;
     if (view === "home") drawHome();
     if (view === "track") drawTrack();
-    if (view === "lesson") { const id = location.hash.replace(/^#(py|go)-/, ""); $("done").checked = Store.lesson(track, id); drawToc(track, id); }
+    if (view === "lesson") { const id = location.hash.replace(/^#(py|go|iv)-/, ""); $("done").checked = Store.lesson(track, id); drawToc(track, id); }
   });
 
   // ---------- home and course pages ----------
@@ -88,7 +90,7 @@
   }
   function drawHome() {
     if (!TOC) return;
-    for (const t of ["python", "go"]) {
+    for (const t in TRACKS) {
       const p = progress(t);
       $("prog-" + t).style.width = (p.n / p.list.length * 100) + "%";
       $("progt-" + t).textContent = `${p.n} of ${p.list.length} lessons`;
@@ -123,6 +125,7 @@
 
   // Keep only what belongs to course t.
   function forTrack(md, t) {
+    if (t === "interview") return md;                       // lessons of this track are written for it alone
     const other = t === "python" ? "go" : "python";
     const strip = s => s.replace(new RegExp("```(?:" + other + "|quiz-" + other + ")\\n[\\s\\S]*?```\\n?", "g"), "");
     let out = "", last = 0;
@@ -145,12 +148,13 @@
     $("toc").classList.remove("open"); $("toc-toggle").setAttribute("aria-expanded", "false");
     $("crumb").textContent = `${TRACKS[t].name} course · ${l.part}`;
     $("lesson-title").textContent = l.t;
-    $("lesson-meta").textContent = `${l.level} · about ${l.mins} minutes`;
+    $("lesson-meta").textContent = `${l.for ? { first: "First job", switch: "Switching", both: "First job and switching" }[l.for] + " · " : ""}${l.level} · about ${l.mins} minutes`;
     document.title = `${l.t} | ${TRACKS[t].name} course`;
     $("lesson-body").innerHTML = `<p class="meta">Loading...</p>`;
     $("done").checked = Store.lesson(t, l.id);
     $("done").onchange = e => Store.setLesson(t, l.id, e.target.checked);
     Queue.show({ kind: "lesson", track: t, id: l.id }, $("lesson-queue"));
+    $("report").href = `https://github.com/amanpandadev-dev/python-go-academy/issues/new?title=${encodeURIComponent(`Mistake in "${l.t}"`)}&body=${encodeURIComponent(`Lesson: ${location.href}\n\nWhat is wrong or unclear?\n\n`)}`;
     const prev = list[i - 1], next = list[i + 1];
     $("pager").innerHTML = (prev ? `<a href="${hashOf(t, prev.id)}"><small>Previous</small>${esc(prev.t)}</a>` : "") + (next ? `<a class="nx" href="${hashOf(t, next.id)}"><small>Next</small>${esc(next.t)}</a>` : "");
     window.scrollTo(0, 0);
@@ -177,6 +181,8 @@
     root.querySelectorAll("pre > code").forEach(code => {
       const pre = code.parentElement, m = /language-([\w-]+)/.exec(code.className || ""), lang = m ? m[1] : "";
       if (lang === "quiz") return quiz(pre, code.textContent);
+      if (lang === "visual") { const el = document.createElement("div"); pre.replaceWith(el); return Visuals.mount(el, code.textContent.trim()); }
+      if (lang === "task") return task(pre, code.textContent);
       if (lang === "problems") return Problems.embed(pre, code.textContent.trim(), problemUi);
       if (lang === "questions") return questions(pre, code.textContent);
       const env = /^(?:#|\/\/) env: (\w+)\n/.exec(code.textContent);           // where this example runs and how it was checked
@@ -208,6 +214,32 @@
     });
     box.innerHTML = `<h2>${track === "go" ? "Check yourself" : "Interview questions"}</h2><p>Answer aloud before you open each one. All of them are also in the <a href="#questions">question bank</a>.</p>` + items.join("");
     pre.replaceWith(box);
+  }
+
+  // ---------- a task against the clock: "minutes: 25", then "- [2] what earns two points" ----------
+  function task(pre, text) {
+    const mins = +/minutes: (\d+)/.exec(text)[1], rows = [...text.matchAll(/^- \[(\d+)\] (.+)$/gm)], max = rows.reduce((a, r) => a + +r[1], 0);
+    const box = document.createElement("div"); box.className = "task"; let left = mins * 60, end = 0, timer = null;
+    box.innerHTML = `<div class="row"><b class="clock" role="timer">${mins}:00</b><button class="btn go" data-k="go">Start the clock</button><button class="btn" data-k="reset">Reset</button></div>
+      <details><summary>Scoring sheet (open it when you have finished)</summary><p>Tick what you really said or wrote.</p>${rows.map(r => `<label class="check"><input type="checkbox" value="${r[1]}"><span>${marked.parseInline(r[2])}</span><b>${r[1]}</b></label>`).join("")}<p class="sum" aria-live="polite"></p></details>`;
+    const clock = box.querySelector(".clock"), go = box.querySelector("[data-k=go]");
+    const draw = () => { clock.textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`; clock.classList.toggle("late", left === 0); go.textContent = timer ? "Pause" : left === mins * 60 ? "Start the clock" : "Go on"; go.disabled = left === 0; };
+    const stop = () => { clearInterval(timer); timer = null; };
+    go.onclick = () => { if (timer) stop(); else { end = Date.now() + left * 1000; timer = setInterval(() => { if (!box.isConnected) return stop(); left = Math.max(0, Math.round((end - Date.now()) / 1000)); if (!left) { stop(); toast("Time is up. Open the scoring sheet."); } draw(); }, 250); } draw(); };
+    box.querySelector("[data-k=reset]").onclick = () => { stop(); left = mins * 60; draw(); };
+    const sum = () => { const n = [...box.querySelectorAll("input:checked")].reduce((a, x) => a + +x.value, 0); box.querySelector(".sum").innerHTML = `<b>${n} of ${max} points.</b> ${n / max >= .75 ? "A strong answer." : n / max >= .5 ? "A good base. Repeat the task in three days." : "Read the lesson once more, then repeat the task tomorrow."}`; };
+    box.onchange = sum; sum(); pre.replaceWith(box);
+  }
+
+  // ---------- one interactive picture on its own page: #visual-<id> ----------
+  let picture = null;
+  function openVisual(id) {
+    const v = Visuals.info(id), l = lessonInfo.lesson("interview", v.lesson);
+    document.title = `${v.title} | Python and Go Academy`;
+    $("visual-lesson").innerHTML = l ? `This picture belongs to the lesson <a href="${l.href}">${esc(l.title)}</a>.` : "";
+    if (picture === id) return; picture = id;
+    const el = document.createElement("div"); el.id = "visual-one"; $("visual-one").replaceWith(el); Visuals.mount(el, id);
+    $("visual-list").innerHTML = Visuals.ids().map(x => `<a class="btn" href="#visual-${x}" ${x === id ? 'aria-current="page"' : ""}>${esc(Visuals.info(x).title)}</a>`).join("");
   }
 
   // Make a Go fragment into a complete program the Go Playground can run.

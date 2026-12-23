@@ -2,7 +2,7 @@
 // It lives in this browser. When the student signs in, account.js copies it to and from the database.
 window.Store = (() => {
   const LIMIT = 200;                                        // same limit as the database
-  const TRACK = /^(python|go)$/, KIND = /^(lesson|problem)$/, ID = /^[a-z0-9]+(-[a-z0-9]+)*$/, QID = /^[0-9a-f]{8}$/, RATE = /^(good|part|miss)$/;
+  const TRACK = /^(python|go|interview)$/, KIND = /^(lesson|problem)$/, ID = /^[a-z0-9]+(-[a-z0-9]+)*$/, QID = /^[0-9a-f]{8}$/, RATE = /^(good|part|miss)$/;
   const okId = x => typeof x === "string" && x.length <= 64 && ID.test(x);
   const okItem = x => !!x && KIND.test(x.kind) && TRACK.test(x.track) && okId(x.id);
   const keyOf = x => `${x.kind}:${x.track}:${x.id}`;
