@@ -97,77 +97,77 @@
           "id": "getting-started",
           "title": "Getting started",
           "level": "Beginner",
-          "mins": 15,
+          "mins": 35,
           "only": "go"
         },
         {
           "id": "variables",
           "title": "Variables and constants",
           "level": "Beginner",
-          "mins": 15,
+          "mins": 35,
           "only": "go"
         },
         {
           "id": "data-types",
           "title": "Data types",
           "level": "Beginner",
-          "mins": 20,
+          "mins": 40,
           "only": "go"
         },
         {
           "id": "type-conversion",
           "title": "Type conversion",
           "level": "Beginner",
-          "mins": 12,
+          "mins": 35,
           "only": "go"
         },
         {
           "id": "operators",
           "title": "Operators and expressions",
           "level": "Beginner",
-          "mins": 15,
+          "mins": 35,
           "only": "go"
         },
         {
           "id": "input-output",
           "title": "Input, output and formatting",
           "level": "Beginner",
-          "mins": 15,
+          "mins": 35,
           "only": "go"
         },
         {
           "id": "conditionals",
           "title": "Conditions: if, else and switch",
           "level": "Beginner",
-          "mins": 15,
+          "mins": 35,
           "only": "go"
         },
         {
           "id": "loops",
           "title": "Loops",
           "level": "Beginner",
-          "mins": 20,
+          "mins": 35,
           "only": "go"
         },
         {
           "id": "functions",
           "title": "Functions",
           "level": "Beginner",
-          "mins": 25,
+          "mins": 40,
           "only": "go"
         },
         {
           "id": "scope-closures",
           "title": "Scope, closures and first-class functions",
           "level": "Intermediate",
-          "mins": 20,
+          "mins": 35,
           "only": "go"
         },
         {
           "id": "errors",
           "title": "Errors",
           "level": "Intermediate",
-          "mins": 20,
+          "mins": 45,
           "only": "go"
         }
       ],
@@ -185,40 +185,76 @@
           "id": "strings",
           "title": "Strings in depth",
           "level": "Beginner",
-          "mins": 20
+          "mins": 40,
+          "only": "go"
+        },
+        {
+          "id": "strings",
+          "title": "Strings in depth",
+          "level": "Beginner",
+          "mins": 20,
+          "only": "python",
+          "file": "strings-py"
+        },
+        {
+          "id": "lists-slices",
+          "title": "Arrays and slices",
+          "level": "Beginner",
+          "mins": 45,
+          "only": "go"
         },
         {
           "id": "lists-slices",
           "title": "Lists, arrays and slices",
           "level": "Beginner",
           "mins": 25,
-          "titles": {
-            "go": "Arrays and slices"
-          }
+          "only": "python",
+          "file": "lists-slices-py"
+        },
+        {
+          "id": "tuples-structs",
+          "title": "Structs as records",
+          "level": "Beginner",
+          "mins": 35,
+          "only": "go"
         },
         {
           "id": "tuples-structs",
           "title": "Tuples, structs and records",
           "level": "Beginner",
           "mins": 15,
-          "titles": {
-            "go": "Structs as records"
-          }
+          "only": "python",
+          "file": "tuples-structs-py"
+        },
+        {
+          "id": "dicts-maps",
+          "title": "Maps",
+          "level": "Beginner",
+          "mins": 40,
+          "only": "go"
         },
         {
           "id": "dicts-maps",
           "title": "Dictionaries and maps",
           "level": "Beginner",
           "mins": 20,
-          "titles": {
-            "go": "Maps"
-          }
+          "only": "python",
+          "file": "dicts-maps-py"
         },
         {
           "id": "sets",
           "title": "Sets",
           "level": "Beginner",
-          "mins": 12
+          "mins": 30,
+          "only": "go"
+        },
+        {
+          "id": "sets",
+          "title": "Sets",
+          "level": "Beginner",
+          "mins": 12,
+          "only": "python",
+          "file": "sets-py"
         },
         {
           "id": "stacks-queues",
@@ -278,63 +314,108 @@
       "lessons": [
         {
           "id": "classes",
+          "title": "Structs and methods",
+          "level": "Intermediate",
+          "mins": 35,
+          "only": "go"
+        },
+        {
+          "id": "classes",
           "title": "Classes and objects",
           "level": "Intermediate",
           "mins": 25,
-          "titles": {
-            "go": "Structs and methods"
-          }
+          "only": "python",
+          "file": "classes-py"
         },
         {
           "id": "constructors",
           "title": "Constructors and initialisation",
           "level": "Intermediate",
-          "mins": 15
+          "mins": 30,
+          "only": "go"
+        },
+        {
+          "id": "constructors",
+          "title": "Constructors and initialisation",
+          "level": "Intermediate",
+          "mins": 15,
+          "only": "python",
+          "file": "constructors-py"
+        },
+        {
+          "id": "encapsulation",
+          "title": "Encapsulation and exported names",
+          "level": "Intermediate",
+          "mins": 30,
+          "only": "go"
         },
         {
           "id": "encapsulation",
           "title": "Encapsulation",
           "level": "Intermediate",
           "mins": 15,
-          "titles": {
-            "go": "Encapsulation and exported names"
-          }
+          "only": "python",
+          "file": "encapsulation-py"
+        },
+        {
+          "id": "inheritance-composition",
+          "title": "Composition and embedding",
+          "level": "Intermediate",
+          "mins": 35,
+          "only": "go"
         },
         {
           "id": "inheritance-composition",
           "title": "Inheritance and composition",
           "level": "Intermediate",
           "mins": 25,
-          "titles": {
-            "go": "Composition and embedding"
-          }
+          "only": "python",
+          "file": "inheritance-composition-py"
+        },
+        {
+          "id": "polymorphism",
+          "title": "Interfaces and polymorphism",
+          "level": "Intermediate",
+          "mins": 40,
+          "only": "go"
         },
         {
           "id": "polymorphism",
           "title": "Polymorphism and duck typing",
           "level": "Intermediate",
           "mins": 25,
-          "titles": {
-            "go": "Interfaces and polymorphism"
-          }
+          "only": "python",
+          "file": "polymorphism-py"
+        },
+        {
+          "id": "generics",
+          "title": "Generics",
+          "level": "Advanced",
+          "mins": 35,
+          "only": "go"
         },
         {
           "id": "generics",
           "title": "Type hints and generics",
           "level": "Advanced",
           "mins": 20,
-          "titles": {
-            "go": "Generics"
-          }
+          "only": "python",
+          "file": "generics-py"
+        },
+        {
+          "id": "special-methods",
+          "title": "Standard interfaces: Stringer, error and sort",
+          "level": "Intermediate",
+          "mins": 30,
+          "only": "go"
         },
         {
           "id": "special-methods",
           "title": "Special (dunder) methods",
           "level": "Intermediate",
           "mins": 20,
-          "titles": {
-            "go": "Standard interfaces: Stringer, error and sort"
-          }
+          "only": "python",
+          "file": "special-methods-py"
         }
       ],
       "blurbs": {
@@ -549,49 +630,82 @@
           "id": "goroutines-channels",
           "title": "Goroutines and channels",
           "level": "Advanced",
-          "mins": 30,
+          "mins": 45,
           "only": "go"
         },
         {
           "id": "select-sync",
           "title": "select, mutexes and WaitGroups",
           "level": "Advanced",
-          "mins": 25,
+          "mins": 40,
           "only": "go"
         },
         {
           "id": "context",
           "title": "context: timeouts and cancellation",
           "level": "Advanced",
-          "mins": 20,
+          "mins": 35,
           "only": "go"
         },
         {
           "id": "modules-packages",
           "title": "Modules and packages",
           "level": "Intermediate",
-          "mins": 20
+          "mins": 35,
+          "only": "go"
+        },
+        {
+          "id": "modules-packages",
+          "title": "Modules and packages",
+          "level": "Intermediate",
+          "mins": 20,
+          "only": "python",
+          "file": "modules-packages-py"
         },
         {
           "id": "testing",
           "title": "Testing",
           "level": "Intermediate",
-          "mins": 25
+          "mins": 45,
+          "only": "go"
+        },
+        {
+          "id": "testing",
+          "title": "Testing",
+          "level": "Intermediate",
+          "mins": 25,
+          "only": "python",
+          "file": "testing-py"
         },
         {
           "id": "files-io",
           "title": "Files and I/O",
           "level": "Intermediate",
-          "mins": 20
+          "mins": 40,
+          "only": "go"
+        },
+        {
+          "id": "files-io",
+          "title": "Files and I/O",
+          "level": "Intermediate",
+          "mins": 20,
+          "only": "python",
+          "file": "files-io-py"
+        },
+        {
+          "id": "memory",
+          "title": "Memory, pointers and garbage collection",
+          "level": "Advanced",
+          "mins": 40,
+          "only": "go"
         },
         {
           "id": "memory",
           "title": "Memory and garbage collection",
           "level": "Advanced",
           "mins": 20,
-          "titles": {
-            "go": "Memory, pointers and garbage collection"
-          }
+          "only": "python",
+          "file": "memory-py"
         }
       ],
       "blurbs": {

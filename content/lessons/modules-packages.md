@@ -1,105 +1,11 @@
-As programs grow, you split code into files and folders and reuse code other people have published. Both languages call a reusable unit a **package** and have a standard tool to install third-party code.
+As programs grow, you split code into files and folders and reuse code other people have published. Go calls a reusable unit a **package**, and the `go` command downloads third-party code for you.
 
-::: python
-## Modules and packages
+## The problem it solves
 
-A **module** is one `.py` file. A **package** is a folder of modules (traditionally with an `__init__.py`). `import` runs a module once and gives you its names.
+A file with 5,000 lines is a drawer into which everything was thrown. You find nothing, and two people cannot work on it at the same time. And you do not want to write everything yourself, others have already solved many problems. So you need two things: order in your own code, and a reliable way to use the code of others.
 
-```text
-shop/
-├── main.py
-└── billing/
-    ├── __init__.py
-    ├── tax.py
-    └── invoice.py
-```
+**An analogy.** A **package** is a chapter of a book: one topic, one heading. A **module** is the whole book, with a title, an author and an edition. The file `go.mod` is the page with the publisher's details. It says which other books you quote, and from which edition exactly. If you had only written "the newest edition", your page numbers would be wrong next year.
 
-```python
-# file: billing/tax.py
-GST_RATE = 0.18
-
-def with_gst(amount):
-    return round(amount * (1 + GST_RATE), 2)
-```
-
-```python
-# file: main.py
-from billing.tax import with_gst          # import one name
-import billing.invoice as inv              # import a module under a short alias
-
-print(with_gst(100))
-```
-
-## Running a file directly
-
-Code under `if __name__ == "__main__":` runs only when the file is executed directly, not when it is imported. Put a module's demo or command-line entry point there.
-
-```python
-def greet(name):
-    return f"Hello, {name}"
-
-if __name__ == "__main__":
-    print(greet("Asha"))
-```
-
-## The standard library
-
-Before installing anything, check the standard library: `math`, `random`, `datetime`, `json`, `csv`, `re`, `pathlib`, `collections`, `itertools`, `functools`, `statistics`, `subprocess`, `urllib`, `sqlite3`, `unittest`.
-
-```python
-import json, math, random, statistics
-from datetime import date
-
-print(math.sqrt(16), statistics.mean([3, 5, 7]), date(2026, 1, 26).strftime("%A"))
-print(json.dumps({"ok": True, "items": [1, 2]}))
-random.seed(1)
-print(random.choice(["tea", "coffee"]))
-```
-
-## Third-party packages with pip and virtual environments
-
-Each project should have its own **virtual environment**, so projects can use different versions of the same package.
-
-```bash
-python3 -m venv .venv                 # create
-source .venv/bin/activate             # activate (Windows: .venv\Scripts\activate)
-pip install requests                  # install into this environment only
-pip freeze > requirements.txt         # record exact versions
-pip install -r requirements.txt       # recreate the environment elsewhere
-```
-
-Modern projects describe themselves in a `pyproject.toml` file, and tools such as `uv` and `poetry` manage environments and dependencies for you.
-
-## Common mistakes
-
-- Naming your file `random.py` or `json.py`: it hides the standard module of the same name.
-- Circular imports: `a.py` imports `b.py` which imports `a.py`. Move shared code into a third module.
-- Installing packages globally with `pip` instead of inside a virtual environment.
-- `from module import *`, which makes it unclear where names come from.
-
-## Practice
-
-1. Split a calculator into `operations.py` and `main.py`.
-2. Create a virtual environment, install `requests`, and freeze the requirements.
-3. Add an `if __name__ == "__main__":` demo to a module.
-
-## Interview questions
-
-<details><summary>What does if __name__ == "__main__" do?</summary>
-
-`__name__` is `"__main__"` when the file is run directly and the module's name when it is imported. The check lets a file act as both a reusable module and a script.
-</details>
-
-```quiz-python
-[
-  {"q": "What is a virtual environment for?", "options": ["Running Python in a browser", "Giving each project its own installed packages", "Speeding up code"], "answer": 1, "why": "Projects can then use different package versions."},
-  {"q": "When does code under if __name__ == \"__main__\": run?", "options": ["Always", "Only when the file is run directly", "Only when imported"], "answer": 1, "why": "Importing sets __name__ to the module name."},
-  {"q": "Why not name your file json.py?", "options": ["It is a reserved word", "It hides the standard json module", "Files cannot have that name"], "answer": 1, "why": "Your file is found first on the import path."}
-]
-```
-:::
-
-::: go
 ## Packages and modules
 
 In Go, a **package** is a folder of `.go` files that all start with the same `package` line. A **module** is a project: a tree of packages with a `go.mod` file at the root naming the module and its dependencies.
@@ -189,33 +95,192 @@ go run .                                # run the main package in this folder
 - Put private helpers in an `internal/` folder; other modules cannot import it.
 - Avoid catch-all packages named `util` or `common`.
 
+## A project from the beginning
+
+```bash
+mkdir shop && cd shop
+go mod init example.com/shop
+mkdir price
+```
+
+```go
+// file: price/price.go
+package price
+
+import "fmt"
+
+// WithTax adds 18 percent. All amounts are in paise.
+func WithTax(paise int) int { return round(paise, 118) }
+
+// Format shows an amount in rupees.
+func Format(paise int) string { return fmt.Sprintf("%d.%02d", paise/100, paise%100) }
+
+func round(n, percent int) int { return (n*percent + 50) / 100 } // only for this package
+```
+
+```go
+// file: main.go
+package main
+
+import (
+    "fmt"
+
+    "example.com/shop/price"
+)
+
+func main() {
+    fmt.Println(price.Format(price.WithTax(10000)))
+}
+```
+
+`go run .` prints `118.00`. The path of the import is the name of the module plus the folder. In the code you use only the last part, `price`. `price.round` cannot be reached from `main`, because it begins with a small letter.
+
+The name of the module looks like a web address, and for a public project it is one: `github.com/you/shop`. From it, Go knows where to download the code. There is no central shop where you have to register.
+
+## Names that help
+
+You always see the package name in front of a function. So do not repeat it: `price.Format`, not `price.FormatPrice`. And avoid `utils`, `common` and `helpers`. They say nothing about their content, and become the drawer from the introduction. If something calculates prices, it belongs to `price`.
+
+## No circles
+
+If `order` imports `customer`, then `customer` must not import `order`. Go refuses it with `import cycle not allowed`. That is annoying at first, but usually it points to a real problem. Three ways out:
+
+1. The two belong together. Put them into one package.
+2. Both need the same small type. Move it to a third package.
+3. One side needs only a method. Describe it as an interface there, and hand in the implementation in `main`.
+
+## Using the code of others
+
+```bash
+go get github.com/google/uuid      # add it, newest version
+go get github.com/google/uuid@v1.6.0   # or an exact one
+go mod tidy                        # remove what is not needed, add what is missing
+go list -m -u all                  # is there anything newer?
+```
+
+Two files change. `go.mod` lists the versions that you want. `go.sum` holds a fingerprint of each one. If somebody changes the code behind a version later, the fingerprint no longer fits, and the build stops. Commit both files.
+
+The three numbers of a version have a meaning. In `v1.6.0`, a new last number means that a mistake was corrected. A new middle number means that something was added. A new first number means that something is *incompatible*. That is why Go puts it into the import path from 2 on: `example.com/lib/v2`. So old and new code can live side by side.
+
+## Do I need this library?
+
+Every library is code that you did not read, and you are responsible for it anyway. Before `go get`, ask: Is it in the standard library already? Is it maintained? How many others does it bring along? For twenty lines, copying is often wiser than a dependency. `govulncheck ./...` tells you whether known security holes affect the functions that you really use. Let it run in your pipeline.
+
+## Real-world use: how services are laid out
+
+```text
+shop/
+  go.mod
+  cmd/
+    api/main.go        one program: wires everything together
+    worker/main.go     a second program from the same code
+  internal/            cannot be imported from outside
+    order/             everything about orders
+    price/
+    postgres/          the database
+```
+
+There is no official layout, and a small tool needs none of this: `main.go` and two more files are fine. Begin small, and create a package when a topic becomes clear. Arrange by *topic* (`order`, `customer`), not by kind (`models`, `controllers`). Then what changes together is also stored together. You will meet this layout again in the order system.
+
 ## Common mistakes
 
 - An import cycle between two packages: the build fails. Move shared types into a third package.
 - Importing a package and not using it: a compile error. Use `_` only for side-effect imports.
 - Forgetting `go mod tidy` after adding or removing imports.
 
-## Practice
+## Exercises
 
 1. Create a module with a `mathx` package exporting `Max` and `Min`, and use it from `main`.
 2. Add `github.com/google/uuid` and print a new UUID.
 3. Move a helper into `internal/` and check that the main package can still use it.
 
-## Interview questions
+<details><summary>Solution to exercise 1</summary>
 
-<details><summary>What is the difference between a package and a module in Go?</summary>
+```go
+// file: mathx/mathx.go
+package mathx
 
-A package is one folder of Go files compiled together. A module is a versioned collection of packages defined by a `go.mod` file; dependencies are managed per module.
+func Max(a, b int) int {
+    if a > b {
+        return a
+    }
+    return b
+}
+
+func Min(a, b int) int {
+    if a < b {
+        return a
+    }
+    return b
+}
+```
+
+```go
+// file: main.go
+package main
+
+import (
+    "fmt"
+
+    "example.com/tools/mathx"
+)
+
+func main() { fmt.Println(mathx.Max(3, 8), mathx.Min(3, 8)) }
+```
+
+Before that, run `go mod init example.com/tools`. In real code you can use the built-in functions `max` and `min`.
+
 </details>
 
-```quiz-go
+<details><summary>Solution to exercise 2</summary>
+
+`go get github.com/google/uuid`, and then:
+
+```go
+// env: local
+package main
+
+import (
+    "fmt"
+
+    "github.com/google/uuid"
+)
+
+func main() { fmt.Println(uuid.NewString()) }
+```
+
+</details>
+
+<details><summary>Solution to exercise 3</summary>
+
+Move the folder to `internal/mathx`, and change the import to `example.com/tools/internal/mathx`. `main.go` still works, because it lies in the same module. If a *different* module tries to import it, Go answers `use of internal package ... not allowed`.
+
+</details>
+
+```questions
+[B] What does go mod init do?
+It creates the file `go.mod` with the name of the module and the Go version. With it, the folder becomes a project with its own dependencies.
+[B] What is go mod tidy for?
+It adds missing dependencies to `go.mod` and removes unused ones. Run it before you commit.
+[I] What is go.sum for?
+It holds checksums of all modules that are used. So everybody builds with exactly the same code, and changed downloads are noticed.
+[I] How do you solve an import cycle?
+Merge the packages, move the shared part to a third one, or replace one direction by an interface.
+[I] Which version does Go choose if two libraries need different ones?
+The highest of the *required* minimum versions, not the newest that exists. This is called minimal version selection, and it makes builds repeatable.
+[I] What is the difference between a package and a module in Go?
+A package is one folder of Go files compiled together. A module is a versioned collection of packages defined by a `go.mod` file; dependencies are managed per module.
+[A] Why does the import path contain /v2 from version 2 on?
+A new major version may break things. With its own path it is treated as a different module, so both versions can be used in one program while you migrate.
+```
+
+```quiz
 [
   {"q": "Which command creates go.mod?", "options": ["go new", "go mod init", "go build"], "answer": 1, "why": "go mod init names the module."},
   {"q": "Which function can main use from package billing?", "options": ["round2", "WithGST", "both"], "answer": 1, "why": "Only capitalised names are exported."},
   {"q": "What does go mod tidy do?", "options": ["Formats code", "Adds missing and removes unused dependencies", "Deletes go.sum"], "answer": 1, "why": "It keeps go.mod and go.sum in sync with your imports."}
 ]
 ```
-:::
 
 ::: compare
 | | Python | Go |

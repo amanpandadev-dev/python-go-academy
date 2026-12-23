@@ -1,113 +1,13 @@
 Object-oriented programming (OOP) bundles **data** and the **behaviour** that works on it into one unit. A bank account has a balance (data) and can take deposits (behaviour). Modelling the world this way keeps related code together and hides details behind a simple interface.
 
-::: python
-## Defining a class
+## The problem it solves
 
-A **class** is a blueprint; an **object** (or instance) is one thing built from it. `__init__` runs when an object is created, and `self` is the object being worked on. Every method takes `self` as its first parameter.
+A bank account is more than a number. It has rules: you cannot pay in a negative amount, and you cannot take out more than there is. If the balance is a loose variable, every part of the program can change it, and somewhere someone forgets the rule. It is better to keep the data and its rules in one place.
 
-```python
-class BankAccount:
-    bank_name = "PyBank"                 # class attribute: shared by all accounts
+**An analogy.** Think of a coffee machine. Inside there are water, beans and a pump. Outside there are three buttons. You do not touch the pump, you press "espresso". The struct holds what is *inside*. The **methods** are the buttons.
 
-    def __init__(self, owner, balance=0):
-        self.owner = owner               # instance attributes: one per object
-        self.balance = balance
+Go has no classes, and you will hardly miss them. A type, plus functions that belong to it: that is all.
 
-    def deposit(self, amount):
-        if amount <= 0:
-            raise ValueError("amount must be positive")
-        self.balance += amount
-        return self.balance
-
-    def __str__(self):                   # what print() shows
-        return f"{self.owner}: ₹{self.balance}"
-
-acc = BankAccount("Riya", 100)
-acc.deposit(50)
-other = BankAccount("Om")
-print(acc, "|", other, "|", acc.bank_name)
-print(isinstance(acc, BankAccount))
-```
-
-`acc.deposit(50)` is really `BankAccount.deposit(acc, 50)`: Python passes the object as `self` for you.
-
-## Instance, class and static methods
-
-```python
-class Temperature:
-    unit = "Celsius"
-
-    def __init__(self, degrees):
-        self.degrees = degrees
-
-    def to_fahrenheit(self):             # instance method: uses self
-        return self.degrees * 9 / 5 + 32
-
-    @classmethod
-    def from_fahrenheit(cls, f):         # class method: gets the class, builds objects
-        return cls((f - 32) * 5 / 9)
-
-    @staticmethod
-    def is_freezing(c):                  # static method: a plain function kept in the class
-        return c <= 0
-
-t = Temperature.from_fahrenheit(212)
-print(t.degrees, t.to_fahrenheit(), Temperature.is_freezing(-3))
-```
-
-## Objects are shared by reference
-
-Assigning an object to another name does not copy it; both names refer to the same object.
-
-```python
-class Counter:
-    def __init__(self):
-        self.count = 0
-
-a = Counter()
-b = a
-b.count += 1
-print(a.count)        # 1: a and b are the same object
-```
-
-Open "Classes and objects" in the Code Lab and press Debug to watch `self` point at each object.
-
-## Common mistakes
-
-- Forgetting `self` in a method definition: `TypeError: deposit() takes 1 positional argument but 2 were given`.
-- Writing `balance += amount` instead of `self.balance += amount`.
-- A mutable class attribute (`items = []` in the class body) is shared by every object. Create it in `__init__`.
-- Calling `BankAccount.deposit(50)` on the class instead of an object.
-
-## Practice
-
-1. Write a `Rectangle` class with `area()` and `perimeter()` methods.
-2. Add a `withdraw` method to `BankAccount` that refuses to go below zero.
-3. Write a `Student` class that stores marks and has an `average()` method.
-4. Count how many objects of a class have been created using a class attribute.
-
-## Interview questions
-
-<details><summary>What is self?</summary>
-
-The object the method was called on. Python passes it automatically as the first argument, so `obj.method(x)` becomes `Class.method(obj, x)`. The name `self` is a convention, not a keyword.
-</details>
-
-<details><summary>What is the difference between a class attribute and an instance attribute?</summary>
-
-A class attribute is defined in the class body and shared by all objects. An instance attribute is set on `self` (usually in `__init__`) and belongs to one object. Assigning through an object creates an instance attribute that hides the class one.
-</details>
-
-```quiz-python
-[
-  {"q": "Which method runs when an object is created?", "options": ["__new__ only", "__init__", "__create__"], "answer": 1, "why": "__init__ initialises the new object."},
-  {"q": "What does a @classmethod receive as its first argument?", "options": ["self", "The class (cls)", "Nothing"], "answer": 1, "why": "Class methods get the class, which makes them good alternative constructors."},
-  {"q": "After b = a, where a is an object, b.x = 5 changes...", "options": ["Only b", "Both a.x and b.x", "Nothing"], "answer": 1, "why": "Both names refer to the same object."}
-]
-```
-:::
-
-::: go
 ## Structs plus methods
 
 Go has no classes. You define a **struct** for the data and attach **methods** to it. A method is a function with a **receiver** written before its name.
@@ -197,39 +97,341 @@ func main() {
 
 Open "Structs and pointer methods" in the Code Lab and press Debug to watch the receiver point at the struct.
 
+## A method is a function with a favourite argument
+
+There is no magic in the brackets before the name. These two do exactly the same:
+
+```go
+package main
+
+import (
+    "fmt"
+    "math"
+)
+
+type Circle struct{ R float64 }
+
+func (c Circle) Area() float64    { return math.Pi * c.R * c.R } // method
+func circleArea(c Circle) float64 { return math.Pi * c.R * c.R } // function
+
+func main() {
+    c := Circle{2}
+    fmt.Printf("%.2f %.2f %.2f\n", c.Area(), circleArea(c), Circle.Area(c))
+}
+```
+
+```text
+12.57 12.57 12.57
+```
+
+So why methods? You find them by typing a dot. Two types can each have a method called `Area` without disturbing each other. And interfaces, which come later, are built on them.
+
+## Value or pointer: see the difference
+
+```go
+package main
+
+import "fmt"
+
+type Counter struct{ n int }
+
+func (c Counter) AddCopy() { c.n++ } // works on a photocopy
+func (c *Counter) Add()    { c.n++ } // works on the original
+
+func main() {
+    var c Counter
+    c.AddCopy()
+    fmt.Println("after AddCopy:", c.n)
+    c.Add() // Go writes (&c).Add() for you
+    c.Add()
+    fmt.Println("after Add:    ", c.n)
+}
+```
+
+```text
+after AddCopy: 0
+after Add:     2
+```
+
+A simple rule is enough for nearly all cases: **if one method of a type needs a pointer, give all of them a pointer.** Small, unchanging things such as a date or a point get values.
+
+## Data with rules
+
+Here is a small shopping cart. Notice that `main` never touches the map directly:
+
+```go
+package main
+
+import (
+    "errors"
+    "fmt"
+)
+
+type Cart struct {
+    prices map[string]int
+    counts map[string]int
+}
+
+func NewCart(prices map[string]int) *Cart {
+    return &Cart{prices: prices, counts: map[string]int{}}
+}
+
+func (c *Cart) Add(item string, n int) error {
+    if _, ok := c.prices[item]; !ok {
+        return fmt.Errorf("we do not sell %q", item)
+    }
+    if n < 1 {
+        return errors.New("add at least one")
+    }
+    c.counts[item] += n
+    return nil
+}
+
+func (c *Cart) Total() (sum int) {
+    for item, n := range c.counts {
+        sum += c.prices[item] * n
+    }
+    return sum
+}
+
+func main() {
+    cart := NewCart(map[string]int{"tea": 20, "rice": 60})
+    fmt.Println(cart.Add("tea", 3), cart.Add("rice", 1))
+    fmt.Println(cart.Add("gold", 1))
+    fmt.Println(cart.Total())
+}
+```
+
+```text
+<nil> <nil>
+we do not sell "gold"
+120
+```
+
+The rules stand in `Add`, and only there. If a limit of ten pieces is introduced tomorrow, you change one line.
+
+## Methods on everything
+
+A method does not need a struct. Every type that *you* define can have some, for example a list:
+
+```go
+package main
+
+import "fmt"
+
+type Marks []int
+
+func (m Marks) Average() float64 {
+    if len(m) == 0 {
+        return 0
+    }
+    sum := 0
+    for _, x := range m {
+        sum += x
+    }
+    return float64(sum) / float64(len(m))
+}
+
+func main() {
+    fmt.Println(Marks{70, 85, 91}.Average(), Marks(nil).Average())
+}
+```
+
+```text
+82 0
+```
+
+You cannot add methods to types from other packages, such as `int` or `time.Time`. But you can define your own type on top of them.
+
+## Real-world use: a service object
+
+In a backend, nearly everything is a struct with methods. The struct holds what the work needs: a database, a logger, settings. The methods are what the outside may ask for:
+
+```go
+package main
+
+import (
+    "fmt"
+    "time"
+)
+
+type Orders struct {
+    nextID int
+    saved  map[int]string
+    now    func() time.Time // replaceable in a test
+}
+
+func (o *Orders) Place(item string) string {
+    o.nextID++
+    o.saved[o.nextID] = item
+    return fmt.Sprintf("order %d: %s at %s", o.nextID, item, o.now().Format("15:04"))
+}
+
+func main() {
+    fixed := func() time.Time { return time.Date(2026, 1, 5, 9, 30, 0, 0, time.UTC) }
+    orders := &Orders{saved: map[int]string{}, now: fixed}
+    fmt.Println(orders.Place("tea"))
+    fmt.Println(orders.Place("rice"))
+}
+```
+
+```text
+order 1: tea at 09:30
+order 2: rice at 09:30
+```
+
+In this way, there are no global variables, and a test can create its own, fresh `Orders`.
+
 ## Common mistakes
 
 - A value receiver on a method that changes fields: the change is lost.
 - Mixing value and pointer receivers on one type; pick one style (usually pointers) for types that change.
 - Methods can only be defined on types from the same package: you cannot add a method to `int` directly, but you can to `type Celsius int`.
 
-## Practice
+## Exercises
 
 1. Write a `Rectangle` struct with `Area()` and `Perimeter()` methods.
 2. Add a `Withdraw` method to `BankAccount` that returns an error if the balance would go below zero.
 3. Define `type Celsius float64` and give it a `Fahrenheit()` method.
 4. Show with a test program that a value receiver cannot change the caller's struct.
 
-## Interview questions
+<details><summary>Solution to exercise 1</summary>
 
-<details><summary>Does Go have classes?</summary>
+```go
+package main
 
+import "fmt"
+
+type Rectangle struct{ W, H float64 }
+
+func (r Rectangle) Area() float64      { return r.W * r.H }
+func (r Rectangle) Perimeter() float64 { return 2 * (r.W + r.H) }
+
+func main() {
+    r := Rectangle{3, 4}
+    fmt.Println(r.Area(), r.Perimeter())
+}
+```
+
+```text
+12 14
+```
+
+</details>
+
+<details><summary>Solution to exercise 2</summary>
+
+```go
+package main
+
+import (
+    "errors"
+    "fmt"
+)
+
+type BankAccount struct{ Balance int }
+
+func (a *BankAccount) Withdraw(n int) error {
+    if n <= 0 {
+        return errors.New("the amount must be positive")
+    }
+    if n > a.Balance {
+        return fmt.Errorf("balance is only %d", a.Balance)
+    }
+    a.Balance -= n
+    return nil
+}
+
+func main() {
+    a := &BankAccount{Balance: 100}
+    fmt.Println(a.Withdraw(30), a.Balance)
+    fmt.Println(a.Withdraw(500), a.Balance)
+}
+```
+
+```text
+<nil> 70
+balance is only 70 70
+```
+
+</details>
+
+<details><summary>Solution to exercise 3</summary>
+
+```go
+package main
+
+import "fmt"
+
+type Celsius float64
+
+func (c Celsius) Fahrenheit() float64 { return float64(c)*9/5 + 32 }
+
+func main() {
+    fmt.Println(Celsius(100).Fahrenheit(), Celsius(-40).Fahrenheit())
+}
+```
+
+```text
+212 -40
+```
+
+</details>
+
+<details><summary>Solution to exercise 4</summary>
+
+```go
+package main
+
+import "fmt"
+
+type Lamp struct{ On bool }
+
+func (l Lamp) SwitchCopy() { l.On = true }
+func (l *Lamp) Switch()    { l.On = true }
+
+func main() {
+    var l Lamp
+    l.SwitchCopy()
+    fmt.Println(l.On)
+    l.Switch()
+    fmt.Println(l.On)
+}
+```
+
+```text
+false
+true
+```
+
+</details>
+
+```questions
+[B] What is a receiver?
+The value before the method name, as in `func (c *Cart) Total()`. Inside the method, it is the object on which it was called.
+[B] What is the difference between a method and a function?
+A method belongs to a type and is called with a dot. Technically it is a function whose first argument is the receiver.
+[I] Can you define a method on int?
+Not directly, only on types of your own package. Write `type Meters int` and give this type methods.
+[I] What happens if you call a pointer method on a value?
+Go takes the address automatically, if the value has one. For a value from a map or a function result, it does not compile.
+[I] May a method be called on a nil pointer?
+Yes. The method runs, with a nil receiver. It panics only when it accesses a field, so a method can deal with nil on purpose.
+[I] Does Go have classes?
 No. Go uses structs for data and methods with receivers for behaviour, plus interfaces for polymorphism and embedding for reuse. It supports the goals of OOP without classes or inheritance.
-</details>
-
-<details><summary>When must a method use a pointer receiver?</summary>
-
+[I] When must a method use a pointer receiver?
 When it changes the receiver, when copying the value would be expensive, or when the type contains something that must not be copied, such as a `sync.Mutex`.
-</details>
+[A] Why should you not mix value and pointer receivers in one type?
+Only the pointer type then has all methods, so a value may surprisingly not satisfy an interface. Mixed receivers also make it unclear whether a copy is safe.
+```
 
-```quiz-go
+```quiz
 [
   {"q": "What is (a *BankAccount) in func (a *BankAccount) Deposit(n int)?", "options": ["A parameter list", "The receiver", "The return type"], "answer": 1, "why": "The receiver attaches the function to the type as a method."},
   {"q": "A method with a value receiver changes a field. What does the caller see?", "options": ["The new value", "The old value", "A compile error"], "answer": 1, "why": "Value receivers work on a copy."},
   {"q": "What replaces static methods in Go?", "options": ["static func", "Package-level functions", "Interfaces"], "answer": 1, "why": "Plain functions in the package do that job."}
 ]
 ```
-:::
 
 ::: compare
 | | Python | Go |

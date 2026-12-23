@@ -792,6 +792,33 @@
 "a": "Since Python 3.11, ExceptionGroup bundles several errors that happened together, for example in the tasks of an asyncio.TaskGroup. except* handles the matching ones and passes on the rest."
 },
 {
+"id": "1e87d1b5",
+"track": "go",
+"part": "foundations",
+"lesson": "getting-started",
+"level": "B",
+"q": "What is the difference between go run and go build?",
+"a": "`go run` compiles into a temporary place, starts the program and forgets the file. `go build` leaves a finished program that you can start again or copy to another computer."
+},
+{
+"id": "7efba48c",
+"track": "go",
+"part": "foundations",
+"lesson": "getting-started",
+"level": "B",
+"q": "What is special about package main and func main?",
+"a": "Together they mark a program that can be started. Other packages are libraries: they are imported and have no `main` function."
+},
+{
+"id": "def0848d",
+"track": "go",
+"part": "foundations",
+"lesson": "getting-started",
+"level": "B",
+"q": "What does gofmt do?",
+"a": "It puts source code into the one official format: indentation, spaces, order of the imports. Teams run it automatically, so nobody discusses style."
+},
+{
 "id": "3f098d08",
 "track": "go",
 "part": "foundations",
@@ -808,6 +835,51 @@
 "level": "B",
 "q": "What does a Go program file contain after go build?",
 "a": "A single statically linked executable: your code, the Go runtime (garbage collector and scheduler) and all the packages it uses. You can copy it to another machine with the same operating system and run it."
+},
+{
+"id": "3bcd068c",
+"track": "go",
+"part": "foundations",
+"lesson": "getting-started",
+"level": "I",
+"q": "Why does Go refuse to compile with an unused import?",
+"a": "Unused imports make compiling slower and confuse readers. Go treats them as errors instead of warnings, so they never pile up."
+},
+{
+"id": "19988f05",
+"track": "go",
+"part": "foundations",
+"lesson": "getting-started",
+"level": "I",
+"q": "What is the difference between a compiled and an interpreted language?",
+"a": "A compiled program is translated completely before it starts. An interpreted one is translated while it runs. Compiling finds many mistakes earlier and makes the program faster, in exchange for one extra step."
+},
+{
+"id": "8d63dea0",
+"track": "go",
+"part": "foundations",
+"lesson": "getting-started",
+"level": "A",
+"q": "What does cross-compiling mean, and how do you do it in Go?",
+"a": "Building a program on one system for another. Set `GOOS` and `GOARCH`, for example `GOOS=linux GOARCH=arm64 go build`. It works without extra tools as long as no C code is involved."
+},
+{
+"id": "5f649c53",
+"track": "go",
+"part": "foundations",
+"lesson": "variables",
+"level": "B",
+"q": "What does := do?",
+"a": "It creates a new variable, finds out its type from the value, and stores the value. It works only inside functions."
+},
+{
+"id": "3fa11c5c",
+"track": "go",
+"part": "foundations",
+"lesson": "variables",
+"level": "B",
+"q": "What happens with an unused local variable?",
+"a": "The program does not compile. Unused package-level variables and unused constants are allowed."
 },
 {
 "id": "998edb86",
@@ -828,6 +900,69 @@
 "a": "Every type has a default: 0, \"\", false or nil. Because variables always start in a valid state, Go avoids a whole class of \"uninitialised variable\" bugs, and many types (such as `sync.Mutex` or `strings.Builder`) are ready to use without a constructor."
 },
 {
+"id": "c4d353f6",
+"track": "go",
+"part": "foundations",
+"lesson": "variables",
+"level": "I",
+"q": "What is shadowing, and why is it dangerous?",
+"a": "An inner block declares a variable with the same name as an outer one. Changes then go to the inner one and are lost at the closing brace. It is legal, so the compiler says nothing."
+},
+{
+"id": "c1f0b7b9",
+"track": "go",
+"part": "foundations",
+"lesson": "variables",
+"level": "I",
+"q": "When is := allowed although one of the variables already exists?",
+"a": "When at least one name on the left is new and the existing one is in the same block. The existing variable is then assigned, not created again."
+},
+{
+"id": "9950c6b2",
+"track": "go",
+"part": "foundations",
+"lesson": "variables",
+"level": "I",
+"q": "What is an untyped constant?",
+"a": "A constant such as `const x = 5` has no fixed type until it is used. So it fits an `int`, an `int64` or a `float64` without a conversion."
+},
+{
+"id": "16851d24",
+"track": "go",
+"part": "foundations",
+"lesson": "variables",
+"level": "A",
+"q": "Why declare type UserID int64 instead of using int64 directly?",
+"a": "The compiler then prevents mixing it with other ids, the signature of a function explains itself, and you can add methods to the type. At runtime it costs nothing."
+},
+{
+"id": "eefb7e02",
+"track": "go",
+"part": "foundations",
+"lesson": "data-types",
+"level": "B",
+"q": "What is the difference between int and int64?",
+"a": "`int` has 32 or 64 bits, depending on the computer, and today it is nearly always 64. They are still different types, and you have to convert between them."
+},
+{
+"id": "bc127f63",
+"track": "go",
+"part": "foundations",
+"lesson": "data-types",
+"level": "B",
+"q": "What does 7 / 2 give in Go?",
+"a": "3. Both are integers, so the result is one too, and the rest is cut off."
+},
+{
+"id": "5f5914a0",
+"track": "go",
+"part": "foundations",
+"lesson": "data-types",
+"level": "B",
+"q": "Why should money not be stored in float64?",
+"a": "Amounts such as 0.10 cannot be stored exactly in binary, and the tiny errors add up. Use whole paise or a decimal type."
+},
+{
 "id": "356b742f",
 "track": "go",
 "part": "foundations",
@@ -846,6 +981,60 @@
 "a": "0 for all numeric types, \"\" for strings, false for bool, and nil for pointers, slices, maps, channels, functions and interfaces. Structs get the zero value of each field."
 },
 {
+"id": "587b1e9d",
+"track": "go",
+"part": "foundations",
+"lesson": "data-types",
+"level": "I",
+"q": "What happens when an integer overflows?",
+"a": "It wraps around silently, without an error. The behaviour is defined, but almost never what you want, so check before you calculate with very large values."
+},
+{
+"id": "74913773",
+"track": "go",
+"part": "foundations",
+"lesson": "data-types",
+"level": "I",
+"q": "What does len(\"é\") return, and why?",
+"a": "2, because `len` counts bytes and `é` needs two in UTF-8. Use `utf8.RuneCountInString` for the number of characters."
+},
+{
+"id": "87428f75",
+"track": "go",
+"part": "foundations",
+"lesson": "data-types",
+"level": "A",
+"q": "How do you show that an integer is missing in Go?",
+"a": "With a pointer (`*int`), a second boolean, or a type such as `sql.Null[int]`. The zero value alone cannot be told apart from a real 0."
+},
+{
+"id": "4d612e7e",
+"track": "go",
+"part": "foundations",
+"lesson": "type-conversion",
+"level": "B",
+"q": "What does strconv.Atoi return?",
+"a": "Two values: the number and an error. If the text is not a whole number, the error is not nil, and you must not use the number."
+},
+{
+"id": "6a860d1a",
+"track": "go",
+"part": "foundations",
+"lesson": "type-conversion",
+"level": "B",
+"q": "What does string(65) produce, and what did the author probably want?",
+"a": "\"A\", the character with the number 65. For the text \"65\" use `strconv.Itoa(65)` or `fmt.Sprint(65)`. `go vet` warns about it."
+},
+{
+"id": "a93da210",
+"track": "go",
+"part": "foundations",
+"lesson": "type-conversion",
+"level": "B",
+"q": "Does int(9.99) round?",
+"a": "No, it cuts off everything after the point and gives 9. Use `math.Round` first."
+},
+{
 "id": "3a3fa0bf",
 "track": "go",
 "part": "foundations",
@@ -853,6 +1042,60 @@
 "level": "B",
 "q": "Does Go have implicit type conversion?",
 "a": "No. Even `int` and `int64` need an explicit conversion. Only untyped constants, such as the literal `2`, adapt to the type they are used with."
+},
+{
+"id": "b8c8cb38",
+"track": "go",
+"part": "foundations",
+"lesson": "type-conversion",
+"level": "I",
+"q": "Why does Go not convert int to float64 on its own?",
+"a": "Because conversions can lose information. If they are visible in the code, the reader knows where that may happen."
+},
+{
+"id": "c7fd0232",
+"track": "go",
+"part": "foundations",
+"lesson": "type-conversion",
+"level": "I",
+"q": "What happens in uint8(x) when x is 300?",
+"a": "You get 44. Only the lowest 8 bits are kept, without any error. Check the range before converting values from outside."
+},
+{
+"id": "6cbc2f1d",
+"track": "go",
+"part": "foundations",
+"lesson": "type-conversion",
+"level": "A",
+"q": "Why are large ids sent as text in many JSON interfaces?",
+"a": "Many programs, among them every browser, read JSON numbers as float64. This is exact only up to 2 to the power of 53. Larger ids would silently change."
+},
+{
+"id": "05f4c1d6",
+"track": "go",
+"part": "foundations",
+"lesson": "operators",
+"level": "B",
+"q": "What does the % operator do?",
+"a": "It gives the rest of an integer division: `17 % 5` is 2. Typical uses are even or odd, going in circles, and splitting time."
+},
+{
+"id": "d40c716c",
+"track": "go",
+"part": "foundations",
+"lesson": "operators",
+"level": "B",
+"q": "What is the difference between = and ==?",
+"a": "`=` stores a value, `==` compares two. Go does not allow `=` as a condition, so the typical confusion is a compile error."
+},
+{
+"id": "f259decd",
+"track": "go",
+"part": "foundations",
+"lesson": "operators",
+"level": "B",
+"q": "Which one is stronger, && or ||?",
+"a": "`&&`, just as multiplication is stronger than addition. Use brackets when you mix them, for the reader."
 },
 {
 "id": "f846d1ee",
@@ -873,6 +1116,60 @@
 "a": "Go's integer division truncates toward zero, and the remainder takes the sign of the dividend (`-7 % 2` is `-1`), so `(a/b)*b + a%b == a` always holds."
 },
 {
+"id": "f523915f",
+"track": "go",
+"part": "foundations",
+"lesson": "operators",
+"level": "I",
+"q": "What is short-circuit evaluation?",
+"a": "The right side of `&&` and `||` is only evaluated if it can still change the result. So `p != nil && p.Age > 18` is safe."
+},
+{
+"id": "cef16e38",
+"track": "go",
+"part": "foundations",
+"lesson": "operators",
+"level": "I",
+"q": "How do you round up in an integer division?",
+"a": "`(a + b - 1) / b` for positive numbers. It avoids decimals and their rounding errors."
+},
+{
+"id": "99ba0a28",
+"track": "go",
+"part": "foundations",
+"lesson": "operators",
+"level": "A",
+"q": "Is i++ an expression in Go?",
+"a": "No, it is a statement. You cannot write `x = i++`, and `++i` does not exist. This removes the famous puzzles about their order from C."
+},
+{
+"id": "4f551c60",
+"track": "go",
+"part": "foundations",
+"lesson": "input-output",
+"level": "B",
+"q": "What is the difference between Println and Printf?",
+"a": "`Println` prints the values with spaces between them and a new line. `Printf` uses a format with gaps, and you have to write `\\n` yourself."
+},
+{
+"id": "5afa3f77",
+"track": "go",
+"part": "foundations",
+"lesson": "input-output",
+"level": "B",
+"q": "What does %-10s mean?",
+"a": "A text, left-aligned in a width of 10 characters. Without the minus sign it is right-aligned."
+},
+{
+"id": "2f824a4b",
+"track": "go",
+"part": "foundations",
+"lesson": "input-output",
+"level": "B",
+"q": "Why does Scan need an & in front of the variables?",
+"a": "It has to change them. Go passes copies, so `Scan` needs the address to write to the original."
+},
+{
 "id": "f1562bb4",
 "track": "go",
 "part": "foundations",
@@ -880,6 +1177,60 @@
 "level": "B",
 "q": "What does %v do?",
 "a": "It prints any value in its default format. `%+v` adds struct field names and `%#v` prints Go syntax that could recreate the value."
+},
+{
+"id": "bf9ad4e4",
+"track": "go",
+"part": "foundations",
+"lesson": "input-output",
+"level": "I",
+"q": "What is the difference between stdout and stderr?",
+"a": "Both appear on the screen, but they are separate pipes. Results belong to stdout, messages and errors to stderr, so that a user can save the results alone."
+},
+{
+"id": "e779bb42",
+"track": "go",
+"part": "foundations",
+"lesson": "input-output",
+"level": "I",
+"q": "Why check sc.Err() after a Scanner loop?",
+"a": "`Scan` returns false at the end and also after a failure. Only `Err` tells you which of the two happened."
+},
+{
+"id": "5eb884c2",
+"track": "go",
+"part": "foundations",
+"lesson": "input-output",
+"level": "A",
+"q": "Why is printing a million lines with fmt.Println slow, and what helps?",
+"a": "Each call goes to the operating system separately. Wrap the output in `bufio.NewWriter(os.Stdout)`, write with `Fprintln`, and call `Flush` at the end."
+},
+{
+"id": "e8667065",
+"track": "go",
+"part": "foundations",
+"lesson": "conditionals",
+"level": "B",
+"q": "Can you write if count { } in Go when count is an int?",
+"a": "No. The condition must be a `bool`, so write `count != 0`. Go has no \"truthy\" values."
+},
+{
+"id": "4ce9d569",
+"track": "go",
+"part": "foundations",
+"lesson": "conditionals",
+"level": "B",
+"q": "What does the default case do?",
+"a": "It runs when no other case fits. It can stand anywhere in the switch, usually at the end."
+},
+{
+"id": "ce7904b9",
+"track": "go",
+"part": "foundations",
+"lesson": "conditionals",
+"level": "B",
+"q": "Why does the order of else-if conditions matter?",
+"a": "The first true one wins and the rest is skipped. Put the strictest condition first."
 },
 {
 "id": "5049dcf6",
@@ -900,6 +1251,51 @@
 "a": "`switch v := x.(type) { case int: ... case string: ... }` branches on the dynamic type stored in an interface value, with `v` already converted to that type inside each case. Part 3 uses it with interfaces."
 },
 {
+"id": "13442bb4",
+"track": "go",
+"part": "foundations",
+"lesson": "conditionals",
+"level": "I",
+"q": "What is a guard clause?",
+"a": "A check at the beginning of a function that returns early when something is not right. It keeps the main work free of nested blocks."
+},
+{
+"id": "936a13aa",
+"track": "go",
+"part": "foundations",
+"lesson": "conditionals",
+"level": "I",
+"q": "What is the scope of err in if err := f(); err != nil?",
+"a": "It exists only in the `if` and in its `else` branches. After that, the name is free again."
+},
+{
+"id": "2aa198a6",
+"track": "go",
+"part": "foundations",
+"lesson": "conditionals",
+"level": "A",
+"q": "When would you replace a switch by a map?",
+"a": "When every case only turns a key into a value. The map can be extended, listed and loaded from a file, while a switch needs a new version of the program."
+},
+{
+"id": "2244e00b",
+"track": "go",
+"part": "foundations",
+"lesson": "loops",
+"level": "B",
+"q": "Which loop keywords does Go have?",
+"a": "Only `for`. It covers counting loops, loops with a condition, endless loops, and going through collections with `range`."
+},
+{
+"id": "00720e33",
+"track": "go",
+"part": "foundations",
+"lesson": "loops",
+"level": "B",
+"q": "What is the difference between break and continue?",
+"a": "`break` leaves the loop completely. `continue` only skips the rest of this round and goes on with the next one."
+},
+{
 "id": "c11b33ce",
 "track": "go",
 "part": "foundations",
@@ -916,6 +1312,69 @@
 "level": "B",
 "q": "Why is iterating a Go map in a random order?",
 "a": "Go deliberately randomises map iteration so programs cannot depend on an order the implementation does not promise. Sort the keys to get a stable order."
+},
+{
+"id": "bbdcd58d",
+"track": "go",
+"part": "foundations",
+"lesson": "loops",
+"level": "I",
+"q": "Why does changing p in for _, p := range list have no effect on the list?",
+"a": "`p` is a copy of the element. Use the index, `list[i].Price = ...`, or store pointers in the slice."
+},
+{
+"id": "73d46ef7",
+"track": "go",
+"part": "foundations",
+"lesson": "loops",
+"level": "I",
+"q": "How do you leave two nested loops at once?",
+"a": "With a label before the outer loop and `break label`. Often it is clearer to move the loops into a function and use `return`."
+},
+{
+"id": "b7674741",
+"track": "go",
+"part": "foundations",
+"lesson": "loops",
+"level": "I",
+"q": "What changed with the loop variable in Go 1.22?",
+"a": "Every round now gets its own variable. Before that, all rounds shared one, and goroutines or closures started in the loop often saw only the last value."
+},
+{
+"id": "778bfb83",
+"track": "go",
+"part": "foundations",
+"lesson": "loops",
+"level": "A",
+"q": "How can you make your own type work with range?",
+"a": "Since Go 1.23, `range` accepts iterator functions such as `func(yield func(T) bool)`. Return one from a method, usually called `All`."
+},
+{
+"id": "6df2d4da",
+"track": "go",
+"part": "foundations",
+"lesson": "functions",
+"level": "B",
+"q": "What is the difference between a parameter and an argument?",
+"a": "The parameter is the name in the definition, the argument is the value you pass in the call. In `func f(n int)` and `f(5)`, `n` is the parameter and 5 the argument."
+},
+{
+"id": "b9c55dfe",
+"track": "go",
+"part": "foundations",
+"lesson": "functions",
+"level": "B",
+"q": "How does Go return an error from a function?",
+"a": "As the last return value, of the type `error`. `nil` means that everything went well."
+},
+{
+"id": "dc9c2b0b",
+"track": "go",
+"part": "foundations",
+"lesson": "functions",
+"level": "B",
+"q": "What does nums ...int mean?",
+"a": "The function takes any number of ints. Inside, `nums` is a slice. With `f(list...)` you pass an existing slice."
 },
 {
 "id": "a1caf113",
@@ -936,6 +1395,78 @@
 "a": "When the surrounding function returns, in last-in, first-out order. The arguments of a deferred call are evaluated immediately, when the `defer` line runs, not when the call finally happens."
 },
 {
+"id": "c9ec7c77",
+"track": "go",
+"part": "foundations",
+"lesson": "functions",
+"level": "I",
+"q": "Are slices passed by value or by reference?",
+"a": "By value, but the value is a small header with a pointer to the array. So changes to elements are visible outside, while an `append` may not be."
+},
+{
+"id": "0ec6798d",
+"track": "go",
+"part": "foundations",
+"lesson": "functions",
+"level": "I",
+"q": "What are named return values good for?",
+"a": "They document what is returned, and a deferred function can still change them, for example to add context to an error. Do not use bare returns in long functions."
+},
+{
+"id": "7642e329",
+"track": "go",
+"part": "foundations",
+"lesson": "functions",
+"level": "A",
+"q": "What is a pure function, and why does it help?",
+"a": "Its result depends only on its arguments, and it changes nothing outside. It is easy to test, safe to call from several goroutines, and its results can be cached."
+},
+{
+"id": "7cf8ec0d",
+"track": "go",
+"part": "foundations",
+"lesson": "scope-closures",
+"level": "B",
+"q": "What does scope mean?",
+"a": "The part of the program in which a name can be used. In Go, a pair of braces is a scope."
+},
+{
+"id": "1e4ebe23",
+"track": "go",
+"part": "foundations",
+"lesson": "scope-closures",
+"level": "B",
+"q": "What is an anonymous function?",
+"a": "A function without a name, written directly where it is needed. It can be stored in a variable, passed on, or called at once."
+},
+{
+"id": "427997f8",
+"track": "go",
+"part": "foundations",
+"lesson": "scope-closures",
+"level": "I",
+"q": "What is a closure?",
+"a": "A function together with the variables that it uses from its surroundings. These variables stay alive as long as the function does."
+},
+{
+"id": "c284f7fd",
+"track": "go",
+"part": "foundations",
+"lesson": "scope-closures",
+"level": "I",
+"q": "Does a closure capture the value or the variable?",
+"a": "The variable. If it changes later, the closure sees the new value, and changes made by the closure are visible outside."
+},
+{
+"id": "6cbf355e",
+"track": "go",
+"part": "foundations",
+"lesson": "scope-closures",
+"level": "I",
+"q": "Why are changeable package-level variables a problem?",
+"a": "Any function can change them, so you cannot see from a call what it depends on. Tests influence each other, and goroutines can cause data races."
+},
+{
 "id": "c8815538",
 "track": "go",
 "part": "foundations",
@@ -952,6 +1483,60 @@
 "level": "I",
 "q": "What is variable shadowing?",
 "a": "Declaring a new variable with the same name as one in an outer scope, usually with `:=` inside a block. Code inside the block then uses the new variable, and the outer one is left unchanged. Linters such as `staticcheck` or the `shadow` analyzer can find it."
+},
+{
+"id": "62b4704a",
+"track": "go",
+"part": "foundations",
+"lesson": "scope-closures",
+"level": "A",
+"q": "What do closures cost?",
+"a": "The captured variables usually move to the heap, and each call goes through a pointer. That is irrelevant in most code, and can matter in very hot loops."
+},
+{
+"id": "d9a09fbf",
+"track": "go",
+"part": "foundations",
+"lesson": "errors",
+"level": "B",
+"q": "What does if err != nil mean?",
+"a": "It checks whether the call before it failed. `nil` stands for \"no error\"."
+},
+{
+"id": "348c5fdd",
+"track": "go",
+"part": "foundations",
+"lesson": "errors",
+"level": "B",
+"q": "When should you use panic?",
+"a": "For mistakes in the program itself that must not happen, not for wrong input or missing files. Those are returned as errors."
+},
+{
+"id": "4ca3a5ec",
+"track": "go",
+"part": "foundations",
+"lesson": "errors",
+"level": "I",
+"q": "What does %w do in fmt.Errorf?",
+"a": "It wraps an error: the new one has more text, and the original stays inside, so `errors.Is` and `errors.As` can find it."
+},
+{
+"id": "71eea9a1",
+"track": "go",
+"part": "foundations",
+"lesson": "errors",
+"level": "I",
+"q": "What is a sentinel error?",
+"a": "A fixed error value such as `io.EOF` or `sql.ErrNoRows` that callers can check with `errors.Is`."
+},
+{
+"id": "37d2181e",
+"track": "go",
+"part": "foundations",
+"lesson": "errors",
+"level": "I",
+"q": "Why should you not log an error and also return it?",
+"a": "Every level would log it again, and one problem appears several times. Handle an error in exactly one place."
 },
 {
 "id": "8309d74a",
@@ -972,13 +1557,40 @@
 "a": "`errors.Is(err, target)` asks whether a specific error value is in the chain. `errors.As(err, &target)` finds the first error of a given type in the chain and stores it in `target`, so you can read its fields."
 },
 {
-"id": "17f71dcb",
-"track": "python",
+"id": "4897425a",
+"track": "go",
+"part": "foundations",
+"lesson": "errors",
+"level": "A",
+"q": "Why can a function that returns a nil pointer give an error that is not nil?",
+"a": "An interface is nil only if both its type and its value are nil. A nil pointer of a concrete type sets the type. Return the word `nil` directly."
+},
+{
+"id": "ce1fa6eb",
+"track": "go",
 "part": "data-structures",
 "lesson": "strings",
 "level": "B",
-"q": "Why are Python strings immutable?",
-"a": "Immutable strings can be shared safely, used as dictionary keys, and cached (Python \"interns\" many small strings). Their hash never changes, which hash tables rely on."
+"q": "Can you change a character in a Go string?",
+"a": "No, strings cannot be changed. Convert it into `[]rune` or `[]byte`, change that, and convert it back."
+},
+{
+"id": "a676e9e3",
+"track": "go",
+"part": "data-structures",
+"lesson": "strings",
+"level": "B",
+"q": "What does s[0] return?",
+"a": "The first byte, not the first character. For letters outside of ASCII, that is only a part of the character."
+},
+{
+"id": "1d825f16",
+"track": "go",
+"part": "data-structures",
+"lesson": "strings",
+"level": "B",
+"q": "How do you check whether a text contains another one?",
+"a": "`strings.Contains(s, part)`. For the beginning and the end there are `HasPrefix` and `HasSuffix`."
 },
 {
 "id": "cdb07704",
@@ -999,22 +1611,67 @@
 "a": "Strings are immutable, so `s[i:j]` can safely point into the same bytes instead of copying them. It is O(1). The catch: a tiny substring keeps the whole original string in memory."
 },
 {
-"id": "8c0a1e79",
-"track": "python",
+"id": "0d1ee754",
+"track": "go",
 "part": "data-structures",
-"lesson": "lists-slices",
-"level": "B",
-"q": "Why is appending to a list O(1) \"amortised\"?",
-"a": "Most appends write into spare capacity in O(1). Occasionally the array is full and everything is copied into a bigger one, which costs O(n). Because capacity grows by a constant factor, those copies are rare enough that the average cost per append stays constant."
+"lesson": "strings",
+"level": "I",
+"q": "Why is += in a loop slow for strings?",
+"a": "Each step creates a new string and copies everything so far, so the work grows with the square of the length. Use `strings.Builder` or `strings.Join`."
 },
 {
-"id": "0b56e536",
+"id": "e9eb40c4",
+"track": "go",
+"part": "data-structures",
+"lesson": "strings",
+"level": "I",
+"q": "What is the difference between TrimRight and TrimSuffix?",
+"a": "`TrimSuffix` removes one exact ending. `TrimRight` removes any of the given characters as long as one is found at the end."
+},
+{
+"id": "ccbd3c27",
+"track": "go",
+"part": "data-structures",
+"lesson": "strings",
+"level": "A",
+"q": "What can go wrong when you keep a short substring of a huge string?",
+"a": "The substring points into the same memory, so the whole text stays alive. Use `strings.Clone` to keep only the small part."
+},
+{
+"id": "17f71dcb",
 "track": "python",
+"part": "data-structures",
+"lesson": "strings",
+"level": "B",
+"q": "Why are Python strings immutable?",
+"a": "Immutable strings can be shared safely, used as dictionary keys, and cached (Python \"interns\" many small strings). Their hash never changes, which hash tables rely on."
+},
+{
+"id": "99f27a09",
+"track": "go",
 "part": "data-structures",
 "lesson": "lists-slices",
 "level": "B",
-"q": "What is the difference between a shallow and a deep copy?",
-"a": "A shallow copy (`a.copy()`) makes a new outer list holding the same inner objects. A deep copy (`copy.deepcopy(a)`) copies the inner objects too, so changing a nested list in the copy leaves the original alone."
+"q": "How do you add an element to a slice?",
+"a": "`s = append(s, x)`. The result has to be stored, because `append` may return a new slice."
+},
+{
+"id": "dc29b21f",
+"track": "go",
+"part": "data-structures",
+"lesson": "lists-slices",
+"level": "B",
+"q": "What is the difference between len and cap?",
+"a": "`len` is the number of elements that you see. `cap` is the number that fit before new memory is needed."
+},
+{
+"id": "fac01101",
+"track": "go",
+"part": "data-structures",
+"lesson": "lists-slices",
+"level": "B",
+"q": "What is a nil slice, and can you use it?",
+"a": "A slice that was declared without a value. Its length is 0, you can range over it and append to it. In JSON it becomes `null`, while an empty slice becomes `[]`."
 },
 {
 "id": "733f936e",
@@ -1035,22 +1692,76 @@
 "a": "Most appends write into spare capacity in O(1). Occasionally the array is full and everything is copied into a bigger one, which costs O(n). Because capacity grows by a constant factor, those copies are rare, so the average stays constant."
 },
 {
-"id": "c56533bd",
-"track": "python",
+"id": "9234bf11",
+"track": "go",
 "part": "data-structures",
-"lesson": "tuples-structs",
-"level": "B",
-"q": "Why can a tuple be a dictionary key but a list cannot?",
-"a": "Dictionary keys must be hashable, and a hash must never change. Tuples are immutable (as long as their items are), so their hash is stable. Lists can change, so Python refuses to hash them."
+"lesson": "lists-slices",
+"level": "I",
+"q": "Two slices share an array. When does an append on one change the other?",
+"a": "When there is still free capacity: then it writes into the shared array. If there is none, it copies into a new array and the two are separated."
 },
 {
-"id": "b688bbec",
+"id": "9adc3936",
+"track": "go",
+"part": "data-structures",
+"lesson": "lists-slices",
+"level": "I",
+"q": "What is the difference between make([]int, 5) and make([]int, 0, 5)?",
+"a": "The first has five zeros in it. The second is empty and has room for five. An `append` puts the element at position 5 or at position 0."
+},
+{
+"id": "e0cb1d72",
+"track": "go",
+"part": "data-structures",
+"lesson": "lists-slices",
+"level": "A",
+"q": "What does s[a:b:c] do?",
+"a": "It sets the capacity to `c-a`. The next append beyond `b` has to copy, so it can never overwrite elements of the original."
+},
+{
+"id": "8c0a1e79",
 "track": "python",
+"part": "data-structures",
+"lesson": "lists-slices",
+"level": "B",
+"q": "Why is appending to a list O(1) \"amortised\"?",
+"a": "Most appends write into spare capacity in O(1). Occasionally the array is full and everything is copied into a bigger one, which costs O(n). Because capacity grows by a constant factor, those copies are rare enough that the average cost per append stays constant."
+},
+{
+"id": "0b56e536",
+"track": "python",
+"part": "data-structures",
+"lesson": "lists-slices",
+"level": "B",
+"q": "What is the difference between a shallow and a deep copy?",
+"a": "A shallow copy (`a.copy()`) makes a new outer list holding the same inner objects. A deep copy (`copy.deepcopy(a)`) copies the inner objects too, so changing a nested list in the copy leaves the original alone."
+},
+{
+"id": "b8c65047",
+"track": "go",
 "part": "data-structures",
 "lesson": "tuples-structs",
 "level": "B",
-"q": "Tuple or list: when do you use which?",
-"a": "A tuple for a fixed-size record whose positions mean different things (x, y). A list for a variable-length collection of similar items. Tuples are also slightly smaller and faster."
+"q": "What is a struct?",
+"a": "A type that groups several named fields into one value, for example the name, age and city of a customer."
+},
+{
+"id": "2278934b",
+"track": "go",
+"part": "data-structures",
+"lesson": "tuples-structs",
+"level": "B",
+"q": "Which values do fields get that you do not set?",
+"a": "The zero value of their type: 0, \"\", false or nil."
+},
+{
+"id": "2113d385",
+"track": "go",
+"part": "data-structures",
+"lesson": "tuples-structs",
+"level": "B",
+"q": "When can two structs be compared with ==?",
+"a": "When all fields can be compared. A struct with a slice, a map or a function in it cannot."
 },
 {
 "id": "7a389fdd",
@@ -1071,13 +1782,76 @@
 "a": "Strings after a field's type, such as `` `json:\"name\"` ``, that packages read through reflection. `encoding/json` uses them to choose key names and options such as `omitempty`."
 },
 {
-"id": "9f4924e9",
+"id": "08400932",
+"track": "go",
+"part": "data-structures",
+"lesson": "tuples-structs",
+"level": "I",
+"q": "When do you pass a pointer to a struct?",
+"a": "When the function should change the original, or when the struct is large. For small structs that are only read, a copy is simple and often faster."
+},
+{
+"id": "fff1ab36",
+"track": "go",
+"part": "data-structures",
+"lesson": "tuples-structs",
+"level": "I",
+"q": "Is a copy of a struct with a slice in it independent?",
+"a": "No. The slice header is copied, but both point to the same array. Clone the slice for a deep copy."
+},
+{
+"id": "5a411952",
+"track": "go",
+"part": "data-structures",
+"lesson": "tuples-structs",
+"level": "A",
+"q": "What is struct{} used for?",
+"a": "It is a type that needs no memory. It is used as the value in sets, `map[string]struct{}`, and as a pure signal in channels."
+},
+{
+"id": "c56533bd",
 "track": "python",
+"part": "data-structures",
+"lesson": "tuples-structs",
+"level": "B",
+"q": "Why can a tuple be a dictionary key but a list cannot?",
+"a": "Dictionary keys must be hashable, and a hash must never change. Tuples are immutable (as long as their items are), so their hash is stable. Lists can change, so Python refuses to hash them."
+},
+{
+"id": "b688bbec",
+"track": "python",
+"part": "data-structures",
+"lesson": "tuples-structs",
+"level": "B",
+"q": "Tuple or list: when do you use which?",
+"a": "A tuple for a fixed-size record whose positions mean different things (x, y). A list for a variable-length collection of similar items. Tuples are also slightly smaller and faster."
+},
+{
+"id": "b889d89b",
+"track": "go",
 "part": "data-structures",
 "lesson": "dicts-maps",
 "level": "B",
-"q": "Why is a dictionary lookup O(1) on average?",
-"a": "The key's hash is turned into a position in an internal array, so Python jumps straight to the right place instead of searching. Only when many keys land in the same place does it degrade."
+"q": "How do you find out whether a key exists?",
+"a": "With the second value: `v, ok := m[key]`. `ok` is false if the key is missing."
+},
+{
+"id": "a2ec2e9c",
+"track": "go",
+"part": "data-structures",
+"lesson": "dicts-maps",
+"level": "B",
+"q": "How do you delete an entry?",
+"a": "`delete(m, key)`. If the key does not exist, nothing happens."
+},
+{
+"id": "25c47740",
+"track": "go",
+"part": "data-structures",
+"lesson": "dicts-maps",
+"level": "B",
+"q": "Which types can be keys?",
+"a": "All types that can be compared with `==`: numbers, strings, booleans, pointers, arrays and structs of those. Slices, maps and functions cannot."
 },
 {
 "id": "26e3d261",
@@ -1098,13 +1872,67 @@
 "a": "No. Concurrent writes, or a write during a read, crash with \"concurrent map writes\". Protect the map with a `sync.Mutex`/`sync.RWMutex`, or use `sync.Map` for read-heavy caches."
 },
 {
-"id": "32e35946",
+"id": "e9a42b44",
+"track": "go",
+"part": "data-structures",
+"lesson": "dicts-maps",
+"level": "I",
+"q": "What happens when you write to a nil map?",
+"a": "The program panics. Reading from it is allowed and gives zero values."
+},
+{
+"id": "757b9dd8",
+"track": "go",
+"part": "data-structures",
+"lesson": "dicts-maps",
+"level": "I",
+"q": "Why does m[\"a\"].Age = 5 not compile?",
+"a": "Values in a map have no stable address, because they can move when the map grows. Copy, change and store the value, or keep pointers in the map."
+},
+{
+"id": "fae54465",
+"track": "go",
+"part": "data-structures",
+"lesson": "dicts-maps",
+"level": "A",
+"q": "Does a map become smaller when you delete entries?",
+"a": "The entries are gone, but the memory that the map has already taken is mostly kept for later. If a map was once huge and must shrink, copy the rest into a new one."
+},
+{
+"id": "9f4924e9",
 "track": "python",
+"part": "data-structures",
+"lesson": "dicts-maps",
+"level": "B",
+"q": "Why is a dictionary lookup O(1) on average?",
+"a": "The key's hash is turned into a position in an internal array, so Python jumps straight to the right place instead of searching. Only when many keys land in the same place does it degrade."
+},
+{
+"id": "bd51032f",
+"track": "go",
 "part": "data-structures",
 "lesson": "sets",
 "level": "B",
-"q": "How do you remove duplicates from a list but keep the order?",
-"a": "`list(dict.fromkeys(items))`. Dictionaries keep insertion order and ignore repeated keys. `list(set(items))` also removes duplicates but loses the order."
+"q": "What is a set good for?",
+"a": "For the question whether something is present, for removing duplicates, and for comparing groups: what is in both, what is only in one."
+},
+{
+"id": "1809c20e",
+"track": "go",
+"part": "data-structures",
+"lesson": "sets",
+"level": "B",
+"q": "How do you remove an element from a set in Go?",
+"a": "With `delete(set, x)`. Setting the value to false keeps the key and still counts it in `len`."
+},
+{
+"id": "592493e8",
+"track": "go",
+"part": "data-structures",
+"lesson": "sets",
+"level": "B",
+"q": "In which order does range go through a set?",
+"a": "In a random one, since it is a map. Collect the keys and sort them if the order matters."
 },
 {
 "id": "c669f89a",
@@ -1114,6 +1942,42 @@
 "level": "B",
 "q": "How do you make a set in Go?",
 "a": "Use a map with the element type as the key: `map[string]bool` or `map[string]struct{}`. The empty struct uses no memory for values."
+},
+{
+"id": "39fd7351",
+"track": "go",
+"part": "data-structures",
+"lesson": "sets",
+"level": "I",
+"q": "map[T]bool or map[T]struct{}?",
+"a": "`bool` is easier to read, `struct{}` needs no memory for the values and cannot hold a confusing `false`. Both are fine."
+},
+{
+"id": "d6dd8b4c",
+"track": "go",
+"part": "data-structures",
+"lesson": "sets",
+"level": "I",
+"q": "When is a slice better than a set?",
+"a": "When there are only a few elements, when the order matters, or when duplicates have a meaning."
+},
+{
+"id": "afc4d844",
+"track": "go",
+"part": "data-structures",
+"lesson": "sets",
+"level": "A",
+"q": "What do you do if even a set does not fit into memory?",
+"a": "If a small error is acceptable, use a Bloom filter: it needs a few bits per element and answers \"surely not\" or \"probably yes\". Otherwise sort and compare on disk, or let a database do it."
+},
+{
+"id": "32e35946",
+"track": "python",
+"part": "data-structures",
+"lesson": "sets",
+"level": "B",
+"q": "How do you remove duplicates from a list but keep the order?",
+"a": "`list(dict.fromkeys(items))`. Dictionaries keep insertion order and ignore repeated keys. `list(set(items))` also removes duplicates but loses the order."
 },
 {
 "id": "1ef8b664",
@@ -1206,22 +2070,49 @@
 "a": "BFS for the shortest path in an unweighted graph, or anything \"closest first\". DFS for exploring everything, detecting cycles, topological sort and backtracking; it also uses less memory on wide graphs."
 },
 {
-"id": "2c1295b0",
-"track": "python",
+"id": "250d697b",
+"track": "go",
 "part": "oop",
 "lesson": "classes",
-"level": "I",
-"q": "What is self?",
-"a": "The object the method was called on. Python passes it automatically as the first argument, so `obj.method(x)` becomes `Class.method(obj, x)`. The name `self` is a convention, not a keyword."
+"level": "B",
+"q": "What is a receiver?",
+"a": "The value before the method name, as in `func (c *Cart) Total()`. Inside the method, it is the object on which it was called."
 },
 {
-"id": "42e32ff7",
-"track": "python",
+"id": "ad808a31",
+"track": "go",
+"part": "oop",
+"lesson": "classes",
+"level": "B",
+"q": "What is the difference between a method and a function?",
+"a": "A method belongs to a type and is called with a dot. Technically it is a function whose first argument is the receiver."
+},
+{
+"id": "fd6288d2",
+"track": "go",
 "part": "oop",
 "lesson": "classes",
 "level": "I",
-"q": "What is the difference between a class attribute and an instance attribute?",
-"a": "A class attribute is defined in the class body and shared by all objects. An instance attribute is set on `self` (usually in `__init__`) and belongs to one object. Assigning through an object creates an instance attribute that hides the class one."
+"q": "Can you define a method on int?",
+"a": "Not directly, only on types of your own package. Write `type Meters int` and give this type methods."
+},
+{
+"id": "eb307033",
+"track": "go",
+"part": "oop",
+"lesson": "classes",
+"level": "I",
+"q": "What happens if you call a pointer method on a value?",
+"a": "Go takes the address automatically, if the value has one. For a value from a map or a function result, it does not compile."
+},
+{
+"id": "c1fd70f6",
+"track": "go",
+"part": "oop",
+"lesson": "classes",
+"level": "I",
+"q": "May a method be called on a nil pointer?",
+"a": "Yes. The method runs, with a nil receiver. It panics only when it accesses a field, so a method can deal with nil on purpose."
 },
 {
 "id": "bcf7994b",
@@ -1242,13 +2133,76 @@
 "a": "When it changes the receiver, when copying the value would be expensive, or when the type contains something that must not be copied, such as a `sync.Mutex`."
 },
 {
-"id": "63db1268",
+"id": "25bfc381",
+"track": "go",
+"part": "oop",
+"lesson": "classes",
+"level": "A",
+"q": "Why should you not mix value and pointer receivers in one type?",
+"a": "Only the pointer type then has all methods, so a value may surprisingly not satisfy an interface. Mixed receivers also make it unclear whether a copy is safe."
+},
+{
+"id": "2c1295b0",
 "track": "python",
+"part": "oop",
+"lesson": "classes",
+"level": "I",
+"q": "What is self?",
+"a": "The object the method was called on. Python passes it automatically as the first argument, so `obj.method(x)` becomes `Class.method(obj, x)`. The name `self` is a convention, not a keyword."
+},
+{
+"id": "42e32ff7",
+"track": "python",
+"part": "oop",
+"lesson": "classes",
+"level": "I",
+"q": "What is the difference between a class attribute and an instance attribute?",
+"a": "A class attribute is defined in the class body and shared by all objects. An instance attribute is set on `self` (usually in `__init__`) and belongs to one object. Assigning through an object creates an instance attribute that hides the class one."
+},
+{
+"id": "9e0cfec2",
+"track": "go",
+"part": "oop",
+"lesson": "constructors",
+"level": "B",
+"q": "Does Go have constructors?",
+"a": "Not as a part of the language. By convention, a function named `NewThing` creates a value and checks it."
+},
+{
+"id": "ba8e608a",
+"track": "go",
+"part": "oop",
+"lesson": "constructors",
+"level": "B",
+"q": "When do you need a New function?",
+"a": "When the zero value is not usable, or when values have to be checked. Otherwise `var x T` is enough."
+},
+{
+"id": "2f6835ad",
+"track": "go",
 "part": "oop",
 "lesson": "constructors",
 "level": "I",
-"q": "What is the difference between __new__ and __init__?",
-"a": "`__new__` is a static method that creates and returns the new object; `__init__` initialises an object that already exists and returns nothing. Most classes only need `__init__`."
+"q": "Why does NewThing often return an error too?",
+"a": "So that no invalid value can exist. The caller learns about the problem immediately, and not somewhere later."
+},
+{
+"id": "45ca7da7",
+"track": "go",
+"part": "oop",
+"lesson": "constructors",
+"level": "I",
+"q": "What are functional options?",
+"a": "Functions that change one setting each and are passed to the constructor: `NewServer(addr, WithTimeout(t))`. New options can be added without breaking old calls."
+},
+{
+"id": "24ef26ed",
+"track": "go",
+"part": "oop",
+"lesson": "constructors",
+"level": "I",
+"q": "What is dependency injection?",
+"a": "An object gets the things it needs from outside, usually in its constructor, instead of creating them. This makes them replaceable, above all in tests."
 },
 {
 "id": "1fe2e99e",
@@ -1260,13 +2214,67 @@
 "a": "A type that works without setup cannot be used \"uninitialised\" by mistake, needs no constructor call, and can be embedded in other structs freely. `sync.Mutex`, `bytes.Buffer` and `strings.Builder` all work this way."
 },
 {
-"id": "e550d614",
+"id": "6a191c6a",
+"track": "go",
+"part": "oop",
+"lesson": "constructors",
+"level": "A",
+"q": "What speaks against an init function for setting things up?",
+"a": "It runs on import, cannot return an error, and cannot be controlled by a test. Explicit construction in `main` is easier to follow."
+},
+{
+"id": "63db1268",
 "track": "python",
+"part": "oop",
+"lesson": "constructors",
+"level": "I",
+"q": "What is the difference between __new__ and __init__?",
+"a": "`__new__` is a static method that creates and returns the new object; `__init__` initialises an object that already exists and returns nothing. Most classes only need `__init__`."
+},
+{
+"id": "a9b7e00a",
+"track": "go",
+"part": "oop",
+"lesson": "encapsulation",
+"level": "B",
+"q": "How do you make a name visible for other packages?",
+"a": "With a capital first letter. This holds for types, functions, methods, fields and constants."
+},
+{
+"id": "cebab53e",
+"track": "go",
+"part": "oop",
+"lesson": "encapsulation",
+"level": "B",
+"q": "Can a function in the same package read a field with a small letter?",
+"a": "Yes. The border is the package, not the type."
+},
+{
+"id": "d0f8a733",
+"track": "go",
 "part": "oop",
 "lesson": "encapsulation",
 "level": "I",
-"q": "Does Python have private attributes?",
-"a": "Not enforced ones. `_name` is a convention for internal use, and `__name` is name-mangled to `_Class__name` to avoid accidental clashes in subclasses. Anyone can still reach either one."
+"q": "Why is returning an internal slice a problem?",
+"a": "The caller gets access to the same array and can change it, past all your rules. Return a copy or a more specific answer."
+},
+{
+"id": "e5559d36",
+"track": "go",
+"part": "oop",
+"lesson": "encapsulation",
+"level": "I",
+"q": "What is the internal folder?",
+"a": "Packages below a folder called `internal` can only be imported by code in the parent folder of it. So you can share code inside a project without promising it to the world."
+},
+{
+"id": "4c81030f",
+"track": "go",
+"part": "oop",
+"lesson": "encapsulation",
+"level": "I",
+"q": "What is the usual name of a getter in Go?",
+"a": "Just the name of the field with a capital letter: `Balance()`, not `GetBalance()`."
 },
 {
 "id": "b90d7f15",
@@ -1278,22 +2286,67 @@
 "a": "By capitalisation. Names starting with an uppercase letter are exported from their package; lowercase names are visible only inside the package. There are no `public`/`private` keywords and no class-level privacy."
 },
 {
-"id": "dc1009dd",
-"track": "python",
+"id": "1489bbb3",
+"track": "go",
 "part": "oop",
-"lesson": "inheritance-composition",
-"level": "I",
-"q": "What is the MRO?",
-"a": "The method resolution order: the list of classes Python searches, in order, to find an attribute. It uses the C3 linearisation algorithm so that each class appears before its parents and the order of base classes is respected."
+"lesson": "encapsulation",
+"level": "A",
+"q": "What problem do hidden fields cause with JSON?",
+"a": "`encoding/json` ignores them. Use a separate struct for the outside, or implement `MarshalJSON`. A separate struct also keeps the interface stable when the inside changes."
 },
 {
-"id": "bc872731",
+"id": "e550d614",
 "track": "python",
+"part": "oop",
+"lesson": "encapsulation",
+"level": "I",
+"q": "Does Python have private attributes?",
+"a": "Not enforced ones. `_name` is a convention for internal use, and `__name` is name-mangled to `_Class__name` to avoid accidental clashes in subclasses. Anyone can still reach either one."
+},
+{
+"id": "13914005",
+"track": "go",
+"part": "oop",
+"lesson": "inheritance-composition",
+"level": "B",
+"q": "What is embedding?",
+"a": "A struct contains another type without a field name. The fields and methods of the inner type can then be used directly on the outer one."
+},
+{
+"id": "4c79defc",
+"track": "go",
+"part": "oop",
+"lesson": "inheritance-composition",
+"level": "B",
+"q": "What does \"composition over inheritance\" mean?",
+"a": "Build types out of smaller parts that they contain, instead of deriving them from a parent. Parts can be exchanged individually."
+},
+{
+"id": "b011078e",
+"track": "go",
 "part": "oop",
 "lesson": "inheritance-composition",
 "level": "I",
-"q": "Why \"prefer composition over inheritance\"?",
-"a": "Inheritance couples a subclass tightly to its parent's internals, so changes to the parent can break subclasses. Composition connects objects through small interfaces, which keeps them independent and easy to swap or test."
+"q": "Can you pass an outer struct where the embedded type is expected?",
+"a": "No, there is no \"is a\" relationship. Pass the embedded field explicitly. Only interfaces accept different types."
+},
+{
+"id": "61bc76aa",
+"track": "go",
+"part": "oop",
+"lesson": "inheritance-composition",
+"level": "I",
+"q": "What happens if two embedded types have a method with the same name?",
+"a": "At the same depth it is ambiguous, and calling it does not compile. Name the field, or define the method on the outer type."
+},
+{
+"id": "e403f61a",
+"track": "go",
+"part": "oop",
+"lesson": "inheritance-composition",
+"level": "I",
+"q": "Why does an embedded method not call the overriding method of the outer type?",
+"a": "Its receiver is the inner type, which knows nothing about the outer one. Go has no virtual methods for structs."
 },
 {
 "id": "870a1f8f",
@@ -1314,22 +2367,76 @@
 "a": "A method of an embedded type that can be called directly on the outer struct, as if it were the outer type's own. The receiver is still the embedded value."
 },
 {
-"id": "f4b3553a",
-"track": "python",
+"id": "8428a0fd",
+"track": "go",
 "part": "oop",
-"lesson": "polymorphism",
-"level": "I",
-"q": "What is duck typing?",
-"a": "Deciding what an object can do by the methods it has, not by its declared type. Python calls the method and only fails, with `AttributeError`, if it is missing."
+"lesson": "inheritance-composition",
+"level": "A",
+"q": "What is a decorator in Go, and how do you write one briefly?",
+"a": "A type that wraps an interface and adds behaviour. Embed the interface in a struct and implement only the methods that you want to change."
 },
 {
-"id": "5af0a2d8",
+"id": "dc1009dd",
 "track": "python",
+"part": "oop",
+"lesson": "inheritance-composition",
+"level": "I",
+"q": "What is the MRO?",
+"a": "The method resolution order: the list of classes Python searches, in order, to find an attribute. It uses the C3 linearisation algorithm so that each class appears before its parents and the order of base classes is respected."
+},
+{
+"id": "bc872731",
+"track": "python",
+"part": "oop",
+"lesson": "inheritance-composition",
+"level": "I",
+"q": "Why \"prefer composition over inheritance\"?",
+"a": "Inheritance couples a subclass tightly to its parent's internals, so changes to the parent can break subclasses. Composition connects objects through small interfaces, which keeps them independent and easy to swap or test."
+},
+{
+"id": "0ae7804d",
+"track": "go",
+"part": "oop",
+"lesson": "polymorphism",
+"level": "B",
+"q": "What is an interface?",
+"a": "A list of methods. Every type that has all of them fits, and can be used where the interface is expected."
+},
+{
+"id": "43f81bb6",
+"track": "go",
+"part": "oop",
+"lesson": "polymorphism",
+"level": "B",
+"q": "What is the empty interface?",
+"a": "`any`, an interface without methods. Every value fits, but you can do nothing with it until you ask for its type."
+},
+{
+"id": "82b6606c",
+"track": "go",
 "part": "oop",
 "lesson": "polymorphism",
 "level": "I",
-"q": "ABC or Protocol?",
-"a": "An ABC is nominal: classes must inherit from it, and it is enforced when objects are created. A Protocol is structural: any class with the right methods matches, and it is checked by static type checkers, not at runtime (unless marked `@runtime_checkable`)."
+"q": "What does \"accept interfaces, return structs\" mean?",
+"a": "Parameters should only demand what the function needs, so that many types fit. Results should be concrete, so that the caller has all possibilities."
+},
+{
+"id": "02ff37ff",
+"track": "go",
+"part": "oop",
+"lesson": "polymorphism",
+"level": "I",
+"q": "Why does a type with pointer methods not fit as a value?",
+"a": "Methods with a pointer receiver belong only to the pointer type. Pass `&x` instead of `x`."
+},
+{
+"id": "4432ad74",
+"track": "go",
+"part": "oop",
+"lesson": "polymorphism",
+"level": "I",
+"q": "Where should an interface be defined?",
+"a": "Usually in the package that uses it, with only the methods needed there, and not next to the implementation."
 },
 {
 "id": "610e7efb",
@@ -1350,6 +2457,105 @@
 "a": "Only when both its type and its value are nil. An interface holding a nil `*T` has a type, so `err != nil` is true even though the pointer inside is nil."
 },
 {
+"id": "da62d8a0",
+"track": "go",
+"part": "oop",
+"lesson": "polymorphism",
+"level": "A",
+"q": "What does calling a method through an interface cost?",
+"a": "One lookup in a table and an indirect call, a few nanoseconds. The compiler can often not inline it, and the value may move to the heap. It matters only in very hot loops."
+},
+{
+"id": "f4b3553a",
+"track": "python",
+"part": "oop",
+"lesson": "polymorphism",
+"level": "I",
+"q": "What is duck typing?",
+"a": "Deciding what an object can do by the methods it has, not by its declared type. Python calls the method and only fails, with `AttributeError`, if it is missing."
+},
+{
+"id": "5af0a2d8",
+"track": "python",
+"part": "oop",
+"lesson": "polymorphism",
+"level": "I",
+"q": "ABC or Protocol?",
+"a": "An ABC is nominal: classes must inherit from it, and it is enforced when objects are created. A Protocol is structural: any class with the right methods matches, and it is checked by static type checkers, not at runtime (unless marked `@runtime_checkable`)."
+},
+{
+"id": "8873fd07",
+"track": "go",
+"part": "oop",
+"lesson": "generics",
+"level": "B",
+"q": "What are generics?",
+"a": "Functions and types with a placeholder for a type. One implementation works for many types, and the compiler still checks each use."
+},
+{
+"id": "ef7dd92a",
+"track": "go",
+"part": "oop",
+"lesson": "generics",
+"level": "B",
+"q": "Why write generics instead of any?",
+"a": "With `any` you lose the type: you need assertions, and mistakes appear only at runtime. With generics the compiler finds them."
+},
+{
+"id": "f3639235",
+"track": "go",
+"part": "oop",
+"lesson": "generics",
+"level": "I",
+"q": "What is a constraint?",
+"a": "An interface that says which types are allowed for a type parameter, and so what you may do with their values."
+},
+{
+"id": "d9d8282f",
+"track": "go",
+"part": "oop",
+"lesson": "generics",
+"level": "I",
+"q": "When do you prefer an interface to generics?",
+"a": "When different types behave differently. Generics are for the same behaviour on different types."
+},
+{
+"id": "c10a2443",
+"track": "go",
+"part": "oop",
+"lesson": "generics",
+"level": "I",
+"q": "Can a method have its own type parameters?",
+"a": "Since Go 1.27, yes: `func (b Box[T]) Map[U any](f func(T) U) Box[U]`. In older versions, a method could only use the parameters of its type, so you will still see functions such as `Map` for this. A method of an interface cannot have type parameters."
+},
+{
+"id": "975d50bf",
+"track": "go",
+"part": "oop",
+"lesson": "generics",
+"level": "I",
+"q": "What is the difference between any and comparable?",
+"a": "`any` allows every type but only lets you store and pass values. `comparable` restricts the type parameter to types that support `==` and `!=`, which is required for map keys and equality checks."
+},
+{
+"id": "894637bc",
+"track": "go",
+"part": "oop",
+"lesson": "generics",
+"level": "I",
+"q": "What does the ~ in ~int mean in a constraint?",
+"a": "\"Any type whose underlying type is int\", so named types such as `type UserID int` are allowed too. Without `~`, only `int` itself matches."
+},
+{
+"id": "02e8e2c0",
+"track": "go",
+"part": "oop",
+"lesson": "generics",
+"level": "A",
+"q": "How does Go implement generics?",
+"a": "It creates versions for groups of types with the same memory layout, and passes a small dictionary with type information. This keeps programs small, but calls of methods on a T can be a little slower than with concrete types."
+},
+{
 "id": "84a95b48",
 "track": "python",
 "part": "oop",
@@ -1359,31 +2565,49 @@
 "a": "No. The interpreter stores them but does not check them. Static checkers (mypy, pyright) and editors use them, and libraries such as Pydantic can validate data against them at run time."
 },
 {
-"id": "975d50bf",
+"id": "ce0d80bd",
 "track": "go",
 "part": "oop",
-"lesson": "generics",
-"level": "A",
-"q": "What is the difference between any and comparable?",
-"a": "`any` allows every type but only lets you store and pass values. `comparable` restricts the type parameter to types that support `==` and `!=`, which is required for map keys and equality checks."
+"lesson": "special-methods",
+"level": "B",
+"q": "What does a String() method do?",
+"a": "It says how a value is shown as text. `fmt.Println`, `%v` and `%s` use it automatically."
 },
 {
-"id": "894637bc",
+"id": "ae9235a8",
 "track": "go",
 "part": "oop",
-"lesson": "generics",
-"level": "A",
-"q": "What does the ~ in ~int mean in a constraint?",
-"a": "\"Any type whose underlying type is int\", so named types such as `type UserID int` are allowed too. Without `~`, only `int` itself matches."
+"lesson": "special-methods",
+"level": "B",
+"q": "What is the interface behind errors?",
+"a": "`error`, with the single method `Error() string`. Each type with it can be returned as an error."
 },
 {
-"id": "b3997f4d",
-"track": "python",
+"id": "80335e09",
+"track": "go",
 "part": "oop",
 "lesson": "special-methods",
 "level": "I",
-"q": "What is the difference between __str__ and __repr__?",
-"a": "`__str__` gives a readable form for users (`print`). `__repr__` gives an unambiguous form for developers, ideally valid code that recreates the object; it is used in the REPL, in containers and when `__str__` is missing."
+"q": "Why does calling fmt.Sprint(m) in String() of m end in a crash?",
+"a": "`Sprint` calls `String`, which calls `Sprint` again, without end. Convert the value into its basic type first."
+},
+{
+"id": "f68eb48a",
+"track": "go",
+"part": "oop",
+"lesson": "special-methods",
+"level": "I",
+"q": "How do you change the way a type appears in JSON?",
+"a": "Implement `MarshalJSON` and `UnmarshalJSON`, or the text versions if the value is a simple string."
+},
+{
+"id": "735fce3d",
+"track": "go",
+"part": "oop",
+"lesson": "special-methods",
+"level": "I",
+"q": "What does an io.Reader return at the end of the data?",
+"a": "The error `io.EOF`. It can come together with the last bytes, so use the `n` bytes first and check the error afterwards."
 },
 {
 "id": "15fd19a6",
@@ -1393,6 +2617,24 @@
 "level": "I",
 "q": "Does Go support operator overloading?",
 "a": "No. Operators work only on built-in types. Go code uses methods (`a.Add(b)`) and small interfaces such as `fmt.Stringer` instead, which keeps the meaning of an operator obvious."
+},
+{
+"id": "e0092e5a",
+"track": "go",
+"part": "oop",
+"lesson": "special-methods",
+"level": "A",
+"q": "Why does Go have no operator overloading?",
+"a": "A `+` should always be cheap and clear. With overloading, a harmless line could do arbitrary work. Go prefers a method whose name you can look up."
+},
+{
+"id": "b3997f4d",
+"track": "python",
+"part": "oop",
+"lesson": "special-methods",
+"level": "I",
+"q": "What is the difference between __str__ and __repr__?",
+"a": "`__str__` gives a readable form for users (`print`). `__repr__` gives an unambiguous form for developers, ideally valid code that recreates the object; it is used in the REPL, in containers and when `__str__` is missing."
 },
 {
 "id": "4ae7f4d9",
@@ -2754,11 +3996,56 @@
 "a": "asyncio for many I/O-bound tasks with async libraries; threads for I/O-bound work with blocking libraries; processes for CPU-bound work that must use several cores."
 },
 {
+"id": "e5afc70a",
+"track": "go",
+"part": "advanced",
+"lesson": "goroutines-channels",
+"level": "B",
+"q": "What does the go keyword do?",
+"a": "It starts a function call as a goroutine and continues immediately with the next line, without waiting for the result."
+},
+{
+"id": "a5ef73dc",
+"track": "go",
+"part": "advanced",
+"lesson": "goroutines-channels",
+"level": "B",
+"q": "What happens to running goroutines when main ends?",
+"a": "They are stopped, no matter how far they are. So `main` has to wait, for example with a `WaitGroup`."
+},
+{
+"id": "b030cba5",
+"track": "go",
+"part": "advanced",
+"lesson": "goroutines-channels",
+"level": "I",
+"q": "What is the difference between concurrency and parallelism?",
+"a": "Concurrency means dealing with several tasks in overlapping time. Parallelism means that several really run at the same moment, on several cores."
+},
+{
+"id": "7cf687da",
+"track": "go",
+"part": "advanced",
+"lesson": "goroutines-channels",
+"level": "I",
+"q": "What is a goroutine leak?",
+"a": "A goroutine that waits forever, for example on a channel that nobody uses any more. It keeps its memory until the program ends."
+},
+{
+"id": "99774b09",
+"track": "go",
+"part": "advanced",
+"lesson": "goroutines-channels",
+"level": "I",
+"q": "What does close do, and is it always necessary?",
+"a": "It tells the receivers that nothing more is coming and ends a `range` loop. If nobody waits for the end, a channel does not have to be closed."
+},
+{
 "id": "3a46ae1b",
 "track": "go",
 "part": "advanced",
 "lesson": "goroutines-channels",
-"level": "A",
+"level": "I",
 "q": "What is the difference between a goroutine and an OS thread?",
 "a": "A goroutine is managed by the Go runtime, starts with a tiny stack (a few KB) that grows as needed, and is multiplexed onto a few OS threads by Go's scheduler. Creating and switching goroutines is far cheaper than threads, so programs can run hundreds of thousands."
 },
@@ -2767,16 +4054,70 @@
 "track": "go",
 "part": "advanced",
 "lesson": "goroutines-channels",
-"level": "A",
+"level": "I",
 "q": "Buffered or unbuffered channel?",
 "a": "Unbuffered channels synchronise sender and receiver: the hand-off happens at the same moment. Buffered channels decouple them up to the capacity, which smooths bursts. Start unbuffered; add a buffer when you have a measured reason."
+},
+{
+"id": "2c0c2218",
+"track": "go",
+"part": "advanced",
+"lesson": "goroutines-channels",
+"level": "A",
+"q": "What does the scheduler do when a goroutine makes a blocking system call?",
+"a": "It separates the thread from its processor slot and lets another thread run the remaining goroutines. Network waiting does not even block a thread, since it goes through the network poller."
+},
+{
+"id": "8a27d35f",
+"track": "go",
+"part": "advanced",
+"lesson": "select-sync",
+"level": "B",
+"q": "What is a mutex?",
+"a": "A lock that only one goroutine can hold at a time. It protects data that several of them use."
+},
+{
+"id": "e9bc6503",
+"track": "go",
+"part": "advanced",
+"lesson": "select-sync",
+"level": "B",
+"q": "What does select do?",
+"a": "It waits for several channel operations and performs the first one that is possible. With `default` it does not wait."
+},
+{
+"id": "8e1dcdd6",
+"track": "go",
+"part": "advanced",
+"lesson": "select-sync",
+"level": "I",
+"q": "When is an RWMutex worth it?",
+"a": "When there is much more reading than writing and the reading takes some time. For very short sections, a normal mutex is often faster."
+},
+{
+"id": "93d83470",
+"track": "go",
+"part": "advanced",
+"lesson": "select-sync",
+"level": "I",
+"q": "What is a deadlock with two locks?",
+"a": "One goroutine holds A and waits for B, the other holds B and waits for A. Prevent it by always taking the locks in the same order."
+},
+{
+"id": "941e56c9",
+"track": "go",
+"part": "advanced",
+"lesson": "select-sync",
+"level": "I",
+"q": "Why is \"check, then act\" with two separate locked calls wrong?",
+"a": "Between the two calls, another goroutine can change the state. Do both under one lock, in one method."
 },
 {
 "id": "dd63571a",
 "track": "go",
 "part": "advanced",
 "lesson": "select-sync",
-"level": "A",
+"level": "I",
 "q": "What is a data race and how do you find one?",
 "a": "Two goroutines accessing the same memory concurrently, at least one writing, without synchronisation. The race detector (`go test -race`, `go run -race`) instruments memory accesses and reports races it observes at run time."
 },
@@ -2785,16 +4126,70 @@
 "track": "go",
 "part": "advanced",
 "lesson": "select-sync",
-"level": "A",
+"level": "I",
 "q": "What does select do when several cases are ready?",
 "a": "It picks one of the ready cases at random, which prevents one busy channel from starving the others."
+},
+{
+"id": "83a28f43",
+"track": "go",
+"part": "advanced",
+"lesson": "select-sync",
+"level": "A",
+"q": "What does the Go memory model guarantee about two goroutines?",
+"a": "Changes are only guaranteed to be visible to another goroutine if something orders them, such as a channel operation, a mutex or an atomic. Without it, the other side may see old values or changes in a different order."
+},
+{
+"id": "0d66c53d",
+"track": "go",
+"part": "advanced",
+"lesson": "context",
+"level": "B",
+"q": "Which parameter is the context, and what is it called?",
+"a": "The first one, and it is called `ctx`. This holds for all functions that wait, call others or run for long."
+},
+{
+"id": "ec9479f2",
+"track": "go",
+"part": "advanced",
+"lesson": "context",
+"level": "B",
+"q": "What is the difference between WithCancel and WithTimeout?",
+"a": "`WithCancel` stops only when you call `cancel`. `WithTimeout` also stops by itself when the time is over."
+},
+{
+"id": "63004aa5",
+"track": "go",
+"part": "advanced",
+"lesson": "context",
+"level": "I",
+"q": "Does cancel() stop a goroutine by force?",
+"a": "No. It only closes the channel `ctx.Done()`. The goroutine has to look at it and end by itself."
+},
+{
+"id": "b9a6e336",
+"track": "go",
+"part": "advanced",
+"lesson": "context",
+"level": "I",
+"q": "Why defer cancel() even if the work finished in time?",
+"a": "It frees the timer and the entry in the parent context at once. Without it they stay until the timeout or until the parent ends."
+},
+{
+"id": "1ab78367",
+"track": "go",
+"part": "advanced",
+"lesson": "context",
+"level": "I",
+"q": "What belongs into context values?",
+"a": "Things that accompany a request, such as a request id or the signed-in user. Everything a function needs for its work should be a parameter."
 },
 {
 "id": "b8463fc9",
 "track": "go",
 "part": "advanced",
 "lesson": "context",
-"level": "A",
+"level": "I",
 "q": "What is context.Context used for?",
 "a": "Propagating cancellation, deadlines and request-scoped values through a call chain and across goroutines, so that work started for a request stops when the request is cancelled or times out."
 },
@@ -2803,18 +4198,63 @@
 "track": "go",
 "part": "advanced",
 "lesson": "context",
-"level": "A",
+"level": "I",
 "q": "What does ctx.Err() return?",
 "a": "`nil` while the context is active, `context.Canceled` after `cancel()` was called, and `context.DeadlineExceeded` after a timeout or deadline passed."
 },
 {
-"id": "bf6cd501",
-"track": "python",
+"id": "bdf76069",
+"track": "go",
+"part": "advanced",
+"lesson": "context",
+"level": "A",
+"q": "Why should a context not be stored in a struct?",
+"a": "It belongs to one call, while a struct usually lives longer. Later calls would use a context that is already cancelled, and nobody could see it from the signature."
+},
+{
+"id": "57bc2b82",
+"track": "go",
+"part": "advanced",
+"lesson": "modules-packages",
+"level": "B",
+"q": "What does go mod init do?",
+"a": "It creates the file `go.mod` with the name of the module and the Go version. With it, the folder becomes a project with its own dependencies."
+},
+{
+"id": "a2324b0d",
+"track": "go",
+"part": "advanced",
+"lesson": "modules-packages",
+"level": "B",
+"q": "What is go mod tidy for?",
+"a": "It adds missing dependencies to `go.mod` and removes unused ones. Run it before you commit."
+},
+{
+"id": "33859b57",
+"track": "go",
 "part": "advanced",
 "lesson": "modules-packages",
 "level": "I",
-"q": "What does if __name__ == \"__main__\" do?",
-"a": "`__name__` is `\"__main__\"` when the file is run directly and the module's name when it is imported. The check lets a file act as both a reusable module and a script."
+"q": "What is go.sum for?",
+"a": "It holds checksums of all modules that are used. So everybody builds with exactly the same code, and changed downloads are noticed."
+},
+{
+"id": "8f89c076",
+"track": "go",
+"part": "advanced",
+"lesson": "modules-packages",
+"level": "I",
+"q": "How do you solve an import cycle?",
+"a": "Merge the packages, move the shared part to a third one, or replace one direction by an interface."
+},
+{
+"id": "acf8d8b9",
+"track": "go",
+"part": "advanced",
+"lesson": "modules-packages",
+"level": "I",
+"q": "Which version does Go choose if two libraries need different ones?",
+"a": "The highest of the *required* minimum versions, not the newest that exists. This is called minimal version selection, and it makes builds repeatable."
 },
 {
 "id": "fa96a072",
@@ -2826,22 +4266,67 @@
 "a": "A package is one folder of Go files compiled together. A module is a versioned collection of packages defined by a `go.mod` file; dependencies are managed per module."
 },
 {
-"id": "83d2c3dc",
-"track": "python",
+"id": "7e974000",
+"track": "go",
 "part": "advanced",
-"lesson": "testing",
-"level": "I",
-"q": "What makes a good unit test?",
-"a": "It is fast, independent of other tests, repeatable (no reliance on time, network or random values unless controlled), tests one behaviour, and has a name and failure message that explain what broke."
+"lesson": "modules-packages",
+"level": "A",
+"q": "Why does the import path contain /v2 from version 2 on?",
+"a": "A new major version may break things. With its own path it is treated as a different module, so both versions can be used in one program while you migrate."
 },
 {
-"id": "e2ac7e48",
+"id": "bf6cd501",
 "track": "python",
+"part": "advanced",
+"lesson": "modules-packages",
+"level": "I",
+"q": "What does if __name__ == \"__main__\" do?",
+"a": "`__name__` is `\"__main__\"` when the file is run directly and the module's name when it is imported. The check lets a file act as both a reusable module and a script."
+},
+{
+"id": "2fa854fd",
+"track": "go",
+"part": "advanced",
+"lesson": "testing",
+"level": "B",
+"q": "What must a test file and a test function look like?",
+"a": "The file ends in `_test.go`. The function is called `TestSomething` and takes a `*testing.T`."
+},
+{
+"id": "726529bd",
+"track": "go",
+"part": "advanced",
+"lesson": "testing",
+"level": "B",
+"q": "What is the difference between t.Error and t.Fatal?",
+"a": "Both mark the test as failed. `Error` continues, `Fatal` ends this test immediately."
+},
+{
+"id": "687278c7",
+"track": "go",
 "part": "advanced",
 "lesson": "testing",
 "level": "I",
-"q": "What is test-driven development (TDD)?",
-"a": "Writing a failing test first, then the simplest code that passes it, then refactoring: \"red, green, refactor\". It keeps code testable and its design driven by real use."
+"q": "What is a table-driven test?",
+"a": "A list of cases with inputs and expected results, and one loop that checks all of them. A new case is one new line."
+},
+{
+"id": "69cb1023",
+"track": "go",
+"part": "advanced",
+"lesson": "testing",
+"level": "I",
+"q": "What is a flaky test?",
+"a": "One that sometimes fails without a change to the code. Frequent causes are real time, random order, shared data and the network."
+},
+{
+"id": "b8999992",
+"track": "go",
+"part": "advanced",
+"lesson": "testing",
+"level": "I",
+"q": "What does 100 percent coverage prove?",
+"a": "Only that each line was executed. Whether the results were checked, and whether all interesting inputs were tried, it does not say."
 },
 {
 "id": "589ca300",
@@ -2862,6 +4347,177 @@
 "a": "Writing a failing test first, then the simplest code that passes it, then refactoring: \"red, green, refactor\". It keeps code testable and its design driven by real use."
 },
 {
+"id": "e726962d",
+"track": "go",
+"part": "advanced",
+"lesson": "testing",
+"level": "A",
+"q": "When do you use a fake, and when a real database in tests?",
+"a": "A fake for the logic of your own code, because it is fast. The real database for everything that depends on SQL, transactions and constraints, because a fake would only confirm your assumptions."
+},
+{
+"id": "83d2c3dc",
+"track": "python",
+"part": "advanced",
+"lesson": "testing",
+"level": "I",
+"q": "What makes a good unit test?",
+"a": "It is fast, independent of other tests, repeatable (no reliance on time, network or random values unless controlled), tests one behaviour, and has a name and failure message that explain what broke."
+},
+{
+"id": "e2ac7e48",
+"track": "python",
+"part": "advanced",
+"lesson": "testing",
+"level": "I",
+"q": "What is test-driven development (TDD)?",
+"a": "Writing a failing test first, then the simplest code that passes it, then refactoring: \"red, green, refactor\". It keeps code testable and its design driven by real use."
+},
+{
+"id": "4ce4a7fb",
+"track": "go",
+"part": "advanced",
+"lesson": "files-io",
+"level": "B",
+"q": "What is the difference between os.ReadFile and os.Open?",
+"a": "`ReadFile` loads the whole file into memory and closes it again. `Open` gives you an open file that you read piece by piece and have to close."
+},
+{
+"id": "2ff65783",
+"track": "go",
+"part": "advanced",
+"lesson": "files-io",
+"level": "B",
+"q": "What does defer f.Close() do?",
+"a": "It closes the file when the function ends, no matter which way it leaves. Write it directly after the check of the error."
+},
+{
+"id": "64526a3c",
+"track": "go",
+"part": "advanced",
+"lesson": "files-io",
+"level": "B",
+"q": "Why use a CSV reader instead of splitting at commas?",
+"a": "Fields can contain commas, quotes and line breaks. The package `encoding/csv` knows these rules."
+},
+{
+"id": "8367ec02",
+"track": "go",
+"part": "advanced",
+"lesson": "files-io",
+"level": "I",
+"q": "How do you check whether a file exists?",
+"a": "Try to open it and test the error with `errors.Is(err, fs.ErrNotExist)`. Asking first and opening later leaves a gap in between."
+},
+{
+"id": "e325301e",
+"track": "go",
+"part": "advanced",
+"lesson": "files-io",
+"level": "I",
+"q": "How do you replace a file safely?",
+"a": "Write a temporary file in the same folder, sync and close it, and then rename it over the old one."
+},
+{
+"id": "bd6cffa0",
+"track": "go",
+"part": "advanced",
+"lesson": "files-io",
+"level": "I",
+"q": "What is a path traversal attack?",
+"a": "A user sends a name such as `../../secret` and leaves the allowed folder. In Go, `os.Root` prevents it."
+},
+{
+"id": "071d971b",
+"track": "go",
+"part": "advanced",
+"lesson": "files-io",
+"level": "A",
+"q": "Why should a function take an io.Reader instead of a file name?",
+"a": "It then works with files, network connections, compressed data and strings, and can be tested without a disk."
+},
+{
+"id": "e0762c5a",
+"track": "go",
+"part": "advanced",
+"lesson": "files-io",
+"level": "A",
+"q": "What does Flush do on a buffered writer, and what happens without it?",
+"a": "It writes the rest of the buffer to its destination. Without it, the last part is missing in the file."
+},
+{
+"id": "4128d6ac",
+"track": "go",
+"part": "advanced",
+"lesson": "memory",
+"level": "B",
+"q": "What is the difference between stack and heap?",
+"a": "The stack holds local values of running functions and is cleared automatically. The heap holds values that live longer, and the garbage collector cleans it."
+},
+{
+"id": "eb966db4",
+"track": "go",
+"part": "advanced",
+"lesson": "memory",
+"level": "B",
+"q": "What does the garbage collector do?",
+"a": "It finds values that no variable can reach any more, and frees their memory."
+},
+{
+"id": "613ff805",
+"track": "go",
+"part": "advanced",
+"lesson": "memory",
+"level": "B",
+"q": "What does & do, and what does * do?",
+"a": "`&x` gives the address of x. `*p` reads or changes the value at the address p."
+},
+{
+"id": "ae044177",
+"track": "go",
+"part": "advanced",
+"lesson": "memory",
+"level": "I",
+"q": "What is escape analysis?",
+"a": "The compiler checks whether a value is still needed after its function has ended. If so, it goes to the heap, otherwise it stays on the stack."
+},
+{
+"id": "158eab86",
+"track": "go",
+"part": "advanced",
+"lesson": "memory",
+"level": "I",
+"q": "Is a pointer always faster than a copy?",
+"a": "No. Small structs are copied very quickly, while a pointer often causes an allocation and more work for the garbage collector. Measure before you change something."
+},
+{
+"id": "542fda29",
+"track": "go",
+"part": "advanced",
+"lesson": "memory",
+"level": "I",
+"q": "How does garbage collection decide what to free?",
+"a": "It starts from the \"roots\" (global variables and every goroutine's or thread's stack), follows all references, and marks what it reaches. Anything not marked is unreachable and its memory can be reused. In Go, the marking runs at the same time as your program."
+},
+{
+"id": "9276a9ca",
+"track": "go",
+"part": "advanced",
+"lesson": "memory",
+"level": "I",
+"q": "Can a garbage-collected program leak memory?",
+"a": "Yes: if it keeps references it no longer needs, such as an ever-growing cache, a global list, a sub-slice pinning a huge array, or a goroutine blocked forever, the collector must keep that memory."
+},
+{
+"id": "f6fe36a3",
+"track": "go",
+"part": "advanced",
+"lesson": "memory",
+"level": "A",
+"q": "What do GOGC and GOMEMLIMIT control?",
+"a": "`GOGC` sets how much the heap may grow before the next collection, 100 percent by default. `GOMEMLIMIT` is a soft upper limit, near which the collector runs more often."
+},
+{
 "id": "0cceba94",
 "track": "python",
 "part": "advanced",
@@ -2873,24 +4529,6 @@
 {
 "id": "5748724b",
 "track": "python",
-"part": "advanced",
-"lesson": "memory",
-"level": "A",
-"q": "Can a garbage-collected program leak memory?",
-"a": "Yes: if it keeps references it no longer needs, such as an ever-growing cache, a global list, a sub-slice pinning a huge array, or a goroutine blocked forever, the collector must keep that memory."
-},
-{
-"id": "542fda29",
-"track": "go",
-"part": "advanced",
-"lesson": "memory",
-"level": "A",
-"q": "How does garbage collection decide what to free?",
-"a": "It starts from the \"roots\" (global variables and every goroutine's or thread's stack), follows all references, and marks what it reaches. Anything not marked is unreachable and its memory can be reused. CPython additionally frees objects immediately when their reference count reaches zero."
-},
-{
-"id": "9276a9ca",
-"track": "go",
 "part": "advanced",
 "lesson": "memory",
 "level": "A",

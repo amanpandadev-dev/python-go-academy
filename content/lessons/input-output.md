@@ -1,93 +1,13 @@
 Programs talk to people through input and output: printing values, formatting them neatly, and reading what the user types.
 
-::: python
-## Printing
+## The problem it solves
 
-`print` takes any number of values, separates them with a space and ends with a newline. `sep` and `end` change those.
+A program that never says anything is useless, and one that never listens always does the same. **Output** makes results visible. **Input** lets the user, a file or another program decide what happens.
 
-```python
-name, score = "Asha", 92.456
-print("Hello", name)                 # items separated by a space
-print("a", "b", "c", sep="-")        # a-b-c
-print("no newline", end="")
-print()                              # just a newline
-```
+**An analogy.** Think of a waiter. He takes the order, brings it to the kitchen, and serves the food in a form that you can eat: on a plate, not in the pot. Formatting is the plate. `3.3333333333333335` is a correct result, but nobody wants to see it on a bill.
 
-## Formatting with f-strings
+Every program has three pipes for this, without having to open them: **stdin** for input, **stdout** for results, and **stderr** for messages and errors. In this lesson you use all three.
 
-Put an `f` before the quotes and any expression inside `{}`. After a colon you can add a format.
-
-```python
-name, score, count = "Asha", 92.456, 7
-print(f"{name} scored {score:.2f}")     # Asha scored 92.46
-print(f"|{name:<8}|{count:>4}|")        # |Asha    |   7|
-print(f"{count:03d} {255:x} {0.25:.0%}") # 007 ff 25%
-print(f"{score=}")                       # score=92.456 (handy for debugging)
-```
-
-| Want | Format |
-| --- | --- |
-| Float with 2 decimals | `{x:.2f}` |
-| Integer padded to 5 | `{n:5d}`, zero-padded `{n:05d}` |
-| Left / right / centre in 10 | `{s:<10}`, `{s:>10}`, `{s:^10}` |
-| Thousands separator | `{n:,}` → `1,234,567` |
-| Percentage | `{0.25:.0%}` → `25%` |
-| Hex, binary | `{n:x}`, `{n:b}` |
-| Debug: name and value | `{x=}` |
-
-## Reading input
-
-`input()` shows a prompt, waits for the user to press Enter and returns the text as a **string**.
-
-```python
-# Run this on your own computer: it waits for you to type.
-name = input("Your name: ")          # always returns a string
-age = int(input("Your age: "))       # convert it yourself
-a, b = map(int, input("Two numbers: ").split())
-print(f"Hi {name}, next year you will be {age + 1}. Sum: {a + b}")
-```
-
-> The Code Lab cannot pause for typing; there `input()` returns an empty string. Run input programs on your own computer, or set the values in code while learning.
-
-## Fast input for coding contests
-
-```python
-import sys
-data = sys.stdin.read().split()     # read everything at once
-nums = list(map(int, data))
-print(sum(nums))
-```
-
-## Common mistakes
-
-- Forgetting the `f` before an f-string prints the braces literally.
-- Treating `input()` as a number without converting it.
-- Calling `print` thousands of times in a loop; build one string with `"\n".join(lines)` instead.
-
-## Practice
-
-1. Print a receipt with item names left-aligned and prices right-aligned to two decimals.
-2. Ask for a name and a birth year, then print the age in 2030.
-3. Print a 5-by-5 multiplication table with each number padded to 3 characters.
-4. Read a line of numbers separated by spaces and print their average.
-
-## Interview questions
-
-<details><summary>Why is print slow in big loops, and how do you speed it up?</summary>
-
-Each call writes to the terminal separately. Build the text first (`"\n".join(lines)`) and print once, or write to `sys.stdout` directly.
-</details>
-
-```quiz-python
-[
-  {"q": "What does input() return in Python?", "options": ["An int if the user typed digits", "Always a string", "A list of words"], "answer": 1, "why": "input() always returns text; convert it with int() or float()."},
-  {"q": "What does f\"{3.14159:.2f}\" give?", "options": ["3.14", "3.1", "3.14159"], "answer": 0, "why": ".2f means two digits after the decimal point."},
-  {"q": "What does print(\"a\", \"b\", sep=\"-\") show?", "options": ["a b", "a-b", "ab-"], "answer": 1, "why": "sep replaces the space between items."}
-]
-```
-:::
-
-::: go
 ## Printing
 
 The `fmt` package prints. `Println` separates values with spaces and adds a newline; `Print` adds nothing.
@@ -193,6 +113,160 @@ func main() {
 }
 ```
 
+## The format letters, once in order
+
+In `Printf`, each `%` marks a gap, and the letter behind it says how the value should look:
+
+| Sign | Meaning | Example |
+| --- | --- | --- |
+| `%v` | Any value, normal form | `[1 2]` |
+| `%+v`, `%#v` | With field names; as Go code | `{Name:Asha}` |
+| `%d` | Whole number | `42` |
+| `%.2f` | Decimal, 2 places | `3.14` |
+| `%s`, `%q` | Text; text in quotes | `hi`, `"hi"` |
+| `%t`, `%T` | true/false; the type | `true`, `int` |
+| `%%` | A percent sign | `%` |
+
+A number in between sets the width. `%8d` is right-aligned in 8 places, `%-8s` left-aligned:
+
+```go
+package main
+
+import "fmt"
+
+func main() {
+    type item struct {
+        name  string
+        price float64
+    }
+    for _, it := range []item{{"Tea", 20}, {"Masala dosa", 85.5}, {"Water", 15}} {
+        fmt.Printf("%-14s|%8.2f|\n", it.name, it.price)
+    }
+    fmt.Printf("%+v\n%#v\n", item{"Tea", 20}, item{"Tea", 20})
+}
+```
+
+```text
+Tea           |   20.00|
+Masala dosa   |   85.50|
+Water         |   15.00|
+{name:Tea price:20}
+main.item{name:"Tea", price:20}
+```
+
+When you search for a mistake, `%#v` and `%q` are your best friends. They show spaces, empty texts and types that are otherwise invisible.
+
+## Println, Printf, Sprintf, Fprintf
+
+The names look alike, and there is a system behind them. The ending says *how*: `ln` adds spaces and a new line, `f` uses a format. The beginning says *where to*: nothing means the screen, `S` means back as a string, and `F` means into something that you name:
+
+```go
+package main
+
+import (
+    "fmt"
+    "os"
+)
+
+func main() {
+    text := fmt.Sprintf("%s has %d points", "Asha", 7)
+    fmt.Println(len(text), text)
+    fmt.Fprintln(os.Stderr, "this goes to the error pipe")
+    fmt.Fprintf(os.Stdout, "%d%%\n", 80)
+}
+```
+
+```text
+17 Asha has 7 points
+80%
+```
+
+The line for `stderr` is missing in the output above, because only the normal pipe is shown there. This is exactly the idea: `myprogram > result.txt` writes the results into the file, while warnings still appear on the screen.
+
+## Reading line by line
+
+`bufio.Scanner` is the tool for lines. Here the input comes from a string, so that you can try it in the browser. In a real program, replace `strings.NewReader(...)` by `os.Stdin`:
+
+```go
+package main
+
+import (
+    "bufio"
+    "fmt"
+    "strconv"
+    "strings"
+)
+
+func main() {
+    input := "Asha 82\nRavi 75\n\nMeera abc\nSam 91\n"
+    sc := bufio.NewScanner(strings.NewReader(input))
+    sum, count := 0, 0
+    for line := 1; sc.Scan(); line++ {
+        fields := strings.Fields(sc.Text())
+        if len(fields) != 2 {
+            continue // empty line
+        }
+        marks, err := strconv.Atoi(fields[1])
+        if err != nil {
+            fmt.Printf("line %d: %q is not a number\n", line, fields[1])
+            continue
+        }
+        sum += marks
+        count++
+    }
+    if err := sc.Err(); err != nil {
+        fmt.Println("reading failed:", err)
+    }
+    fmt.Printf("%d students, average %.1f\n", count, float64(sum)/float64(count))
+}
+```
+
+```text
+line 4: "abc" is not a number
+3 students, average 82.7
+```
+
+- `sc.Scan()` reads the next line and says whether there was one.
+- `strings.Fields` splits at any amount of space.
+- The line number in the message costs nothing and saves the user a long search.
+- `sc.Err()` after the loop tells you whether it really was the end, or a failure.
+
+One limit to know: a line may be at most 64 KB long. For longer ones, call `sc.Buffer(make([]byte, 0, 1<<20), 1<<20)` first.
+
+## Real-world use: a small command-line tool
+
+Programs on the command line get their input as arguments. `os.Args` holds them. For options such as `-n 5`, the package `flag` does the work:
+
+```go
+// env: local
+package main
+
+import (
+    "flag"
+    "fmt"
+    "strings"
+)
+
+func main() {
+    n := flag.Int("n", 1, "how often to greet")
+    loud := flag.Bool("loud", false, "capital letters")
+    flag.Parse()
+    name := "world"
+    if flag.NArg() > 0 {
+        name = flag.Arg(0)
+    }
+    text := "hello, " + name
+    if *loud {
+        text = strings.ToUpper(text)
+    }
+    for range *n {
+        fmt.Println(text)
+    }
+}
+```
+
+Start it with `go run . -n 2 -loud asha`, and it greets twice in capital letters. `go run . -h` prints a help text that you never had to write.
+
 ## Common mistakes
 
 - Using `Println` with `%d` in it. Only `Printf`, `Sprintf` and `Fprintf` understand verbs.
@@ -200,28 +274,140 @@ func main() {
 - `fmt.Scan(age)` without `&`: Scan cannot change `age` and returns an error.
 - Forgetting `defer out.Flush()` with a buffered writer, so nothing appears.
 
-## Practice
+## Exercises
 
 1. Print a receipt with item names left-aligned and prices right-aligned to two decimals.
 2. Ask for a name and a birth year, then print the age in 2030.
 3. Print a 5-by-5 multiplication table with each number padded to 3 characters.
 4. Build a sentence with `fmt.Sprintf` and print its length.
 
-## Interview questions
+<details><summary>Solution to exercise 1</summary>
 
-<details><summary>What does %v do?</summary>
+```go
+package main
 
-It prints any value in its default format. `%+v` adds struct field names and `%#v` prints Go syntax that could recreate the value.
+import "fmt"
+
+func main() {
+    names := []string{"Notebook", "Pen"}
+    prices := []float64{45, 12.5}
+    total := 0.0
+    for i, n := range names {
+        fmt.Printf("%-12s%8.2f\n", n, prices[i])
+        total += prices[i]
+    }
+    fmt.Printf("%-12s%8.2f\n", "Total", total)
+}
+```
+
+```text
+Notebook       45.00
+Pen            12.50
+Total          57.50
+```
+
 </details>
 
-```quiz-go
+<details><summary>Solution to exercise 2</summary>
+
+```go
+package main
+
+import (
+    "fmt"
+    "strings"
+)
+
+func main() {
+    in := strings.NewReader("Asha 2004") // os.Stdin in a real program
+    var name string
+    var year int
+    if _, err := fmt.Fscan(in, &name, &year); err != nil {
+        fmt.Println("please enter a name and a year:", err)
+        return
+    }
+    fmt.Println(name, "will be", 2030-year)
+}
+```
+
+```text
+Asha will be 26
+```
+
+`Fscan` needs *pointers*, because it has to write into your variables.
+
+</details>
+
+<details><summary>Solution to exercise 3</summary>
+
+```go
+package main
+
+import "fmt"
+
+func main() {
+    for r := 1; r <= 5; r++ {
+        for c := 1; c <= 5; c++ {
+            fmt.Printf("%3d", r*c)
+        }
+        fmt.Println()
+    }
+}
+```
+
+```text
+  1  2  3  4  5
+  2  4  6  8 10
+  3  6  9 12 15
+  4  8 12 16 20
+  5 10 15 20 25
+```
+
+</details>
+
+<details><summary>Solution to exercise 4</summary>
+
+```go
+package main
+
+import "fmt"
+
+func main() {
+    s := fmt.Sprintf("%s is %d", "Ravi", 21)
+    fmt.Println(len(s))
+}
+```
+
+```text
+10
+```
+
+</details>
+
+```questions
+[B] What is the difference between Println and Printf?
+`Println` prints the values with spaces between them and a new line. `Printf` uses a format with gaps, and you have to write `\n` yourself.
+[B] What does %-10s mean?
+A text, left-aligned in a width of 10 characters. Without the minus sign it is right-aligned.
+[B] Why does Scan need an & in front of the variables?
+It has to change them. Go passes copies, so `Scan` needs the address to write to the original.
+[B] What does %v do?
+It prints any value in its default format. `%+v` adds struct field names and `%#v` prints Go syntax that could recreate the value.
+[I] What is the difference between stdout and stderr?
+Both appear on the screen, but they are separate pipes. Results belong to stdout, messages and errors to stderr, so that a user can save the results alone.
+[I] Why check sc.Err() after a Scanner loop?
+`Scan` returns false at the end and also after a failure. Only `Err` tells you which of the two happened.
+[A] Why is printing a million lines with fmt.Println slow, and what helps?
+Each call goes to the operating system separately. Wrap the output in `bufio.NewWriter(os.Stdout)`, write with `Fprintln`, and call `Flush` at the end.
+```
+
+```quiz
 [
   {"q": "Which Go call returns formatted text instead of printing it?", "options": ["fmt.Printf", "fmt.Sprintf", "fmt.Println"], "answer": 1, "why": "Sprintf (S for string) returns the text."},
   {"q": "Why does fmt.Scan(&age) need the &?", "options": ["It is optional style", "Scan needs the address so it can store the value", "It converts age to a string"], "answer": 1, "why": "Passing a pointer lets Scan write into your variable."},
   {"q": "Which verb prints a struct with its field names?", "options": ["%v", "%+v", "%s"], "answer": 1, "why": "%+v includes field names."}
 ]
 ```
-:::
 
 ::: compare
 | Want | Python | Go |

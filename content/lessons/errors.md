@@ -1,131 +1,13 @@
 Things go wrong: a file is missing, the user types letters instead of digits, a network call fails. Good programs expect this and handle it clearly.
 
-::: python
-## Raising and catching exceptions
+## The problem it solves
 
-When something goes wrong, Python **raises an exception**. It jumps out of the current code, up through the callers, until a `try`/`except` block catches it. If nothing catches it, the program stops with a traceback.
+Files are missing, networks fail, people type "abc" where a number belongs. This is not the exception, it is the daily life of a program. The question is not *whether* something goes wrong, but whether your program notices and does something sensible.
 
-```python
-def divide(a, b):
-    if b == 0:
-        raise ValueError("cannot divide by zero")
-    return a / b
+**An analogy.** You send a friend to buy bread. In some languages, he disappears when the shop is closed, and somewhere in the city somebody has to catch him. In Go, he always comes back, and brings two things: the bread, and a note. If the note is empty, everything is fine. If it says "shop closed", you decide: go to another shop, or eat rice. The note is the `error`, and reading it is your duty.
 
-try:
-    print(divide(10, 2))
-    print(divide(1, 0))
-except ValueError as e:
-    print("Error:", e)
-```
+That means more lines with `if err != nil`. In return, you see in every place *what* can fail and what happens then.
 
-## try, except, else, finally
-
-`else` runs only if no exception happened; `finally` always runs, which makes it the place for cleanup.
-
-```python
-def read_number(text):
-    try:
-        n = int(text)
-    except ValueError:
-        print(f"{text!r} is not a number")
-        return None
-    else:
-        print("parsed fine")        # runs only if no exception happened
-        return n
-    finally:
-        print("finally always runs")  # cleanup goes here
-
-read_number("42")
-read_number("4x2")
-```
-
-Catch the most specific exception you can. A bare `except:` also catches typing mistakes and Ctrl+C, hiding real bugs.
-
-| Exception | Raised when |
-| --- | --- |
-| `ValueError` | Right type, bad value: `int("4x")` |
-| `TypeError` | Wrong type: `"3" + 4` |
-| `KeyError` | Missing dictionary key |
-| `IndexError` | List index out of range |
-| `ZeroDivisionError` | Dividing by zero |
-| `FileNotFoundError` | Opening a missing file |
-| `AttributeError` | Using a missing attribute or method |
-
-## Custom exceptions and chaining
-
-Subclass `Exception` to make your own. `raise NewError(...) from e` keeps the original cause, so the traceback tells the whole story.
-
-```python
-class ConfigError(Exception):
-    """Raised when the settings are wrong."""
-
-def load_port(text):
-    try:
-        return int(text)
-    except ValueError as e:
-        raise ConfigError(f"bad port {text!r}") from e   # keeps the original cause
-
-try:
-    load_port("80a")
-except ConfigError as e:
-    print(e, "| caused by:", e.__cause__)
-```
-
-Custom exceptions can carry extra data:
-
-```python
-class InsufficientFunds(Exception):
-    def __init__(self, needed):
-        super().__init__(f"need {needed} more")
-        self.needed = needed
-
-def withdraw(balance, amount):
-    if amount > balance:
-        raise InsufficientFunds(amount - balance)
-    return balance - amount
-
-try:
-    withdraw(100, 150)
-except InsufficientFunds as e:
-    print("short by", e.needed)
-```
-
-## Common mistakes
-
-- `except Exception: pass` silently hides every problem.
-- Wrapping a huge block in one `try`. Keep `try` blocks small so you know which line failed.
-- Using exceptions for ordinary control flow in hot loops; checking first can be clearer.
-- Raising a plain string (`raise "error"`) is a `TypeError`. Raise an exception object.
-
-## Practice
-
-1. Write `safe_int(text, default)` that returns the default when conversion fails.
-2. Create a custom `InvalidEmail` exception and raise it from a validator.
-3. Convert a list of strings to ints and report every bad item with its index without stopping.
-4. Use `finally` to print "done" whether a division succeeds or fails.
-
-## Interview questions
-
-<details><summary>What is the difference between else and finally in a try statement?</summary>
-
-`else` runs only when the `try` block raised no exception. `finally` runs in every case: success, a caught exception, an uncaught exception, or a `return`.
-</details>
-
-<details><summary>What does raise ... from e do?</summary>
-
-It sets the new exception's `__cause__` to the original one, so the traceback shows both: "The above exception was the direct cause of the following exception".
-</details>
-
-```quiz-python
-[
-  {"q": "In Python, when does the else block of a try statement run?", "options": ["Always", "Only when no exception was raised", "Only when an exception was raised"], "answer": 1, "why": "else runs when the try block finished without an exception; finally runs in every case."},
-  {"q": "Which exception does int(\"abc\") raise?", "options": ["TypeError", "ValueError", "KeyError"], "answer": 1, "why": "The argument is a string (right type) with a bad value."},
-  {"q": "Why avoid a bare except:?", "options": ["It is slower", "It also catches bugs and Ctrl+C", "It is not valid syntax"], "answer": 1, "why": "Catch specific exceptions so real bugs still surface."}
-]
-```
-:::
-
-::: go
 ## Errors are values
 
 Go has no exceptions for ordinary failures. A function that can fail returns an `error` as its **last** return value; `nil` means success. You check it straight away with `if err != nil`.
@@ -249,6 +131,182 @@ func main() {
 
 Most Go code never uses `recover`. Check lengths and return errors instead.
 
+## The four answers to an error
+
+At every `if err != nil`, you have four choices. More do not exist:
+
+| Choice | When |
+| --- | --- |
+| Pass it up, with context | The normal case: you cannot solve it here |
+| Try again | It may be temporary, such as a timeout |
+| Use a replacement | There is a sensible default, such as an old value |
+| Stop the program | Only in `main`, when nothing works without it |
+
+What does not exist is a fifth: ignore it. And do not do two at once. If you log the error *and* pass it up, the same problem appears five times in the log.
+
+## Good context
+
+An error travels from the bottom to the top. Each level adds what *it* was trying to do. In the end, it reads like a path:
+
+```go
+package main
+
+import (
+    "errors"
+    "fmt"
+    "io/fs"
+)
+
+func readFile(name string) error {
+    return fmt.Errorf("open %s: %w", name, fs.ErrNotExist)
+}
+
+func loadMenu(city string) error {
+    if err := readFile(city + ".json"); err != nil {
+        return fmt.Errorf("load menu for %s: %w", city, err)
+    }
+    return nil
+}
+
+func main() {
+    err := loadMenu("pune")
+    fmt.Println(err)
+    if errors.Is(err, fs.ErrNotExist) {
+        fmt.Println("-> tell the user: there is no menu for this city yet")
+    }
+}
+```
+
+```text
+load menu for pune: open pune.json: file does not exist
+-> tell the user: there is no menu for this city yet
+```
+
+Write them in small letters, without a full stop, and without "error" or "failed to". They are joined together, and "failed to load: failed to open: failed to..." helps nobody.
+
+`%w` keeps the original inside, so that `errors.Is` can find it. With `%v`, only the text would remain. Never compare the *text* of an error: someone corrects a typo, and your program breaks.
+
+## Several errors at once
+
+If a form has three mistakes, the user wants to see all three. `errors.Join` collects them:
+
+```go
+package main
+
+import (
+    "errors"
+    "fmt"
+)
+
+func validate(name string, age int) error {
+    var errs []error
+    if name == "" {
+        errs = append(errs, errors.New("name is missing"))
+    }
+    if age < 18 {
+        errs = append(errs, fmt.Errorf("age %d is below 18", age))
+    }
+    return errors.Join(errs...) // nil if the list is empty
+}
+
+func main() {
+    fmt.Println(validate("", 12))
+    fmt.Println(validate("Asha", 30))
+}
+```
+
+```text
+name is missing
+age 12 is below 18
+<nil>
+```
+
+## The nil that is not nil
+
+This is the most famous trap in Go. Read it once now, and you will save an evening later:
+
+```go
+package main
+
+import "fmt"
+
+type MyErr struct{}
+
+func (*MyErr) Error() string { return "my error" }
+
+func bad() error {
+    var e *MyErr // nil
+    return e     // an interface with a type inside is not nil
+}
+
+func good() error {
+    return nil
+}
+
+func main() {
+    fmt.Println(bad() == nil, good() == nil)
+}
+```
+
+```text
+false true
+```
+
+An interface value has two parts: a type and a value. In `bad`, the value is nil, but the type is set, so the whole is not nil. The rule is simple: give the return type as `error`, and write `return nil` when all is well.
+
+## Real-world use: inside and outside
+
+The user must not see "pq: relation orders does not exist". You must see it, though. So good services divide: the full error goes into the log, and a harmless one goes to the user:
+
+```go
+package main
+
+import (
+    "errors"
+    "fmt"
+)
+
+var ErrNotFound = errors.New("not found")
+
+func order(id int) (string, error) {
+    switch id {
+    case 1:
+        return "1x tea", nil
+    case 2:
+        return "", fmt.Errorf("order %d: %w", id, ErrNotFound)
+    }
+    return "", errors.New("connect 10.0.0.5:5432: connection refused")
+}
+
+func answer(id int) string {
+    text, err := order(id)
+    switch {
+    case err == nil:
+        return "200 " + text
+    case errors.Is(err, ErrNotFound):
+        return "404 this order does not exist"
+    default:
+        fmt.Println("LOG:", err)
+        return "500 something went wrong on our side"
+    }
+}
+
+func main() {
+    for id := 1; id <= 3; id++ {
+        fmt.Println(answer(id))
+    }
+}
+```
+
+```text
+200 1x tea
+404 this order does not exist
+LOG: connect 10.0.0.5:5432: connection refused
+500 something went wrong on our side
+```
+
+Addresses of databases, names of tables and versions are a present for attackers. They belong in the log only.
+
 ## Common mistakes
 
 - Ignoring errors with `_` in real code. At least log them.
@@ -256,33 +314,180 @@ Most Go code never uses `recover`. Check lengths and return errors instead.
 - Using `panic` for ordinary failures.
 - Returning a nil pointer of a concrete error type as an `error`: the interface is then not `nil`. Return a literal `nil`.
 
-## Practice
+## Exercises
 
 1. Write `safeInt(text string, def int) int` that returns the default when conversion fails.
 2. Create a custom `InvalidEmail` error type and return it from a validator.
 3. Convert a slice of strings to ints and report every bad item with its index.
 4. Wrap an error twice with `fmt.Errorf("...: %w", err)`, print it, and find the original with `errors.Is`.
 
-## Interview questions
+<details><summary>Solution to exercise 1</summary>
 
-<details><summary>Why does Go not have exceptions?</summary>
+```go
+package main
 
+import (
+    "fmt"
+    "strconv"
+)
+
+func safeInt(text string, def int) int {
+    n, err := strconv.Atoi(text)
+    if err != nil {
+        return def
+    }
+    return n
+}
+
+func main() {
+    fmt.Println(safeInt("42", 0), safeInt("abc", 7))
+}
+```
+
+```text
+42 7
+```
+
+</details>
+
+<details><summary>Solution to exercise 2</summary>
+
+```go
+package main
+
+import (
+    "errors"
+    "fmt"
+    "strings"
+)
+
+type InvalidEmail struct{ Text, Reason string }
+
+func (e *InvalidEmail) Error() string {
+    return fmt.Sprintf("%q is not an email address: %s", e.Text, e.Reason)
+}
+
+func check(s string) error {
+    name, host, found := strings.Cut(s, "@")
+    switch {
+    case !found:
+        return &InvalidEmail{s, "no @"}
+    case name == "" || !strings.Contains(host, "."):
+        return &InvalidEmail{s, "a part is missing"}
+    }
+    return nil
+}
+
+func main() {
+    fmt.Println(check("asha@example.com"))
+    err := check("asha")
+    var inv *InvalidEmail
+    if errors.As(err, &inv) {
+        fmt.Println("reason:", inv.Reason)
+    }
+}
+```
+
+```text
+<nil>
+reason: no @
+```
+
+</details>
+
+<details><summary>Solution to exercise 3</summary>
+
+```go
+package main
+
+import (
+    "errors"
+    "fmt"
+    "strconv"
+)
+
+func toInts(parts []string) ([]int, error) {
+    var nums []int
+    var errs []error
+    for i, p := range parts {
+        n, err := strconv.Atoi(p)
+        if err != nil {
+            errs = append(errs, fmt.Errorf("item %d: %q is not a number", i, p))
+            continue
+        }
+        nums = append(nums, n)
+    }
+    return nums, errors.Join(errs...)
+}
+
+func main() {
+    nums, err := toInts([]string{"4", "x", "9", ""})
+    fmt.Println(nums)
+    fmt.Println(err)
+}
+```
+
+```text
+[4 9]
+item 1: "x" is not a number
+item 3: "" is not a number
+```
+
+</details>
+
+<details><summary>Solution to exercise 4</summary>
+
+```go
+package main
+
+import (
+    "errors"
+    "fmt"
+)
+
+var ErrFull = errors.New("disk full")
+
+func main() {
+    a := fmt.Errorf("write page 7: %w", ErrFull)
+    b := fmt.Errorf("save report: %w", a)
+    fmt.Println(b)
+    fmt.Println(errors.Is(b, ErrFull), b == ErrFull)
+}
+```
+
+```text
+save report: write page 7: disk full
+true false
+```
+
+</details>
+
+```questions
+[B] What does if err != nil mean?
+It checks whether the call before it failed. `nil` stands for "no error".
+[B] When should you use panic?
+For mistakes in the program itself that must not happen, not for wrong input or missing files. Those are returned as errors.
+[I] What does %w do in fmt.Errorf?
+It wraps an error: the new one has more text, and the original stays inside, so `errors.Is` and `errors.As` can find it.
+[I] What is a sentinel error?
+A fixed error value such as `io.EOF` or `sql.ErrNoRows` that callers can check with `errors.Is`.
+[I] Why should you not log an error and also return it?
+Every level would log it again, and one problem appears several times. Handle an error in exactly one place.
+[I] Why does Go not have exceptions?
 The Go designers wanted failures to be visible in the code that can cause them. Returning `error` values makes the failure path explicit at each call, rather than jumping to a handler far away.
-</details>
-
-<details><summary>What is the difference between errors.Is and errors.As?</summary>
-
+[I] What is the difference between errors.Is and errors.As?
 `errors.Is(err, target)` asks whether a specific error value is in the chain. `errors.As(err, &target)` finds the first error of a given type in the chain and stores it in `target`, so you can read its fields.
-</details>
+[A] Why can a function that returns a nil pointer give an error that is not nil?
+An interface is nil only if both its type and its value are nil. A nil pointer of a concrete type sets the type. Return the word `nil` directly.
+```
 
-```quiz-go
+```quiz
 [
   {"q": "By convention, where does a Go function put its error?", "options": ["First return value", "Last return value", "In a global variable"], "answer": 1, "why": "Go functions return the error last, and nil means success."},
   {"q": "Which Go function checks whether a wrapped error contains a specific error value?", "options": ["errors.Is", "errors.New", "fmt.Errorf"], "answer": 0, "why": "errors.Is walks the wrapping chain looking for the target value."},
   {"q": "When should Go code panic?", "options": ["Whenever input is invalid", "For bugs and impossible situations", "Never; panic does not exist"], "answer": 1, "why": "Expected failures return errors; panic is for programmer mistakes."}
 ]
 ```
-:::
 
 ::: compare
 | | Python | Go |

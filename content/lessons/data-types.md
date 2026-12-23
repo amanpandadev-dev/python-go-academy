@@ -1,107 +1,13 @@
 Every value has a type: whole number, decimal, text, true/false and so on. The type decides what you can do with the value.
 
-::: python
-## The basic types
+## The problem it solves
 
-| Kind of value | Type | Example |
-| --- | --- | --- |
-| Whole numbers | `int` (no size limit) | `42`, `-7`, `10**100` |
-| Decimals | `float` (64-bit) | `3.14`, `1e-3` |
-| Text | `str` | `"hello"`, `'hi'` |
-| True / false | `bool` | `True`, `False` |
-| Nothing | `NoneType` | `None` |
-| Complex numbers | `complex` | `2+3j` |
+In memory, everything is a row of bits. The bits `01000001` can mean the number 65, or the letter "A", or a part of a photo. The **type** says how to read them, how much space they need, and what you may do with them. You can divide numbers, but not names.
 
-## Numbers
+**An analogy.** You find a note with "10". Ten what? Ten rupees, October, a table number, ten out of ten? Without knowing the *kind*, the sign is useless. A type is the kind, written next to every value.
 
-Python integers grow as big as you need; they never overflow. Floats are approximate, like in every language.
+Go wants to know every type before the program runs. That feels strict in the first week. Later you will value it: a whole group of mistakes never reaches your users.
 
-```python
-big = 2 ** 100           # Python ints never overflow
-print(big)
-print(7 / 2)             # 3.5: / always gives a float
-print(7 // 2)            # 3: floor division
-print(0.1 + 0.2)         # 0.30000000000000004: floats are approximate
-print(type(42), type(4.2))
-```
-
-> Never store money as a float. Store paise or cents as integers, or use the `decimal` module.
-
-## Strings
-
-Single and double quotes mean the same thing. Triple quotes span several lines. A single character is just a string of length 1.
-
-```python
-s = "Hello"
-t = 'also fine'           # single or double quotes
-multi = """spans
-several lines"""
-print(len(s), s[0], s.upper(), multi)
-```
-
-## Booleans and truthiness
-
-`True` and `False` are capitalised. In an `if`, Python also treats other values as true or false ("truthy" and "falsy"): `0`, `0.0`, `""`, `[]`, `{}`, `set()` and `None` are falsy; everything else is truthy.
-
-```python
-print(5 > 3, True and False, not True)
-print(bool(0), bool(""), bool([]), bool("hi"))   # "falsy" values
-```
-
-## None
-
-`None` means "no value". Functions without a `return` give back `None`. Check for it with `is`:
-
-```python
-result = None
-print(result is None)     # use "is" to check for None
-```
-
-## Checking a type
-
-```python
-x = 3.5
-print(type(x))                 # <class 'float'>
-print(isinstance(x, float))    # True
-```
-
-Prefer `isinstance` over `type(x) == ...`; it also accepts subclasses.
-
-## Common mistakes
-
-- `0.1 + 0.2 == 0.3` is `False`. Compare floats with `math.isclose(a, b)`.
-- `True` and `False` must be capitalised; `true` raises `NameError`.
-- Treating `"0"` as false: any non-empty string, even `"0"` or `"False"`, is truthy.
-
-## Practice
-
-1. Print the type of `5`, `5.0`, `"5"`, `True` and `None`.
-2. Compute 2 to the power 200 and count its digits with `len(str(...))`.
-3. Write a check that a list is empty without using `len`.
-4. Store a price of 49.99 as a whole number of paise and print it back as rupees.
-
-## Interview questions
-
-<details><summary>Why does 0.1 + 0.2 not equal 0.3?</summary>
-
-Floats are stored in binary, and 0.1 has no exact binary form, just as 1/3 has no exact decimal form. The tiny rounding errors add up. Compare with a tolerance, or use `decimal.Decimal` for money.
-</details>
-
-<details><summary>Which built-in types are mutable?</summary>
-
-`list`, `dict`, `set` and `bytearray` can change in place. `int`, `float`, `bool`, `str`, `tuple`, `frozenset` and `bytes` cannot; "changing" them creates a new object.
-</details>
-
-```quiz-python
-[
-  {"q": "Which Python value counts as true in an if statement?", "options": ["0", "\"\"", "\"0\""], "answer": 2, "why": "A non-empty string is truthy, even \"0\". Empty strings and 0 are falsy."},
-  {"q": "What is 2 ** 100 in Python?", "options": ["An overflow error", "A very large exact integer", "A float approximation"], "answer": 1, "why": "Python ints have unlimited precision."},
-  {"q": "How should you check whether x is None?", "options": ["x == None", "x is None", "not x"], "answer": 1, "why": "There is only one None object, so is checks it directly; not x is also true for 0 and \"\"."}
-]
-```
-:::
-
-::: go
 ## The basic types
 
 | Kind of value | Types | Example |
@@ -211,6 +117,134 @@ func main() {
 }
 ```
 
+## How large is large enough?
+
+Each integer type has a fixed number of bits, and with it a range. More bits need more memory:
+
+| Type | Bytes | Range |
+| --- | --- | --- |
+| `uint8` / `byte` | 1 | 0 to 255 |
+| `int8` | 1 | -128 to 127 |
+| `int16` | 2 | about ±32 thousand |
+| `int32` / `rune` | 4 | about ±2.1 billion |
+| `int64`, `int` | 8 | about ±9.2 billion billion |
+
+For one variable, the size does not matter. For a hundred million sensor values, `int16` instead of `int64` means 200 MB instead of 800 MB. As a rule, take `int`, and think about it again only when you store very many values.
+
+Beware of unsigned types for quantities that you subtract:
+
+```go
+package main
+
+import "fmt"
+
+func main() {
+    var stock uint = 2
+    var ordered uint = 3
+    fmt.Println(stock - ordered)
+    fmt.Println(int(stock) - int(ordered))
+}
+```
+
+```text
+18446744073709551615
+-1
+```
+
+There is no -1 in `uint`, so the number wraps around to the largest possible value. A shop with 18 billion billion articles in stock is a funny bug report, but not for the shop. "It can never be negative" is therefore a poor reason for `uint`.
+
+## Money
+
+`0.1 + 0.2` is not exactly `0.3` in any language that uses binary decimals. The computer cannot write 0.1 exactly, just as you cannot write 1/3 exactly as 0.333. For a temperature, this does not matter. For money, it does:
+
+```go
+package main
+
+import "fmt"
+
+func main() {
+    sum := 0.0
+    for range 1000 {
+        sum += 0.10
+    }
+    fmt.Println("with decimals:", sum)
+
+    paise := 0
+    for range 1000 {
+        paise += 10
+    }
+    fmt.Printf("with paise:    %d.%02d\n", paise/100, paise%100)
+}
+```
+
+```text
+with decimals: 99.9999999999986
+with paise:    100.00
+```
+
+So store money as a whole number of the smallest unit. Convert it only for the display.
+
+## Letters are numbers
+
+```go
+package main
+
+import "fmt"
+
+func main() {
+    word := "héllo"
+    fmt.Println("bytes:", len(word))
+    fmt.Println("characters:", len([]rune(word)))
+    for i, r := range word {
+        fmt.Printf("%d:%c=%d  ", i, r, r)
+    }
+    fmt.Println()
+    fmt.Printf("%c %c\n", 'a'+1, 'A'+('z'-'a'))
+}
+```
+
+```text
+bytes: 6
+characters: 5
+0:h=104  1:é=233  3:l=108  4:l=108  5:o=111
+b Z
+```
+
+`é` needs two bytes in UTF-8. So the length is 6, although you see 5 letters, and the position jumps from 1 to 3. When you go through a text with `range`, Go gives you whole characters. Because letters are numbers, you can calculate with them: `'a' + 1` is `'b'`.
+
+## Real-world use: a value that may be missing
+
+A customer has not told you their age. If you store `0`, nobody can later say whether they are a baby or did not answer. In Go, there are two usual ways:
+
+```go
+package main
+
+import "fmt"
+
+type Customer struct {
+    Name string
+    Age  *int // nil means: not known
+}
+
+func main() {
+    age := 34
+    for _, c := range []Customer{{"Asha", &age}, {"Ravi", nil}} {
+        if c.Age == nil {
+            fmt.Println(c.Name, "did not tell us")
+        } else {
+            fmt.Println(c.Name, "is", *c.Age)
+        }
+    }
+}
+```
+
+```text
+Asha is 34
+Ravi did not tell us
+```
+
+The pointer can be `nil`, an `int` cannot. The other way is a second field, such as `AgeKnown bool`. You will meet the same question in every database, where it is called `NULL`.
+
 ## Common mistakes
 
 - Dividing two ints and expecting a decimal: `7 / 2` is `3`. Convert first: `float64(7) / 2`.
@@ -218,33 +252,123 @@ func main() {
 - `'abc'` does not compile: a rune holds one character. Use `"abc"`.
 - Mixing types in arithmetic: `int + float64` does not compile without a conversion.
 
-## Practice
+## Exercises
 
 1. Print the type of `5`, `5.0`, `"5"`, `'5'` and `true` with `%T`.
 2. Use the `math` package to print the largest value of `int8`, `int16`, `int32` and `int64`.
 3. Show that an `int8` holding 127 becomes -128 after `++`.
 4. Store a price of 49.99 as a whole number of paise and print it back as rupees with two decimals.
 
-## Interview questions
+<details><summary>Solution to exercise 1</summary>
 
-<details><summary>What is a rune in Go?</summary>
+```go
+package main
 
+import "fmt"
+
+func main() {
+    fmt.Printf("%T %T %T %T %T\n", 5, 5.0, "5", '5', true)
+}
+```
+
+```text
+int float64 string int32 bool
+```
+
+`'5'` is an `int32`, because `rune` is only another name for it.
+
+</details>
+
+<details><summary>Solution to exercise 2</summary>
+
+```go
+package main
+
+import (
+    "fmt"
+    "math"
+)
+
+func main() {
+    fmt.Println(math.MaxInt8, math.MaxInt16, math.MaxInt32, math.MaxInt64)
+}
+```
+
+```text
+127 32767 2147483647 9223372036854775807
+```
+
+</details>
+
+<details><summary>Solution to exercise 3</summary>
+
+```go
+package main
+
+import "fmt"
+
+func main() {
+    var n int8 = 127
+    n++
+    fmt.Println(n)
+}
+```
+
+```text
+-128
+```
+
+Think of the mileage counter of an old car. After 999999 comes 000000. An `int8` jumps from its largest value to its smallest.
+
+</details>
+
+<details><summary>Solution to exercise 4</summary>
+
+```go
+package main
+
+import "fmt"
+
+func main() {
+    paise := 4999
+    fmt.Printf("%d.%02d rupees\n", paise/100, paise%100)
+}
+```
+
+```text
+49.99 rupees
+```
+
+`%02d` fills up with a zero. Without it, 5 rupees and 5 paise would be printed as 5.5.
+
+</details>
+
+```questions
+[B] What is the difference between int and int64?
+`int` has 32 or 64 bits, depending on the computer, and today it is nearly always 64. They are still different types, and you have to convert between them.
+[B] What does 7 / 2 give in Go?
+3. Both are integers, so the result is one too, and the rest is cut off.
+[B] Why should money not be stored in float64?
+Amounts such as 0.10 cannot be stored exactly in binary, and the tiny errors add up. Use whole paise or a decimal type.
+[B] What is a rune in Go?
 A `rune` is an alias for `int32` that holds one Unicode code point, such as 'A' or '₹'. A Go `string` is a sequence of bytes; ranging over it with `for _, r := range s` yields runes.
-</details>
-
-<details><summary>What is the zero value of each basic type?</summary>
-
+[B] What is the zero value of each basic type?
 0 for all numeric types, "" for strings, false for bool, and nil for pointers, slices, maps, channels, functions and interfaces. Structs get the zero value of each field.
-</details>
+[I] What happens when an integer overflows?
+It wraps around silently, without an error. The behaviour is defined, but almost never what you want, so check before you calculate with very large values.
+[I] What does len("é") return, and why?
+2, because `len` counts bytes and `é` needs two in UTF-8. Use `utf8.RuneCountInString` for the number of characters.
+[A] How do you show that an integer is missing in Go?
+With a pointer (`*int`), a second boolean, or a type such as `sql.Null[int]`. The zero value alone cannot be told apart from a real 0.
+```
 
-```quiz-go
+```quiz
 [
   {"q": "In Go, what is 7 / 2 when both are ints?", "options": ["3.5", "3", "4"], "answer": 1, "why": "Integer division drops the remainder. Use float64 values to get 3.5."},
   {"q": "Which Go type can be nil?", "options": ["int", "string", "map[string]int"], "answer": 2, "why": "Maps, slices, pointers, channels, functions and interfaces can be nil. Basic types cannot."},
   {"q": "What does indexing a string, s[0], return in Go?", "options": ["A one-letter string", "A byte", "A rune"], "answer": 1, "why": "Strings are byte sequences, so s[0] is a byte (uint8)."}
 ]
 ```
-:::
 
 ::: compare
 | | Python | Go |

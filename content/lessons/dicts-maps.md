@@ -1,126 +1,13 @@
 A dictionary or map stores **key → value** pairs, such as a word and its meaning, or a product and its price. Looking up a key takes O(1) time on average, however big the collection is, which makes it the most useful data structure in interview problems.
 
-::: python
-## Creating and using a dict
+## The problem it solves
 
-`d[key]` raises `KeyError` for a missing key; `d.get(key, default)` does not.
+You have 100,000 customers in a slice, and a call comes in: "I am customer A-4711." How do you find them? With a slice, you look at one after the other, up to 100,000 times. A **map** finds them in one step, no matter how many there are.
 
-```python
-prices = {"apple": 120, "kiwi": 60}
-prices["mango"] = 40            # add or update
-print(prices["apple"])          # 120
-print(prices.get("grape"))      # None: no error for a missing key
-print(prices.get("grape", 0))   # 0: your own default
-print("kiwi" in prices, len(prices))
-del prices["kiwi"]
-print(prices)
-```
+**An analogy.** In a cinema you give your coat to the cloakroom, and get a number. When you come back, nobody searches through all the coats. The number leads directly to the hook. The number is the **key**, the coat is the **value**. What the cloakroom cannot do is tell you "the third coat from the left". There is no order, only numbers.
 
-## Looping
+As soon as you hear "find by name", "count per word" or "group by city", think of a map.
 
-Dictionaries remember insertion order (since Python 3.7).
-
-```python
-scores = {"Asha": 88, "Om": 92, "Riya": 75}
-for name in scores:                     # keys
-    print(name)
-for name, score in scores.items():      # keys and values
-    print(name, score)
-for name in sorted(scores):             # sorted by key
-    print(name, scores[name])
-```
-
-## Counting and grouping
-
-These two patterns solve a huge number of problems. `Counter` counts things; `defaultdict` creates a default value for any missing key.
-
-```python
-from collections import Counter, defaultdict
-
-words = "the cat and the hat".split()
-counts = {}
-for w in words:
-    counts[w] = counts.get(w, 0) + 1
-print(counts)
-print(Counter(words).most_common(1))     # [('the', 2)]
-
-by_letter = defaultdict(list)            # missing keys start as []
-for w in words:
-    by_letter[w[0]].append(w)
-print(dict(by_letter))
-```
-
-## Two Sum: the classic dict problem
-
-Find two numbers that add up to a target. Checking every pair is O(n²); remembering what you have seen in a dict makes it O(n).
-
-```python
-def two_sum(nums, target):
-    seen = {}                         # value -> index
-    for i, n in enumerate(nums):
-        if target - n in seen:
-            return seen[target - n], i
-        seen[n] = i
-    return None
-
-print(two_sum([2, 7, 11, 15], 9))     # (0, 1)
-```
-
-## Nested dictionaries
-
-```python
-students = {"Asha": {"age": 21, "city": "Pune"}}
-students["Om"] = {"age": 22, "city": "Delhi"}
-print(students["Om"]["city"])
-```
-
-## Comprehensions and merging
-
-```python
-squares = {n: n * n for n in range(5)}
-a, b = {"x": 1}, {"y": 2, "x": 9}
-print(squares, a | b)       # | merges; the right side wins (Python 3.9+)
-```
-
-## Cost of operations
-
-| Operation | Average | Worst case |
-| --- | --- | --- |
-| `d[k]`, `d[k] = v`, `del d[k]`, `k in d` | O(1) | O(n) when many keys collide |
-| Loop over all items | O(n) | O(n) |
-| Find a key by its value | O(n) | O(n) |
-
-## Common mistakes
-
-- `d[key]` on a missing key raises `KeyError`. Use `get`, `in` or `defaultdict`.
-- A list as a key raises `TypeError: unhashable type`. Use a tuple.
-- Adding or removing keys while looping over the same dict raises `RuntimeError`. Loop over `list(d)`.
-
-## Practice
-
-1. Count how often each character appears in a string and print the most common.
-2. Group a list of words by their length.
-3. Find the items that appear in both of two lists.
-4. Find the first non-repeating number in a list in O(n).
-5. Invert a dictionary so values become keys (decide what happens to duplicate values).
-
-## Interview questions
-
-<details><summary>Why is a dictionary lookup O(1) on average?</summary>
-
-The key's hash is turned into a position in an internal array, so Python jumps straight to the right place instead of searching. Only when many keys land in the same place does it degrade.
-</details>
-
-```quiz-python
-[
-  {"q": "What does prices.get(\"grape\", 0) return in Python when grape is missing?", "options": ["None", "0", "KeyError"], "answer": 1, "why": "get returns the default you pass when the key is missing."},
-  {"q": "What is the time cost of Two Sum using a map?", "options": ["O(n²)", "O(n log n)", "O(n)"], "answer": 2, "why": "One pass over the list, with O(1) map lookups."},
-  {"q": "What does Counter(\"aab\") give?", "options": ["{'a': 2, 'b': 1}", "['a', 'a', 'b']", "3"], "answer": 0, "why": "Counter maps each item to how many times it appears."}
-]
-```
-:::
-
-::: go
 ## Creating and using a map
 
 A missing key returns the **zero value** of the value type, with no error. The "comma ok" form tells you whether the key really exists.
@@ -257,6 +144,203 @@ func main() {
 | Loop over all items | O(n) | O(n) |
 | Find a key by its value | O(n) | O(n) |
 
+## Is it zero, or is it missing?
+
+A missing key gives the zero value. That is convenient for counting, and dangerous for questions such as "how many are in stock?":
+
+```go
+package main
+
+import "fmt"
+
+func main() {
+    stock := map[string]int{"tea": 0, "rice": 5}
+    fmt.Println(stock["tea"], stock["sugar"])
+
+    for _, name := range []string{"tea", "sugar"} {
+        if n, ok := stock[name]; !ok {
+            fmt.Println(name, "- we do not sell this")
+        } else if n == 0 {
+            fmt.Println(name, "- sold out")
+        }
+    }
+}
+```
+
+```text
+0 0
+tea - sold out
+sugar - we do not sell this
+```
+
+Both give 0, but they mean completely different things. The second value, `ok`, tells you the difference.
+
+## The nil map
+
+```go
+package main
+
+import "fmt"
+
+func main() {
+    var m map[string]int
+    fmt.Println(m["a"], len(m)) // reading is fine
+    m["a"] = 1                  // writing is not
+}
+```
+```text
+0 0
+panic: assignment to entry in nil map
+```
+
+A map that was only declared has no cloakroom behind it yet. Create it with `make(map[string]int)` or `map[string]int{}`. This often happens with a map inside a struct: the struct exists, but its map is still nil.
+
+## Grouping
+
+One line does a surprising amount of work here:
+
+```go
+package main
+
+import (
+    "fmt"
+    "maps"
+    "slices"
+)
+
+type Sale struct {
+    City   string
+    Amount int
+}
+
+func main() {
+    sales := []Sale{{"Pune", 100}, {"Delhi", 70}, {"Pune", 50}, {"Agra", 30}}
+    byCity := map[string][]Sale{}
+    total := map[string]int{}
+    for _, s := range sales {
+        byCity[s.City] = append(byCity[s.City], s)
+        total[s.City] += s.Amount
+    }
+    for _, city := range slices.Sorted(maps.Keys(byCity)) {
+        fmt.Println(city, len(byCity[city]), "sales,", total[city])
+    }
+}
+```
+
+```text
+Agra 1 sales, 30
+Delhi 1 sales, 70
+Pune 2 sales, 150
+```
+
+For a new city, `byCity[...]` gives a nil slice, and `append` works with it. So you do not have to ask whether the group already exists.
+
+## Sorting by value
+
+A map has no order. For a list of the best, take the keys, and sort them by what the map says about them:
+
+```go
+package main
+
+import (
+    "fmt"
+    "maps"
+    "slices"
+    "strings"
+)
+
+func main() {
+    votes := map[string]int{"tea": 12, "coffee": 30, "juice": 12, "water": 7}
+    names := slices.Collect(maps.Keys(votes))
+    slices.SortFunc(names, func(a, b string) int {
+        if votes[a] != votes[b] {
+            return votes[b] - votes[a] // more votes first
+        }
+        return strings.Compare(a, b) // the same number: by name
+    })
+    for i, n := range names[:3] {
+        fmt.Println(i+1, n, votes[n])
+    }
+}
+```
+
+```text
+1 coffee 30
+2 juice 12
+3 tea 12
+```
+
+The second rule for equal numbers matters. Without it, "tea" and "juice" would swap places from one start to the next, and your test would fail every other day.
+
+## Changing a struct in a map
+
+`m["a"].Age++` does not compile, because the value in a map has no fixed address: Go moves values around when the map grows. Take it out, change it, and put it back. Or store pointers:
+
+```go
+package main
+
+import "fmt"
+
+type User struct{ Logins int }
+
+func main() {
+    a := map[string]User{"asha": {}}
+    u := a["asha"]
+    u.Logins++
+    a["asha"] = u
+
+    b := map[string]*User{"asha": {}}
+    b["asha"].Logins++
+    fmt.Println(a["asha"].Logins, b["asha"].Logins)
+}
+```
+
+```text
+1 1
+```
+
+## Real-world use: join two lists
+
+Orders contain only a customer number, and the names are in another list. This is one of the most frequent tasks in a backend. Build an index first, then go through the orders once:
+
+```go
+package main
+
+import "fmt"
+
+type Customer struct {
+    ID   int
+    Name string
+}
+
+type Order struct{ CustomerID, Total int }
+
+func main() {
+    customers := []Customer{{1, "Asha"}, {2, "Ravi"}}
+    orders := []Order{{2, 300}, {1, 120}, {9, 50}}
+
+    byID := make(map[int]Customer, len(customers))
+    for _, c := range customers {
+        byID[c.ID] = c
+    }
+    for _, o := range orders {
+        c, ok := byID[o.CustomerID]
+        if !ok {
+            c.Name = "(unknown)"
+        }
+        fmt.Println(c.Name, o.Total)
+    }
+}
+```
+
+```text
+Ravi 300
+Asha 120
+(unknown) 50
+```
+
+With 10,000 customers and 10,000 orders, a loop in a loop needs up to 100 million steps. The index needs 20,000.
+
 ## Common mistakes
 
 - Writing to a nil map panics: `var m map[string]int; m["a"] = 1`. Create it with `map[string]int{}` or `make`.
@@ -264,7 +348,7 @@ func main() {
 - Using a slice as a key does not compile. Use a string or an array.
 - Reading and writing one map from several goroutines without a lock crashes the program. Use `sync.Mutex` or `sync.Map`.
 
-## Practice
+## Exercises
 
 1. Count how often each character appears in a string and print the most common.
 2. Group a slice of words by their length.
@@ -272,26 +356,177 @@ func main() {
 4. Find the first non-repeating number in a slice in O(n).
 5. Print a map's keys in sorted order.
 
-## Interview questions
+<details><summary>Solution to exercise 1</summary>
 
-<details><summary>What happens if you read a missing key from a Go map?</summary>
+```go
+package main
 
+import "fmt"
+
+func main() {
+    count := map[rune]int{}
+    for _, r := range "mississippi" {
+        count[r]++
+    }
+    var best rune
+    for r, n := range count {
+        if n > count[best] || n == count[best] && r < best {
+            best = r
+        }
+    }
+    fmt.Printf("%c %d\n", best, count[best])
+}
+```
+
+```text
+i 4
+```
+
+`i` and `s` both occur four times. The second part of the condition makes sure that the result is always the same.
+
+</details>
+
+<details><summary>Solution to exercise 2</summary>
+
+```go
+package main
+
+import "fmt"
+
+func main() {
+    groups := map[int][]string{}
+    for _, w := range []string{"tea", "rice", "egg", "milk"} {
+        groups[len(w)] = append(groups[len(w)], w)
+    }
+    fmt.Println(groups)
+}
+```
+
+```text
+map[3:[tea egg] 4:[rice milk]]
+```
+
+</details>
+
+<details><summary>Solution to exercise 3</summary>
+
+```go
+package main
+
+import "fmt"
+
+func common(a, b []int) []int {
+    inA := map[int]bool{}
+    for _, x := range a {
+        inA[x] = true
+    }
+    var out []int
+    for _, x := range b {
+        if inA[x] {
+            out = append(out, x)
+            delete(inA, x) // list each one only once
+        }
+    }
+    return out
+}
+
+func main() {
+    fmt.Println(common([]int{1, 2, 3, 4}, []int{3, 5, 3, 1}))
+}
+```
+
+```text
+[3 1]
+```
+
+</details>
+
+<details><summary>Solution to exercise 4</summary>
+
+```go
+package main
+
+import "fmt"
+
+func firstSingle(nums []int) (int, bool) {
+    count := map[int]int{}
+    for _, n := range nums {
+        count[n]++
+    }
+    for _, n := range nums {
+        if count[n] == 1 {
+            return n, true
+        }
+    }
+    return 0, false
+}
+
+func main() {
+    fmt.Println(firstSingle([]int{4, 5, 4, 7, 5}))
+}
+```
+
+```text
+7 true
+```
+
+The second loop goes through the *slice*, not through the map, because only the slice knows which one was first.
+
+</details>
+
+<details><summary>Solution to exercise 5</summary>
+
+```go
+package main
+
+import (
+    "fmt"
+    "maps"
+    "slices"
+)
+
+func main() {
+    m := map[string]int{"b": 2, "c": 3, "a": 1}
+    for _, k := range slices.Sorted(maps.Keys(m)) {
+        fmt.Println(k, m[k])
+    }
+}
+```
+
+```text
+a 1
+b 2
+c 3
+```
+
+</details>
+
+```questions
+[B] How do you find out whether a key exists?
+With the second value: `v, ok := m[key]`. `ok` is false if the key is missing.
+[B] How do you delete an entry?
+`delete(m, key)`. If the key does not exist, nothing happens.
+[B] Which types can be keys?
+All types that can be compared with `==`: numbers, strings, booleans, pointers, arrays and structs of those. Slices, maps and functions cannot.
+[B] What happens if you read a missing key from a Go map?
 You get the zero value of the value type, with no error. Use `v, ok := m[k]` to tell a missing key apart from a stored zero.
-</details>
-
-<details><summary>Are Go maps safe for concurrent use?</summary>
-
+[B] Are Go maps safe for concurrent use?
 No. Concurrent writes, or a write during a read, crash with "concurrent map writes". Protect the map with a `sync.Mutex`/`sync.RWMutex`, or use `sync.Map` for read-heavy caches.
-</details>
+[I] What happens when you write to a nil map?
+The program panics. Reading from it is allowed and gives zero values.
+[I] Why does m["a"].Age = 5 not compile?
+Values in a map have no stable address, because they can move when the map grows. Copy, change and store the value, or keep pointers in the map.
+[A] Does a map become smaller when you delete entries?
+The entries are gone, but the memory that the map has already taken is mostly kept for later. If a map was once huge and must shrink, copy the rest into a new one.
+```
 
-```quiz-go
+```quiz
 [
   {"q": "What happens when you write to a nil map in Go?", "options": ["It creates the map", "It panics", "Nothing"], "answer": 1, "why": "A nil map can be read but not written. Create it with make or a literal first."},
   {"q": "What does v, ok := m[\"x\"] set ok to when x is missing?", "options": ["true", "false", "nil"], "answer": 1, "why": "ok reports whether the key was present."},
   {"q": "Which statement deletes the key \"a\" from map m?", "options": ["m.delete(\"a\")", "delete(m, \"a\")", "m[\"a\"] = nil"], "answer": 1, "why": "delete is a built-in function."}
 ]
 ```
-:::
 
 ::: compare
 | | Python dict | Go map |

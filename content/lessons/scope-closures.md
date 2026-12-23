@@ -1,127 +1,13 @@
 Scope decides where a name can be seen. Functions are values: you can store them, pass them to other functions and return them. A function that remembers variables from where it was created is a **closure**.
 
-::: python
-## Where names live: the LEGB rule
+## The problem it solves
 
-Python looks a name up in four places, in order: **L**ocal (the current function), **E**nclosing functions, **G**lobal (the module) and **B**uilt-in. Only functions, classes and modules create a new scope; `if` and `for` blocks do not.
+A large program has thousands of names. If each of them were visible everywhere, `i` in one function would overwrite `i` in another. **Scope** is the rule that says where a name is valid.
 
-```python
-x = "global"
+**An analogy.** In your family, "Dad" is a clear name. In the house next door, it means somebody else. Nobody is confused, because each house has its own names. Someone inside can still see the street through the window, but from the street you cannot see into the rooms. Braces in Go are such walls: from the inside you can look out, but not the other way round.
 
-def outer():
-    x = "enclosing"
-    def inner():
-        x = "local"
-        print(x)          # local
-    inner()
-    print(x)              # enclosing
+A **closure** is something surprising: a function that leaves the house, and takes a key to one of the rooms with it. It can still use the variables from there, although nobody else can.
 
-outer()
-print(x)                  # global
-
-if True:
-    y = 10
-print(y)                  # 10: if and for blocks do NOT create a new scope in Python
-```
-
-## Changing outer variables
-
-Assigning to a name inside a function makes it local. To rebind a module-level name, declare it `global`; to rebind a variable of an enclosing function, declare it `nonlocal`.
-
-```python
-count = 0
-
-def bump():
-    global count       # needed to REBIND a global name
-    count += 1
-
-def make_counter():
-    n = 0
-    def inc():
-        nonlocal n     # rebind a variable of the enclosing function
-        n += 1
-        return n
-    return inc
-
-bump(); bump()
-c = make_counter()
-print(count, c(), c())  # 2 1 2
-```
-
-Each call to `make_counter` creates a fresh `n`, so two counters never share a count.
-
-## Functions as values
-
-A function name without brackets is the function itself. `lambda` makes a small one-expression function, often passed as a `key`.
-
-```python
-def shout(s):
-    return s.upper() + "!"
-
-def apply(f, value):
-    return f(value)
-
-say = shout                       # no brackets: the function itself
-print(apply(say, "hi"))
-square = lambda n: n * n          # a small anonymous function
-print(list(map(square, [1, 2, 3])))
-print(sorted(["kiwi", "fig", "banana"], key=len))
-```
-
-## A closure in practice: a cache
-
-The `@memoize` line is a **decorator**: shorthand for `fib = memoize(fib)`. Decorators get a full lesson in Part 5.
-
-```python
-def memoize(f):
-    cache = {}
-    def wrapper(n):
-        if n not in cache:
-            cache[n] = f(n)
-        return cache[n]
-    return wrapper
-
-@memoize                   # same as: fib = memoize(fib)
-def fib(n):
-    return n if n < 2 else fib(n - 1) + fib(n - 2)
-
-print(fib(60))             # instant, thanks to the cache
-```
-
-## Common mistakes
-
-- `UnboundLocalError` when a function assigns to a global name without `global`: Python treats the name as local for the whole function.
-- Closures in a loop capture the variable, not its value: `[lambda: i for i in range(3)]` all return 2. Use `lambda i=i: i`.
-- Overusing global variables. Pass values in and return results instead; it makes code easier to test.
-
-## Practice
-
-1. Write `make_multiplier(k)` that returns a function multiplying its input by `k`. Make a doubler and a tripler.
-2. Write a counter closure that also supports reset.
-3. Sort a list of names by their last letter using a lambda.
-
-## Interview questions
-
-<details><summary>Explain the LEGB rule.</summary>
-
-Python looks up a name in the Local scope, then any Enclosing function scopes, then the module's Global scope, then Built-ins. Assigning to a name makes it local unless you declare it `global` or `nonlocal`.
-</details>
-
-<details><summary>What is a closure?</summary>
-
-A function together with the variables it captured from the scope where it was defined. The captured variables stay alive as long as the function does, even after the outer function has returned.
-</details>
-
-```quiz-python
-[
-  {"q": "In Python, does a variable created inside an if block exist after the block?", "options": ["Yes", "No", "Only if declared with global"], "answer": 0, "why": "Python if and for blocks do not create a new scope; only functions, classes and modules do."},
-  {"q": "Which keyword lets a nested Python function rebind a variable of its enclosing function?", "options": ["global", "nonlocal", "outer"], "answer": 1, "why": "nonlocal refers to the nearest enclosing function scope."},
-  {"q": "What is lambda x: x * 2?", "options": ["A variable", "A small anonymous function", "A loop"], "answer": 1, "why": "lambda creates a one-expression function without a name."}
-]
-```
-:::
-
-::: go
 ## Block scope
 
 A name declared inside `{ }` exists only inside those braces, including the blocks of `if`, `for` and `switch`. An inner `:=` with the same name creates a new variable that **shadows** the outer one.
@@ -232,39 +118,305 @@ func main() {
 }
 ```
 
+## Two closures, one variable
+
+A closure does not capture a *copy* of the value, but the variable itself. Several closures can share one:
+
+```go
+package main
+
+import "fmt"
+
+func account(balance int) (deposit func(int), show func() int) {
+    deposit = func(n int) { balance += n }
+    show = func() int { return balance }
+    return deposit, show
+}
+
+func main() {
+    putA, showA := account(100)
+    _, showB := account(500)
+    putA(50)
+    putA(25)
+    fmt.Println(showA(), showB())
+}
+```
+
+```text
+175 500
+```
+
+`balance` belongs only to these two functions. Nobody can set it to a million from outside, because no name leads to it. Each call of `account` creates a new, separate balance. In fact, this is a tiny object: data, plus the functions that may touch it.
+
+## Settings, filled in early
+
+Often you know one part of the arguments now, and the rest later. A function that returns a function remembers the first part:
+
+```go
+package main
+
+import "fmt"
+
+func logger(prefix string) func(string, ...any) {
+    return func(format string, args ...any) {
+        fmt.Printf("["+prefix+"] "+format+"\n", args...)
+    }
+}
+
+func main() {
+    db := logger("database")
+    web := logger("web")
+    db("connected in %d ms", 12)
+    web("listening on port %d", 8080)
+}
+```
+
+```text
+[database] connected in 12 ms
+[web] listening on port 8080
+```
+
+## Closures in a loop
+
+Since Go 1.22, each round of a loop has its own variable, and this works as you expect:
+
+```go
+package main
+
+import "fmt"
+
+func main() {
+    var jobs []func()
+    for i := range 3 {
+        jobs = append(jobs, func() { fmt.Print(i, " ") })
+    }
+    for _, job := range jobs {
+        job()
+    }
+    fmt.Println()
+
+    total := 0 // declared outside: shared by all
+    for range 3 {
+        func() { total++ }()
+    }
+    fmt.Println(total)
+}
+```
+
+```text
+0 1 2
+3
+```
+
+In older code you will see the strange line `i := i` in loops. It created a copy for each round by hand. You can delete it today, if the `go.mod` file says at least `go 1.22`.
+
+## Real-world use: a chain of wrappers
+
+Web servers in Go are built from closures. A function takes a handler and returns a new one that does something extra before or after. Here is the idea without any web:
+
+```go
+package main
+
+import "fmt"
+
+type Handler func(user string) string
+
+func withLog(next Handler) Handler {
+    return func(user string) string {
+        fmt.Println("-> request by", user)
+        answer := next(user)
+        fmt.Println("<- answer:", answer)
+        return answer
+    }
+}
+
+func onlyMembers(members map[string]bool, next Handler) Handler {
+    return func(user string) string {
+        if !members[user] {
+            return "403 forbidden"
+        }
+        return next(user)
+    }
+}
+
+func main() {
+    page := func(user string) string { return "200 hello " + user }
+    h := withLog(onlyMembers(map[string]bool{"asha": true}, page))
+    h("asha")
+    h("eve")
+}
+```
+
+```text
+-> request by asha
+<- answer: 200 hello asha
+-> request by eve
+<- answer: 403 forbidden
+```
+
+`page` knows nothing about logs or members. You can add a new layer without touching it. In the part about APIs, you will build exactly this with real requests.
+
+## How large should a scope be?
+
+As small as possible. Declare a variable where you need it for the first time, not at the top of the function. The reader then has to remember less. Package-level variables that change are the largest scope of all: every function may touch them, tests influence each other, and two goroutines can write at the same time. Pass values as arguments, or put them into a struct.
+
 ## Common mistakes
 
 - Accidentally shadowing a variable with `:=` inside an `if`, so the outer variable never changes. This is a common bug with `err`.
 - Starting goroutines in a loop that capture the loop variable: fixed since Go 1.22, but still a trap in older code.
 - Package-level mutable variables shared between goroutines without a lock.
 
-## Practice
+## Exercises
 
 1. Write `makeMultiplier(k int) func(int) int`. Make a doubler and a tripler.
 2. Write a counter closure that also supports reset (return two functions).
 3. Sort a slice of names by their last letter with `sort.Slice`.
 4. Find and fix the shadowing bug: `var err error` outside an `if`, and `x, err := f()` inside it.
 
-## Interview questions
+<details><summary>Solution to exercise 1</summary>
 
-<details><summary>What does a Go closure capture?</summary>
+```go
+package main
 
+import "fmt"
+
+func makeMultiplier(k int) func(int) int {
+    return func(n int) int { return n * k }
+}
+
+func main() {
+    double, triple := makeMultiplier(2), makeMultiplier(3)
+    fmt.Println(double(5), triple(5), double(triple(5)))
+}
+```
+
+```text
+10 15 30
+```
+
+</details>
+
+<details><summary>Solution to exercise 2</summary>
+
+```go
+package main
+
+import "fmt"
+
+func counter() (next func() int, reset func()) {
+    n := 0
+    next = func() int { n++; return n }
+    reset = func() { n = 0 }
+    return
+}
+
+func main() {
+    next, reset := counter()
+    next()
+    next()
+    fmt.Println(next())
+    reset()
+    fmt.Println(next())
+}
+```
+
+```text
+3
+1
+```
+
+</details>
+
+<details><summary>Solution to exercise 3</summary>
+
+```go
+package main
+
+import (
+    "fmt"
+    "sort"
+)
+
+func main() {
+    names := []string{"Asha", "Ravi", "Meera", "Sam", "Joe"}
+    sort.SliceStable(names, func(i, j int) bool {
+        a, b := names[i], names[j]
+        return a[len(a)-1] < b[len(b)-1]
+    })
+    fmt.Println(names)
+}
+```
+
+```text
+[Asha Meera Joe Ravi Sam]
+```
+
+`SliceStable` keeps the old order of names with the same last letter. The function sees `names` although it is not a parameter: a closure.
+
+</details>
+
+<details><summary>Solution to exercise 4</summary>
+
+```go
+package main
+
+import (
+    "errors"
+    "fmt"
+)
+
+func f() (int, error) { return 0, errors.New("no connection") }
+
+func main() {
+    var err error
+    if true {
+        x, err := f() // new x AND new err
+        _, _ = x, err
+    }
+    fmt.Println("broken:", err)
+
+    if true {
+        var x int
+        x, err = f() // = changes the outer err
+        _ = x
+    }
+    fmt.Println("fixed: ", err)
+}
+```
+
+```text
+broken: <nil>
+fixed:  no connection
+```
+
+</details>
+
+```questions
+[B] What does scope mean?
+The part of the program in which a name can be used. In Go, a pair of braces is a scope.
+[B] What is an anonymous function?
+A function without a name, written directly where it is needed. It can be stored in a variable, passed on, or called at once.
+[I] What is a closure?
+A function together with the variables that it uses from its surroundings. These variables stay alive as long as the function does.
+[I] Does a closure capture the value or the variable?
+The variable. If it changes later, the closure sees the new value, and changes made by the closure are visible outside.
+[I] Why are changeable package-level variables a problem?
+Any function can change them, so you cannot see from a call what it depends on. Tests influence each other, and goroutines can cause data races.
+[I] What does a Go closure capture?
 The variables themselves, not copies of their values. Changes made inside the closure are visible outside and the other way round, and captured variables live as long as the closure does.
-</details>
-
-<details><summary>What is variable shadowing?</summary>
-
+[I] What is variable shadowing?
 Declaring a new variable with the same name as one in an outer scope, usually with `:=` inside a block. Code inside the block then uses the new variable, and the outer one is left unchanged. Linters such as `staticcheck` or the `shadow` analyzer can find it.
-</details>
+[A] What do closures cost?
+The captured variables usually move to the heap, and each call goes through a pointer. That is irrelevant in most code, and can matter in very hot loops.
+```
 
-```quiz-go
+```quiz
 [
   {"q": "What does a Go closure capture?", "options": ["A copy of each value at creation time", "The variables themselves, so later changes are visible", "Nothing; Go has no closures"], "answer": 1, "why": "Go closures capture variables by reference, which is why the counter keeps counting."},
   {"q": "Where does a variable declared with := inside an if block exist?", "options": ["In the whole function", "Only inside that if block", "In the whole package"], "answer": 1, "why": "Go uses block scope."},
   {"q": "What is the type of a function that takes an int and returns a bool?", "options": ["func(int) bool", "fn<int, bool>", "function(int): bool"], "answer": 0, "why": "Function types are written like their signature."}
 ]
 ```
-:::
 
 ::: compare
 | | Python | Go |
