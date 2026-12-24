@@ -40,5 +40,41 @@ t("gateway: at 60/s, model A gets 42 calls after the cache", () => { const r = M
 t("gateway: A off at 60/s: B takes over and nothing fails", () => { const r = M.flow(M.DESIGNS.gateway, { load: 60, off: ["a"] }); A.equal(Math.round(r.nodes.b.calls), 42); A.equal(r.failed, 0); });
 t("gateway: no cache costs 1/0.7 as much", () => { const a = M.flow(M.DESIGNS.gateway, { load: 60 }).cost, b = M.flow(M.DESIGNS.gateway, { load: 60, off: ["cache"] }).cost; A.ok(Math.abs(b / a - 1 / .7) < 1e-9); });
 t("support: orders off sends its customers to people", () => { const r = M.flow(M.DESIGNS.support, { load: 12, off: ["orders"] }); A.ok(Math.abs(r.nodes.human.calls - 7.2) < 1e-9); A.equal(r.failed, 0); });
-for (const [d, l] of [["gateway", [100, 171, 172, 200]], ["support", [25, 33, 34, 42, 60]]]) for (const x of l) { const r = M.flow(M.DESIGNS[d], { load: x }); console.log("   ", d, x, "/s -> failed", r.failed.toFixed(1), Object.entries(r.nodes).map(([k, v]) => k + " " + (v.use * 100).toFixed(0) + "%").slice(1).join(", ")); }
+// ---------- visuals-more.js ----------
+const O = require("../assets/visuals-more.js");
+const P4 = [["A", 0, 7], ["B", 1, 3], ["C", 2, 1], ["D", 3, 4]].map(([name, arrive, run]) => ({ name, arrive, run }));
+const waits = r => r.rows.map(x => x.wait);
+t("scheduler: first come", () => A.deepEqual(waits(O.schedule(P4, "fcfs")), [0, 6, 8, 8]));
+t("scheduler: shortest job", () => A.deepEqual(waits(O.schedule(P4, "sjf")), [0, 7, 5, 8]));
+t("scheduler: shortest time left interrupts", () => { const r = O.schedule(P4, "srtf"); A.deepEqual(waits(r), [8, 1, 0, 2]); A.equal(r.slices[0].to, 1); });
+t("scheduler: round robin with slice 2, checked by hand", () => { const r = O.schedule([["A", 0, 5], ["B", 1, 3], ["C", 2, 1]].map(([name, arrive, run]) => ({ name, arrive, run })), "rr", 2); A.deepEqual(r.slices.map(s => [s.p, s.from, s.to]), [[0, 0, 2], [1, 2, 4], [2, 4, 5], [0, 5, 7], [1, 7, 8], [0, 8, 9]]); });
+t("scheduler: the textbook example 24, 3, 3 gives 17 and 3", () => { const mk = l => l.map((run, i) => ({ name: "" + i, arrive: 0, run })); A.equal(O.schedule(mk([24, 3, 3]), "fcfs").wait, 17); A.equal(O.schedule(mk([24, 3, 3]), "sjf").wait, 3); });
+t("scheduler: every rule does all the work, and shortest time left is never beaten", () => {
+  let seed = 7; const rnd = n => (seed = (seed * 1103515245 + 12345) & 0x7fffffff) % n;
+  for (let k = 0; k < 300; k++) { const ps = Array.from({ length: 4 }, (_, i) => ({ name: "" + i, arrive: rnd(10), run: 1 + rnd(9) })), all = ["fcfs", "sjf", "srtf", "rr"].map(r => O.schedule(ps, r, 1 + rnd(4)));
+    for (const r of all) ps.forEach((p, i) => A.equal(r.slices.filter(s => s.p === i).reduce((a, s) => a + s.to - s.from, 0), p.run)); A.ok(all.every(r => all[2].wait <= r.wait + 1e-9)); }
+});
+const orders = (a, b) => a + b === 0 ? [[]] : [...(a ? orders(a - 1, b).map(o => [0, ...o]) : []), ...(b ? orders(a, b - 1).map(o => [1, ...o]) : [])];
+t("race: of the 20 possible orders, only 2 give the right result", () => { const all = orders(3, 3); A.equal(all.length, 20); A.equal(all.filter(o => O.threads([O.PLUS, O.PLUS], o, 5).x === 7).length, 2); });
+t("race: with a lock, no order gives a wrong result", () => { let n = 0; for (const o of orders(5, 5)) { const s = O.threads([O.SAFE, O.SAFE], [...o, ...Array(12).fill(0), ...Array(12).fill(1), ...Array(12).fill(0)], 5); A.equal(s.x, 7); n++; } A.equal(n, 252); });
+t("deadlock: happens with different orders, never with the same order", () => {
+  A.ok(O.threads([O.take("L1", "L2"), O.take("L2", "L1")], [0, 1, 0, 1]).stuck);
+  for (const o of orders(5, 5)) { const s = O.threads([O.take("L1", "L2"), O.take("L1", "L2")], o); A.ok(!s.stuck); const e = O.threads([O.take("L1", "L2"), O.take("L1", "L2")], [...o, ...Array(9).fill(0), ...Array(9).fill(1), ...Array(9).fill(0)]); A.ok(e.end.every(Boolean)); }
+});
+const BEL = [1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5];
+t("paging: more memory can cause more faults with FIFO (Belady): 9 and 10", () => { A.equal(O.paging(BEL, 3, "fifo").faults, 9); A.equal(O.paging(BEL, 4, "fifo").faults, 10); });
+t("paging: LRU 10 and 8, best possible 7 and 6", () => { A.equal(O.paging(BEL, 3, "lru").faults, 10); A.equal(O.paging(BEL, 4, "lru").faults, 8); A.equal(O.paging(BEL, 3, "opt").faults, 7); A.equal(O.paging(BEL, 4, "opt").faults, 6); });
+t("paging: the best rule is never beaten, and rows show the memory", () => { for (const l of [BEL, [1, 2, 3, 1, 4, 1, 2, 5, 1, 2, 3, 1]]) for (const n of [2, 3, 4]) { const b = O.paging(l, n, "opt").faults; for (const r of ["fifo", "lru"]) { const x = O.paging(l, n, r); A.ok(b <= x.faults); for (const s of x.steps) A.deepEqual(s.rows.filter(v => v !== null).sort(), [...s.mem].sort()); } } });
+t("waiting: one after the other takes 600 ms, the loop 125 ms", () => { A.equal(O.waiting({ n: 6, cpu: 5, wait: 90, mode: "one" }).end, 600); A.equal(O.waiting({ n: 6, cpu: 5, wait: 90, mode: "loop" }).end, 125); });
+t("waiting: one core never does two things at once", () => { for (const cpu of [1, 5, 20, 50]) { const s = O.waiting({ n: 6, cpu, wait: 90, mode: "loop" }).rows.flat().filter(x => x[0] === "cpu").sort((a, b) => a[1] - b[1]); A.equal(s.length, 12); s.forEach((x, i) => i && A.ok(x[1] >= s[i - 1][2])); } });
+t("ring: a fourth server moves about 1/4, the division about 3/4", () => { const S = ["A", "B", "C"], T = [...S, "D"]; const ring = O.moved(O.place(S, 100, "ring"), O.place(T, 100, "ring")), mod = O.moved(O.place(S, 1, "mod"), O.place(T, 1, "mod")); A.ok(ring > .15 && ring < .35, ring); A.ok(mod > .7 && mod < .8, mod); });
+t("ring: keys move only to the new server", () => { const a = O.place(["A", "B", "C"], 10, "ring"), b = O.place(["A", "B", "C", "D"], 10, "ring"); a.forEach((s, i) => A.ok(s === b[i] || b[i] === "D")); });
+t("ring: more points make the parts more equal", () => { const S = ["A", "B", "C", "D"], gap = v => { const s = O.share(S, O.place(S, v, "ring")); return Math.max(...s) - Math.min(...s); }; A.ok(gap(100) < gap(1)); A.ok(gap(100) < .12, gap(100)); });
+t("quorum: the read is newest exactly when W + R > 3", () => { for (const W of [1, 2, 3]) for (const R of [1, 2, 3]) { const w = O.quorumWrite({ copies: [1, 1, 1], off: [], W }, 2), r = O.quorumRead({ copies: w.copies, off: [], R }); A.equal(r.value === 2, W + R > 3, `${W} ${R}`); } });
+t("quorum: with one copy off, W = 3 fails and W = 2 works", () => { A.ok(!O.quorumWrite({ copies: [1, 1, 1], off: [0], W: 3 }, 2).ok); A.ok(O.quorumWrite({ copies: [1, 1, 1], off: [0], W: 2 }, 2).ok); });
+t("queue: 3 workers, 20/s: 300 waiting, empty again at second 50", () => { const q = O.queue({ rate: 20, workers: 3, partitions: 4 }); A.equal(q.max, 300); A.equal(q.clear, 50); });
+t("queue: more workers than partitions do not help", () => { const a = O.queue({ rate: 20, workers: 4, partitions: 4 }), b = O.queue({ rate: 20, workers: 6, partitions: 4 }); A.equal(a.max, b.max); A.equal(b.idle, 2); });
+t("scale lab: one server less at 900/s is too much, at 700/s it is fine", () => { A.ok(M.flow(M.DESIGNS.scale, { load: 900, off: ["s2"] }).failed > 0); A.equal(M.flow(M.DESIGNS.scale, { load: 700, off: ["s2"] }).failed, 0); });
+t("scale lab: without the cache the database gets ten times the calls", () => { const a = M.flow(M.DESIGNS.scale, { load: 900 }).nodes.db.calls, b = M.flow(M.DESIGNS.scale, { load: 900, off: ["cache"] }).nodes.db.calls; A.ok(Math.abs(b / a - 10) < 1e-6); });
+t("shortener lab: links work without the click queue", () => A.equal(M.flow(M.DESIGNS.shortener, { load: 4000, off: ["events"] }).failed, 0));
 console.log(n, "tests passed");

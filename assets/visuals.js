@@ -96,7 +96,9 @@ const VisualModels = (() => {
     const dead = new Set(off), into = {}, res = {}; let ms = 0, cost = 0, failed = 0;
     for (const n of design.nodes) into[n.id] = 0;
     into[design.nodes[0].id] = load;
-    const pass = (n, c) => { for (const [to, k] of n.next || []) into[to] += c * k; };
+    // split: the calls are shared out equally among the parts that are switched on
+    const targets = n => { const up = (n.next || []).filter(([to]) => !dead.has(to)); return !n.split ? n.next || [] : (up.length ? up : n.next).map(([to, k], i, all) => [to, k / all.length]); };
+    const pass = (n, c) => { for (const [to, k] of targets(n)) into[to] += c * k; };
     for (const n of design.nodes) {
       const c = into[n.id]; let ok = 0, bad = 0;
       if (dead.has(n.id)) { if (n.skip) pass(n, c); else if (n.or) into[n.or] += c; else bad = c; }
@@ -107,8 +109,8 @@ const VisualModels = (() => {
         if (load) ms += ok / load * n.ms * slow; cost += ok * (n.rs || 0);
         pass(n, ok * (1 - (n.hit || 0)));
       }
-      const per = load ? Math.max(1, c / load) : 1; failed += bad / per;
-      res[n.id] = { calls: c, ok, bad, use: dead.has(n.id) ? 0 : c / n.cap, off: dead.has(n.id) };
+      const per = load ? Math.max(1, c / load) : 1; if (!n.optional) failed += bad / per;
+      res[n.id] = { calls: c, ok, bad, use: dead.has(n.id) ? 0 : c / n.cap, off: dead.has(n.id), next: Object.fromEntries(targets(n)) };
     }
     failed = Math.min(load, failed);
     return { nodes: res, good: load - failed, failed, ms: Math.round(ms), cost: load ? cost / load * 1000 : 0 };
@@ -137,6 +139,42 @@ const VisualModels = (() => {
         { off: ["orders"], text: "The order system is off. The agent hands these customers to people instead of inventing an answer. Soon the team has too much to do." },
         { off: ["llm"], text: "Without the model, the agent cannot answer at all. This part needs a fallback, as in the gateway lesson." },
         { off: ["docs"], text: "Without the help search, those messages fail in this design. A better one says \"I cannot check this now\" and still helps with orders." }] },
+    web: { title: "One server and one database", max: 200, start: 40, unit: "requests per second", watch: "db",
+      nodes: [
+        { id: "users", name: "Users", x: 0, y: 0, cap: 1e9, ms: 0, next: [["app", 1]], fixed: true },
+        { id: "app", name: "App server", sub: "", x: 0, y: 1, cap: 150, ms: 30, next: [["db", 3]] },
+        { id: "db", name: "Database", sub: "3 queries per request", x: 0, y: 2, cap: 300, ms: 10 }],
+      tips: [
+        { off: ["app"], text: "One server, one failure, and nothing works. This is a <b>single point of failure</b>." },
+        { off: ["db"], text: "Pages that need data fail. The app server is healthy, but it has nothing to show." }] },
+    scale: { title: "Three servers, a cache and a database", max: 1500, start: 900, unit: "requests per second", watch: "db",
+      nodes: [
+        { id: "users", name: "Users", x: 0, y: 0, cap: 1e9, ms: 0, next: [["lb", 1]], fixed: true },
+        { id: "lb", name: "Load balancer", sub: "", x: 0, y: 1, cap: 20000, ms: 1, split: true, next: [["s1", 1], ["s2", 1], ["s3", 1]] },
+        { id: "s1", name: "Server 1", sub: "", x: -1, y: 2, cap: 400, ms: 20, next: [["cache", 1]] },
+        { id: "s2", name: "Server 2", sub: "", x: 0, y: 2, cap: 400, ms: 20, next: [["cache", 1]] },
+        { id: "s3", name: "Server 3", sub: "", x: 1, y: 2, cap: 400, ms: 20, next: [["cache", 1]] },
+        { id: "cache", name: "Cache", sub: "90% hits", x: 0, y: 3, cap: 20000, ms: 1, hit: .9, skip: true, next: [["db", 1]] },
+        { id: "db", name: "Database", sub: "", x: 0, y: 4, cap: 300, ms: 15 }],
+      tips: [
+        ...["s1", "s2", "s3"].map(id => ({ off: [id], text: "One server is off. The load balancer noticed and shares its work out to the other two. Do they have enough room? Try 700 and 900 requests per second." })),
+        { off: ["cache"], text: "The cache is empty or gone, and <b>every</b> request now reaches the database. It suddenly gets ten times the work." },
+        { off: ["lb"], text: "All three servers are healthy, and nobody can reach them. The load balancer needs a second copy, too." },
+        { off: ["db"], text: "The cache still answers nine of ten requests. It hides the outage until its entries expire." }] },
+    shortener: { title: "A URL shortener under load", max: 12000, start: 4000, unit: "clicks per second", watch: "db",
+      nodes: [
+        { id: "users", name: "Clicks", x: 0, y: 0, cap: 1e9, ms: 0, next: [["lb", 1]], fixed: true },
+        { id: "lb", name: "Load balancer", sub: "", x: 0, y: 1, cap: 100000, ms: 1, split: true, next: [["a1", 1], ["a2", 1]] },
+        { id: "a1", name: "App 1", sub: "", x: -.5, y: 2, cap: 5000, ms: 4, next: [["cache", 1], ["events", 1]] },
+        { id: "a2", name: "App 2", sub: "", x: .5, y: 2, cap: 5000, ms: 4, next: [["cache", 1], ["events", 1]] },
+        { id: "cache", name: "Cache", sub: "95% hits", x: -.5, y: 3, cap: 100000, ms: 1, hit: .95, skip: true, next: [["db", 1]] },
+        { id: "events", name: "Click queue", sub: "", x: .7, y: 3, cap: 50000, ms: 0, optional: true },
+        { id: "db", name: "Database", sub: "", x: -.5, y: 4, cap: 1000, ms: 8 }],
+      tips: [
+        { off: ["cache"], text: "Without the cache, all clicks reach the database. It can take 1,000 per second." },
+        { off: ["events"], text: "The click counter is off. The links still work, because counting is <b>not on the way</b> of the answer. Some clicks are not counted, and that is acceptable." },
+        { off: ["db"], text: "Popular links still work from the cache. New and rare links fail." },
+        { off: ["a1"], text: "One app server takes all clicks. That works up to 5,000 per second." }, { off: ["a2"], text: "One app server takes all clicks. That works up to 5,000 per second." }] },
   };
 
   // ---------- interview rounds ----------
@@ -271,14 +309,14 @@ if (typeof window !== "undefined") window.Visuals = (() => {
     function draw() {
       const R = M.flow(D, { load, off }), n1 = x => x < 10 ? Math.round(x * 10) / 10 : Math.round(x); let h = "";
       const wire = (a, b, c, alt) => { const x0 = X(a), y0 = Yy(a) + 28, x1 = X(b), y1 = Yy(b) - 28, side = a.y === b.y; const d = side ? `M${x0 + W / 2 * Math.sign(x1 - x0)} ${Yy(a)}H${x1 - W / 2 * Math.sign(x1 - x0)}` : `M${x0} ${y0}C${x0} ${y0 + 18} ${x1} ${y1 - 18} ${x1} ${y1}`; h += `<path class="pipe ${alt ? "alt" : ""} ${c > 0 ? "flow" : ""}" style="stroke-width:${c > 0 ? 1.5 + Math.min(4, c / D.max * 5) : 1.5}" d="${d}"/>`; };
-      for (const a of D.nodes) { for (const [to, k] of a.next || []) wire(a, by[to], R.nodes[a.id].off && !a.skip ? 0 : R.nodes[a.id].calls * k); if (a.or) wire(a, by[a.or], R.nodes[a.id].off ? R.nodes[a.id].calls : Math.max(0, R.nodes[a.id].calls - R.nodes[a.id].ok), true); }
+      for (const a of D.nodes) { for (const [to] of a.next || []) wire(a, by[to], R.nodes[a.id].off && !a.skip ? 0 : R.nodes[a.id].calls * (R.nodes[a.id].next[to] || 0)); if (a.or) wire(a, by[a.or], R.nodes[a.id].off ? R.nodes[a.id].calls : Math.max(0, R.nodes[a.id].calls - R.nodes[a.id].ok), true); }
       for (const n of D.nodes) { const r = R.nodes[n.id], hot = r.use > 1 ? "full" : r.use > .8 ? "warm" : "";
         h += `<g class="nd ${r.off ? "off" : hot}" transform="translate(${X(n) - W / 2} ${Yy(n) - 28})" ${n.fixed ? "" : `data-n="${n.id}" role="button" tabindex="0" aria-pressed="${r.off}" aria-label="${n.name}: ${r.off ? "off, press to switch on" : `${n1(r.calls)} calls per second, press to switch off`}"`}><rect width="${W}" height="56" rx="10"/><text x="${W / 2}" y="18" class="nm">${n.name}</text><text x="${W / 2}" y="31" class="sb">${r.off ? "switched off" : n.fixed ? `${load} per second` : `${n1(r.calls)} of ${n.cap}/s`}</text>${n.fixed ? "" : `<rect class="tr" x="10" y="40" width="${W - 20}" height="6" rx="3"/><rect class="us" x="10" y="40" width="${Math.min(1, r.use) * (W - 20)}" height="6" rx="3"/>`}</g>`; }
       const had = box.contains(document.activeElement) && document.activeElement.dataset?.n;
       $(".labv").innerHTML = `<svg viewBox="0 0 360 ${H}">${h}</svg>`; if (had) $(`[data-n="${had}"]`)?.focus({ preventScroll: true });
       const bad = load ? R.failed / load * 100 : 0;
       $("output").textContent = `${load} ${D.unit}`;
-      $(".kpi").innerHTML = `<div class="${bad > 0.5 ? "bad" : ""}"><b>${bad < 10 ? Math.round(bad * 10) / 10 : Math.round(bad)}%</b><span>fail</span></div><div><b>${R.ms >= 1000 ? (R.ms / 1000).toFixed(1) + " s" : R.ms + " ms"}</b><span>average time</span></div><div><b>₹${Math.round(R.cost)}</b><span>per 1,000</span></div>`;
+      $(".kpi").innerHTML = `<div class="${bad > 0.5 ? "bad" : ""}"><b>${bad < 10 ? Math.round(bad * 10) / 10 : Math.round(bad)}%</b><span>fail</span></div><div><b>${R.ms >= 1000 ? (R.ms / 1000).toFixed(1) + " s" : R.ms + " ms"}</b><span>average time</span></div>${R.cost ? `<div><b>₹${Math.round(R.cost)}</b><span>per 1,000</span></div>` : `<div><b>${n1(R.nodes[D.watch || D.nodes[1].id].calls)}/s</b><span>${D.watch ? "reach the database" : "calls"}</span></div>`}`;
       const tip = off.length === 1 && D.tips.find(t => t.off[0] === off[0]), full = D.nodes.filter(n => R.nodes[n.id].use > 1);
       $(".vzmsg").innerHTML = tip ? tip.text : off.length ? "Several parts are off. Which one hurts most?" : full.length ? `<b>${full.map(n => n.name).join(" and ")}</b> cannot take more. ${full.map(n => n.or ? `What ${n.name} cannot take goes to ${by[n.or].name}.` : `What ${n.name} cannot take fails.`).join(" ")}` : "Everything fits. Find the part that gets full first.";
     }
@@ -288,6 +326,7 @@ if (typeof window !== "undefined") window.Visuals = (() => {
     $("input").oninput = e => { load = +e.target.value; draw(); }; $("[data-reset]").onclick = () => { off = []; load = D.start; $("input").value = load; draw(); }; draw();
   } }; }
   V["lab-gateway"] = lab("gateway", "llm-gateway"); V["lab-support"] = lab("support", "support-agent");
+  V["lab-web"] = lab("web", "sd-method"); V["lab-scale"] = lab("scale", "sd-caching"); V["lab-shortener"] = lab("shortener", "design-shortener");
 
   V["rounds"] = { title: "The rounds, one after the other", lesson: "interview-map", make(el) {
     const box = frame(el, "rounds", this.title, "Choose your situation, then press a round."), K = Object.keys(M.ROUNDS); let k = 0, i = 0;
@@ -300,5 +339,5 @@ if (typeof window !== "undefined") window.Visuals = (() => {
     draw();
   } };
 
-  return { has: id => !!V[id], mount: (el, id) => V[id].make(el), info: id => V[id], ids: () => Object.keys(V) };
+  return { has: id => !!V[id], mount: (el, id) => V[id].make(el), info: id => V[id], ids: () => Object.keys(V), add: (id, v) => { V[id] = v; }, kit: { frame, player, esc, calm } };
 })();

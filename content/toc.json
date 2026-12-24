@@ -1572,29 +1572,6 @@
       ]
     },
     {
-      "id": "iv-design",
-      "title": "AI system design",
-      "blurb": "Whole designs from the first question to the scoring sheet. Send traffic through them and switch parts off.",
-      "lessons": [
-        {
-          "id": "llm-gateway",
-          "title": "Design: an LLM gateway",
-          "level": "Advanced",
-          "mins": 80,
-          "only": "interview",
-          "for": "switch"
-        },
-        {
-          "id": "support-agent",
-          "title": "Design: a customer support agent",
-          "level": "Intermediate",
-          "mins": 85,
-          "only": "interview",
-          "for": "both"
-        }
-      ]
-    },
-    {
       "id": "iv-net",
       "title": "Computer networks",
       "blurb": "The questions that come in nearly every basics round, with pictures that you can break and repair.",
@@ -1620,6 +1597,131 @@
           "title": "TCP: connect, send, close",
           "level": "Intermediate",
           "mins": 65,
+          "only": "interview",
+          "for": "both"
+        }
+      ]
+    },
+    {
+      "id": "iv-os",
+      "title": "Operating systems",
+      "blurb": "Processes, scheduling, locks, memory and waiting. You are the scheduler: produce the mistakes yourself, then repair them.",
+      "lessons": [
+        {
+          "id": "os-processes",
+          "title": "Processes and threads",
+          "level": "Beginner",
+          "mins": 60,
+          "only": "interview",
+          "for": "both"
+        },
+        {
+          "id": "os-scheduling",
+          "title": "CPU scheduling",
+          "level": "Beginner",
+          "mins": 60,
+          "only": "interview",
+          "for": "first"
+        },
+        {
+          "id": "os-locks",
+          "title": "Locks and deadlock",
+          "level": "Intermediate",
+          "mins": 75,
+          "only": "interview",
+          "for": "both"
+        },
+        {
+          "id": "os-memory",
+          "title": "Virtual memory and paging",
+          "level": "Intermediate",
+          "mins": 65,
+          "only": "interview",
+          "for": "both"
+        },
+        {
+          "id": "os-io",
+          "title": "Files, waiting and the event loop",
+          "level": "Advanced",
+          "mins": 70,
+          "only": "interview",
+          "for": "switch"
+        }
+      ]
+    },
+    {
+      "id": "iv-sd",
+      "title": "System design",
+      "blurb": "The ideas that every design round uses, and then one classic case from the first question to the last failure.",
+      "lessons": [
+        {
+          "id": "sd-method",
+          "title": "A method, and quick sums",
+          "level": "Beginner",
+          "mins": 65,
+          "only": "interview",
+          "for": "both"
+        },
+        {
+          "id": "sd-caching",
+          "title": "Load balancers and caches",
+          "level": "Intermediate",
+          "mins": 70,
+          "only": "interview",
+          "for": "both"
+        },
+        {
+          "id": "sd-sharding",
+          "title": "Replicas and shards",
+          "level": "Intermediate",
+          "mins": 70,
+          "only": "interview",
+          "for": "switch"
+        },
+        {
+          "id": "sd-consistency",
+          "title": "Consistency and failure",
+          "level": "Advanced",
+          "mins": 70,
+          "only": "interview",
+          "for": "switch"
+        },
+        {
+          "id": "sd-queues",
+          "title": "Queues and Kafka",
+          "level": "Intermediate",
+          "mins": 70,
+          "only": "interview",
+          "for": "switch"
+        },
+        {
+          "id": "design-shortener",
+          "title": "Design: a URL shortener",
+          "level": "Intermediate",
+          "mins": 80,
+          "only": "interview",
+          "for": "both"
+        }
+      ]
+    },
+    {
+      "id": "iv-design",
+      "title": "AI system design",
+      "blurb": "Whole designs from the first question to the scoring sheet. Send traffic through them and switch parts off.",
+      "lessons": [
+        {
+          "id": "llm-gateway",
+          "title": "Design: an LLM gateway",
+          "level": "Advanced",
+          "mins": 80,
+          "only": "interview",
+          "for": "switch"
+        },
+        {
+          "id": "support-agent",
+          "title": "Design: a customer support agent",
+          "level": "Intermediate",
+          "mins": 85,
           "only": "interview",
           "for": "both"
         }

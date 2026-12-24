@@ -13104,186 +13104,6 @@
 "a": "Ask for the case where it fails, think it through aloud, and change the design if they are right. If you still disagree, explain the condition under which your choice is better. The round tests how you handle disagreement as much as the design."
 },
 {
-"id": "2092c2fe",
-"track": "interview",
-"part": "iv-design",
-"lesson": "llm-gateway",
-"level": "B",
-"q": "What is an LLM gateway?",
-"a": "One service between applications and model providers. It checks keys, limits usage, caches answers, repeats or switches when a provider fails, and records cost and time."
-},
-{
-"id": "3d434e71",
-"track": "interview",
-"part": "iv-design",
-"lesson": "llm-gateway",
-"level": "B",
-"q": "Why should applications not hold the provider's key?",
-"a": "If one application leaks it, everybody is affected, and nobody knows who used it. With own keys per team you can limit, count and block each one separately."
-},
-{
-"id": "d296d350",
-"track": "interview",
-"part": "iv-design",
-"lesson": "llm-gateway",
-"level": "B",
-"q": "How does a token bucket work?",
-"a": "Coins fall into a bucket at a fixed rate up to a maximum. Each request takes coins. If there are not enough, the caller waits. So bursts are possible, but the average is limited."
-},
-{
-"id": "a9adab8f",
-"track": "interview",
-"part": "iv-design",
-"lesson": "llm-gateway",
-"level": "I",
-"q": "Why are requests per minute not enough as a limit for language models?",
-"a": "The work and the cost depend on tokens. One request can be a thousand times larger than another, so tokens and money need their own limits."
-},
-{
-"id": "772a9bbe",
-"track": "interview",
-"part": "iv-design",
-"lesson": "llm-gateway",
-"level": "I",
-"q": "What belongs in the key of an exact cache?",
-"a": "Everything that changes the answer: model, all messages with the system prompt, settings such as temperature, tools, and the team or user group whose data may be in the answer."
-},
-{
-"id": "d4a24761",
-"track": "interview",
-"part": "iv-design",
-"lesson": "llm-gateway",
-"level": "I",
-"q": "Which errors should be repeated, and which not?",
-"a": "Repeat timeouts, broken connections and 5xx, once, with a random wait. Follow Retry-After for 429. Never repeat 400 or 401, because the result will be the same."
-},
-{
-"id": "47be0943",
-"track": "interview",
-"part": "iv-design",
-"lesson": "llm-gateway",
-"level": "I",
-"q": "What does a circuit breaker do that retries do not?",
-"a": "It remembers. After several failures it stops asking a broken provider for some time, so requests do not lose seconds and the provider can recover. Then it lets single requests test whether it works again."
-},
-{
-"id": "b6b7cddf",
-"track": "interview",
-"part": "iv-design",
-"lesson": "llm-gateway",
-"level": "A",
-"q": "How do you do a fallback while streaming?",
-"a": "Only before the first token was sent. So wait for the first token with a short timeout, then start sending. If the stream breaks later, end with a clear error, because another model would continue differently."
-},
-{
-"id": "674fd386",
-"track": "interview",
-"part": "iv-design",
-"lesson": "llm-gateway",
-"level": "A",
-"q": "How do you enforce limits with five copies of the gateway?",
-"a": "Keep the counters in shared storage such as Redis and update them in one atomic step, for example a Lua script. To save calls, each copy can reserve small portions. Decide in advance whether requests pass or stop when Redis is down."
-},
-{
-"id": "3339ecf1",
-"track": "interview",
-"part": "iv-design",
-"lesson": "llm-gateway",
-"level": "A",
-"q": "When is a semantic cache dangerous?",
-"a": "When small differences in wording mean different answers, when answers are personal, or when facts change. It needs a high threshold, a separation by user group, an expiry time, and regular checks of a sample of hits."
-},
-{
-"id": "ccf314d2",
-"track": "interview",
-"part": "iv-design",
-"lesson": "support-agent",
-"level": "B",
-"q": "What is the difference between a chatbot and an agent?",
-"a": "A chatbot only answers with text. An agent can also use tools, look at the result and decide about the next step, in a loop until the task is done."
-},
-{
-"id": "51851d2d",
-"track": "interview",
-"part": "iv-design",
-"lesson": "support-agent",
-"level": "B",
-"q": "Why does an agent need a maximum number of steps?",
-"a": "A confused model can call tools again and again. The limit stops endless loops and costs, and then a person takes over."
-},
-{
-"id": "9ed089ee",
-"track": "interview",
-"part": "iv-design",
-"lesson": "support-agent",
-"level": "B",
-"q": "Why must the customer's identity not come from the model?",
-"a": "The model repeats what the chat says, and anybody can write \"I am Ravi\". The login is the only source that was really checked."
-},
-{
-"id": "500218e2",
-"track": "interview",
-"part": "iv-design",
-"lesson": "support-agent",
-"level": "I",
-"q": "What is prompt injection, and what is the best protection?",
-"a": "Text from a user or a document that tries to give the model new instructions. No prompt stops it completely. The best protection is that tools check rights in code, so that a tricked model cannot do more than the user may do."
-},
-{
-"id": "6eba7593",
-"track": "interview",
-"part": "iv-design",
-"lesson": "support-agent",
-"level": "I",
-"q": "How do you design human approval so that it survives a restart?",
-"a": "Store the wanted action and the state of the conversation in a database and end the run. When a person decides, a new run loads the state, checks the rules again and continues. The decision counts only once."
-},
-{
-"id": "5867abdd",
-"track": "interview",
-"part": "iv-design",
-"lesson": "support-agent",
-"level": "I",
-"q": "A refund call ends with a timeout. What do you do?",
-"a": "Repeat it with the same idempotency key, so that the money moves at most once. If it still cannot be confirmed, tell the customer honestly that it is being checked, and create a task for a person."
-},
-{
-"id": "44ac3fbe",
-"track": "interview",
-"part": "iv-design",
-"lesson": "support-agent",
-"level": "I",
-"q": "Which actions may an agent do without a person?",
-"a": "Those that are cheap, can be undone, and concern only the customer's own data. Everything expensive, final or legally important needs approval. The borders are set by the business, not by the developer alone."
-},
-{
-"id": "8d6f86b9",
-"track": "interview",
-"part": "iv-design",
-"lesson": "support-agent",
-"level": "A",
-"q": "How do you test an agent?",
-"a": "With fixed conversations and stand-in tools. Check the actions first: right tool, right values, forbidden calls refused. Then the final state of the systems, then the text. Run each case several times because models vary, add attacks, and add each real failure as a new case."
-},
-{
-"id": "1db2e9e4",
-"track": "interview",
-"part": "iv-design",
-"lesson": "support-agent",
-"level": "A",
-"q": "How would you roll out such an agent safely?",
-"a": "First it suggests answers to human agents. Then it answers read-only questions for a small share of customers. Then it makes small changes with limits. At each step compare solved cases, repeated contacts and complaints with the old way, and keep a switch that turns off changing tools."
-},
-{
-"id": "ce6d8b8b",
-"track": "interview",
-"part": "iv-design",
-"lesson": "support-agent",
-"level": "A",
-"q": "When are several agents better than one?",
-"a": "When tasks need different tools, rights or instructions that disturb each other in one prompt, and you can measure an improvement. The price is more model calls, more delay and harder debugging. A simple router with a few separate loops is often enough."
-},
-{
 "id": "e44c57f3",
 "track": "interview",
 "part": "iv-net",
@@ -13552,5 +13372,1157 @@
 "level": "A",
 "q": "What is head-of-line blocking in TCP, and how does HTTP/3 avoid it?",
 "a": "TCP hands over bytes only in order. If one packet is lost, all later data waits, even when it belongs to a different request on the same HTTP/2 connection. QUIC numbers each stream on its own, so a loss stops only the stream that it belongs to."
+},
+{
+"id": "fe9b0dc3",
+"track": "interview",
+"part": "iv-os",
+"lesson": "os-processes",
+"level": "B",
+"q": "What is the difference between a process and a thread?",
+"a": "A process is a running program with its own memory. Threads run inside a process, share its heap, globals and open files, and have only their own stack and position in the code. Threads are cheaper to start and to switch, but one faulty thread can damage the whole process."
+},
+{
+"id": "699d6ad4",
+"track": "interview",
+"part": "iv-os",
+"lesson": "os-processes",
+"level": "B",
+"q": "What does a thread have for itself?",
+"a": "Its stack with local variables, its registers and the position in the code. Everything else belongs to the process."
+},
+{
+"id": "a96a9777",
+"track": "interview",
+"part": "iv-os",
+"lesson": "os-processes",
+"level": "B",
+"q": "What is a context switch?",
+"a": "The core stops one thread, stores its registers, and loads those of another. It costs about a microsecond, plus the time until the processor's caches are warm again."
+},
+{
+"id": "93401b87",
+"track": "interview",
+"part": "iv-os",
+"lesson": "os-processes",
+"level": "B",
+"q": "In which states can a process be?",
+"a": "New, ready, running, waiting, finished. From waiting it goes to ready, never directly to running."
+},
+{
+"id": "45c9a34a",
+"track": "interview",
+"part": "iv-os",
+"lesson": "os-processes",
+"level": "I",
+"q": "When do you use processes and when threads in Python?",
+"a": "Threads or asyncio for work that waits, such as network calls. Processes for calculations in Python code, because each process has its own GIL."
+},
+{
+"id": "225cd38f",
+"track": "interview",
+"part": "iv-os",
+"lesson": "os-processes",
+"level": "I",
+"q": "What is the GIL, and does it make programs thread-safe?",
+"a": "A lock that lets only one thread run Python code at a time in the usual build. It protects the interpreter, not your logic: `x += 1` can still lose an update. There is an official build without it since 3.13, supported since 3.14."
+},
+{
+"id": "032b5db1",
+"track": "interview",
+"part": "iv-os",
+"lesson": "os-processes",
+"level": "I",
+"q": "How can two processes exchange data?",
+"a": "Pipes, queues, sockets, files, or shared memory. The first ones copy the data and are simple. Shared memory is fastest and needs locks."
+},
+{
+"id": "c483ba0e",
+"track": "interview",
+"part": "iv-os",
+"lesson": "os-processes",
+"level": "I",
+"q": "What is a zombie process?",
+"a": "A process that has finished, while its parent has not read the result yet. It uses no memory or time, only an entry in the process table. Thousands of them show a bug in the parent."
+},
+{
+"id": "a56ce1c7",
+"track": "interview",
+"part": "iv-os",
+"lesson": "os-processes",
+"level": "A",
+"q": "What does fork do, and why is it fast even for large programs?",
+"a": "It creates a new process that looks like a copy. The memory pages are shared and marked as read-only. Only when one side writes, that page is copied: copy-on-write."
+},
+{
+"id": "33e0fb46",
+"track": "interview",
+"part": "iv-os",
+"lesson": "os-processes",
+"level": "A",
+"q": "Why can a Go program have 100,000 goroutines, but hardly 100,000 threads?",
+"a": "A goroutine starts with about 2 KB of stack, and the Go runtime switches between goroutines without asking the operating system. Threads need more memory each, and every switch goes through the kernel."
+},
+{
+"id": "01fc40bf",
+"track": "interview",
+"part": "iv-os",
+"lesson": "os-scheduling",
+"level": "B",
+"q": "What are turnaround time and waiting time?",
+"a": "Turnaround is the time from arrival to the end. Waiting is turnaround minus burst time, so the time in which the job was ready but did not run."
+},
+{
+"id": "4f2c0320",
+"track": "interview",
+"part": "iv-os",
+"lesson": "os-scheduling",
+"level": "B",
+"q": "What does preemptive mean?",
+"a": "The system may take the core away from a running job. Round robin and shortest remaining time first are preemptive. First come first served is not."
+},
+{
+"id": "0cb4a94d",
+"track": "interview",
+"part": "iv-os",
+"lesson": "os-scheduling",
+"level": "B",
+"q": "What is the convoy effect?",
+"a": "Many short jobs wait behind one long job, so the average waiting time gets large. It happens with first come, first served."
+},
+{
+"id": "21e007ba",
+"track": "interview",
+"part": "iv-os",
+"lesson": "os-scheduling",
+"level": "B",
+"q": "What is a time slice?",
+"a": "The longest time that a job may run in one turn with round robin. After that, it goes back to the end of the queue."
+},
+{
+"id": "0047e62f",
+"track": "interview",
+"part": "iv-os",
+"lesson": "os-scheduling",
+"level": "I",
+"q": "What is starvation, and what helps against it?",
+"a": "A job never gets a turn because others are always preferred, for example with shortest job first or with priorities. Aging helps: the longer a job waits, the higher its priority becomes."
+},
+{
+"id": "2cf0ee4a",
+"track": "interview",
+"part": "iv-os",
+"lesson": "os-scheduling",
+"level": "I",
+"q": "What happens if the time slice is very large or very small?",
+"a": "Very large: round robin behaves like first come, first served. Very small: the core spends much of its time on context switches."
+},
+{
+"id": "4c1991fb",
+"track": "interview",
+"part": "iv-os",
+"lesson": "os-scheduling",
+"level": "I",
+"q": "Why is shortest job first not used in this pure form?",
+"a": "Nobody knows the burst time in advance, and long jobs can starve. Real systems estimate from the past or share the time fairly."
+},
+{
+"id": "41ede8a9",
+"track": "interview",
+"part": "iv-os",
+"lesson": "os-scheduling",
+"level": "A",
+"q": "A service in Kubernetes has slow answers, although it uses only 40 percent of its CPU limit on average. What can it be?",
+"a": "Throttling. The limit counts per short period, usually 100 ms. A burst with several threads uses up the share early, and the container is stopped until the next period. Look at the throttling metrics, then raise or remove the limit or use fewer threads."
+},
+{
+"id": "3f6ed51f",
+"track": "interview",
+"part": "iv-os",
+"lesson": "os-scheduling",
+"level": "A",
+"q": "How does a fair scheduler treat a program that mostly waits, compared with one that calculates all the time?",
+"a": "The waiting program has received little time, so it is owed some, and gets the core soon after it wakes up. The calculating program uses the rest. That keeps an editor quick while a build is running."
+},
+{
+"id": "064e8884",
+"track": "interview",
+"part": "iv-os",
+"lesson": "os-locks",
+"level": "B",
+"q": "What is a race condition?",
+"a": "A result that depends on the order in which threads happen to run. It needs shared data, at least one writer, and no control of the order."
+},
+{
+"id": "bed7b798",
+"track": "interview",
+"part": "iv-os",
+"lesson": "os-locks",
+"level": "B",
+"q": "What is a critical section?",
+"a": "The part of the code that uses shared data and must be executed by only one thread at a time."
+},
+{
+"id": "07ddbcec",
+"track": "interview",
+"part": "iv-os",
+"lesson": "os-locks",
+"level": "B",
+"q": "What are the four conditions for a deadlock?",
+"a": "Mutual exclusion, hold and wait, no preemption, and circular wait. All four must be true, so breaking one of them prevents it."
+},
+{
+"id": "6898493e",
+"track": "interview",
+"part": "iv-os",
+"lesson": "os-locks",
+"level": "B",
+"q": "What is the difference between a mutex and a semaphore?",
+"a": "A mutex lets one thread in and has an owner who must give it back. A semaphore is a counter that lets up to N in, and another thread may give it back."
+},
+{
+"id": "fe98dccf",
+"track": "interview",
+"part": "iv-os",
+"lesson": "os-locks",
+"level": "I",
+"q": "Why is x += 1 not safe with threads?",
+"a": "It is read, add and write. If a second thread reads between the reading and writing of the first, one of the two additions is lost."
+},
+{
+"id": "c8708876",
+"track": "interview",
+"part": "iv-os",
+"lesson": "os-locks",
+"level": "I",
+"q": "How do you prevent deadlocks in practice?",
+"a": "Give all locks a fixed order and always take them in this order. Hold few locks, for a short time, and never call foreign code while you hold one. Use timeouts as a safety net."
+},
+{
+"id": "61f5d2a1",
+"track": "interview",
+"part": "iv-os",
+"lesson": "os-locks",
+"level": "I",
+"q": "What is the difference between a deadlock and starvation?",
+"a": "In a deadlock, a circle of threads waits and none of them can ever go on. In starvation, the others go on, but one thread is never chosen."
+},
+{
+"id": "721b4b7e",
+"track": "interview",
+"part": "iv-os",
+"lesson": "os-locks",
+"level": "I",
+"q": "When is a read-write lock worth it?",
+"a": "When data is read very often, the reading takes some time, and changes are rare. For very short sections, its own cost is higher than the gain."
+},
+{
+"id": "1c5f9fa2",
+"track": "interview",
+"part": "iv-os",
+"lesson": "os-locks",
+"level": "A",
+"q": "Your service runs on three servers. Is a mutex enough to sell the last ticket only once?",
+"a": "No, it protects one process only. The decision must be made in the shared database: a conditional update that checks the number of changed rows, a row lock in a transaction, or a unique constraint on the seat."
+},
+{
+"id": "b139959e",
+"track": "interview",
+"part": "iv-os",
+"lesson": "os-locks",
+"level": "A",
+"q": "What is optimistic locking?",
+"a": "You read a version number with the data, calculate without a lock, and write only if the version is still the same. If not, you start again. It is good when conflicts are rare, and bad when many change the same row."
+},
+{
+"id": "51d71aa4",
+"track": "interview",
+"part": "iv-os",
+"lesson": "os-memory",
+"level": "B",
+"q": "What is virtual memory?",
+"a": "Each process gets its own address space. The hardware translates its pages to frames in real memory with a page table. This separates processes, makes memory simple to use, and allows more memory to be promised than exists."
+},
+{
+"id": "1f919053",
+"track": "interview",
+"part": "iv-os",
+"lesson": "os-memory",
+"level": "B",
+"q": "What is a page fault?",
+"a": "The process uses a page that is not in real memory at the moment. The kernel loads it, updates the table and repeats the instruction. It is normal and not an error."
+},
+{
+"id": "c77cee4e",
+"track": "interview",
+"part": "iv-os",
+"lesson": "os-memory",
+"level": "B",
+"q": "What is the difference between stack and heap?",
+"a": "The stack holds local variables and calls, in order, and cleans itself up at the end of a function. The heap holds objects that live longer and must be freed by the program or a garbage collector."
+},
+{
+"id": "3a109c97",
+"track": "interview",
+"part": "iv-os",
+"lesson": "os-memory",
+"level": "B",
+"q": "What is the difference between a page and a frame?",
+"a": "A page is a piece of a process's address space. A frame is a place of the same size in real memory."
+},
+{
+"id": "e1f801d1",
+"track": "interview",
+"part": "iv-os",
+"lesson": "os-memory",
+"level": "I",
+"q": "What is the TLB?",
+"a": "A small and very fast cache in the processor for the latest translations from page to frame. Without it, every access would need several extra looks into the page table."
+},
+{
+"id": "bffe25ee",
+"track": "interview",
+"part": "iv-os",
+"lesson": "os-memory",
+"level": "I",
+"q": "How does LRU work, and why is it only approximated in operating systems?",
+"a": "It throws out the page that was not used for the longest time. An exact version would have to note the time of every memory access, which is too expensive, so systems use marks that the hardware sets."
+},
+{
+"id": "e4ecde44",
+"track": "interview",
+"part": "iv-os",
+"lesson": "os-memory",
+"level": "I",
+"q": "What is Belady's anomaly?",
+"a": "With FIFO, more frames can cause more page faults. It does not happen with LRU or the optimal rule."
+},
+{
+"id": "7ddad50f",
+"track": "interview",
+"part": "iv-os",
+"lesson": "os-memory",
+"level": "I",
+"q": "What is thrashing?",
+"a": "The programs need more pages than fit, so pages are thrown out just before they are needed again. The system is busy with loading and hardly does any work."
+},
+{
+"id": "b0c83d26",
+"track": "interview",
+"part": "iv-os",
+"lesson": "os-memory",
+"level": "A",
+"q": "What happens in memory after fork, and what does it mean for Redis or for Python workers?",
+"a": "Both processes share all pages, marked read-only, and a page is copied only when one side writes to it. Redis uses this for snapshots, so heavy writing during a snapshot can nearly double its memory. In Python, even reading changes reference counters, so shared pages get copied over time."
+},
+{
+"id": "b0fcbb01",
+"track": "interview",
+"part": "iv-os",
+"lesson": "os-memory",
+"level": "A",
+"q": "What does mmap do, and when is it good?",
+"a": "It maps a file into the address space, so that reading memory reads the file, page by page, on first use. It is good for large files that are read in parts or shared by several processes. The price: each first access can be a page fault, and errors of the disk appear as signals."
+},
+{
+"id": "1204db62",
+"track": "interview",
+"part": "iv-os",
+"lesson": "os-io",
+"level": "B",
+"q": "What is a file descriptor?",
+"a": "A small number that stands for an open file, connection or pipe of a process. The kernel keeps the table behind it. 0, 1 and 2 are input, output and errors."
+},
+{
+"id": "e5c8ec18",
+"track": "interview",
+"part": "iv-os",
+"lesson": "os-io",
+"level": "B",
+"q": "What is the difference between blocking and non-blocking reading?",
+"a": "Blocking: the thread sleeps until data is there. Non-blocking: the call returns at once, with data or with \"nothing yet\"."
+},
+{
+"id": "c596c4dd",
+"track": "interview",
+"part": "iv-os",
+"lesson": "os-io",
+"level": "B",
+"q": "What does an event loop do?",
+"a": "It waits for news from many connections at once, runs the short piece of code for each that is ready, and waits again. One thread serves many connections."
+},
+{
+"id": "79033bb8",
+"track": "interview",
+"part": "iv-os",
+"lesson": "os-io",
+"level": "I",
+"q": "Why is epoll faster than select with many connections?",
+"a": "With select, the whole list is handed over and searched each time. With epoll, each connection is registered once, and the kernel returns only those that are ready."
+},
+{
+"id": "fdfc721a",
+"track": "interview",
+"part": "iv-os",
+"lesson": "os-io",
+"level": "I",
+"q": "When does asyncio not help?",
+"a": "When the work is calculation. The event loop has one thread, so a long calculation stops everybody. Use processes or a thread pool for that."
+},
+{
+"id": "313ab90c",
+"track": "interview",
+"part": "iv-os",
+"lesson": "os-io",
+"level": "I",
+"q": "What does \"never block the event loop\" mean?",
+"a": "No handler may wait or calculate for a long time without giving control back, because in this time no other connection is served. Typical sins are time.sleep, blocking HTTP or database libraries, and large JSON files."
+},
+{
+"id": "201c7d10",
+"track": "interview",
+"part": "iv-os",
+"lesson": "os-io",
+"level": "I",
+"q": "What causes \"Too many open files\"?",
+"a": "The limit of descriptors per process was reached. Either there are really many connections and the limit is too low, or the program does not close what it opens."
+},
+{
+"id": "4aa9b279",
+"track": "interview",
+"part": "iv-os",
+"lesson": "os-io",
+"level": "A",
+"q": "How does Go combine blocking code with epoll?",
+"a": "A goroutine that reads from a connection without data is parked by the runtime, and the connection is registered with the network poller, which uses epoll. The thread takes another goroutine. When data arrives, the goroutine becomes ready again."
+},
+{
+"id": "7054c334",
+"track": "interview",
+"part": "iv-os",
+"lesson": "os-io",
+"level": "A",
+"q": "What is the difference between level-triggered and edge-triggered epoll?",
+"a": "Level-triggered reports a connection as long as there is something to read. Edge-triggered reports only the change, so you must read until nothing is left, otherwise the rest stays unnoticed. It saves calls and is easier to get wrong."
+},
+{
+"id": "2fb79236",
+"track": "interview",
+"part": "iv-os",
+"lesson": "os-io",
+"level": "A",
+"q": "Why can a single slow command stop Redis for all clients?",
+"a": "Redis executes commands one after the other in one thread. A command that goes through millions of keys keeps this thread busy, and all others wait. Use SCAN in small steps instead of KEYS."
+},
+{
+"id": "66e812f7",
+"track": "interview",
+"part": "iv-sd",
+"lesson": "sd-method",
+"level": "B",
+"q": "What are functional and non-functional requirements?",
+"a": "Functional: what the system does, for example upload a photo. Non-functional: how well, for example speed, availability, number of users, and how old data may be."
+},
+{
+"id": "3de0cf8e",
+"track": "interview",
+"part": "iv-sd",
+"lesson": "sd-method",
+"level": "B",
+"q": "How many seconds does a day have, and why do you need this in an interview?",
+"a": "86,400, rounded to 100,000. With it you turn \"per day\" into \"per second\": one million per day is about 12 per second."
+},
+{
+"id": "5380ab42",
+"track": "interview",
+"part": "iv-sd",
+"lesson": "sd-method",
+"level": "B",
+"q": "What is a single point of failure?",
+"a": "A part whose failure takes the whole system down, because there is no second copy and no way around it."
+},
+{
+"id": "bd39db51",
+"track": "interview",
+"part": "iv-sd",
+"lesson": "sd-method",
+"level": "B",
+"q": "What does it mean that a server has no state?",
+"a": "It remembers nothing about a user between two requests. So every server can answer every request, and servers can be added or removed at any time."
+},
+{
+"id": "50bdbe3e",
+"track": "interview",
+"part": "iv-sd",
+"lesson": "sd-method",
+"level": "I",
+"q": "What is the difference between vertical and horizontal scaling?",
+"a": "Vertical: a larger machine. Simple, but with a limit and still one machine. Horizontal: more machines. No fixed limit and safer, but the work and the data must be distributed."
+},
+{
+"id": "838f763b",
+"track": "interview",
+"part": "iv-sd",
+"lesson": "sd-method",
+"level": "I",
+"q": "When would you choose SQL, and when NoSQL?",
+"a": "SQL as the default: relations, transactions, flexible questions. A NoSQL store when one access pattern has a size or write load that one SQL machine cannot take, and you can live with simpler questions or weaker guarantees."
+},
+{
+"id": "34ea0525",
+"track": "interview",
+"part": "iv-sd",
+"lesson": "sd-method",
+"level": "I",
+"q": "Why page with \"after=<id>\" and not with page numbers?",
+"a": "New entries shift the pages, so entries appear twice or get lost. And a large offset is slow, because the database must walk through all skipped rows. With an id and an index, it jumps directly to the right place."
+},
+{
+"id": "5ad8033c",
+"track": "interview",
+"part": "iv-sd",
+"lesson": "sd-method",
+"level": "I",
+"q": "What do three parts with 99.9 percent each give in a row?",
+"a": "About 99.7 percent, because the probabilities multiply. The more parts a request needs, the lower the availability."
+},
+{
+"id": "090ee3d6",
+"track": "interview",
+"part": "iv-sd",
+"lesson": "sd-method",
+"level": "A",
+"q": "How do you decide between two designs in the interview?",
+"a": "Name the requirement that decides, for example fast reading. Say what each design costs in memory, writes, complexity and failure cases, use your estimated numbers, choose one, and say at which size or change you would choose the other one."
+},
+{
+"id": "a7f29a2e",
+"track": "interview",
+"part": "iv-sd",
+"lesson": "sd-method",
+"level": "A",
+"q": "The interviewer says: now there are 100 times as many users. What do you do?",
+"a": "Do not start again. Multiply the numbers, go through the path, and find the part that breaks first. Repair it, then look for the next. Usually it is the database for reads (cache, copies), then for writes (queue, splitting)."
+},
+{
+"id": "fc30e57c",
+"track": "interview",
+"part": "iv-sd",
+"lesson": "sd-caching",
+"level": "B",
+"q": "What does a load balancer do?",
+"a": "It spreads requests over several servers, notices with health checks which ones are sick, and leaves them out. So the system can grow and survive the failure of a server."
+},
+{
+"id": "31b49db8",
+"track": "interview",
+"part": "iv-sd",
+"lesson": "sd-caching",
+"level": "B",
+"q": "What is a cache hit, a miss, and the hit rate?",
+"a": "Hit: the answer is in the cache. Miss: it is not, so the slow source is asked. The hit rate is the share of hits."
+},
+{
+"id": "4e6917dd",
+"track": "interview",
+"part": "iv-sd",
+"lesson": "sd-caching",
+"level": "B",
+"q": "What is cache-aside?",
+"a": "The application asks the cache first. On a miss, it reads from the database and stores the result in the cache. On a change, it writes to the database and deletes the entry."
+},
+{
+"id": "9ffedd84",
+"track": "interview",
+"part": "iv-sd",
+"lesson": "sd-caching",
+"level": "B",
+"q": "What is a TTL in a cache?",
+"a": "The time after which an entry expires. It limits how old data can get, and it heals forgotten deletions."
+},
+{
+"id": "bf8d2bc7",
+"track": "interview",
+"part": "iv-sd",
+"lesson": "sd-caching",
+"level": "I",
+"q": "What is a cache stampede, and how do you prevent it?",
+"a": "Many requests miss the same entry at the same moment and all ask the database. Let only one request fetch it while the others wait, spread the expiry times, renew popular entries before they expire, and limit the requests to the database."
+},
+{
+"id": "94095ab4",
+"track": "interview",
+"part": "iv-sd",
+"lesson": "sd-caching",
+"level": "I",
+"q": "Why delete the cache entry after a write instead of updating it?",
+"a": "Two writers could update the cache in the wrong order and leave an old value. After a deletion, the next reader gets the current value from the database."
+},
+{
+"id": "0ad63ffb",
+"track": "interview",
+"part": "iv-sd",
+"lesson": "sd-caching",
+"level": "I",
+"q": "When is \"least connections\" better than round robin?",
+"a": "When requests take very different times. Round robin sends new requests to a server that is still busy with slow ones."
+},
+{
+"id": "573852ca",
+"track": "interview",
+"part": "iv-sd",
+"lesson": "sd-caching",
+"level": "I",
+"q": "The hit rate falls from 99 to 98 percent. Is that bad?",
+"a": "For the database, yes. The misses rise from 1 to 2 percent, so its load doubles. Look at misses, not at hits."
+},
+{
+"id": "82a962f0",
+"track": "interview",
+"part": "iv-sd",
+"lesson": "sd-caching",
+"level": "A",
+"q": "What do you do about a hot key?",
+"a": "One entry gets more requests than a single cache server can take. Keep it for a second or so in the memory of each app server, or store several copies under different keys and choose one at random."
+},
+{
+"id": "9e5b2b18",
+"track": "interview",
+"part": "iv-sd",
+"lesson": "sd-caching",
+"level": "A",
+"q": "The health check includes the database. What can go wrong?",
+"a": "A short problem of the database makes all servers look sick at once, and the balancer removes all of them. The check for traffic should test the server itself. Problems of shared parts belong into monitoring and into the answers of the application."
+},
+{
+"id": "5f8bb1c7",
+"track": "interview",
+"part": "iv-sd",
+"lesson": "sd-sharding",
+"level": "B",
+"q": "What is the difference between replication and sharding?",
+"a": "Replication stores the same data on several machines and helps with reads and failures. Sharding stores different parts on different machines and helps with writes and size."
+},
+{
+"id": "6d510a9f",
+"track": "interview",
+"part": "iv-sd",
+"lesson": "sd-sharding",
+"level": "B",
+"q": "What does the leader do, and what do the followers do?",
+"a": "The leader takes all writes and sends the changes to the followers. The followers copy them and can answer reads."
+},
+{
+"id": "f29fbb50",
+"track": "interview",
+"part": "iv-sd",
+"lesson": "sd-sharding",
+"level": "B",
+"q": "What is replication lag?",
+"a": "The time by which a follower is behind the leader. In this time, a read from the follower can give an old value."
+},
+{
+"id": "cd6c2800",
+"track": "interview",
+"part": "iv-sd",
+"lesson": "sd-sharding",
+"level": "B",
+"q": "What makes a good shard key?",
+"a": "Many different values, even use, and the most frequent question needs only one shard."
+},
+{
+"id": "0b2ec526",
+"track": "interview",
+"part": "iv-sd",
+"lesson": "sd-sharding",
+"level": "I",
+"q": "A user changes a setting and sees the old value after reloading. Why, and what helps?",
+"a": "The write went to the leader and the read to a follower that is behind. After a write, let this user read from the leader for a short time, or wait until the follower has reached the position of the write."
+},
+{
+"id": "866499be",
+"track": "interview",
+"part": "iv-sd",
+"lesson": "sd-sharding",
+"level": "I",
+"q": "What is the difference between synchronous and asynchronous replication?",
+"a": "Synchronous: a write is confirmed only when a follower has it, so nothing is lost, but writing is slower and depends on the follower. Asynchronous: confirmed at once, and the last writes can be lost in a failure."
+},
+{
+"id": "21082af5",
+"track": "interview",
+"part": "iv-sd",
+"lesson": "sd-sharding",
+"level": "I",
+"q": "Which problem does consistent hashing solve?",
+"a": "With hash modulo n, nearly all keys move when n changes. On a ring, a new server only takes over keys from its neighbours, about 1/n of all."
+},
+{
+"id": "9e7374d5",
+"track": "interview",
+"part": "iv-sd",
+"lesson": "sd-sharding",
+"level": "I",
+"q": "What are virtual nodes for?",
+"a": "Each server gets many points on the ring. So the parts become more equal, and when a server fails, its work is spread over all others."
+},
+{
+"id": "240cf691",
+"track": "interview",
+"part": "iv-sd",
+"lesson": "sd-sharding",
+"level": "A",
+"q": "What is split brain, and how is it prevented?",
+"a": "After a network problem, two machines believe that they are the leader and both accept writes. Prevention: only a majority may choose a leader, each leadership has a number that grows, and storage refuses writes with an old number (fencing)."
+},
+{
+"id": "222a0f0d",
+"track": "interview",
+"part": "iv-sd",
+"lesson": "sd-sharding",
+"level": "A",
+"q": "One customer causes 40 percent of the load of a shard. What are your options?",
+"a": "Give this customer an own shard through a directory, split the customer's data with a second part of the key, put a cache in front for reads, or limit the rate. The choice depends on whether the load is reading or writing."
+},
+{
+"id": "0a6aab4b",
+"track": "interview",
+"part": "iv-sd",
+"lesson": "sd-consistency",
+"level": "B",
+"q": "What does the CAP theorem say?",
+"a": "If the network between the copies breaks, a system can either stay consistent and refuse some requests, or stay available and give answers that may be old. It cannot do both."
+},
+{
+"id": "b059a8c8",
+"track": "interview",
+"part": "iv-sd",
+"lesson": "sd-consistency",
+"level": "B",
+"q": "What is eventual consistency?",
+"a": "The copies may differ for a while. If no new writes come, all become equal at some time. It is not promised when."
+},
+{
+"id": "57e77a48",
+"track": "interview",
+"part": "iv-sd",
+"lesson": "sd-consistency",
+"level": "B",
+"q": "What does idempotent mean?",
+"a": "Doing it several times has the same effect as doing it once. Setting a value is idempotent, adding is not."
+},
+{
+"id": "771ac3e1",
+"track": "interview",
+"part": "iv-sd",
+"lesson": "sd-consistency",
+"level": "B",
+"q": "Why does every network call need a timeout?",
+"a": "Without it, a partner that hangs keeps your threads or connections busy, until your own service cannot answer any more."
+},
+{
+"id": "dc9338a7",
+"track": "interview",
+"part": "iv-sd",
+"lesson": "sd-consistency",
+"level": "I",
+"q": "What does W + R > N mean?",
+"a": "With N copies, W confirmations per write and R copies per read, the two groups overlap in at least one copy. So a read always meets the latest confirmed write."
+},
+{
+"id": "9d796648",
+"track": "interview",
+"part": "iv-sd",
+"lesson": "sd-consistency",
+"level": "I",
+"q": "Why add chance (jitter) to the waiting time of retries?",
+"a": "Clients that failed at the same moment would all come back at the same moment. The chance spreads them out."
+},
+{
+"id": "6a04c266",
+"track": "interview",
+"part": "iv-sd",
+"lesson": "sd-consistency",
+"level": "I",
+"q": "A payment request ends in a timeout. What do you know, and what do you do?",
+"a": "Nothing certain: it may have been executed. Repeat it with the same idempotency key, or ask for the status. Until then, the state is pending."
+},
+{
+"id": "abb56a4f",
+"track": "interview",
+"part": "iv-sd",
+"lesson": "sd-consistency",
+"level": "I",
+"q": "Why do people say that exactly-once delivery is impossible?",
+"a": "A sender without an answer cannot know whether the message arrived. It can stay silent (at most once) or repeat (at least once). With an idempotent receiver, repeated delivery has the effect of exactly once."
+},
+{
+"id": "176fd902",
+"track": "interview",
+"part": "iv-sd",
+"lesson": "sd-consistency",
+"level": "A",
+"q": "What is a saga?",
+"a": "A sequence of local transactions in several services. If a step fails, opposite steps undo the earlier ones. There is no isolation in between, so states such as \"pending\" must be visible, and every step must be idempotent."
+},
+{
+"id": "9c39864f",
+"track": "interview",
+"part": "iv-sd",
+"lesson": "sd-consistency",
+"level": "A",
+"q": "Why use an odd number of copies for voting?",
+"a": "A majority of 4 is 3, so one may fail, just as with 3 copies. A majority of 5 is 3, so two may fail. An even number costs one more machine without more safety."
+},
+{
+"id": "6a29be56",
+"track": "interview",
+"part": "iv-sd",
+"lesson": "sd-queues",
+"level": "B",
+"q": "What is a message queue good for?",
+"a": "It separates accepting work from doing it. Answers get faster, peaks are spread over time, and work survives when a worker or a partner fails."
+},
+{
+"id": "8dd2cb6c",
+"track": "interview",
+"part": "iv-sd",
+"lesson": "sd-queues",
+"level": "B",
+"q": "What does acknowledging a message mean?",
+"a": "The worker tells the queue that the work is done. Only then the message is removed. Without a confirmation, it is given to somebody else after a while."
+},
+{
+"id": "87b89edb",
+"track": "interview",
+"part": "iv-sd",
+"lesson": "sd-queues",
+"level": "B",
+"q": "What is a dead letter queue?",
+"a": "A place for messages that failed several times. They no longer block the others, and a person can look at them."
+},
+{
+"id": "6985cc7c",
+"track": "interview",
+"part": "iv-sd",
+"lesson": "sd-queues",
+"level": "B",
+"q": "What does at least once mean?",
+"a": "Each message arrives, but possibly more than once. So the receiver must be able to handle repetitions."
+},
+{
+"id": "3e9616b0",
+"track": "interview",
+"part": "iv-sd",
+"lesson": "sd-queues",
+"level": "I",
+"q": "Why can a consumer group not use more consumers than partitions?",
+"a": "In a normal group, each partition is read by exactly one consumer, so that the order is kept. Additional consumers get no partition. Share groups lift this limit and give up the order."
+},
+{
+"id": "5de0ac9f",
+"track": "interview",
+"part": "iv-sd",
+"lesson": "sd-queues",
+"level": "I",
+"q": "How does Kafka keep messages in order?",
+"a": "Only within a partition. Messages with the same key go to the same partition, so choose as the key the thing whose order matters, for example the customer or the order."
+},
+{
+"id": "ef493686",
+"track": "interview",
+"part": "iv-sd",
+"lesson": "sd-queues",
+"level": "I",
+"q": "What is the difference between a classic queue and Kafka?",
+"a": "In a queue, a message goes to one worker and is then deleted. Kafka is a log: messages stay for a set time, several groups read them independently, and each can go back."
+},
+{
+"id": "2c9c2c60",
+"track": "interview",
+"part": "iv-sd",
+"lesson": "sd-queues",
+"level": "I",
+"q": "Which number shows best that a queue has a problem?",
+"a": "The age of the oldest message, because it is the delay that users notice. The length alone says little without the speed of the workers."
+},
+{
+"id": "5dfb233f",
+"track": "interview",
+"part": "iv-sd",
+"lesson": "sd-queues",
+"level": "A",
+"q": "What is the outbox pattern, and which problem does it solve?",
+"a": "A database and a queue cannot be changed in one step, so a crash in between loses a message or creates a false one. With the outbox, the message is written into a table in the same transaction, and a separate process sends it, at least once."
+},
+{
+"id": "4a785835",
+"track": "interview",
+"part": "iv-sd",
+"lesson": "sd-queues",
+"level": "A",
+"q": "When would you use a table in PostgreSQL as a queue?",
+"a": "With up to some hundreds or a few thousand jobs per second, in one application that already has the database. Workers use FOR UPDATE SKIP LOCKED. The advantage is that job and data are stored in one transaction. With more load, many independent readers, or long storage, use a real queue or log."
+},
+{
+"id": "f7d01251",
+"track": "interview",
+"part": "iv-sd",
+"lesson": "design-shortener",
+"level": "B",
+"q": "What does a URL shortener store?",
+"a": "A table from a short code to the long address, with the owner, the creation time, an expiry time and a flag for blocked links."
+},
+{
+"id": "57fb1ae7",
+"track": "interview",
+"part": "iv-sd",
+"lesson": "design-shortener",
+"level": "B",
+"q": "What is the difference between the status codes 301 and 302 here?",
+"a": "301 is permanent: browsers remember it and do not ask again, so clicks cannot be counted. 302 is temporary: every click reaches the service."
+},
+{
+"id": "cee50835",
+"track": "interview",
+"part": "iv-sd",
+"lesson": "design-shortener",
+"level": "B",
+"q": "Why 7 characters?",
+"a": "With 62 signs, 7 places give about 3.5 trillion codes. That is enough for billions of links, and so sparse that codes cannot be guessed and random ones hardly collide."
+},
+{
+"id": "a6f156eb",
+"track": "interview",
+"part": "iv-sd",
+"lesson": "design-shortener",
+"level": "I",
+"q": "How do you create unique codes on several servers without asking a central counter each time?",
+"a": "Random codes with a unique key in the database, or each server fetches a block of numbers from a counter and uses it up in memory."
+},
+{
+"id": "2936ad31",
+"track": "interview",
+"part": "iv-sd",
+"lesson": "design-shortener",
+"level": "I",
+"q": "Why not increase a counter in the database on each click?",
+"a": "It turns every read into a write, and popular links hit the same row. Send clicks to a queue and write sums per minute."
+},
+{
+"id": "14948740",
+"track": "interview",
+"part": "iv-sd",
+"lesson": "design-shortener",
+"level": "I",
+"q": "Which part may fail without the user noticing?",
+"a": "The click counting. Reading links must not depend on it, so the app sends the event without waiting for it."
+},
+{
+"id": "2a44d125",
+"track": "interview",
+"part": "iv-sd",
+"lesson": "design-shortener",
+"level": "I",
+"q": "How do you prevent two users from getting the same own name, such as \"sale\"?",
+"a": "The name is the primary key. Both try to insert, one succeeds, and the other gets an error, which becomes \"this name is taken\". No check beforehand is needed."
+},
+{
+"id": "056304cc",
+"track": "interview",
+"part": "iv-sd",
+"lesson": "design-shortener",
+"level": "A",
+"q": "The service must work in India and in Europe with low delay. What do you change?",
+"a": "Copies of the database and caches in both regions, and routing to the nearest. Reads are local, because links hardly change. Writes go to one leader, which costs some 100 ms, or each region creates codes from its own range. New links need a moment to reach the other region: on a miss, ask the leader once."
+},
+{
+"id": "a93b0907",
+"track": "interview",
+"part": "iv-sd",
+"lesson": "design-shortener",
+"level": "A",
+"q": "How would you delete expired links?",
+"a": "Check the expiry on each read, so that correctness does not depend on the cleaning. In addition, delete in small portions in the background, or use partitions by month and drop whole ones."
+},
+{
+"id": "2092c2fe",
+"track": "interview",
+"part": "iv-design",
+"lesson": "llm-gateway",
+"level": "B",
+"q": "What is an LLM gateway?",
+"a": "One service between applications and model providers. It checks keys, limits usage, caches answers, repeats or switches when a provider fails, and records cost and time."
+},
+{
+"id": "3d434e71",
+"track": "interview",
+"part": "iv-design",
+"lesson": "llm-gateway",
+"level": "B",
+"q": "Why should applications not hold the provider's key?",
+"a": "If one application leaks it, everybody is affected, and nobody knows who used it. With own keys per team you can limit, count and block each one separately."
+},
+{
+"id": "d296d350",
+"track": "interview",
+"part": "iv-design",
+"lesson": "llm-gateway",
+"level": "B",
+"q": "How does a token bucket work?",
+"a": "Coins fall into a bucket at a fixed rate up to a maximum. Each request takes coins. If there are not enough, the caller waits. So bursts are possible, but the average is limited."
+},
+{
+"id": "a9adab8f",
+"track": "interview",
+"part": "iv-design",
+"lesson": "llm-gateway",
+"level": "I",
+"q": "Why are requests per minute not enough as a limit for language models?",
+"a": "The work and the cost depend on tokens. One request can be a thousand times larger than another, so tokens and money need their own limits."
+},
+{
+"id": "772a9bbe",
+"track": "interview",
+"part": "iv-design",
+"lesson": "llm-gateway",
+"level": "I",
+"q": "What belongs in the key of an exact cache?",
+"a": "Everything that changes the answer: model, all messages with the system prompt, settings such as temperature, tools, and the team or user group whose data may be in the answer."
+},
+{
+"id": "d4a24761",
+"track": "interview",
+"part": "iv-design",
+"lesson": "llm-gateway",
+"level": "I",
+"q": "Which errors should be repeated, and which not?",
+"a": "Repeat timeouts, broken connections and 5xx, once, with a random wait. Follow Retry-After for 429. Never repeat 400 or 401, because the result will be the same."
+},
+{
+"id": "47be0943",
+"track": "interview",
+"part": "iv-design",
+"lesson": "llm-gateway",
+"level": "I",
+"q": "What does a circuit breaker do that retries do not?",
+"a": "It remembers. After several failures it stops asking a broken provider for some time, so requests do not lose seconds and the provider can recover. Then it lets single requests test whether it works again."
+},
+{
+"id": "b6b7cddf",
+"track": "interview",
+"part": "iv-design",
+"lesson": "llm-gateway",
+"level": "A",
+"q": "How do you do a fallback while streaming?",
+"a": "Only before the first token was sent. So wait for the first token with a short timeout, then start sending. If the stream breaks later, end with a clear error, because another model would continue differently."
+},
+{
+"id": "674fd386",
+"track": "interview",
+"part": "iv-design",
+"lesson": "llm-gateway",
+"level": "A",
+"q": "How do you enforce limits with five copies of the gateway?",
+"a": "Keep the counters in shared storage such as Redis and update them in one atomic step, for example a Lua script. To save calls, each copy can reserve small portions. Decide in advance whether requests pass or stop when Redis is down."
+},
+{
+"id": "3339ecf1",
+"track": "interview",
+"part": "iv-design",
+"lesson": "llm-gateway",
+"level": "A",
+"q": "When is a semantic cache dangerous?",
+"a": "When small differences in wording mean different answers, when answers are personal, or when facts change. It needs a high threshold, a separation by user group, an expiry time, and regular checks of a sample of hits."
+},
+{
+"id": "ccf314d2",
+"track": "interview",
+"part": "iv-design",
+"lesson": "support-agent",
+"level": "B",
+"q": "What is the difference between a chatbot and an agent?",
+"a": "A chatbot only answers with text. An agent can also use tools, look at the result and decide about the next step, in a loop until the task is done."
+},
+{
+"id": "51851d2d",
+"track": "interview",
+"part": "iv-design",
+"lesson": "support-agent",
+"level": "B",
+"q": "Why does an agent need a maximum number of steps?",
+"a": "A confused model can call tools again and again. The limit stops endless loops and costs, and then a person takes over."
+},
+{
+"id": "9ed089ee",
+"track": "interview",
+"part": "iv-design",
+"lesson": "support-agent",
+"level": "B",
+"q": "Why must the customer's identity not come from the model?",
+"a": "The model repeats what the chat says, and anybody can write \"I am Ravi\". The login is the only source that was really checked."
+},
+{
+"id": "500218e2",
+"track": "interview",
+"part": "iv-design",
+"lesson": "support-agent",
+"level": "I",
+"q": "What is prompt injection, and what is the best protection?",
+"a": "Text from a user or a document that tries to give the model new instructions. No prompt stops it completely. The best protection is that tools check rights in code, so that a tricked model cannot do more than the user may do."
+},
+{
+"id": "6eba7593",
+"track": "interview",
+"part": "iv-design",
+"lesson": "support-agent",
+"level": "I",
+"q": "How do you design human approval so that it survives a restart?",
+"a": "Store the wanted action and the state of the conversation in a database and end the run. When a person decides, a new run loads the state, checks the rules again and continues. The decision counts only once."
+},
+{
+"id": "5867abdd",
+"track": "interview",
+"part": "iv-design",
+"lesson": "support-agent",
+"level": "I",
+"q": "A refund call ends with a timeout. What do you do?",
+"a": "Repeat it with the same idempotency key, so that the money moves at most once. If it still cannot be confirmed, tell the customer honestly that it is being checked, and create a task for a person."
+},
+{
+"id": "44ac3fbe",
+"track": "interview",
+"part": "iv-design",
+"lesson": "support-agent",
+"level": "I",
+"q": "Which actions may an agent do without a person?",
+"a": "Those that are cheap, can be undone, and concern only the customer's own data. Everything expensive, final or legally important needs approval. The borders are set by the business, not by the developer alone."
+},
+{
+"id": "8d6f86b9",
+"track": "interview",
+"part": "iv-design",
+"lesson": "support-agent",
+"level": "A",
+"q": "How do you test an agent?",
+"a": "With fixed conversations and stand-in tools. Check the actions first: right tool, right values, forbidden calls refused. Then the final state of the systems, then the text. Run each case several times because models vary, add attacks, and add each real failure as a new case."
+},
+{
+"id": "1db2e9e4",
+"track": "interview",
+"part": "iv-design",
+"lesson": "support-agent",
+"level": "A",
+"q": "How would you roll out such an agent safely?",
+"a": "First it suggests answers to human agents. Then it answers read-only questions for a small share of customers. Then it makes small changes with limits. At each step compare solved cases, repeated contacts and complaints with the old way, and keep a switch that turns off changing tools."
+},
+{
+"id": "ce6d8b8b",
+"track": "interview",
+"part": "iv-design",
+"lesson": "support-agent",
+"level": "A",
+"q": "When are several agents better than one?",
+"a": "When tasks need different tools, rights or instructions that disturb each other in one prompt, and you can measure an improvement. The price is more model calls, more delay and harder debugging. A simple router with a few separate loops is often enough."
 }
 ]
