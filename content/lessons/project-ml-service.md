@@ -276,6 +276,7 @@ def test_same_input_same_answer(client):
 
 - **Real data.** Open data portals offer timetables, weather, energy use, air quality and hospital waiting times. Choose something from your region that you can judge yourself.
 - **Container and pipeline.** Take the Dockerfile and the workflow from the MLOps part. Let the pipeline train a small version and run all tests.
+- **An address on the internet.** The lesson [Your model on Azure](#py-azure-deploy) puts exactly this project online, with a cost limit. It also shows why this `service.py` would fail in a container, and how to repair it.
 - **MLflow.** Record the runs and load the model by the alias `champion`.
 - **A page** with the forecast for tomorrow and last week's hit rate. Showing your own mistakes in public builds more trust than any design.
 

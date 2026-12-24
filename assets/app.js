@@ -8,7 +8,7 @@
   const $ = id => document.getElementById(id);
   const esc = Viz.esc;
   const TRACKS = {
-    python: { name: "Python", pre: "py", job: "Applied AI Engineer", lead: "Learn Python from zero, then data, machine learning and deep learning, then build with AI: LLM calls, RAG, agents with LangChain and LangGraph, evaluation and safety, plus algorithms and interview prep. A label on examples that cannot run in the browser says where it runs and how it was checked.", other: "Go" },
+    python: { name: "Python", pre: "py", job: "Applied AI Engineer", lead: "Learn Python from zero, then data, machine learning and deep learning, then build with AI: LLM calls, RAG, agents with LangChain and LangGraph, evaluation and safety, MLOps and cloud, plus algorithms and interview prep. A label on examples that cannot run in the browser says where it runs and how it was checked.", other: "Go" },
     go: { name: "Go", pre: "go", job: "Backend Engineer", lead: "Learn Go from zero, then build one order system through the whole track: an API with PostgreSQL and Redis, events with pub/sub, Docker and Kubernetes, and the cloud described in Terraform. Every part goes from the first steps to what production needs. A label on examples that cannot run in the browser says where they run and how they were checked.", other: "Python" },
     interview: { name: "Interview", pre: "iv", job: "Crack the Interview", lead: "For your first job and for switching: computer networks, operating systems, databases and system design, with pictures you can play with. Every lesson has a sentence to say aloud, a worked example, a task against the clock with a scoring sheet, and questions with answers. Examples are in Python, some also in Go." },
   };
@@ -30,7 +30,7 @@
     Queue.show(null);
     const h = decodeURIComponent(location.hash.slice(1)) || "home";
     const m = /^(py|go|iv)-(.+)$/.exec(h);
-    if (h === "home" || h === "lab" || h === "playgrounds" || h === "questions" || h === "problems" || h === "queue" || (h === "account" && Account.on)) show(h);
+    if (h === "home" || h === "start" || h === "lab" || h === "playgrounds" || h === "questions" || h === "problems" || h === "queue" || (h === "account" && Account.on)) show(h);
     else if (h.startsWith("problem-")) { show("problems"); Problems.open(h.slice(8)); }
     else if (h.startsWith("visual-") && Visuals.has(h.slice(7))) { show("visual"); openVisual(h.slice(7)); }
     else if (h.startsWith("py-problems-")) { location.replace("#problems"); return; } // these pages became the problem set
@@ -57,12 +57,13 @@
     document.querySelectorAll(".view").forEach(s => s.classList.toggle("on", s.dataset.view === v));
     if (v !== "lesson") window.scrollTo(0, 0);
     if (v === "home") drawHome();
+    if (v === "start" && TOC) Start.shown();
     if (v === "track") drawTrack();
     if (v === "lab") Lab.shown();
     if (v === "playgrounds") Playgrounds.init();
     if (v === "questions") Bank.shown(track, lessonInfo); else Bank.left();
     if (v === "problems") Problems.shown(problemUi);
-    document.title = { home: "Python and Go Academy", lab: "Code Lab | Python and Go Academy", playgrounds: "Playgrounds | Python and Go Academy", questions: "Question bank | Python and Go Academy", problems: "Problem set | Python and Go Academy", queue: "My queue | Python and Go Academy", account: "Account | Python and Go Academy", track: `${TRACKS[track].name} course | Python and Go Academy` }[v] || document.title;
+    document.title = { home: "Python and Go Academy", start: "Start here | Python and Go Academy", lab: "Code Lab | Python and Go Academy", playgrounds: "Playgrounds | Python and Go Academy", questions: "Question bank | Python and Go Academy", problems: "Problem set | Python and Go Academy", queue: "My queue | Python and Go Academy", account: "Account | Python and Go Academy", track: `${TRACKS[track].name} course | Python and Go Academy` }[v] || document.title;
   }
   // Used by the question bank to name a question's part and link to its lesson.
   const lessonInfo = {
@@ -75,10 +76,12 @@
     order: () => TOC ? listFor("python").map(l => l.id) : [],
   };
   Queue.setup({ part: (t, id) => partsFor(t).find(p => p.id === id), lesson: (t, id) => TOC && listFor(t).find(l => l.id === id), href: hashOf, next: t => progress(t).list.filter(l => !Store.lesson(t, l.id)) });
+  Start.setup({ parts: partsFor, solved: Store.solvedCount, finished: (t, id) => Store.lesson(t, id), href: hashOf, title: (t, l) => title(l, t), exists: h => { const t = Object.keys(TRACKS).find(k => TRACKS[k].pre === h.slice(0, 2)); return listFor(t).some(l => l.id === h.slice(3)); } });
   addEventListener("hashchange", route);
   Store.on(() => {                                          // keep the page in step with changes from the queue, other tabs and the account
     if (!TOC) return;
     if (view === "home") drawHome();
+    if (view === "start") Start.draw();
     if (view === "track") drawTrack();
     if (view === "lesson") { const id = location.hash.replace(/^#(py|go|iv)-/, ""); $("done").checked = Store.lesson(track, id); drawToc(track, id); }
   });
@@ -234,7 +237,7 @@
   // ---------- one interactive picture on its own page: #visual-<id> ----------
   let picture = null;
   function openVisual(id) {
-    const v = Visuals.info(id), l = lessonInfo.lesson("interview", v.lesson);
+    const v = Visuals.info(id), l = ["interview", "python"].map(t => lessonInfo.lesson(t, v.lesson)).find(Boolean);
     document.title = `${v.title} | Python and Go Academy`;
     $("visual-lesson").innerHTML = l ? `This picture belongs to the lesson <a href="${l.href}">${esc(l.title)}</a>.` : "";
     if (picture === id) return; picture = id;
@@ -297,7 +300,8 @@
       const at = l.text.toLowerCase().indexOf(words[0]);
       return { l, score, snip: at >= 0 ? l.text.slice(Math.max(0, at - 40), at + 80).replace(/\s+/g, " ") : "" };
     }).filter(Boolean).sort((a, b) => b.score - a.score).slice(0, 8);
-    box.innerHTML = `<p style="margin:6px 12px">${TRACKS[t].name} course</p>` + (hits.length ? hits.map(h => `<a href="${hashOf(t, h.l.id)}">${esc(h.l.t)}<small>${esc(h.l.part)}${h.snip ? " · ..." + esc(h.snip) + "..." : ""}</small></a>`).join("") : `<p>No lessons match "${esc(qs)}".</p>`);
+    const near = Object.keys(TRACKS).filter(k => k !== t).flatMap(k => listFor(k).filter(l => words.every(w => (l.t + " " + l.part).toLowerCase().includes(w))).slice(0, 4).map(l => ({ k, l })));   // by name, in the other courses
+    box.innerHTML = `<p style="margin:6px 12px">${TRACKS[t].name} course</p>` + (hits.length ? hits.map(h => `<a href="${hashOf(t, h.l.id)}">${esc(h.l.t)}<small>${esc(h.l.part)}${h.snip ? " · ..." + esc(h.snip) + "..." : ""}</small></a>`).join("") : `<p>No lessons match "${esc(qs)}".</p>`) + (near.length ? `<p style="margin:6px 12px">Other courses</p>` + near.map(x => `<a href="${hashOf(x.k, x.l.id)}">${esc(x.l.t)}<small>${TRACKS[x.k].name} course · ${esc(x.l.part)}</small></a>`).join("") : "");
     box.hidden = false;
   }
   let st = null;

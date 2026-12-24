@@ -169,11 +169,23 @@
           "level": "Intermediate",
           "mins": 45,
           "only": "go"
+        },
+        {
+          "id": "command-line",
+          "title": "The command line",
+          "level": "Beginner",
+          "mins": 45
+        },
+        {
+          "id": "git",
+          "title": "Git and GitHub",
+          "level": "Beginner",
+          "mins": 55
         }
       ],
       "blurbs": {
-        "python": "Install Python and learn the building blocks every program uses: variables, types, conditions, loops, functions and errors.",
-        "go": "Install Go and learn the building blocks every program uses: variables, types, conditions, loops, functions and errors."
+        "python": "Install Python and learn the building blocks every program uses: variables, types, conditions, loops, functions and errors. At the end, the two tools of every working day: the command line and Git.",
+        "go": "Install Go and learn the building blocks every program uses: variables, types, conditions, loops, functions and errors. At the end, the two tools of every working day: the command line and Git."
       }
     },
     {
@@ -1006,7 +1018,7 @@
     {
       "id": "llm-quality",
       "title": "Evaluation and safety",
-      "blurb": "Prove that it works and keep it safe: test sets, judges, tracing with Langfuse and Opik, guardrails and prompt injection.",
+      "blurb": "Prove that it works and keep it safe: test sets, judges, tests for agents, tracing with Langfuse and Opik, guardrails and prompt injection, and a way back when a release goes wrong.",
       "lessons": [
         {
           "id": "llm-evaluation",
@@ -1020,6 +1032,13 @@
           "title": "Tracing with Langfuse and Opik",
           "level": "Intermediate",
           "mins": 30,
+          "only": "python"
+        },
+        {
+          "id": "agent-testing",
+          "title": "Testing agents and releasing a new version",
+          "level": "Advanced",
+          "mins": 50,
           "only": "python"
         },
         {
@@ -1069,7 +1088,7 @@
     {
       "id": "mlops",
       "title": "MLOps and cloud",
-      "blurb": "From notebook to a service that survives: pipelines, MLflow, Docker, Kubernetes, CI/CD, monitoring and Databricks.",
+      "blurb": "From notebook to a service that survives: pipelines, MLflow, Docker, Kubernetes, CI/CD, monitoring, a real release to Azure with a cost limit, and Databricks.",
       "lessons": [
         {
           "id": "mlops-pipeline",
@@ -1111,6 +1130,13 @@
           "title": "Monitoring and drift",
           "level": "Advanced",
           "mins": 35,
+          "only": "python"
+        },
+        {
+          "id": "azure-deploy",
+          "title": "Your model on Azure, with a cost limit",
+          "level": "Intermediate",
+          "mins": 60,
           "only": "python"
         },
         {

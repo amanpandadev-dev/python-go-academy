@@ -2,11 +2,12 @@
 
 A free, static learning site with **two career tracks**, both starting from zero, and a **track for the interview**:
 
-- **Applied AI Engineer (Python), 114 lessons**: foundations, data structures, OOP, algorithms, 16 interview patterns (DSA by pattern), advanced Python, statistics, linear algebra, NumPy, pandas, SQL, machine learning with scikit-learn, deep learning with PyTorch, FastAPI and async, LLM engineering, search and RAG, LangChain and LangGraph, evaluation and safety, fine-tuning (LoRA, DPO, serving), MLOps (MLflow, Docker, Kubernetes, CI/CD, monitoring, Databricks), AI system design, four portfolio projects, interview prep.
-- **Backend Engineer (Go), 71 lessons**: foundations, types and design, concurrency and testing, then one order system through the whole track: HTTP APIs, sign-in, PostgreSQL, Redis, production services, pub/sub (Google Cloud Pub/Sub with a free local stand-in), Docker and Kubernetes, Terraform, backend design and a capstone. Data structures and algorithms are an appendix.
+- **Applied AI Engineer (Python), 118 lessons**: foundations, the command line and Git, data structures, OOP, algorithms, 16 interview patterns (DSA by pattern), advanced Python, statistics, linear algebra, NumPy, pandas, SQL, machine learning with scikit-learn, deep learning with PyTorch, FastAPI and async, LLM engineering, search and RAG, LangChain and LangGraph, evaluation and safety, testing agents and releases, fine-tuning (LoRA, DPO, serving), MLOps (MLflow, Docker, Kubernetes, CI/CD, monitoring, a release to Azure with a cost limit, Databricks), AI system design, four portfolio projects, interview prep.
+- **Backend Engineer (Go), 73 lessons**: foundations, the command line and Git, types and design, concurrency and testing, then one order system through the whole track: HTTP APIs, sign-in, PostgreSQL, Redis, production services, pub/sub (Google Cloud Pub/Sub with a free local stand-in), Docker and Kubernetes, Terraform, backend design and a capstone. Data structures and algorithms are an appendix.
 - **Crack the Interview, 22 lessons**: the interview map, computer networks (3), operating systems (5: processes, scheduling, locks, memory, waiting), databases (5: SQL practice, indexes, transactions, modelling, NoSQL), system design (6: method, caches, shards, consistency, queues, URL shortener) and AI system design (2: LLM gateway, support agent). Each has an interactive picture, tested code, a task against the clock with a scoring sheet, and questions with answers.
 - **Interactive pictures**: the journey of a URL, a packet and its envelopes, a TCP simulator in which you lose packets, a CPU scheduler, a race and a deadlock that you cause yourself, paging, a hash ring, a quorum, a queue in a rush hour, and a system lab where you raise the traffic and switch parts off. Each has its own link, such as `#visual-tcp`.
 - **Problem set**: 100 coding problems in Python, grouped by pattern, with hints, tests and full solutions. Students solve them in the Code Lab, and a problem is marked as solved when all its tests pass.
+- **Start here**: three routes (AI, backend, interview) with hours, a finish date, what can wait, and a list of topics such as MLOps. The hours are calculated from `content/toc.json`.
 - **My queue**: students line up lessons and problems in their own order, and a bar at the bottom of the page leads to the next one. Works with or without an account.
 - **Accounts (optional)**: sign in with Google to keep progress on every device. Off until you connect a database (see below).
 - **Question bank**: every question from the lessons, with full answers. Filter by topic and level, mark questions, rate yourself, and run a timed mock interview (Python) or a timed quiz (Go).
@@ -117,6 +118,7 @@ Versions used in December 2026: anthropic 2.24, openai 3.73, langchain 1.7, lang
 ```text
 index.html                 the single page; views are switched with #links
 assets/style.css           all styles (light and dark themes)
+assets/start.js            the "Start here" page: routes, hours, topics
 assets/app.js              routing, the two courses, lessons, search, quizzes
 assets/store.js            what the site remembers: progress, ratings, queue
 assets/queue.js            the learning queue
@@ -130,6 +132,7 @@ assets/lab.js              Code Lab: editor, Python debugger, Go runner
 assets/visuals.js          the interactive pictures: models (tested by tools/test_visuals.js) and drawing
 assets/visuals-more.js     the pictures for operating systems and system design
 assets/visuals-db.js       the SQL desk (tasks, solutions, checks) and the pictures for databases
+assets/visuals-git.js      a small Git for the Git lesson, compared with the real git on 7,000 random commands
 assets/viz.js              draws frames, objects and arrows for the debugger
 assets/playgrounds.js      the data-structure playgrounds
 assets/bank.js             question bank and mock interview

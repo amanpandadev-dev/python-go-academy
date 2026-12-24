@@ -1566,6 +1566,384 @@
 "a": "An interface is nil only if both its type and its value are nil. A nil pointer of a concrete type sets the type. Return the word `nil` directly."
 },
 {
+"id": "fc710cfb",
+"track": "python",
+"part": "foundations",
+"lesson": "command-line",
+"level": "B",
+"q": "What is the difference between a terminal and a shell?",
+"a": "The terminal is the window that shows text and takes your typing. The shell, such as bash or zsh, is the program inside it that reads your commands and starts other programs."
+},
+{
+"id": "8ac54fc6",
+"track": "python",
+"part": "foundations",
+"lesson": "command-line",
+"level": "B",
+"q": "What is the difference between an absolute and a relative path?",
+"a": "An absolute path starts at the root, with `/`, and means the same file from everywhere. A relative path starts at the current folder, so its meaning changes when you change the folder."
+},
+{
+"id": "b4b8d313",
+"track": "python",
+"part": "foundations",
+"lesson": "command-line",
+"level": "B",
+"q": "What does a pipe do?",
+"a": "`a | b` sends the normal output of `a` into the input of `b`. Both run at the same time, so it also works for very large data that would not fit into memory. Error messages do not go through the pipe unless you add `2>&1`."
+},
+{
+"id": "8b48497c",
+"track": "python",
+"part": "foundations",
+"lesson": "command-line",
+"level": "B",
+"q": "What is an exit code?",
+"a": "A number that a program leaves when it ends. 0 means success, everything else means failure. Scripts, `&&` and CI systems use it to decide whether to go on."
+},
+{
+"id": "5bc475d3",
+"track": "python",
+"part": "foundations",
+"lesson": "command-line",
+"level": "I",
+"q": "A program says \"command not found\", but you have just installed it. What do you check?",
+"a": "Whether its folder is in `PATH` (`echo $PATH`), whether the terminal was opened before the installation, and whether the program belongs to a virtual environment that is not active. `which name` shows where the shell finds it."
+},
+{
+"id": "42c47e3a",
+"track": "python",
+"part": "foundations",
+"lesson": "command-line",
+"level": "I",
+"q": "What does set -euo pipefail do in a script?",
+"a": "`-e` stops at the first command that fails, `-u` treats an unknown variable as an error, and `pipefail` makes a pipe fail if any part of it fails, not only the last one. Without it, a script can go on after a mistake."
+},
+{
+"id": "d5e53342",
+"track": "python",
+"part": "foundations",
+"lesson": "command-line",
+"level": "I",
+"q": "How do you find out what is using port 8000?",
+"a": "On Linux and macOS with `lsof -i :8000`, on Linux also with `ss -ltnp`. Then end the program with `kill PID`. `kill` first asks politely (SIGTERM). `kill -9` gives the program no chance to clean up, so it is the last choice."
+},
+{
+"id": "125aaf21",
+"track": "python",
+"part": "foundations",
+"lesson": "command-line",
+"level": "I",
+"q": "Why do services read settings from environment variables?",
+"a": "The same package can then run in test and in production with different settings, and secrets do not stand in the code. The risk is that variables can appear in logs and error reports, so larger systems get secrets from a secret store."
+},
+{
+"id": "6a9981f6",
+"track": "python",
+"part": "foundations",
+"lesson": "command-line",
+"level": "A",
+"q": "A log file has 40 GB. How do you find the ten addresses with the most errors, without filling the memory?",
+"a": "A pipe works line by line: `grep ERROR app.log | awk '{print $3}' | sort | uniq -c | sort -rn | head`. `sort` uses temporary files on the disk when the data is large. With few different addresses it is faster to count in awk: `awk '/ERROR/ {n[$3]++} END {for (a in n) print n[a], a}'`, which holds only one number per address."
+},
+{
+"id": "a2a05ec7",
+"track": "python",
+"part": "foundations",
+"lesson": "command-line",
+"level": "A",
+"q": "Why is rm -rf \"$DIR/\" dangerous in a script?",
+"a": "If `DIR` is empty or was never set, the command becomes `rm -rf /`. Use `set -u`, check the value first (`\"${DIR:?not set}\"` stops the script), and delete only inside a folder that the script has created itself."
+},
+{
+"id": "a78f7888",
+"track": "go",
+"part": "foundations",
+"lesson": "command-line",
+"level": "B",
+"q": "What is the difference between a terminal and a shell?",
+"a": "The terminal is the window that shows text and takes your typing. The shell, such as bash or zsh, is the program inside it that reads your commands and starts other programs."
+},
+{
+"id": "2ef9a705",
+"track": "go",
+"part": "foundations",
+"lesson": "command-line",
+"level": "B",
+"q": "What is the difference between an absolute and a relative path?",
+"a": "An absolute path starts at the root, with `/`, and means the same file from everywhere. A relative path starts at the current folder, so its meaning changes when you change the folder."
+},
+{
+"id": "34e03690",
+"track": "go",
+"part": "foundations",
+"lesson": "command-line",
+"level": "B",
+"q": "What does a pipe do?",
+"a": "`a | b` sends the normal output of `a` into the input of `b`. Both run at the same time, so it also works for very large data that would not fit into memory. Error messages do not go through the pipe unless you add `2>&1`."
+},
+{
+"id": "0f3c7bfa",
+"track": "go",
+"part": "foundations",
+"lesson": "command-line",
+"level": "B",
+"q": "What is an exit code?",
+"a": "A number that a program leaves when it ends. 0 means success, everything else means failure. Scripts, `&&` and CI systems use it to decide whether to go on."
+},
+{
+"id": "184e5e1e",
+"track": "go",
+"part": "foundations",
+"lesson": "command-line",
+"level": "I",
+"q": "A program says \"command not found\", but you have just installed it. What do you check?",
+"a": "Whether its folder is in `PATH` (`echo $PATH`), whether the terminal was opened before the installation, and whether the program belongs to a virtual environment that is not active. `which name` shows where the shell finds it."
+},
+{
+"id": "a9e510ec",
+"track": "go",
+"part": "foundations",
+"lesson": "command-line",
+"level": "I",
+"q": "What does set -euo pipefail do in a script?",
+"a": "`-e` stops at the first command that fails, `-u` treats an unknown variable as an error, and `pipefail` makes a pipe fail if any part of it fails, not only the last one. Without it, a script can go on after a mistake."
+},
+{
+"id": "37fcf197",
+"track": "go",
+"part": "foundations",
+"lesson": "command-line",
+"level": "I",
+"q": "How do you find out what is using port 8000?",
+"a": "On Linux and macOS with `lsof -i :8000`, on Linux also with `ss -ltnp`. Then end the program with `kill PID`. `kill` first asks politely (SIGTERM). `kill -9` gives the program no chance to clean up, so it is the last choice."
+},
+{
+"id": "ec187bbe",
+"track": "go",
+"part": "foundations",
+"lesson": "command-line",
+"level": "I",
+"q": "Why do services read settings from environment variables?",
+"a": "The same package can then run in test and in production with different settings, and secrets do not stand in the code. The risk is that variables can appear in logs and error reports, so larger systems get secrets from a secret store."
+},
+{
+"id": "d9e1ccea",
+"track": "go",
+"part": "foundations",
+"lesson": "command-line",
+"level": "A",
+"q": "A log file has 40 GB. How do you find the ten addresses with the most errors, without filling the memory?",
+"a": "A pipe works line by line: `grep ERROR app.log | awk '{print $3}' | sort | uniq -c | sort -rn | head`. `sort` uses temporary files on the disk when the data is large. With few different addresses it is faster to count in awk: `awk '/ERROR/ {n[$3]++} END {for (a in n) print n[a], a}'`, which holds only one number per address."
+},
+{
+"id": "38cbdbf5",
+"track": "go",
+"part": "foundations",
+"lesson": "command-line",
+"level": "A",
+"q": "Why is rm -rf \"$DIR/\" dangerous in a script?",
+"a": "If `DIR` is empty or was never set, the command becomes `rm -rf /`. Use `set -u`, check the value first (`\"${DIR:?not set}\"` stops the script), and delete only inside a folder that the script has created itself."
+},
+{
+"id": "c12394db",
+"track": "python",
+"part": "foundations",
+"lesson": "git",
+"level": "B",
+"q": "What is the difference between Git and GitHub?",
+"a": "Git is the program that records versions on your computer. GitHub is a website that stores repositories and adds pull requests, reviews and automatic checks. Git also works alone or with another server."
+},
+{
+"id": "9eb21797",
+"track": "python",
+"part": "foundations",
+"lesson": "git",
+"level": "B",
+"q": "What is the staging area?",
+"a": "The place between your folder and the repository. `git add` puts changes there, and `git commit` saves exactly what is there. So you can build one clean commit even if you changed many files."
+},
+{
+"id": "b4aca165",
+"track": "python",
+"part": "foundations",
+"lesson": "git",
+"level": "B",
+"q": "What is a branch?",
+"a": "A small, movable label that points to a commit. A new commit moves the label forward. Making a branch copies no files, so it takes no time and no space."
+},
+{
+"id": "59e7d5e9",
+"track": "python",
+"part": "foundations",
+"lesson": "git",
+"level": "B",
+"q": "What is the difference between git fetch and git pull?",
+"a": "`fetch` gets the new commits from the server but does not touch your branch. `pull` is a `fetch` followed by a merge or a rebase into your branch."
+},
+{
+"id": "55b8ee11",
+"track": "python",
+"part": "foundations",
+"lesson": "git",
+"level": "I",
+"q": "What is a merge conflict and how do you solve it?",
+"a": "Two branches changed the same lines, and Git cannot decide. You open the file, choose or combine the versions, remove the marks, run the tests, then `git add` and `git commit`. If you are unsure, talk to the author of the other change."
+},
+{
+"id": "9fe79133",
+"track": "python",
+"part": "foundations",
+"lesson": "git",
+"level": "I",
+"q": "What is the difference between merge and rebase?",
+"a": "Merge joins two histories with a commit that has two parents, and changes nothing that exists. Rebase makes your commits again on top of the other branch, with new ids, so the history is straight. Do not rebase commits that other people already use."
+},
+{
+"id": "dec798c9",
+"track": "python",
+"part": "foundations",
+"lesson": "git",
+"level": "I",
+"q": "What is the difference between git revert and git reset?",
+"a": "`revert` adds a new commit that undoes an old one, so it is safe on shared branches. `reset` moves the branch label to another commit and so rewrites history. Use it for commits that you have not pushed."
+},
+{
+"id": "3db04ab9",
+"track": "python",
+"part": "foundations",
+"lesson": "git",
+"level": "I",
+"q": "You pushed an API key by accident. What do you do?",
+"a": "Make the key invalid at the provider at once and create a new one. Then remove it from the code, add the file to `.gitignore`, check the logs for misuse, and if needed clean the history. Deleting the file in a new commit is not enough, because the old commit still contains it."
+},
+{
+"id": "87a79eed",
+"track": "python",
+"part": "foundations",
+"lesson": "git",
+"level": "A",
+"q": "A bug appeared some time during the last 200 commits. How do you find the commit?",
+"a": "`git bisect start`, mark the current commit as `bad` and an old one as `good`. Git jumps to the middle, you test and answer, and each answer halves the rest, so about eight tests are enough. With a test script, `git bisect run ./test.sh` does it alone. Small commits make the result useful."
+},
+{
+"id": "ca2fae63",
+"track": "python",
+"part": "foundations",
+"lesson": "git",
+"level": "A",
+"q": "How does Git store data, and why are branches so cheap?",
+"a": "Git stores snapshots, not differences: files (blobs), folders (trees) and commits, each named by the hash of its content. Equal files are stored once. A commit points to a tree and to its parents. A branch is a file with the id of one commit, so making one means writing 41 bytes. Later, Git packs similar objects together to save space."
+},
+{
+"id": "efe46f6a",
+"track": "python",
+"part": "foundations",
+"lesson": "git",
+"level": "A",
+"q": "A colleague did a force push and your commits are gone from main. How do you get them back?",
+"a": "Your own clone still has them. `git reflog` or `git log` in your repository shows the id. Make a branch there and push it, or merge it into the new `main`. To avoid it next time, protect `main` on the server, so that force pushes are refused."
+},
+{
+"id": "07d07771",
+"track": "go",
+"part": "foundations",
+"lesson": "git",
+"level": "B",
+"q": "What is the difference between Git and GitHub?",
+"a": "Git is the program that records versions on your computer. GitHub is a website that stores repositories and adds pull requests, reviews and automatic checks. Git also works alone or with another server."
+},
+{
+"id": "b068c1e7",
+"track": "go",
+"part": "foundations",
+"lesson": "git",
+"level": "B",
+"q": "What is the staging area?",
+"a": "The place between your folder and the repository. `git add` puts changes there, and `git commit` saves exactly what is there. So you can build one clean commit even if you changed many files."
+},
+{
+"id": "e713dbcb",
+"track": "go",
+"part": "foundations",
+"lesson": "git",
+"level": "B",
+"q": "What is a branch?",
+"a": "A small, movable label that points to a commit. A new commit moves the label forward. Making a branch copies no files, so it takes no time and no space."
+},
+{
+"id": "938585ce",
+"track": "go",
+"part": "foundations",
+"lesson": "git",
+"level": "B",
+"q": "What is the difference between git fetch and git pull?",
+"a": "`fetch` gets the new commits from the server but does not touch your branch. `pull` is a `fetch` followed by a merge or a rebase into your branch."
+},
+{
+"id": "8624bcac",
+"track": "go",
+"part": "foundations",
+"lesson": "git",
+"level": "I",
+"q": "What is a merge conflict and how do you solve it?",
+"a": "Two branches changed the same lines, and Git cannot decide. You open the file, choose or combine the versions, remove the marks, run the tests, then `git add` and `git commit`. If you are unsure, talk to the author of the other change."
+},
+{
+"id": "e1034d52",
+"track": "go",
+"part": "foundations",
+"lesson": "git",
+"level": "I",
+"q": "What is the difference between merge and rebase?",
+"a": "Merge joins two histories with a commit that has two parents, and changes nothing that exists. Rebase makes your commits again on top of the other branch, with new ids, so the history is straight. Do not rebase commits that other people already use."
+},
+{
+"id": "13e21c48",
+"track": "go",
+"part": "foundations",
+"lesson": "git",
+"level": "I",
+"q": "What is the difference between git revert and git reset?",
+"a": "`revert` adds a new commit that undoes an old one, so it is safe on shared branches. `reset` moves the branch label to another commit and so rewrites history. Use it for commits that you have not pushed."
+},
+{
+"id": "022d8545",
+"track": "go",
+"part": "foundations",
+"lesson": "git",
+"level": "I",
+"q": "You pushed an API key by accident. What do you do?",
+"a": "Make the key invalid at the provider at once and create a new one. Then remove it from the code, add the file to `.gitignore`, check the logs for misuse, and if needed clean the history. Deleting the file in a new commit is not enough, because the old commit still contains it."
+},
+{
+"id": "dcaa57b0",
+"track": "go",
+"part": "foundations",
+"lesson": "git",
+"level": "A",
+"q": "A bug appeared some time during the last 200 commits. How do you find the commit?",
+"a": "`git bisect start`, mark the current commit as `bad` and an old one as `good`. Git jumps to the middle, you test and answer, and each answer halves the rest, so about eight tests are enough. With a test script, `git bisect run ./test.sh` does it alone. Small commits make the result useful."
+},
+{
+"id": "85df4453",
+"track": "go",
+"part": "foundations",
+"lesson": "git",
+"level": "A",
+"q": "How does Git store data, and why are branches so cheap?",
+"a": "Git stores snapshots, not differences: files (blobs), folders (trees) and commits, each named by the hash of its content. Equal files are stored once. A commit points to a tree and to its parents. A branch is a file with the id of one commit, so making one means writing 41 bytes. Later, Git packs similar objects together to save space."
+},
+{
+"id": "91ac6c9e",
+"track": "go",
+"part": "foundations",
+"lesson": "git",
+"level": "A",
+"q": "A colleague did a force push and your commits are gone from main. How do you get them back?",
+"a": "Your own clone still has them. `git reflog` or `git log` in your repository shows the id. Make a branch there and push it, or merge it into the new `main`. To avoid it next time, protect `main` on the server, so that force pushes are refused."
+},
+{
 "id": "ce1fa6eb",
 "track": "go",
 "part": "data-structures",
@@ -8784,6 +9162,96 @@
 "a": "Self-host in the approved region, mask before export and test the masking, encrypt, restrict access by role, log who reads traces, and set short retention with deletion on request. Keep metadata such as tokens and timing longer than content. Agree on all of this with the privacy team before collecting data."
 },
 {
+"id": "a0c0979c",
+"track": "python",
+"part": "llm-quality",
+"lesson": "agent-testing",
+"level": "B",
+"q": "Why is one test run per case not enough for an agent?",
+"a": "The model chooses differently from run to run. A case that works in 80% of runs looks fine in a single test and fails for every fifth customer. You run each case several times and report the rate."
+},
+{
+"id": "9f702e2b",
+"track": "python",
+"part": "llm-quality",
+"lesson": "agent-testing",
+"level": "B",
+"q": "What is the difference between the outcome and the transcript?",
+"a": "The outcome is the state of the world after the run, for example whether a refund exists in the database. The transcript is everything the agent said and did on the way. You grade the outcome first and use the transcript to understand failures and to find forbidden actions."
+},
+{
+"id": "a7286cf2",
+"track": "python",
+"part": "llm-quality",
+"lesson": "agent-testing",
+"level": "B",
+"q": "What is shadow mode?",
+"a": "A new version receives real requests beside the live one, but its answers are not shown and its writing tools only record what they would do. You compare both without any risk for customers."
+},
+{
+"id": "b01d5096",
+"track": "python",
+"part": "llm-quality",
+"lesson": "agent-testing",
+"level": "I",
+"q": "What is the difference between pass@k and pass^k?",
+"a": "pass@k is the chance that at least one of k runs succeeds. It fits tools where a person chooses the best result. pass^k is the chance that all k runs succeed. It fits agents that work for customers. With 75% per run and k = 3, the values are about 98% and 42%."
+},
+{
+"id": "cf6173e6",
+"track": "python",
+"part": "llm-quality",
+"lesson": "agent-testing",
+"level": "I",
+"q": "What belongs to a version of an agent?",
+"a": "Everything that changes its behaviour: prompt, exact model name, tools with names, descriptions and schemas, settings such as the step limit, and the retrieval index if there is one. Give the whole a fingerprint and write it into each trace."
+},
+{
+"id": "ebe40416",
+"track": "python",
+"part": "llm-quality",
+"lesson": "agent-testing",
+"level": "I",
+"q": "How do you test an agent that can send mails or pay money?",
+"a": "Pass the tools in from outside, and use a test world with a fresh state for each run. Check that world afterwards. Put hard limits into the tools themselves. Then use shadow mode and a small share of real traffic before a full release."
+},
+{
+"id": "3a39f879",
+"track": "python",
+"part": "llm-quality",
+"lesson": "agent-testing",
+"level": "I",
+"q": "Should a test demand an exact sequence of tool calls?",
+"a": "Usually not. Different paths can be right, and such tests break at every change. Check the outcome, and forbid only what is dangerous, for example a refund before the order was read."
+},
+{
+"id": "fc0bc43a",
+"track": "python",
+"part": "llm-quality",
+"lesson": "agent-testing",
+"level": "A",
+"q": "How do you design the way back for an agent?",
+"a": "Versions are immutable and have names, and a label says which one is live, so going back means moving the label. Conversations keep their version until the end. Automatic alarms compare refused actions, money, handovers and errors with the live version. Actions that were already done need their own plan: a log with the version, a way to correct them, and confirmation by a person for what cannot be undone. Practise it."
+},
+{
+"id": "7911f273",
+"track": "python",
+"part": "llm-quality",
+"lesson": "agent-testing",
+"level": "A",
+"q": "Your new version has the same average pass rate as the old one. Which questions do you still ask?",
+"a": "How does it look for each group of cases, and for pass^k? Which cases changed from pass to fail? Are there dangerous failures, even rare ones? What happened to cost, time and number of steps? Is the test set still like real traffic? Then shadow mode, and a small share with limits that were set in advance."
+},
+{
+"id": "7ff52ab2",
+"track": "python",
+"part": "llm-quality",
+"lesson": "agent-testing",
+"level": "A",
+"q": "An agent passes all tests, but customers complain. What do you do?",
+"a": "Take the complaints, find their traces, and look for a group. Probably the test set lacks this kind of request, or the grader accepts bad answers. Turn the traces into cases, see them fail, and repair the agent or the tool. Then compare the topic mix of the test set with real traffic, so that the gap does not return."
+},
+{
 "id": "743d30bc",
 "track": "python",
 "part": "llm-quality",
@@ -9574,6 +10042,96 @@
 "level": "A",
 "q": "How does acting on predictions damage your evaluation data?",
 "a": "Successful action prevents the predicted event, so the prediction looks wrong, and new training data contains the effect of the old model. Record the action, keep an untreated random group, and train with it or with weights."
+},
+{
+"id": "f8c99536",
+"track": "python",
+"part": "mlops",
+"lesson": "azure-deploy",
+"level": "B",
+"q": "What does scale to zero mean?",
+"a": "While there are no requests, no container runs, and you pay nothing for processor and memory. The next request starts a container, so this one takes longer. It suits services that are used rarely."
+},
+{
+"id": "72e98e84",
+"track": "python",
+"part": "mlops",
+"lesson": "azure-deploy",
+"level": "B",
+"q": "What is a cold start, and what can you do about it?",
+"a": "The time until a new container can answer: getting the image, starting the program, loading the model. Smaller images, fewer libraries and a smaller model help. If the delay is not acceptable, keep one copy awake, and pay for it."
+},
+{
+"id": "43d83fdb",
+"track": "python",
+"part": "mlops",
+"lesson": "azure-deploy",
+"level": "B",
+"q": "Why should a service in a container not write its logs into a file?",
+"a": "The disk of the container disappears when it stops, and with several copies you would have several files. The program writes to the screen (stdout), and the platform collects, stores and searches the logs."
+},
+{
+"id": "5e85c0d8",
+"track": "python",
+"part": "mlops",
+"lesson": "azure-deploy",
+"level": "I",
+"q": "How do you limit the cost of a cloud project?",
+"a": "With hard limits first: a maximum number of copies, scale to zero, small sizes, and quotas at paid services. Then a budget with alerts, which only informs. Then order: one resource group per project, tags with a date, and deleting what is not used."
+},
+{
+"id": "9607e5d5",
+"track": "python",
+"part": "mlops",
+"lesson": "azure-deploy",
+"level": "I",
+"q": "What is the difference between a revision and a replica?",
+"a": "A revision is one released version, with a fixed image and settings. A replica is a running copy of a revision. Several replicas share the load, and several revisions make a slow release and a quick way back possible."
+},
+{
+"id": "18202f21",
+"track": "python",
+"part": "mlops",
+"lesson": "azure-deploy",
+"level": "I",
+"q": "How do you release a new version without risk for all users?",
+"a": "Run it beside the old one without traffic, test it at its own address, give it a small share, compare errors, speed and quality, and then raise the share. The old version stays ready, so going back only changes the share."
+},
+{
+"id": "c09b1a7e",
+"track": "python",
+"part": "mlops",
+"lesson": "azure-deploy",
+"level": "I",
+"q": "Your container works on your Mac but not in the cloud. What do you check?",
+"a": "The processor type of the image (arm64 or amd64), whether the program listens on 0.0.0.0 and on the expected port, missing environment variables, rights to write files, and the memory limit. Then the logs of the start."
+},
+{
+"id": "9da9ddd6",
+"track": "python",
+"part": "mlops",
+"lesson": "azure-deploy",
+"level": "A",
+"q": "When would you choose Kubernetes instead of Container Apps?",
+"a": "When you need things that the managed service hides: your own operators, special network rules, GPUs with fine control, or one platform for many teams and clouds. The price is work: upgrades, security and monitoring of the cluster. For a few services, the managed platform is usually the better choice."
+},
+{
+"id": "2006e690",
+"track": "python",
+"part": "mlops",
+"lesson": "azure-deploy",
+"level": "A",
+"q": "How does GitHub Actions log in to Azure without a stored password?",
+"a": "With workload identity federation (OIDC). Azure trusts tokens that GitHub signs for one repository and one branch or environment. The job asks GitHub for such a token and exchanges it for a short Azure token with limited rights. There is no long-lived secret that can leak."
+},
+{
+"id": "de456469",
+"track": "python",
+"part": "mlops",
+"lesson": "azure-deploy",
+"level": "A",
+"q": "A rollback brought the old version back, but the errors stay. What could be the reason?",
+"a": "Something else changed at the same time: the database schema, data that the new version has written, a feature table, a secret or an external service. Or the old revision reads a shared setting that was changed. That is why changes to data must work with the old and the new version, and why a rollback should be tried in advance."
 },
 {
 "id": "c180e9ad",

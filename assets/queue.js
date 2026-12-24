@@ -35,6 +35,7 @@ window.Queue = (() => {
   }
   const lessons = (t, ls) => ls.filter(l => !Store.lesson(t, l.id)).map(l => ({ kind: "lesson", track: t, id: l.id }));
   const addPart = (t, id) => { const p = info.part(t, id); if (p) addAndSay(lessons(t, p.lessons), "every lesson in this part"); };
+  const addLessons = (t, ls, what) => addAndSay(lessons(t, ls), what);
 
   // ---------- the bar and the button on a lesson or problem page ----------
   function show(item, b) { here = item; button = b || null; draw(); if (item && Store.queue().length && !titles) ready().then(draw); }
@@ -96,5 +97,5 @@ window.Queue = (() => {
     Store.on(() => { draw(); if (location.hash === "#queue") page(); });
     draw();
   }
-  return { setup, show, shown, addPart };
+  return { setup, show, shown, addPart, addLessons };
 })();

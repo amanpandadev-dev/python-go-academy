@@ -201,6 +201,8 @@ An agent can reach the right answer in a bad way, so look at two levels:
 
 Run each case several times. An agent that succeeds 80% of the time fails at least once in three runs about half the time (1 − 0.8³ ≈ 49%). A customer who uses it every day will notice.
 
+The lesson [Testing agents and releasing a new version](#py-agent-testing) builds such a test step by step, with a test world, shadow mode and a way back.
+
 ## Offline and online
 
 **Offline** evaluation runs your test set before a release. Put it into CI, so that a pull request that lowers the score cannot be merged unnoticed. **Online** evaluation watches real traffic: thumbs up and down, how often people repeat a question, how often they ask for a person, and a judge on a sample of 1–5%. Users rarely press the buttons, so behaviour tells you more than votes. Send interesting failures back into the test set. That loop is what improves a product over time.

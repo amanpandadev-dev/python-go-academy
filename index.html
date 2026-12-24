@@ -12,13 +12,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/vendor/codemirror.css">
-<link rel="stylesheet" href="assets/style.css?v=20261224c">
+<link rel="stylesheet" href="assets/style.css?v=20261224d">
 </head>
 <body>
 <header class="top">
   <div class="topin">
     <a class="brand" href="#home">Python <span>and</span> Go Academy</a>
     <nav class="mainnav" aria-label="Main">
+      <a href="#start" data-nav="start">Start here</a>
       <a href="#python" data-nav="python">Python</a>
       <a href="#go" data-nav="go">Go</a>
       <a href="#interview" data-nav="interview">Interview</a>
@@ -43,10 +44,11 @@
       <div class="homein">
         <h1>Get ready for the job, not only the language.</h1>
         <p class="lead">Two career tracks that start from zero, and one track for the interview itself.</p>
+        <p class="row sh-cta"><a class="btn go" href="#start">Not sure where to begin? Start here</a></p>
         <div class="courses">
           <a class="course" href="#python">
             <span class="ctag">Applied AI Engineer</span>
-            <strong>Python, data, machine learning, LLM apps and agents</strong>
+            <strong>Python, data, machine learning, LLM apps, agents, MLOps and cloud</strong>
             <pre><code class="language-python">docs = search("refund policy", k=5)
 reply = llm(question, docs)
 check_sources(reply, docs)</code></pre>
@@ -72,6 +74,39 @@ fmt.Println("stored:", order.ID)</code></pre>
           </a>
         </div>
         <p class="lead small">Interview soon? Solve the <a href="#problems">100 coding problems</a> in your browser, and use the <a href="#questions">question bank</a> for a timed mock interview.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- START HERE: a route with hours -->
+  <section class="view" data-view="start">
+    <div class="hero band">
+      <div class="homein">
+        <h1>Start here</h1>
+        <p class="lead">There are more lessons here than anybody needs at once. Tell us what you want, and you get a short path: what to learn first, how long it takes, and what can wait.</p>
+        <div class="sh-routes" id="sh-routes" role="radiogroup" aria-label="What do you want?"></div>
+        <p id="sh-pick" class="lead">Choose one of the three. You can change your mind at any time.</p>
+      </div>
+    </div>
+    <div class="band">
+      <div class="homein">
+        <div id="sh-plan" hidden>
+          <div class="sh-opts">
+            <label class="check"><input type="checkbox" id="sh-works"> <span id="sh-box">I can already program</span></label>
+            <label class="sh-slide"><span id="sh-weekn">6 hours a week</span><input type="range" id="sh-week" min="2" max="25" value="6" aria-label="Hours a week"></label>
+          </div>
+          <p class="sh-sum" id="sh-sum" aria-live="polite"></p>
+          <p class="row"><a class="btn go" id="sh-next" href="#start"></a></p>
+          <p class="meta">These are estimates. For practice we count the time of each lesson once more for its exercises, 10 hours to build a project, and 25 minutes for a coding problem. If you need longer, nothing is wrong.</p>
+          <ol class="sh-steps" id="sh-steps"></ol>
+          <h2>You are ready to apply when</h2>
+          <ul class="sh-ready" id="sh-ready"></ul>
+          <p>Do not wait until everything is finished. Send the first applications when the list above is true, and go on learning meanwhile.</p>
+        </div>
+        <h2>Looking for one topic?</h2>
+        <div class="sh-topics" id="sh-topics"></div>
+        <h2>What you will not find here</h2>
+        <p class="lead">No React, no second cloud in detail, no data engineering with Airflow or dbt, no time series. They are useful, but a beginner who follows six directions arrives nowhere. Learn them when a job you want asks for them.</p>
       </div>
     </div>
   </section>
@@ -280,18 +315,20 @@ fmt.Println("stored:", order.ID)</code></pre>
 <script src="assets/vendor/codemirror.js"></script>
 <script src="assets/vendor/codemirror-python.js"></script>
 <script src="assets/vendor/codemirror-go.js"></script>
-<script src="assets/config.js?v=20261224c"></script>
-<script src="assets/store.js?v=20261224c"></script>
-<script src="assets/viz.js?v=20261224c"></script>
-<script src="assets/visuals.js?v=20261224c"></script>
-<script src="assets/visuals-more.js?v=20261224c"></script>
-<script src="assets/visuals-db.js?v=20261224c"></script>
-<script src="assets/lab.js?v=20261224c"></script>
-<script src="assets/playgrounds.js?v=20261224c"></script>
-<script src="assets/bank.js?v=20261224c"></script>
-<script src="assets/problems.js?v=20261224c"></script>
-<script src="assets/queue.js?v=20261224c"></script>
-<script src="assets/account.js?v=20261224c"></script>
-<script src="assets/app.js?v=20261224c"></script>
+<script src="assets/config.js?v=20261224d"></script>
+<script src="assets/store.js?v=20261224d"></script>
+<script src="assets/viz.js?v=20261224d"></script>
+<script src="assets/visuals.js?v=20261224d"></script>
+<script src="assets/visuals-more.js?v=20261224d"></script>
+<script src="assets/visuals-db.js?v=20261224d"></script>
+<script src="assets/visuals-git.js?v=20261224d"></script>
+<script src="assets/lab.js?v=20261224d"></script>
+<script src="assets/playgrounds.js?v=20261224d"></script>
+<script src="assets/bank.js?v=20261224d"></script>
+<script src="assets/problems.js?v=20261224d"></script>
+<script src="assets/queue.js?v=20261224d"></script>
+<script src="assets/start.js?v=20261224d"></script>
+<script src="assets/account.js?v=20261224d"></script>
+<script src="assets/app.js?v=20261224d"></script>
 </body>
 </html>

@@ -217,7 +217,7 @@ Then protect the main branch in the repository settings, so that nothing gets in
 
 The step after a green pipeline should not be "everybody gets it". Combine two ideas from earlier lessons: a **canary** (5 % of users by hashed id) and the **alias** in the model registry. Then releasing means raising a number or moving a label, and going back is the same action in the other direction.
 
-Write down *before* the release what will stop it:
+The lesson [Your model on Azure](#py-azure-deploy) shows the same idea with real commands. Write down *before* the release what will stop it:
 
 ```python
 def decide(live, new):
