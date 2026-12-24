@@ -13815,6 +13815,456 @@
 "a": "Redis executes commands one after the other in one thread. A command that goes through millions of keys keeps this thread busy, and all others wait. Use SCAN in small steps instead of KEYS."
 },
 {
+"id": "7ec55532",
+"track": "interview",
+"part": "iv-db",
+"lesson": "db-sql",
+"level": "B",
+"q": "What is the difference between WHERE and HAVING?",
+"a": "WHERE removes rows before they are grouped. HAVING removes groups afterwards, so it can use COUNT or SUM."
+},
+{
+"id": "4fc9119f",
+"track": "interview",
+"part": "iv-db",
+"lesson": "db-sql",
+"level": "B",
+"q": "What is the difference between INNER JOIN and LEFT JOIN?",
+"a": "INNER JOIN keeps only rows with a partner on both sides. LEFT JOIN keeps all rows of the left table and fills the missing right side with NULL."
+},
+{
+"id": "25cec8ea",
+"track": "interview",
+"part": "iv-db",
+"lesson": "db-sql",
+"level": "B",
+"q": "What is the difference between UNION and UNION ALL?",
+"a": "UNION removes equal rows, which needs extra work. UNION ALL keeps everything. Use UNION ALL unless you really want to remove duplicates."
+},
+{
+"id": "9e93b730",
+"track": "interview",
+"part": "iv-db",
+"lesson": "db-sql",
+"level": "B",
+"q": "How do you find duplicates?",
+"a": "Group by the columns that should be unique and keep the groups with HAVING COUNT(*) > 1."
+},
+{
+"id": "c2a3bae7",
+"track": "interview",
+"part": "iv-db",
+"lesson": "db-sql",
+"level": "I",
+"q": "What is the difference between ROW_NUMBER, RANK and DENSE_RANK?",
+"a": "For equal values, ROW_NUMBER still counts on, RANK gives the same place and leaves a gap, and DENSE_RANK gives the same place without a gap."
+},
+{
+"id": "673a3de3",
+"track": "interview",
+"part": "iv-db",
+"lesson": "db-sql",
+"level": "I",
+"q": "Why can NOT IN give an empty answer?",
+"a": "If the list contains a NULL, the comparison is unknown for every value that is not in the list, so no row passes. NOT EXISTS does not have this problem."
+},
+{
+"id": "d8e200ae",
+"track": "interview",
+"part": "iv-db",
+"lesson": "db-sql",
+"level": "I",
+"q": "What is the difference between a window function and GROUP BY?",
+"a": "GROUP BY makes one row out of each group. A window function calculates over the group and keeps all rows, so you can compare each row with its group."
+},
+{
+"id": "9eb5ee27",
+"track": "interview",
+"part": "iv-db",
+"lesson": "db-sql",
+"level": "I",
+"q": "Why can a sum be too high after a join?",
+"a": "If one order has several partners in two tables, each combination becomes a row and values are counted several times. Aggregate each table to one row per key first, then join."
+},
+{
+"id": "757de2c4",
+"track": "interview",
+"part": "iv-db",
+"lesson": "db-sql",
+"level": "A",
+"q": "How do you find days in a row for each user?",
+"a": "Take the different days, number them for each user, and subtract the number from the day. Days in a row give the same date, so group by it and count."
+},
+{
+"id": "4955ce7d",
+"track": "interview",
+"part": "iv-db",
+"lesson": "db-sql",
+"level": "A",
+"q": "A window with SUM and ORDER BY day shows the same total for two rows of one day. Why?",
+"a": "The default frame is RANGE up to the current row, and it includes all rows with an equal sort value. Write ROWS UNBOUNDED PRECEDING, or aggregate to one row per day first."
+},
+{
+"id": "b2df0326",
+"track": "interview",
+"part": "iv-db",
+"lesson": "db-index",
+"level": "B",
+"q": "What is an index?",
+"a": "A sorted copy of one or more columns, usually as a B-tree, with pointers to the rows. It lets the database find rows without reading the whole table."
+},
+{
+"id": "04103fb8",
+"track": "interview",
+"part": "iv-db",
+"lesson": "db-index",
+"level": "B",
+"q": "What does an index cost?",
+"a": "Storage, and time for each insert, delete and update of the indexed columns, because the index must be changed as well."
+},
+{
+"id": "c8a932bd",
+"track": "interview",
+"part": "iv-db",
+"lesson": "db-index",
+"level": "B",
+"q": "What is a full table scan?",
+"a": "The database reads every page of the table. It is normal for small tables and for questions that need a large part of the rows."
+},
+{
+"id": "5088a9e9",
+"track": "interview",
+"part": "iv-db",
+"lesson": "db-index",
+"level": "B",
+"q": "How do you find out whether an index is used?",
+"a": "With EXPLAIN. EXPLAIN ANALYZE also runs the query and shows the real rows, pages and times."
+},
+{
+"id": "aaf2995e",
+"track": "interview",
+"part": "iv-db",
+"lesson": "db-index",
+"level": "I",
+"q": "Why do databases use B-trees and not binary trees?",
+"a": "A page can hold hundreds of entries and is read as a whole. With hundreds of children per node, the tree is only three to five levels high, so few pages are read."
+},
+{
+"id": "c3dd89a0",
+"track": "interview",
+"part": "iv-db",
+"lesson": "db-index",
+"level": "I",
+"q": "What is the leftmost prefix rule?",
+"a": "An index on (a, b, c) helps for conditions on a, on a and b, or on all three, because it is sorted in this order. A condition on b alone cannot use the sorting."
+},
+{
+"id": "db6b27dd",
+"track": "interview",
+"part": "iv-db",
+"lesson": "db-index",
+"level": "I",
+"q": "Why does a database sometimes ignore an index?",
+"a": "Because a large part of the rows fits and reading the table is cheaper, because the column is inside a function, because the table is small, or because the statistics are old."
+},
+{
+"id": "66834d2a",
+"track": "interview",
+"part": "iv-db",
+"lesson": "db-index",
+"level": "I",
+"q": "What is a covering index?",
+"a": "One that contains all columns that a query needs. Then the table itself does not have to be read: an index only scan."
+},
+{
+"id": "d00379e9",
+"track": "interview",
+"part": "iv-db",
+"lesson": "db-index",
+"level": "A",
+"q": "What is the difference between a clustered and a non-clustered index?",
+"a": "In a clustered index, the rows themselves are stored in the leaves in the order of the key, so there can be only one per table. Others contain only the key and a pointer. InnoDB always clusters by the primary key. PostgreSQL stores tables as a heap."
+},
+{
+"id": "d8ee0919",
+"track": "interview",
+"part": "iv-db",
+"lesson": "db-index",
+"level": "A",
+"q": "How do you add an index to a large table in production?",
+"a": "In PostgreSQL with CREATE INDEX CONCURRENTLY, which does not block writes, takes longer and cannot run inside a transaction. If it fails, an invalid index is left and must be dropped. Do it at a quiet time, and watch disk space."
+},
+{
+"id": "91de6c9d",
+"track": "interview",
+"part": "iv-db",
+"lesson": "db-transactions",
+"level": "B",
+"q": "What does ACID stand for?",
+"a": "Atomicity: all or nothing. Consistency: the rules hold. Isolation: simultaneous transactions do not disturb each other, depending on the level. Durability: what is confirmed survives a crash."
+},
+{
+"id": "503e8133",
+"track": "interview",
+"part": "iv-db",
+"lesson": "db-transactions",
+"level": "B",
+"q": "What do COMMIT and ROLLBACK do?",
+"a": "COMMIT makes all changes of the transaction permanent and visible for others. ROLLBACK undoes all of them."
+},
+{
+"id": "90f71347",
+"track": "interview",
+"part": "iv-db",
+"lesson": "db-transactions",
+"level": "B",
+"q": "What is a dirty read?",
+"a": "Reading data that another transaction has changed, but not committed yet. If it is rolled back, you have read something that never existed."
+},
+{
+"id": "3d1e06fd",
+"track": "interview",
+"part": "iv-db",
+"lesson": "db-transactions",
+"level": "I",
+"q": "What is a lost update, and how do you prevent it?",
+"a": "Two transactions read the same value, calculate, and write, so one change disappears. Do the calculation in one UPDATE, lock the row with SELECT FOR UPDATE, use a version number, or use repeatable read with repeating in PostgreSQL."
+},
+{
+"id": "c021ef10",
+"track": "interview",
+"part": "iv-db",
+"lesson": "db-transactions",
+"level": "I",
+"q": "What is the difference between optimistic and pessimistic locking?",
+"a": "Pessimistic: lock first, others wait. Good with many conflicts and short work. Optimistic: no lock, but check a version when writing and start again after a conflict. Good with few conflicts and long editing."
+},
+{
+"id": "d5106ff0",
+"track": "interview",
+"part": "iv-db",
+"lesson": "db-transactions",
+"level": "I",
+"q": "What is MVCC?",
+"a": "The database keeps several versions of a row, and each transaction sees the versions that fit its snapshot. So readers and writers do not block each other. Old versions must be cleaned up."
+},
+{
+"id": "e57d5e6c",
+"track": "interview",
+"part": "iv-db",
+"lesson": "db-transactions",
+"level": "I",
+"q": "What is the default isolation level of PostgreSQL, and what does it not prevent?",
+"a": "Read committed. It does not prevent non-repeatable reads, phantoms, lost updates in read-calculate-write programs, or write skew."
+},
+{
+"id": "f5bf46bc",
+"track": "interview",
+"part": "iv-db",
+"lesson": "db-transactions",
+"level": "I",
+"q": "Why is a unique constraint better than checking first in the program?",
+"a": "Between the check and the insert, another transaction can insert the same value. The constraint is checked by the database itself in one step."
+},
+{
+"id": "c3e781ce",
+"track": "interview",
+"part": "iv-db",
+"lesson": "db-transactions",
+"level": "A",
+"q": "Explain write skew with an example, and name two cures.",
+"a": "Two doctors both see that two are on call, and each signs off. They change different rows, so there is no conflict, but the rule is broken. Cures: the level serializable with repeating, or both lock a common row, for example the shift, before they check."
+},
+{
+"id": "f5e0c01a",
+"track": "interview",
+"part": "iv-db",
+"lesson": "db-transactions",
+"level": "A",
+"q": "A transaction failed with \"could not serialize access\". What must the program do?",
+"a": "Repeat the whole transaction from the first read, with a limit for the attempts and a short random wait. Actions outside the database, such as emails, must not happen inside, because they would be repeated."
+},
+{
+"id": "d9e675eb",
+"track": "interview",
+"part": "iv-db",
+"lesson": "db-modelling",
+"level": "B",
+"q": "What are a primary key and a foreign key?",
+"a": "A primary key identifies each row of a table: unique and never NULL. A foreign key is a column that points to such a row in another table, and the database makes sure that it exists."
+},
+{
+"id": "83d48fa9",
+"track": "interview",
+"part": "iv-db",
+"lesson": "db-modelling",
+"level": "B",
+"q": "How do you store a many-to-many relation?",
+"a": "With a table in the middle that has a foreign key to each side. The pair is usually the primary key, and the table can carry its own facts, for example a quantity."
+},
+{
+"id": "2d12ec13",
+"track": "interview",
+"part": "iv-db",
+"lesson": "db-modelling",
+"level": "B",
+"q": "What is normalisation, and why do we do it?",
+"a": "Splitting tables so that each fact is stored once. It prevents that copies differ after changes, that facts get lost with a deletion, and that facts cannot be stored without another one."
+},
+{
+"id": "a98f5a3b",
+"track": "interview",
+"part": "iv-db",
+"lesson": "db-modelling",
+"level": "B",
+"q": "Explain 1NF, 2NF and 3NF in short.",
+"a": "1NF: no lists in one field. 2NF: no column depends on only a part of the key. 3NF: no column depends on another column that is not a key."
+},
+{
+"id": "53e454fd",
+"track": "interview",
+"part": "iv-db",
+"lesson": "db-modelling",
+"level": "I",
+"q": "When is denormalisation right?",
+"a": "When a frequent question is measured to be too slow because of joins or counting, when old data is acceptable, and when it is clear who keeps the copy fresh. Also for reports and data warehouses."
+},
+{
+"id": "b1c010cf",
+"track": "interview",
+"part": "iv-db",
+"lesson": "db-modelling",
+"level": "I",
+"q": "Why is the price stored in the order item, although the product has a price?",
+"a": "They are different facts: the price of today, and the price paid at that time. Otherwise a price change would alter old invoices."
+},
+{
+"id": "8fc8ac53",
+"track": "interview",
+"part": "iv-db",
+"lesson": "db-modelling",
+"level": "I",
+"q": "Natural or artificial primary key?",
+"a": "Usually an artificial id, because real-world values can change or be entered wrongly. The natural value gets its own unique constraint."
+},
+{
+"id": "3b34d1ed",
+"track": "interview",
+"part": "iv-db",
+"lesson": "db-modelling",
+"level": "I",
+"q": "What are the advantages and disadvantages of UUIDs as keys?",
+"a": "They can be created on any machine without a central counter and do not show numbers of orders. They are larger, and random ones make indexes less efficient. Version 7 is sorted by time and avoids this."
+},
+{
+"id": "973efbdf",
+"track": "interview",
+"part": "iv-db",
+"lesson": "db-modelling",
+"level": "A",
+"q": "What is soft delete, and what problems does it bring?",
+"a": "Rows are marked with deleted_at and not removed. Every query must filter them, unique rules get in the way, tables keep growing, and it does not satisfy a legal request for deletion. Partial indexes, views or an archive table help."
+},
+{
+"id": "47e6ec08",
+"track": "interview",
+"part": "iv-db",
+"lesson": "db-modelling",
+"level": "A",
+"q": "What is a star schema?",
+"a": "A model for analysis: one large fact table, for example sales, with keys to small dimension tables such as day, product and shop. The dimensions are denormalised on purpose, so that questions need few and simple joins."
+},
+{
+"id": "8dc25f40",
+"track": "interview",
+"part": "iv-db",
+"lesson": "db-nosql",
+"level": "B",
+"q": "What is the difference between SQL and NoSQL databases?",
+"a": "SQL databases store tables with a fixed schema, answer flexible questions with joins, and have transactions over all tables. NoSQL is a group of different stores that give up some of this for a special shape, simple distribution or one very fast access pattern."
+},
+{
+"id": "3522c0b7",
+"track": "interview",
+"part": "iv-db",
+"lesson": "db-nosql",
+"level": "B",
+"q": "Name four kinds of NoSQL stores with an example.",
+"a": "Key-value: Redis. Document: MongoDB. Wide column: Cassandra. Graph: Neo4j."
+},
+{
+"id": "4e76b30a",
+"track": "interview",
+"part": "iv-db",
+"lesson": "db-nosql",
+"level": "B",
+"q": "When is a key-value store a good choice?",
+"a": "When you always know the key and read the whole value: sessions, carts, caches, counters and rate limits."
+},
+{
+"id": "887018e9",
+"track": "interview",
+"part": "iv-db",
+"lesson": "db-nosql",
+"level": "B",
+"q": "What does it mean to embed data in a document store?",
+"a": "Related data is stored inside the same document, so that one read gets everything. It fits small, limited data that belongs to one parent."
+},
+{
+"id": "66d59342",
+"track": "interview",
+"part": "iv-db",
+"lesson": "db-nosql",
+"level": "I",
+"q": "Why do you design tables from the questions in Cassandra?",
+"a": "There are no joins, and efficient reading works only by the partition key. So each question gets a table that already has the answer in the right order, and data is stored several times."
+},
+{
+"id": "0d5a5971",
+"track": "interview",
+"part": "iv-db",
+"lesson": "db-nosql",
+"level": "I",
+"q": "What are a partition key and a clustering key?",
+"a": "The partition key decides which machines store the row. The clustering key sorts the rows inside the partition. Good questions read one partition and a range in it."
+},
+{
+"id": "65c6d136",
+"track": "interview",
+"part": "iv-db",
+"lesson": "db-nosql",
+"level": "I",
+"q": "What is the difference between row stores and column stores?",
+"a": "Row stores keep all fields of a row together, which is good for reading and changing single records. Column stores keep each column together, so sums over millions of rows read only the needed columns and compress well."
+},
+{
+"id": "b9876a9d",
+"track": "interview",
+"part": "iv-db",
+"lesson": "db-nosql",
+"level": "I",
+"q": "Can PostgreSQL replace a document store?",
+"a": "Often. jsonb columns store documents, can be indexed and take part in transactions. A document store is worth it when nearly everything is documents and its way of distributing over many machines is needed."
+},
+{
+"id": "daaa4c6f",
+"track": "interview",
+"part": "iv-db",
+"lesson": "db-nosql",
+"level": "A",
+"q": "How do you keep a search index in sync with the main database?",
+"a": "Define the database as the truth. Write changes into an outbox in the same transaction, or read the change log of the database, and let a worker update the index. Expect a delay, make the worker idempotent, and be able to rebuild the index completely."
+},
+{
+"id": "6898963e",
+"track": "interview",
+"part": "iv-db",
+"lesson": "db-nosql",
+"level": "A",
+"q": "What is a hot partition, and how do you avoid it?",
+"a": "One partition key gets much more traffic than others, so a few machines are overloaded while the rest is idle. Choose a key with many evenly used values, or add a number to the key and read from several parts."
+},
+{
 "id": "66e812f7",
 "track": "interview",
 "part": "iv-sd",

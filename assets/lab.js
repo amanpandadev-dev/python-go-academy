@@ -108,28 +108,28 @@ window.Lab = (() => {
     worker = new Worker("assets/pyrun.js");
     worker.onmessage = ({ data: d }) => {
       const w = waiting.get(d.id); if (!w) return;
-      if (d.status) return status(d.status);
+      if (d.status) return (w.say || status)(d.status);
       waiting.delete(d.id); d.error ? w.rej(new Error(d.error)) : w.res(d.result);
     };
     worker.onerror = e => { e.preventDefault(); worker = null; waiting.forEach(w => w.rej(new Error("WORKER"))); waiting.clear(); };
   }
   // Some previews block workers. Only when this site has no accounts (so no sign-in to protect) Python may run in the page.
-  async function inPage(job) {
+  async function inPage(job, say) {
     if (window.PGA_CONFIG && PGA_CONFIG.url) throw new Error("could not download Python");
     const add = src => new Promise((res, rej) => { const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = () => rej(new Error("could not download Python")); document.head.append(s); });
     if (!window.PyRun) await add("assets/pyrun.js");
     if (!window.loadPyodide) await add(PyRun.BASE + "pyodide.js");
-    return PyRun.run(job, status);
+    return PyRun.run(job, say || status);
   }
-  async function pyTrace(code, record) {
+  async function pyTrace(code, record, say) {
     if (!tracer) tracer = await (await fetch("assets/tracer.py")).text();
     const job = { id: ++calls, code, record, tracer };
     try {
       if (!worker) startWorker();
-      return JSON.parse(await new Promise((res, rej) => { waiting.set(job.id, { res, rej }); worker.postMessage(job); }));
+      return JSON.parse(await new Promise((res, rej) => { waiting.set(job.id, { res, rej, say }); worker.postMessage(job); }));
     } catch (e) {
       if (e.message !== "WORKER" && e.name !== "SecurityError") throw e;
-      return JSON.parse(await inPage(job));
+      return JSON.parse(await inPage(job, say));
     }
   }
   const errLine = msg => { const m = /line (\d+)/.exec(msg || ""); return m ? +m[1] : 0; };
@@ -268,5 +268,5 @@ window.Lab = (() => {
   }
   function shown() { init().then(() => setTimeout(() => cm.refresh(), 0)); }
 
-  return { init, open, shown };
+  return { init, open, shown, python: (code, say) => pyTrace(code, false, say) }; // python: used by the SQL desk in the lessons
 })();

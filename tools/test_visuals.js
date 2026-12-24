@@ -77,4 +77,29 @@ t("queue: more workers than partitions do not help", () => { const a = O.queue({
 t("scale lab: one server less at 900/s is too much, at 700/s it is fine", () => { A.ok(M.flow(M.DESIGNS.scale, { load: 900, off: ["s2"] }).failed > 0); A.equal(M.flow(M.DESIGNS.scale, { load: 700, off: ["s2"] }).failed, 0); });
 t("scale lab: without the cache the database gets ten times the calls", () => { const a = M.flow(M.DESIGNS.scale, { load: 900 }).nodes.db.calls, b = M.flow(M.DESIGNS.scale, { load: 900, off: ["cache"] }).nodes.db.calls; A.ok(Math.abs(b / a - 10) < 1e-6); });
 t("shortener lab: links work without the click queue", () => A.equal(M.flow(M.DESIGNS.shortener, { load: 4000, off: ["events"] }).failed, 0));
+
+// ---------- visuals-db.js ----------
+const D = require("../assets/visuals-db.js");
+t("tree: every key is found in three steps", () => { for (const k of D.LEAVES.flat()) { const r = D.find(k); A.equal(r.steps.length, 3); A.deepEqual(r.hits, [k]); } });
+t("tree: a key that does not exist is not found", () => A.deepEqual(D.find(43).hits, []));
+t("tree: every range gives exactly the right keys", () => { const all = D.LEAVES.flat(); for (let a = 1; a < 84; a++) for (let b = a; b < 84; b++) { const r = D.find(a, b); A.deepEqual(r.hits, all.filter(k => k >= a && k <= b), a + "-" + b); } });
+t("tree: one row in a billion needs 5 pages", () => { const p = D.pages(1e9, "one"); A.equal(p.levels, 4); A.equal(p.index, 5); A.equal(p.scan, 1e7); });
+t("tree: an index is worse for 40 percent of the rows", () => { for (let n = 3; n <= 9; n++) { const p = D.pages(10 ** n, "many"); A.ok(p.index > p.scan); } });
+const every = (a, b) => orders(a, b).map(o => [...o, 0, 1, 0, 1, 0, 1, 0, 1]);
+t("transactions: read committed allows all three mistakes", () => {
+  A.ok(every(3, 2).some(o => { const s = D.transactions("twice", "rc", o).tx[0].seen; return s[0] !== s[1]; }));
+  A.ok(every(3, 3).some(o => D.transactions("lost", "rc", o).db.x === 4)); A.ok(every(3, 3).some(o => { const d = D.transactions("skew", "rc", o).db; return d.asha + d.ravi === 0; }));
+});
+t("transactions: repeatable read stops the first two, but not the two doctors", () => {
+  for (const o of every(3, 2)) { const s = D.transactions("twice", "rr", o).tx[0].seen; A.equal(s[0], s[1]); }
+  for (const o of every(3, 3)) { const s = D.transactions("lost", "rr", o); A.equal(s.db.x, 5 - s.tx.filter(x => x.state === "done").length); }
+  A.ok(every(3, 3).some(o => { const d = D.transactions("skew", "rr", o).db; return d.asha + d.ravi === 0; }));
+});
+t("transactions: serializable stops all of them, and at least one always succeeds", () => { for (const o of every(3, 3)) { const s = D.transactions("skew", "ser", o); A.ok(s.db.asha + s.db.ravi >= 1); A.ok(s.over); A.ok(s.tx.some(x => x.state === "done")); } });
+t("one table: a careless change leaves two cities. Three tables: never", () => { A.equal(new Set(D.normal(false, "move").rows.filter(r => r[1] === "Asha").map(r => r[2])).size, 2); A.equal(D.normal(true, "move").customers.filter(c => c[0] === "Asha").length, 1); A.ok(D.normal(true, "delete").products.some(p => p[0] === "Honey")); });
+t("stores: every question is answered for every store", () => { for (const q of Object.values(D.ASK)) for (const k of Object.keys(D.STORES)) { A.ok(q[k][0] >= 0 && q[k][0] <= 3); A.ok(q[k][1].length > 10); } });
+t("SQL desk: the judge notices columns, rows, order, values and hidden data", () => {
+  const a = (rows, hid = [[1]]) => [{ columns: rows[0] ? rows[0].map(() => "c") : ["c"], rows }, { columns: ["c"], rows: hid }], w = a([[1], [2]]);
+  A.ok(D.judge(a([[2], [1]]), w, false).ok); A.ok(/order/.test(D.judge(a([[2], [1]]), w, true).text)); A.ok(/too many/.test(D.judge(a([[1], [2], [2]]), w).text)); A.ok(/missing/.test(D.judge(a([[1]]), w).text)); A.ok(/column/.test(D.judge(a([[1, 1], [2, 2]]), w).text)); A.ok(/value/.test(D.judge(a([[1], [3]]), w).text)); A.ok(/second set/.test(D.judge(a([[1], [2]], [[5]]), w).text)); A.ok(D.judge([{ error: "x" }], w).error);
+});
 console.log(n, "tests passed");

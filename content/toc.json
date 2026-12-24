@@ -1650,6 +1650,53 @@
       ]
     },
     {
+      "id": "iv-db",
+      "title": "Databases",
+      "blurb": "Write real SQL and have it checked, walk through an index, and sell the last ticket twice, so that you know how to prevent it.",
+      "lessons": [
+        {
+          "id": "db-sql",
+          "title": "SQL for interviews",
+          "level": "Beginner",
+          "mins": 90,
+          "only": "interview",
+          "for": "both"
+        },
+        {
+          "id": "db-index",
+          "title": "Indexes and slow queries",
+          "level": "Intermediate",
+          "mins": 65,
+          "only": "interview",
+          "for": "both"
+        },
+        {
+          "id": "db-transactions",
+          "title": "Transactions and isolation",
+          "level": "Intermediate",
+          "mins": 70,
+          "only": "interview",
+          "for": "both"
+        },
+        {
+          "id": "db-modelling",
+          "title": "Tables, keys and normal forms",
+          "level": "Beginner",
+          "mins": 65,
+          "only": "interview",
+          "for": "both"
+        },
+        {
+          "id": "db-nosql",
+          "title": "SQL or NoSQL?",
+          "level": "Intermediate",
+          "mins": 60,
+          "only": "interview",
+          "for": "both"
+        }
+      ]
+    },
+    {
       "id": "iv-sd",
       "title": "System design",
       "blurb": "The ideas that every design round uses, and then one classic case from the first question to the last failure.",

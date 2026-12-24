@@ -4,7 +4,7 @@ A free, static learning site with **two career tracks**, both starting from zero
 
 - **Applied AI Engineer (Python), 114 lessons**: foundations, data structures, OOP, algorithms, 16 interview patterns (DSA by pattern), advanced Python, statistics, linear algebra, NumPy, pandas, SQL, machine learning with scikit-learn, deep learning with PyTorch, FastAPI and async, LLM engineering, search and RAG, LangChain and LangGraph, evaluation and safety, fine-tuning (LoRA, DPO, serving), MLOps (MLflow, Docker, Kubernetes, CI/CD, monitoring, Databricks), AI system design, four portfolio projects, interview prep.
 - **Backend Engineer (Go), 71 lessons**: foundations, types and design, concurrency and testing, then one order system through the whole track: HTTP APIs, sign-in, PostgreSQL, Redis, production services, pub/sub (Google Cloud Pub/Sub with a free local stand-in), Docker and Kubernetes, Terraform, backend design and a capstone. Data structures and algorithms are an appendix.
-- **Crack the Interview, 17 lessons**: the interview map, computer networks (3), operating systems (5: processes, scheduling, locks, memory, waiting), system design (6: method, caches, shards, consistency, queues, URL shortener) and AI system design (2: LLM gateway, support agent). Each has an interactive picture, tested code, a task against the clock with a scoring sheet, and questions with answers.
+- **Crack the Interview, 22 lessons**: the interview map, computer networks (3), operating systems (5: processes, scheduling, locks, memory, waiting), databases (5: SQL practice, indexes, transactions, modelling, NoSQL), system design (6: method, caches, shards, consistency, queues, URL shortener) and AI system design (2: LLM gateway, support agent). Each has an interactive picture, tested code, a task against the clock with a scoring sheet, and questions with answers.
 - **Interactive pictures**: the journey of a URL, a packet and its envelopes, a TCP simulator in which you lose packets, a CPU scheduler, a race and a deadlock that you cause yourself, paging, a hash ring, a quorum, a queue in a rush hour, and a system lab where you raise the traffic and switch parts off. Each has its own link, such as `#visual-tcp`.
 - **Problem set**: 100 coding problems in Python, grouped by pattern, with hints, tests and full solutions. Students solve them in the Code Lab, and a problem is marked as solved when all its tests pass.
 - **My queue**: students line up lessons and problems in their own order, and a bar at the bottom of the page leads to the next one. Works with or without an account.
@@ -129,6 +129,7 @@ tools/configure.py         switches accounts on or off
 assets/lab.js              Code Lab: editor, Python debugger, Go runner
 assets/visuals.js          the interactive pictures: models (tested by tools/test_visuals.js) and drawing
 assets/visuals-more.js     the pictures for operating systems and system design
+assets/visuals-db.js       the SQL desk (tasks, solutions, checks) and the pictures for databases
 assets/viz.js              draws frames, objects and arrows for the debugger
 assets/playgrounds.js      the data-structure playgrounds
 assets/bank.js             question bank and mock interview
@@ -157,7 +158,7 @@ tools/                     scripts that generate content
    - A ` ```quiz ` block holds a JSON list of questions: `{"q": "...", "options": ["...", "..."], "answer": 0, "why": "..."}` (`answer` counts from 0).
    - `<details><summary>Question</summary> answer </details>` makes a fold-out answer.
    - A lesson for the interview track gets `"only": "interview"` and `"for": "first"`, `"switch"` or `"both"`. Its file is shown as it is, with both languages.
-   - A ` ```visual ` block with an id (`url-journey`, `packet`, `tcp`, `threads`, `scheduler`, `race`, `deadlock`, `paging`, `waiting`, `ring`, `quorum`, `queue`, `rounds`, and the system labs `lab-web`, `lab-scale`, `lab-shortener`, `lab-gateway`, `lab-support`) shows an interactive picture. A new design for the system lab is one entry in `DESIGNS` in `assets/visuals.js`. Run `node tools/test_visuals.js` after a change.
+   - A ` ```visual ` block with an id (`url-journey`, `packet`, `tcp`, `threads`, `scheduler`, `race`, `deadlock`, `paging`, `waiting`, `ring`, `quorum`, `queue`, `rounds`, `sqldesk`, `btree`, `isolation`, `normal`, `stores`, and the system labs `lab-web`, `lab-scale`, `lab-shortener`, `lab-gateway`, `lab-support`) shows an interactive picture. A new design for the system lab is one entry in `DESIGNS` in `assets/visuals.js`. Run `node tools/test_visuals.js` after a change.
    - A ` ```task ` block holds a task against the clock: `minutes: 25`, then lines such as `- [2] what earns two points`.
    - A ` ```questions ` block holds interview questions: a line `[B] Question?`, `[I] ...` or `[A] ...` (basic, intermediate, advanced), then the answer.
 4. Run `python3 tools/build_questions.py` to update the question bank.

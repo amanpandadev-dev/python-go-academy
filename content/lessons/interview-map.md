@@ -21,7 +21,7 @@ A company must decide in a few hours whether to work with you for years. It cann
 | The company wonders | The round | What gives you points | Where to prepare |
 | --- | --- | --- | --- |
 | Can this person write code that works? | Online test, coding | Correct, tested with edge cases, explained | [100 problems](#problems) |
-| Does this person understand what happens underneath? | Basics: networks, databases, operating systems | Simple words, one example, honest limits | The lessons on networks and operating systems in this track |
+| Does this person understand what happens underneath? | Basics: networks, databases, operating systems | Simple words, one example, honest limits | The lessons on networks, operating systems and databases in this track |
 | Can this person build something larger? | Machine coding, class design | It runs, clean names, easy to extend | Later in this track |
 | Can this person decide with incomplete information? | System design | Questions, numbers, trade-offs | The system design lessons of this track, starting with [the method](#iv-sd-method) |
 | Is the experience on the CV real? | Project, hiring manager | *Why* you did it, what went wrong | This lesson, below |
