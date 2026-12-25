@@ -28,7 +28,7 @@ window.Problems = (() => {
   }
   function draw() {
     const list = filtered();
-    $("prob-count").textContent = `${list.length} problem${list.length === 1 ? "" : "s"} · ${Store.solvedCount()} of ${all.length} solved`;
+    $("prob-count").textContent = `${list.length} problem${list.length === 1 ? "" : "s"}, ${Store.solvedCount()} of ${all.length} solved`;
     $("prob-items").innerHTML = inOrder().map(id => {
       const ps = list.filter(p => p.lesson === id); if (!ps.length) return "";
       const l = ui.lesson(id === "basics" ? "pattern-map" : id);
@@ -61,7 +61,7 @@ window.Problems = (() => {
     document.title = `${p.title} | Problem set`;
     const list = inOrder().flatMap(l => all.filter(x => x.lesson === l)), i = list.indexOf(p), prev = list[i - 1], next = list[i + 1];
     const l = ui.lesson(p.lesson === "basics" ? "pattern-map" : p.lesson);
-    box.innerHTML = `<p class="crumb"><a href="#problems">Problem set</a> · ${esc(patternName(p.lesson))}</p><h1>${esc(p.title)}</h1><p class="meta">${chip(p)}</p>
+    box.innerHTML = `<p class="crumb"><a href="#problems">Problem set</a><span>${esc(patternName(p.lesson))}</span></p><h1>${esc(p.title)}</h1><p class="meta">${chip(p)}</p>
       <div class="md">${marked.parse(p.text)}<h3>Examples</h3>${marked.parse("```python\n" + p.examples.join("\n\n") + "\n```")}</div>
       <div class="row"><button class="btn go" id="prob-go"></button><button class="btn" id="prob-reset">Start over</button></div>
       <div class="row done-row"><label class="check"><input type="checkbox" id="prob-done"> Solved</label><button class="btn" id="prob-queue"></button></div>

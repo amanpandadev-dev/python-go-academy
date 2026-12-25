@@ -23,7 +23,7 @@
   const hashOf = (t, id) => `#${TRACKS[t].pre}-${id}`;
 
   // ---------- progress ----------
-  const setTrack = t => { track = t; try { localStorage.setItem("pga-track", t); } catch (e) {} $("search").placeholder = `Search ${TRACKS[t].name} lessons`; };
+  const setTrack = t => { track = t; try { localStorage.setItem("pga-track", t); } catch (e) {} $("search").placeholder = `Search ${TRACKS[t].name}`; };
 
   // ---------- routing ----------
   function route() {
@@ -48,15 +48,17 @@
       const on = a.dataset.nav === view || ((view === "track" || view === "lesson") && a.dataset.nav === track);
       on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
     });
-    $("search-results").hidden = true;
+    $("search-results").hidden = true; menu(false);
   }
+  const menu = open => { document.querySelector(".top").classList.toggle("open", open); $("menu").setAttribute("aria-expanded", open); };
+  $("menu").onclick = () => menu($("menu").getAttribute("aria-expanded") !== "true");
   function show(v) {
     view = v;
     if (v === "queue") Queue.shown();
     if (v === "account") Account.shown();
     document.querySelectorAll(".view").forEach(s => s.classList.toggle("on", s.dataset.view === v));
     if (v !== "lesson") window.scrollTo(0, 0);
-    if (v === "home") drawHome();
+    if (v === "home") { drawHome(); Home.shown(); } else Home.left();
     if (v === "start" && TOC) Start.shown();
     if (v === "track") drawTrack();
     if (v === "lab") Lab.shown();
@@ -111,7 +113,7 @@
     const nx = p.next || p.list[0];
     $("track-continue").textContent = p.n === 0 ? "Start the first lesson" : p.next ? `Continue: ${p.next.t}` : "Review the lessons";
     $("track-continue").href = hashOf(track, nx.id);
-    $("curriculum").innerHTML = partsFor(track).map(pt => `<div class="part"><h3>${esc(pt.title)}</h3><p>${esc((pt.blurbs && pt.blurbs[track]) || pt.blurb)}</p><button class="linkbtn" data-part="${pt.id}">Add this part to my queue</button><ol>${pt.lessons.map(l =>
+    $("curriculum").innerHTML = partsFor(track).map(pt => `<div class="part"><div class="parthead"><h3>${esc(pt.title)}</h3><p>${esc((pt.blurbs && pt.blurbs[track]) || pt.blurb)}</p><button class="linkbtn" data-part="${pt.id}">Add this part to my queue</button></div><ol>${pt.lessons.map(l =>
       `<li><a href="${hashOf(track, l.id)}"><i class="${Store.lesson(track, l.id) ? "ok" : ""}"></i><span>${esc(title(l, track))}</span></a></li>`).join("")}</ol></div>`).join("");
   }
 
@@ -119,7 +121,7 @@
 
   // ---------- lesson pages ----------
   function drawToc(t, id) {
-    $("toc").innerHTML = `<h4><a href="#${t}" style="padding:0;color:var(--cobalt-ink)">${TRACKS[t].job}</a></h4>` + partsFor(t).map(p => `<h4>${esc(p.title)}</h4>` + p.lessons.map(l =>
+    $("toc").innerHTML = `<h4><a href="#${t}" class="tochome">${TRACKS[t].job}</a></h4>` + partsFor(t).map(p => `<h4>${esc(p.title)}</h4>` + p.lessons.map(l =>
       `<a href="${hashOf(t, l.id)}" ${l.id === id ? 'aria-current="page"' : ""}><i class="${Store.lesson(t, l.id) ? "ok" : ""}"></i>${esc(title(l, t))}</a>`).join("")).join("");
     const box = $("toc"), cur = box.querySelector("[aria-current]");          // bring the current lesson into view
     if (cur && (cur.offsetTop < box.scrollTop || cur.offsetTop > box.scrollTop + box.clientHeight - 60)) box.scrollTop = cur.offsetTop - box.clientHeight / 3;
@@ -149,9 +151,9 @@
     const list = listFor(t), i = list.findIndex(x => x.id === l.id);
     drawToc(t, l.id);
     $("toc").classList.remove("open"); $("toc-toggle").setAttribute("aria-expanded", "false");
-    $("crumb").textContent = `${TRACKS[t].name} course · ${l.part}`;
+    $("crumb").textContent = `${TRACKS[t].name} course, ${l.part}`;
     $("lesson-title").textContent = l.t;
-    $("lesson-meta").textContent = `${l.for ? { first: "First job", switch: "Switching", both: "First job and switching" }[l.for] + " · " : ""}${l.level} · about ${l.mins} minutes`;
+    $("lesson-meta").textContent = `${l.for ? { first: "First job", switch: "Switching", both: "First job and switching" }[l.for] + ". " : ""}${l.level}, about ${l.mins} minutes`;
     document.title = `${l.t} | ${TRACKS[t].name} course`;
     $("lesson-body").innerHTML = `<p class="meta">Loading...</p>`;
     $("done").checked = Store.lesson(t, l.id);
@@ -173,9 +175,9 @@
 
   // Labels for examples that do not run in the browser (first line "# env: ..." in the lesson file).
   const ENV = {
-    local: ["Run on your computer · tested", "This example was run before publishing. It needs libraries that do not work in the browser."],
-    api: ["Needs an API key · tested without a real model", "The code was run against a local stand-in for the API, so the calls are checked, but a real model's replies will differ."],
-    docs: ["Run on your computer · not tested", "This example was written from the library's documentation and was not run."],
+    local: ["Run on your computer (tested)", "This example was run before publishing. It needs libraries that do not work in the browser."],
+    api: ["Needs an API key (tested without a real model)", "The code was run against a local stand-in for the API, so the calls are checked, but a real model's replies will differ."],
+    docs: ["Run on your computer (not tested)", "This example was written from the library's documentation and was not run."],
   };
 
   hljs.registerAliases("hcl", { languageName: "ini" });      // close enough for Terraform files
@@ -265,7 +267,7 @@
     const box = document.createElement("div"); box.className = "quiz";
     box.innerHTML = `<h3>Check yourself</h3>` + q.map((item, i) =>
       `<div class="qq" data-i="${i}"><p>${i + 1}. ${esc(item.q)}</p>${item.options.map((o, j) => `<button data-j="${j}">${esc(o)}</button>`).join("")}<div class="why" hidden></div></div>`).join("") +
-      `<p class="meta qscore" style="margin:16px 0 0"></p>`;
+      `<p class="meta qscore"></p>`;
     pre.replaceWith(box);
     let score = 0, answered = 0;
     box.onclick = e => {
@@ -301,7 +303,7 @@
       return { l, score, snip: at >= 0 ? l.text.slice(Math.max(0, at - 40), at + 80).replace(/\s+/g, " ") : "" };
     }).filter(Boolean).sort((a, b) => b.score - a.score).slice(0, 8);
     const near = Object.keys(TRACKS).filter(k => k !== t).flatMap(k => listFor(k).filter(l => words.every(w => (l.t + " " + l.part).toLowerCase().includes(w))).slice(0, 4).map(l => ({ k, l })));   // by name, in the other courses
-    box.innerHTML = `<p style="margin:6px 12px">${TRACKS[t].name} course</p>` + (hits.length ? hits.map(h => `<a href="${hashOf(t, h.l.id)}">${esc(h.l.t)}<small>${esc(h.l.part)}${h.snip ? " · ..." + esc(h.snip) + "..." : ""}</small></a>`).join("") : `<p>No lessons match "${esc(qs)}".</p>`) + (near.length ? `<p style="margin:6px 12px">Other courses</p>` + near.map(x => `<a href="${hashOf(x.k, x.l.id)}">${esc(x.l.t)}<small>${TRACKS[x.k].name} course · ${esc(x.l.part)}</small></a>`).join("") : "");
+    box.innerHTML = `<p>${TRACKS[t].name} course</p>` + (hits.length ? hits.map(h => `<a href="${hashOf(t, h.l.id)}">${esc(h.l.t)}<small>${esc(h.l.part)}${h.snip ? ": …" + esc(h.snip) + "…" : ""}</small></a>`).join("") : `<p>No lessons match "${esc(qs)}".</p>`) + (near.length ? `<p>Other courses</p>` + near.map(x => `<a href="${hashOf(x.k, x.l.id)}">${esc(x.l.t)}<small>${TRACKS[x.k].name} course, ${esc(x.l.part)}</small></a>`).join("") : "");
     box.hidden = false;
   }
   let st = null;
@@ -318,6 +320,7 @@
 
   // ---------- start ----------
   setTrack(track);
+  Home.setup();
   document.querySelectorAll(".course code").forEach(c => hljs.highlightElement(c));
   fetch("content/toc.json", { cache: "no-cache" }).then(r => r.json()).then(t => { TOC = t; route(); })
     .catch(() => { document.querySelector('[data-view="home"] .lead').textContent = "The lesson list could not load. If you opened index.html straight from your disk, serve the folder instead (see README)."; route(); });

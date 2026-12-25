@@ -4,7 +4,7 @@ window.Playgrounds = (() => {
   const $ = id => document.getElementById(id);
   const esc = Viz.esc;
   const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
-  const NS = 'font-family="JetBrains Mono,monospace"';
+  const NS = 'class="t-mono"';
 
   // ---------- code panel ----------
   let codeLang = "python", code = null, codeMark = null;
@@ -85,10 +85,10 @@ isEmpty := len(stack) == 0      // @empty` },
         let s = `<path d="M${x - 12} 40V${base + 8}H${x + bw + 12}V40" fill="none" style="stroke:var(--ink)" stroke-width="2"/>`;
         stack.forEach((v, i) => {
           const y = base - (i + 1) * 40, top = i === stack.length - 1;
-          s += `<rect x="${x}" y="${y}" width="${bw}" height="34" rx="6" style="fill:${top ? "var(--cobalt)" : "var(--pale2)"}"/><text x="${x + bw / 2}" y="${y + 23}" text-anchor="middle" ${NS} font-size="16" font-weight="600" style="fill:${top ? "#fff" : "var(--ink)"}">${esc(v)}</text>`;
-          if (top) s += `<text x="${x + bw + 24}" y="${y + 22}" font-size="14" style="fill:var(--cobalt-ink)" font-family="Inter">top (index ${i})</text>`;
+          s += `<rect x="${x}" y="${y}" width="${bw}" height="34" rx="6" style="fill:${top ? "var(--machine)" : "var(--well)"}"/><text x="${x + bw / 2}" y="${y + 23}" text-anchor="middle" ${NS} font-size="16" font-weight="600" style="fill:${top ? "var(--on-machine)" : "var(--ink)"}">${esc(v)}</text>`;
+          if (top) s += `<text x="${x + bw + 24}" y="${y + 22}" font-size="14" style="fill:var(--machine-ink)" class="t-sans">top (index ${i})</text>`;
         });
-        if (!stack.length) s += `<text x="${w / 2}" y="${base - 14}" text-anchor="middle" style="fill:var(--dim)" font-family="Inter" font-size="14">empty</text>`;
+        if (!stack.length) s += `<text x="${w / 2}" y="${base - 14}" text-anchor="middle" style="fill:var(--dim)" class="t-sans" font-size="14">empty</text>`;
         svg.innerHTML = s;
       };
       $("st-push").onclick = () => {
@@ -128,11 +128,11 @@ q = q[1:]              //          then drop it    @rem2
         let s = `<line x1="10" y1="40" x2="${w - 10}" y2="40" style="stroke:var(--line)" stroke-width="2"/><line x1="10" y1="130" x2="${w - 10}" y2="130" style="stroke:var(--line)" stroke-width="2"/>`;
         queue.forEach((v, i) => {
           const x = x0 + i * W, f = i === 0;
-          s += `<rect x="${x}" y="62" width="62" height="46" rx="6" style="fill:${f ? "var(--cobalt)" : "var(--pale2)"}"/><text x="${x + 31}" y="91" text-anchor="middle" ${NS} font-size="16" font-weight="600" style="fill:${f ? "#fff" : "var(--ink)"}">${esc(v)}</text>`;
-          if (f) s += `<text x="${x + 31}" y="28" text-anchor="middle" font-family="Inter" font-size="13" style="fill:var(--cobalt-ink)">front</text>`;
-          if (i === queue.length - 1) s += `<text x="${x + 31}" y="152" text-anchor="middle" font-family="Inter" font-size="13" style="fill:var(--cobalt-ink)">back</text>`;
+          s += `<rect x="${x}" y="62" width="62" height="46" rx="6" style="fill:${f ? "var(--machine)" : "var(--well)"}"/><text x="${x + 31}" y="91" text-anchor="middle" ${NS} font-size="16" font-weight="600" style="fill:${f ? "var(--on-machine)" : "var(--ink)"}">${esc(v)}</text>`;
+          if (f) s += `<text x="${x + 31}" y="28" text-anchor="middle" class="t-sans" font-size="13" style="fill:var(--machine-ink)">front</text>`;
+          if (i === queue.length - 1) s += `<text x="${x + 31}" y="152" text-anchor="middle" class="t-sans" font-size="13" style="fill:var(--machine-ink)">back</text>`;
         });
-        if (!queue.length) s += `<text x="30" y="92" font-family="Inter" font-size="14" style="fill:var(--dim)">empty</text>`;
+        if (!queue.length) s += `<text x="30" y="92" class="t-sans" font-size="14" style="fill:var(--dim)">empty</text>`;
         svg.innerHTML = s;
       };
       $("q-add").onclick = () => {
@@ -241,23 +241,23 @@ q = q[1:]              //          then drop it    @rem2
         const svg = $("ll-svg"), W = 116, x0 = 30, y = 70, bw = 84, bh = 40;
         svg.setAttribute("width", Math.max(x0 * 2 + ll.length * W + 60, svg.parentElement.clientWidth));
         const pos = {}; ll.forEach((n, i) => pos[n.id] = x0 + i * W);
-        let s = `<defs><marker id="pla" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1240e0"/></marker></defs>`;
+        let s = `<defs><marker id="pla" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="s-tip"/></marker></defs>`;
         ll.forEach(n => {
           const x = pos[n.id], nx = links[n.id], sx = x + bw - 14, sy = y + bh / 2;
-          if (nx) { const tx = pos[nx]; s += tx > x ? `<path d="M${sx} ${sy}L${tx - 2} ${sy}" stroke="#1240e0" stroke-width="2" marker-end="url(#pla)"/>` : `<path d="M${sx} ${y}C${sx} ${y - 50},${tx + bw / 2} ${y - 50},${tx + bw / 2} ${y - 2}" fill="none" stroke="#1240e0" stroke-width="2" marker-end="url(#pla)"/>`; }
+          if (nx) { const tx = pos[nx]; s += tx > x ? `<path d="M${sx} ${sy}L${tx - 2} ${sy}" class="s-link" stroke-width="2" marker-end="url(#pla)"/>` : `<path d="M${sx} ${y}C${sx} ${y - 50},${tx + bw / 2} ${y - 50},${tx + bw / 2} ${y - 2}" fill="none" class="s-link" stroke-width="2" marker-end="url(#pla)"/>`; }
           else s += `<text x="${sx + 14}" y="${sy + 4}" ${NS} font-size="12" style="fill:var(--dim)">nil/None</text>`;
-          s += `<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="7" style="fill:${n.id === hi ? "var(--hi)" : "var(--bg)"};stroke:var(--ink)" stroke-width="1.5"/><line x1="${x + bw - 28}" y1="${y}" x2="${x + bw - 28}" y2="${y + bh}" style="stroke:var(--ink)"/>`;
-          s += `<text x="${x + (bw - 28) / 2}" y="${y + 26}" text-anchor="middle" ${NS} font-weight="600" font-size="16" style="fill:var(--ink)">${esc(n.val)}</text><circle cx="${sx}" cy="${sy}" r="5" fill="${nx ? "#1240e0" : "#999"}"/>`;
+          s += `<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="7" style="fill:${n.id === hi ? "var(--you-soft)" : "var(--bg)"};stroke:var(--ink)" stroke-width="1.5"/><line x1="${x + bw - 28}" y1="${y}" x2="${x + bw - 28}" y2="${y + bh}" style="stroke:var(--ink)"/>`;
+          s += `<text x="${x + (bw - 28) / 2}" y="${y + 26}" text-anchor="middle" ${NS} font-weight="600" font-size="16" style="fill:var(--ink)">${esc(n.val)}</text><circle cx="${sx}" cy="${sy}" r="5" class="${nx ? "s-tip" : "s-off"}"/>`;
         });
         const below = {}, nulls = [];
         Object.entries(ptr).forEach(([k, v]) => v ? (below[v] = below[v] || []).push(k) : nulls.push(k));
         Object.entries(below).forEach(([id, names]) => {
           const x = pos[id] + (bw - 28) / 2; if (isNaN(x)) return;
-          s += `<path d="M${x} ${y + bh + 32}L${x} ${y + bh + 6}" stroke="#d93025" stroke-width="2"/><path d="M${x - 5} ${y + bh + 12}L${x} ${y + bh + 4}L${x + 5} ${y + bh + 12}" fill="none" stroke="#d93025" stroke-width="2"/>`;
-          names.forEach((nm, j) => s += `<text x="${x}" y="${y + bh + 50 + j * 18}" text-anchor="middle" ${NS} font-size="14" font-weight="600" fill="#d93025">${nm}</text>`);
+          s += `<path d="M${x} ${y + bh + 32}L${x} ${y + bh + 6}" class="s-here" stroke-width="2"/><path d="M${x - 5} ${y + bh + 12}L${x} ${y + bh + 4}L${x + 5} ${y + bh + 12}" fill="none" class="s-here" stroke-width="2"/>`;
+          names.forEach((nm, j) => s += `<text x="${x}" y="${y + bh + 50 + j * 18}" text-anchor="middle" ${NS} font-size="14" font-weight="600" style="fill:var(--you-ink)">${nm}</text>`);
         });
         if (nulls.length) s += `<text x="${x0}" y="${y - 44}" ${NS} font-size="13" style="fill:var(--dim)">${nulls.map(n => n + " = None/nil").join("   ")}</text>`;
-        if (!ll.length) s += `<text x="${x0}" y="${y + 24}" font-family="Inter" font-size="15" style="fill:var(--dim)">Empty list: head is None (Python) or nil (Go)</text>`;
+        if (!ll.length) s += `<text x="${x0}" y="${y + 24}" class="t-sans" font-size="15" style="fill:var(--dim)">Empty list: head is None (Python) or nil (Go)</text>`;
         svg.innerHTML = s;
       };
       this.draw = () => draw(); llFrom([1, 2, 3, 4]); draw();
@@ -328,11 +328,11 @@ delete(prices, "mango")       // delete: O(1) average  @del
         let s = "";
         buckets.forEach((chain, b) => {
           const y = 14 + b * 44;
-          s += `<rect x="12" y="${y}" width="58" height="36" rx="6" style="fill:${b === hiB ? "var(--hi)" : "var(--pale2)"}"/><text x="41" y="${y + 23}" text-anchor="middle" ${NS} font-size="14" style="fill:var(--ink)">${b}</text>`;
+          s += `<rect x="12" y="${y}" width="58" height="36" rx="6" style="fill:${b === hiB ? "var(--you-soft)" : "var(--well)"}"/><text x="41" y="${y + 23}" text-anchor="middle" ${NS} font-size="14" style="fill:var(--ink)">${b}</text>`;
           let x = 96;
           chain.forEach(([k, v]) => {
             const bw = Math.max(90, (k.length + String(v).length) * 9 + 30);
-            s += `<path d="M${x - 24} ${y + 18}L${x - 2} ${y + 18}" stroke="#1240e0" stroke-width="2"/><rect x="${x}" y="${y}" width="${bw}" height="36" rx="6" style="fill:${k === hiK ? "var(--cobalt)" : "var(--bg)"};stroke:var(--ink)"/><text x="${x + bw / 2}" y="${y + 23}" text-anchor="middle" ${NS} font-size="13" style="fill:${k === hiK ? "#fff" : "var(--ink)"}">${esc(k)}: ${esc(v)}</text>`;
+            s += `<path d="M${x - 24} ${y + 18}L${x - 2} ${y + 18}" class="s-link" stroke-width="2"/><rect x="${x}" y="${y}" width="${bw}" height="36" rx="6" style="fill:${k === hiK ? "var(--machine)" : "var(--bg)"};stroke:var(--ink)"/><text x="${x + bw / 2}" y="${y + 23}" text-anchor="middle" ${NS} font-size="13" style="fill:${k === hiK ? "var(--on-machine)" : "var(--ink)"}">${esc(k)}: ${esc(v)}</text>`;
             x += bw + 26;
           });
         });
@@ -471,9 +471,9 @@ def level_order(root):
         svg.setAttribute("width", w); svg.setAttribute("height", h);
         const X = n => 20 + (n.i + .5) * (w - 40) / Math.max(nodes.length, 1), Y = n => 36 + n.d * 66;
         let s = "";
-        nodes.forEach(n => ["l", "r"].forEach(k => { if (n[k]) s += `<line x1="${X(n)}" y1="${Y(n)}" x2="${X(n[k])}" y2="${Y(n[k])}" stroke="${path.has(n.v) && path.has(n[k].v) ? "#1240e0" : "#9aa3b8"}" stroke-width="${path.has(n.v) && path.has(n[k].v) ? 3 : 1.5}"/>`; }));
-        nodes.forEach(n => s += `<circle cx="${X(n)}" cy="${Y(n)}" r="19" style="fill:${hi.has(n.v) ? "var(--cobalt)" : path.has(n.v) ? "var(--hi)" : "var(--bg)"};stroke:var(--ink)" stroke-width="1.5"/><text x="${X(n)}" y="${Y(n) + 5}" text-anchor="middle" ${NS} font-weight="600" font-size="14" style="fill:${hi.has(n.v) ? "#fff" : "var(--ink)"}">${n.v}</text>`);
-        if (!root) s += `<text x="20" y="44" font-family="Inter" font-size="15" style="fill:var(--dim)">Empty tree: root is None/nil</text>`;
+        nodes.forEach(n => ["l", "r"].forEach(k => { if (n[k]) s += `<line x1="${X(n)}" y1="${Y(n)}" x2="${X(n[k])}" y2="${Y(n[k])}" class="${path.has(n.v) && path.has(n[k].v) ? "s-link" : "s-edge"}" stroke-width="${path.has(n.v) && path.has(n[k].v) ? 3 : 1.5}"/>`; }));
+        nodes.forEach(n => s += `<circle cx="${X(n)}" cy="${Y(n)}" r="19" style="fill:${hi.has(n.v) ? "var(--machine)" : path.has(n.v) ? "var(--you-soft)" : "var(--bg)"};stroke:var(--ink)" stroke-width="1.5"/><text x="${X(n)}" y="${Y(n) + 5}" text-anchor="middle" ${NS} font-weight="600" font-size="14" style="fill:${hi.has(n.v) ? "var(--on-machine)" : "var(--ink)"}">${n.v}</text>`);
+        if (!root) s += `<text x="20" y="44" class="t-sans" font-size="15" style="fill:var(--dim)">Empty tree: root is None/nil</text>`;
         svg.innerHTML = s;
       };
       const pl = player($("bst-step"), $("bst-play"), (f, last) => { hi = new Set(f.hi || []); path = new Set(f.path || []); if (f.add !== undefined) bstAdd(f.add); draw(); markLine(f.ln); $("bst-msg").innerHTML = f.msg; if (f.out !== undefined) $("bst-out").textContent = f.out; });
@@ -545,11 +545,11 @@ for i > 0 && h[(i-1)/2] > h[i] {            // @up
         const svg = $("hp-svg"), w = Math.max(svg.parentElement.clientWidth, 480); svg.setAttribute("width", w);
         const pos = i => { const d = Math.floor(Math.log2(i + 1)), first = 2 ** d - 1, k = i - first, cnt = 2 ** d; return [(k + .5) * w / cnt, 34 + d * 62]; };
         let s = "";
-        arr.forEach((v, i) => { if (i) { const [x1, y1] = pos(Math.floor((i - 1) / 2)), [x2, y2] = pos(i); s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#9aa3b8" stroke-width="1.5"/>`; } });
-        arr.forEach((v, i) => { const [x, y] = pos(i), h = hiSet.includes(i); s += `<circle cx="${x}" cy="${y}" r="19" style="fill:${h ? "var(--cobalt)" : i === 0 ? "var(--hi)" : "var(--bg)"};stroke:var(--ink)" stroke-width="1.5"/><text x="${x}" y="${y + 5}" text-anchor="middle" ${NS} font-size="14" font-weight="600" style="fill:${h ? "#fff" : "var(--ink)"}">${v}</text>`; });
+        arr.forEach((v, i) => { if (i) { const [x1, y1] = pos(Math.floor((i - 1) / 2)), [x2, y2] = pos(i); s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="s-edge" stroke-width="1.5"/>`; } });
+        arr.forEach((v, i) => { const [x, y] = pos(i), h = hiSet.includes(i); s += `<circle cx="${x}" cy="${y}" r="19" style="fill:${h ? "var(--machine)" : i === 0 ? "var(--you-soft)" : "var(--bg)"};stroke:var(--ink)" stroke-width="1.5"/><text x="${x}" y="${y + 5}" text-anchor="middle" ${NS} font-size="14" font-weight="600" style="fill:${h ? "var(--on-machine)" : "var(--ink)"}">${v}</text>`; });
         const cw = Math.min(46, (w - 40) / Math.max(arr.length, 1)), y0 = 262;
-        s += `<text x="20" y="${y0 - 8}" font-family="Inter" font-size="13" style="fill:var(--dim)">Stored as a list:</text>`;
-        arr.forEach((v, i) => { const x = 20 + i * cw, h = hiSet.includes(i); s += `<rect x="${x}" y="${y0}" width="${cw}" height="30" style="fill:${h ? "var(--cobalt)" : "var(--bg)"};stroke:var(--line)"/><text x="${x + cw / 2}" y="${y0 + 20}" text-anchor="middle" ${NS} font-size="13" style="fill:${h ? "#fff" : "var(--ink)"}">${v}</text><text x="${x + cw / 2}" y="${y0 + 46}" text-anchor="middle" ${NS} font-size="11" style="fill:var(--dim)">${i}</text>`; });
+        s += `<text x="20" y="${y0 - 8}" class="t-sans" font-size="13" style="fill:var(--dim)">Stored as a list:</text>`;
+        arr.forEach((v, i) => { const x = 20 + i * cw, h = hiSet.includes(i); s += `<rect x="${x}" y="${y0}" width="${cw}" height="30" style="fill:${h ? "var(--machine)" : "var(--bg)"};stroke:var(--line)"/><text x="${x + cw / 2}" y="${y0 + 20}" text-anchor="middle" ${NS} font-size="13" style="fill:${h ? "var(--on-machine)" : "var(--ink)"}">${v}</text><text x="${x + cw / 2}" y="${y0 + 46}" text-anchor="middle" ${NS} font-size="11" style="fill:var(--dim)">${i}</text>`; });
         svg.innerHTML = s;
       };
       const pl = player($("hp-step"), $("hp-play"), f => { heap = f.a.slice(); draw(f.hi, f.a); markLine(f.ln); $("hp-msg").innerHTML = f.msg; });
@@ -660,11 +660,11 @@ def bfs(graph, start):
         const svg = $("g-svg"), w = Math.max(svg.parentElement.clientWidth, 680), sx = (w - 40) / 640; svg.setAttribute("width", w);
         const X = k => 20 + GN[k][0] * sx, Y = k => GN[k][1] + 10;
         const order = f.order || [], cur = f.cur, inq = f.box || [];
-        let s = GE.map(([a, b]) => `<line x1="${X(a)}" y1="${Y(a)}" x2="${X(b)}" y2="${Y(b)}" stroke="#9aa3b8" stroke-width="2"/>`).join("");
+        let s = GE.map(([a, b]) => `<line x1="${X(a)}" y1="${Y(a)}" x2="${X(b)}" y2="${Y(b)}" class="s-edge" stroke-width="2"/>`).join("");
         Object.keys(GN).forEach(k => {
           const vi = order.indexOf(k);
-          s += `<circle cx="${X(k)}" cy="${Y(k)}" r="22" style="fill:${k === cur ? "var(--cobalt)" : vi >= 0 ? "var(--hi)" : inq.includes(k) ? "var(--pale2)" : "var(--bg)"};stroke:var(--ink)" stroke-width="1.5"/><text x="${X(k)}" y="${Y(k) + 5}" text-anchor="middle" ${NS} font-weight="600" font-size="15" style="fill:${k === cur ? "#fff" : "var(--ink)"}">${k}</text>`;
-          if (vi >= 0) s += `<text x="${X(k) + 20}" y="${Y(k) - 18}" font-family="Inter" font-size="12" style="fill:var(--cobalt-ink)">#${vi + 1}</text>`;
+          s += `<circle cx="${X(k)}" cy="${Y(k)}" r="22" style="fill:${k === cur ? "var(--machine)" : vi >= 0 ? "var(--you-soft)" : inq.includes(k) ? "var(--well)" : "var(--bg)"};stroke:var(--ink)" stroke-width="1.5"/><text x="${X(k)}" y="${Y(k) + 5}" text-anchor="middle" ${NS} font-weight="600" font-size="15" style="fill:${k === cur ? "var(--on-machine)" : "var(--ink)"}">${k}</text>`;
+          if (vi >= 0) s += `<text x="${X(k) + 20}" y="${Y(k) - 18}" class="t-sans" font-size="12" style="fill:var(--machine-ink)">#${vi + 1}</text>`;
         });
         s += `<text x="20" y="270" ${NS} font-size="13" style="fill:var(--ink)">${f.kind === "dfs" ? "stack (top at right)" : "queue (front at left)"}: [${inq.join(", ")}]    visited: ${order.join(" → ")}</text>`;
         svg.innerHTML = s;
@@ -871,8 +871,8 @@ def bfs(graph, start):
         const a = $("alg").value, b = a === "binary";
         $("target-wrap").hidden = !b;
         setCode({ bubble: "Bubble sort: O(n²)", selection: "Selection sort: O(n²)", insertion: "Insertion sort: O(n²), fast on nearly sorted data", quick: "Quick sort: O(n log n) on average", binary: "Binary search: O(log n), needs sorted data" }[a], SC[a]);
-        $("so-legend").innerHTML = b ? `<span><i style="background:#f4b400"></i>Middle being checked</span><span><i style="background:#9db0f5;opacity:.3"></i>Ruled out</span><span><i style="background:#1240e0"></i>Found</span>`
-          : `<span><i style="background:#f4b400"></i>Comparing</span><span><i style="background:#d93025"></i>Moving</span><span><i style="background:#1240e0"></i>In final place</span><span><i style="border:2px solid currentColor"></i>Pivot or key</span>`;
+        $("so-legend").innerHTML = b ? `<span><i style="background:var(--you-mark)"></i>Middle being checked</span><span><i style="background:var(--bar);opacity:.3"></i>Ruled out</span><span><i style="background:var(--machine)"></i>Found</span>`
+          : `<span><i style="background:var(--you-mark)"></i>Comparing</span><span><i style="background:var(--bad)"></i>Moving</span><span><i style="background:var(--machine)"></i>In final place</span><span><i style="border:2px solid currentColor"></i>Pivot or key</span>`;
         fresh();
       };
       this.draw = draw; this.stop = stop; $("alg").onchange();

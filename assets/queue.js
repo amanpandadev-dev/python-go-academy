@@ -11,8 +11,8 @@ window.Queue = (() => {
   const href = x => x.kind === "lesson" ? info.href(x.track, x.id) : "#problem-" + x.id;
   // Title and type of an item, or null if the site no longer has it.
   function look(x) {
-    if (x.kind === "lesson") { const l = info.lesson(x.track, x.id); return l ? { title: l.t, type: `${NAME[x.track]} lesson · ${l.mins} minutes` } : null; }
-    const p = titles && titles.get(x.id); return p ? { title: p.title, type: `Problem · ${LEVEL[p.level]}` } : null;
+    if (x.kind === "lesson") { const l = info.lesson(x.track, x.id); return l ? { title: l.t, type: `${NAME[x.track]} lesson, ${l.mins} minutes` } : null; }
+    const p = titles && titles.get(x.id); return p ? { title: p.title, type: `Problem, ${LEVEL[p.level]}` } : null;
   }
   async function ready() { if (!titles) try { titles = new Map((await Problems.load()).map(p => [p.id, p])); } catch (e) {} }
   // The next unfinished item after position i, or the first unfinished one from the top.
@@ -74,9 +74,9 @@ window.Queue = (() => {
       const starts = ["python", "go", "interview"].map(t => [t, info.next(t).slice(0, 5)]).filter(s => s[1].length);
       box.innerHTML = `<p class="empty">Your queue is empty. Open a lesson or a problem and press "Add to my queue", or begin with one of these:</p><div class="row">${starts.map(([t, l]) => `<button class="btn" data-start="${t}">Next ${l.length} ${NAME[t]} lessons</button>`).join("")}</div>`;
     } else {
-      box.innerHTML = `<div class="row bankact"><span role="status">${left.length} to do · ${fin} finished</span>${left.length ? `<a class="btn go" href="${href(left[0].x)}">${fin ? "Continue" : "Start"}: ${esc(left[0].d.title)}</a>` : ""}</div>
-        <ol class="qlist">${rows.map(({ x, i, d, ok }) => { const t = d ? esc(d.title) : titles || x.kind === "lesson" ? "No longer on this site" : "Loading..."; return `<li><i class="${ok ? "ok" : ""}"></i><div>${d ? `<a href="${href(x)}">${t}</a>` : `<span>${t}</span>`}<small>${d ? d.type : ""}${ok ? " · finished" : ""}</small></div>
-          <span class="qact"><button data-move="-1" data-i="${i}" aria-label="Move up: ${t}" title="Move up" ${i ? "" : "disabled"}>↑</button><button data-move="1" data-i="${i}" aria-label="Move down: ${t}" title="Move down" ${i < q.length - 1 ? "" : "disabled"}>↓</button><button data-del="${i}" aria-label="Remove: ${t}">Remove</button></span></li>`; }).join("")}</ol>
+      box.innerHTML = `<div class="row bankact"><span role="status">${left.length} to do, ${fin} finished</span>${left.length ? `<a class="btn go" href="${href(left[0].x)}">${fin ? "Continue" : "Start"}: ${esc(left[0].d.title)}</a>` : ""}</div>
+        <ol class="qlist">${rows.map(({ x, i, d, ok }) => { const t = d ? esc(d.title) : titles || x.kind === "lesson" ? "No longer on this site" : "Loading..."; return `<li><i class="${ok ? "ok" : ""}"></i><div>${d ? `<a href="${href(x)}">${t}</a>` : `<span>${t}</span>`}<small>${d ? d.type : ""}${ok ? ", finished" : ""}</small></div>
+          <span class="qact"><button data-move="-1" data-i="${i}" aria-label="Move up: ${t}" title="Move up" ${i ? "" : "disabled"}><i class="ic up" aria-hidden="true"></i></button><button data-move="1" data-i="${i}" aria-label="Move down: ${t}" title="Move down" ${i < q.length - 1 ? "" : "disabled"}><i class="ic down" aria-hidden="true"></i></button><button data-del="${i}" aria-label="Remove: ${t}">Remove</button></span></li>`; }).join("")}</ol>
         <div class="row">${fin ? `<button class="btn" data-clean="1">Remove finished items</button>` : ""}<button class="btn" data-clear="1">Clear the queue</button></div>`;
     }
     if (focus) { const [m, i] = focus, b = box.querySelector(`[data-move="${m}"][data-i="${i}"]`); (b && !b.disabled ? b : box.querySelector(`[data-move="${-m}"][data-i="${i}"]`))?.focus(); }
