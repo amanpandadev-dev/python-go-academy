@@ -87,7 +87,7 @@ window.Viz = (() => {
       if (tx < sx) { tx = b.left + Math.min(28, b.width / 2) + ox; ty = b.top + oy; }
       const dx = Math.max(30, Math.abs(tx - sx) / 2);
       const c = tx > sx ? `C${sx + dx} ${sy},${tx - dx} ${ty},${tx} ${ty}` : `C${sx + 40} ${sy - 40},${tx} ${ty - 50},${tx} ${ty}`;
-      d += `<path d="M${sx} ${sy}${c}" fill="none" stroke="#1240e0" stroke-width="2" marker-end="url(#ah)"/>`;
+      d += `<path d="M${sx} ${sy}${c}" fill="none" class="s-link" stroke-width="2" marker-end="url(#ah)"/>`;
     });
     g.innerHTML = d;
   }

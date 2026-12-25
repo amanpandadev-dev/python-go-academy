@@ -245,7 +245,7 @@ window.Account = (() => {
   }
   function counts() {
     const el = $("acct-counts"); if (!el) return; const s = Store.get();
-    el.textContent = `${s.done.size} lessons finished · ${s.solved.size} problems solved · ${s.rate.size} questions rated · ${s.queue.length} in the queue`;
+    el.textContent = `${s.done.size} lessons finished, ${s.solved.size} problems solved, ${s.rate.size} questions rated, ${s.queue.length} in the queue`;
   }
 
   // ---------- start ----------

@@ -107,9 +107,9 @@ The first line of an example can say where it runs. The page removes the line an
 | First line | Label | Meaning |
 | --- | --- | --- |
 | none | (Open in Code Lab button) | Runs in the browser; tested there |
-| `# env: local` | Run on your computer · tested | Was run with the library versions below |
-| `# env: api` | Needs an API key · tested without a real model | Was run against a local stand-in for the API; real replies differ |
-| `# env: docs` | Run on your computer · not tested | Written from the documentation |
+| `# env: local` | Run on your computer (tested) | Was run with the library versions below |
+| `# env: api` | Needs an API key (tested without a real model) | Was run against a local stand-in for the API; real replies differ |
+| `# env: docs` | Run on your computer (not tested) | Written from the documentation |
 
 Versions used in December 2026: anthropic 2.24, openai 3.73, langchain 1.7, langgraph 1.3, mcp 1.30, langfuse 5.3, opik 2.5, pydantic 2.14, scikit-learn 1.10, torch 2.16, fastapi 0.168.
 
@@ -118,6 +118,7 @@ Versions used in December 2026: anthropic 2.24, openai 3.73, langchain 1.7, lang
 ```text
 index.html                 the single page; views are switched with #links
 assets/style.css           all styles (light and dark themes)
+assets/home.js             the home page: a program in two languages, and the picture slider
 assets/start.js            the "Start here" page: routes, hours, topics
 assets/app.js              routing, the two courses, lessons, search, quizzes
 assets/store.js            what the site remembers: progress, ratings, queue
@@ -125,7 +126,7 @@ assets/queue.js            the learning queue
 assets/account.js          sign-in, sign-out, saving to the database, account page
 assets/config.js           Supabase address and public key (empty = accounts off)
 assets/pyrun.js            runs Python in a Web Worker
-assets/vendor/             marked, highlight.js, CodeMirror, supabase-js, served from this site
+assets/vendor/             marked, highlight.js, CodeMirror, smooothy, supabase-js, served from this site
 supabase/                  database tables, security rules, and their attack test
 tools/configure.py         switches accounts on or off
 assets/lab.js              Code Lab: editor, Python debugger, Go runner
@@ -186,4 +187,4 @@ Python examples only need their code. Go examples can include a hand-written tra
 
 ## Credits
 
-Python in the browser by Pyodide (loaded from jsDelivr). Go compilation by the official Go Playground. Editor by CodeMirror 5, Markdown by marked, highlighting by highlight.js, accounts by supabase-js; copies of these four are in `assets/vendor`.
+Python in the browser by Pyodide (loaded from jsDelivr). Go compilation by the official Go Playground. Editor by CodeMirror 5, Markdown by marked, highlighting by highlight.js, the picture slider by smooothy, accounts by supabase-js; copies of these five are in `assets/vendor`.
